@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Исходные файлы">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Файлы заголовков">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Файлы ресурсов">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Файлы заголовков\Mesh">
+      <UniqueIdentifier>{eaaf4a88-d2a0-4d73-817a-b45ba0a8a555}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\FEM">
+      <UniqueIdentifier>{30c7fb12-7bf1-4554-8f07-03b0d666b80f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Functions">
+      <UniqueIdentifier>{1eaf1405-cb5b-4dd9-9176-a228465689aa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Solver">
+      <UniqueIdentifier>{ec7ab038-98f1-40d7-a6aa-953dde0dccbc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Mathematical objects">
+      <UniqueIdentifier>{f59ce16a-c8ba-4211-ae26-47c5450d3239}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\FEM">
+      <UniqueIdentifier>{2fde2861-1881-46e4-a695-46fc981c3cb1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Mesh">
+      <UniqueIdentifier>{9472968a-5453-4e1a-898c-ca14a157109e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Functions">
+      <UniqueIdentifier>{3a85a882-639c-48fa-a983-8c3078d6c84e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Mathematical objects">
+      <UniqueIdentifier>{7be09bae-383c-44ef-801b-91781062a3e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Solver">
+      <UniqueIdentifier>{763175aa-b6cf-4a51-b01e-b9f6c8a442c3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="MainHeader.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\IMesh.h">
+      <Filter>Файлы заголовков\Mesh</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="Data\InputArea.txt">
+      <Filter>Файлы ресурсов</Filter>
+    </Text>
+  </ItemGroup>
+</Project>
