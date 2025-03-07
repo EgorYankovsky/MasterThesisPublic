@@ -58,7 +58,13 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="Data\InputArea.txt">
+    <Text Include="Data\Input\InputArea.txt">
+      <Filter>Файлы ресурсов</Filter>
+    </Text>
+    <Text Include="Data\Input\TimeMesh.txt">
+      <Filter>Файлы ресурсов</Filter>
+    </Text>
+    <Text Include="Data\Input\ProblemInfo.txt">
       <Filter>Файлы ресурсов</Filter>
     </Text>
   </ItemGroup>

@@ -134,7 +134,9 @@
     <ClInclude Include="Mesh\IMesh.h" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="Data\InputArea.txt" />
+    <Text Include="Data\Input\InputArea.txt" />
+    <Text Include="Data\Input\ProblemInfo.txt" />
+    <Text Include="Data\Input\TimeMesh.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
