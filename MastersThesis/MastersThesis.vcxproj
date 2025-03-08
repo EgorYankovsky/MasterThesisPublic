@@ -127,9 +127,23 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="IO\InputBuffer\AreaBuffer.cpp" />
+    <ClCompile Include="IO\InputBuffer\EquationInfoBuffer.cpp" />
+    <ClCompile Include="IO\InputBuffer\TimeBuffer.cpp" />
+    <ClCompile Include="IO\Reader\AreaReader.cpp" />
+    <ClCompile Include="IO\Reader\EquationInfoReader.cpp" />
+    <ClCompile Include="IO\Reader\TimeReader.cpp" />
     <ClCompile Include="Source.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="IO\InputBuffer\AreaBuffer.h" />
+    <ClInclude Include="IO\InputBuffer\EquationInfoBuffer.h" />
+    <ClInclude Include="IO\InputBuffer\IBuffer.h" />
+    <ClInclude Include="IO\InputBuffer\TimeBuffer.h" />
+    <ClInclude Include="IO\Reader\AreaReader.h" />
+    <ClInclude Include="IO\Reader\EquationInfoReader.h" />
+    <ClInclude Include="IO\Reader\IReader.h" />
+    <ClInclude Include="IO\Reader\TimeReader.h" />
     <ClInclude Include="MainHeader.h" />
     <ClInclude Include="Mesh\IMesh.h" />
   </ItemGroup>
