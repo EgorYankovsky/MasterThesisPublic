@@ -67,6 +67,15 @@
     <Filter Include="Исходные файлы\IO\InputBuffer">
       <UniqueIdentifier>{83b6a28a-7a4d-4f2a-ba33-16108a716787}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\Logging">
+      <UniqueIdentifier>{6818160b-bf97-40d2-b5de-ce2a962ec73a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Logging\Loggers">
+      <UniqueIdentifier>{8adf3941-0bad-4315-85b1-01c692370812}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Logging\Messages">
+      <UniqueIdentifier>{c6bf343a-9887-4842-9b46-0cb251cae43b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source.cpp">
@@ -81,14 +90,8 @@
     <ClCompile Include="IO\Reader\TimeReader.cpp">
       <Filter>Исходные файлы\IO\Reader</Filter>
     </ClCompile>
-    <ClCompile Include="IO\InputBuffer\AreaBuffer.cpp">
-      <Filter>Исходные файлы\IO\InputBuffer</Filter>
-    </ClCompile>
-    <ClCompile Include="IO\InputBuffer\EquationInfoBuffer.cpp">
-      <Filter>Исходные файлы\IO\InputBuffer</Filter>
-    </ClCompile>
-    <ClCompile Include="IO\InputBuffer\TimeBuffer.cpp">
-      <Filter>Исходные файлы\IO\InputBuffer</Filter>
+    <ClCompile Include="Logger\ConsoleLogger.cpp">
+      <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -113,14 +116,47 @@
     <ClInclude Include="IO\InputBuffer\AreaBuffer.h">
       <Filter>Файлы заголовков\IO\InputBuffer</Filter>
     </ClInclude>
-    <ClInclude Include="IO\InputBuffer\EquationInfoBuffer.h">
-      <Filter>Файлы заголовков\IO\InputBuffer</Filter>
-    </ClInclude>
     <ClInclude Include="IO\InputBuffer\IBuffer.h">
       <Filter>Файлы заголовков\IO\InputBuffer</Filter>
     </ClInclude>
     <ClInclude Include="IO\InputBuffer\TimeBuffer.h">
       <Filter>Файлы заголовков\IO\InputBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\InputBuffer\GeneralBufferHeader.h">
+      <Filter>Файлы заголовков\IO\InputBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\InputBuffer\EquationInfoBuffer.h">
+      <Filter>Файлы заголовков\IO\InputBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\Reader\GeneralReaderHeader.h">
+      <Filter>Файлы заголовков\IO\Reader</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger\ConsoleLogger.h">
+      <Filter>Файлы заголовков\Logging\Loggers</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger\FileLogger.h">
+      <Filter>Файлы заголовков\Logging\Loggers</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger\ILogger.h">
+      <Filter>Файлы заголовков\Logging\Loggers</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger\AlertMessage.h">
+      <Filter>Файлы заголовков\Logging\Messages</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger\DefaultMessage.h">
+      <Filter>Файлы заголовков\Logging\Messages</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger\PassMessage.h">
+      <Filter>Файлы заголовков\Logging\Messages</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger\WarningMessage.h">
+      <Filter>Файлы заголовков\Logging\Messages</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger\IMessage.h">
+      <Filter>Файлы заголовков\Logging\Messages</Filter>
+    </ClInclude>
+    <ClInclude Include="Logger\LoggingHeader.h">
+      <Filter>Файлы заголовков\Logging</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

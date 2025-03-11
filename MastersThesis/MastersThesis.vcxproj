@@ -104,6 +104,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -127,23 +128,32 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="IO\InputBuffer\AreaBuffer.cpp" />
-    <ClCompile Include="IO\InputBuffer\EquationInfoBuffer.cpp" />
-    <ClCompile Include="IO\InputBuffer\TimeBuffer.cpp" />
     <ClCompile Include="IO\Reader\AreaReader.cpp" />
     <ClCompile Include="IO\Reader\EquationInfoReader.cpp" />
     <ClCompile Include="IO\Reader\TimeReader.cpp" />
+    <ClCompile Include="Logger\ConsoleLogger.cpp" />
     <ClCompile Include="Source.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IO\InputBuffer\AreaBuffer.h" />
     <ClInclude Include="IO\InputBuffer\EquationInfoBuffer.h" />
+    <ClInclude Include="IO\InputBuffer\GeneralBufferHeader.h" />
     <ClInclude Include="IO\InputBuffer\IBuffer.h" />
     <ClInclude Include="IO\InputBuffer\TimeBuffer.h" />
     <ClInclude Include="IO\Reader\AreaReader.h" />
     <ClInclude Include="IO\Reader\EquationInfoReader.h" />
+    <ClInclude Include="IO\Reader\GeneralReaderHeader.h" />
     <ClInclude Include="IO\Reader\IReader.h" />
     <ClInclude Include="IO\Reader\TimeReader.h" />
+    <ClInclude Include="Logger\AlertMessage.h" />
+    <ClInclude Include="Logger\ConsoleLogger.h" />
+    <ClInclude Include="Logger\DefaultMessage.h" />
+    <ClInclude Include="Logger\FileLogger.h" />
+    <ClInclude Include="Logger\ILogger.h" />
+    <ClInclude Include="Logger\IMessage.h" />
+    <ClInclude Include="Logger\LoggingHeader.h" />
+    <ClInclude Include="Logger\PassMessage.h" />
+    <ClInclude Include="Logger\WarningMessage.h" />
     <ClInclude Include="MainHeader.h" />
     <ClInclude Include="Mesh\IMesh.h" />
   </ItemGroup>
