@@ -102,7 +102,7 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp17</LanguageStandard>
     </ClCompile>
@@ -117,7 +117,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
     </ClCompile>
     <Link>
@@ -131,7 +131,12 @@
     <ClCompile Include="IO\Reader\AreaReader.cpp" />
     <ClCompile Include="IO\Reader\EquationInfoReader.cpp" />
     <ClCompile Include="IO\Reader\TimeReader.cpp" />
+    <ClCompile Include="Logger\AlertMessage.cpp" />
     <ClCompile Include="Logger\ConsoleLogger.cpp" />
+    <ClCompile Include="Logger\DefaultMessage.cpp" />
+    <ClCompile Include="Logger\FileLogger.cpp" />
+    <ClCompile Include="Logger\PassMessage.cpp" />
+    <ClCompile Include="Logger\WarningMessage.cpp" />
     <ClCompile Include="Source.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -151,7 +156,8 @@
     <ClInclude Include="Logger\FileLogger.h" />
     <ClInclude Include="Logger\ILogger.h" />
     <ClInclude Include="Logger\IMessage.h" />
-    <ClInclude Include="Logger\LoggingHeader.h" />
+    <ClInclude Include="Logger\LoggersHeader.h" />
+    <ClInclude Include="Logger\MessagesHeader.h" />
     <ClInclude Include="Logger\PassMessage.h" />
     <ClInclude Include="Logger\WarningMessage.h" />
     <ClInclude Include="MainHeader.h" />

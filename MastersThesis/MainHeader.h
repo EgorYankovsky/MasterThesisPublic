@@ -6,6 +6,6 @@
 #include "IO/InputBuffer/GeneralBufferHeader.h"
 #include "IO/Reader/GeneralReaderHeader.h"
 
-const std::string kProblemInfoPath = "\Data\Input\ProblemInfo.txt";
-const std::string kInputAreaPath = "Data\Input\InputArea.txt";
-const std::string kTimeMeshPath = "Data\Input\TimeMesh.txt";
+const std::string kProblemInfoPath = "\\Data\\Input\\ProblemInfo.txt";
+const std::string kInputAreaPath = "\\Data\\Input\\InputArea.txt";
+const std::string kTimeMeshPath = "\\Data\\Input\\TimeMesh.txt";

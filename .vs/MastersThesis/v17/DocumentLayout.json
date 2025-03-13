@@ -3,40 +3,12 @@
   "WorkspaceRootPath": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\WarningMessage.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\WarningMessage.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ILogger.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\ILogger.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\AlertMessage.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\AlertMessage.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\DefaultMessage.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\DefaultMessage.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\PassMessage.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\PassMessage.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ConsoleLogger.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\ConsoleLogger.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\IMessage.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\IMessage.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\LoggingHeader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\LoggingHeader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\FileLogger.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\FileLogger.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ConsoleLogger.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
@@ -45,6 +17,30 @@
     {
       "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\FileLogger.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\FileLogger.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\AlertMessage.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\AlertMessage.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\FileLogger.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\FileLogger.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\DefaultMessage.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\DefaultMessage.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\PassMessage.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\PassMessage.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\WarningMessage.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Logger\\WarningMessage.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -54,144 +50,137 @@
       "DocumentGroups": [
         {
           "DockedWidth": 79,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "LoggingHeader.h",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\LoggingHeader.h",
-              "RelativeDocumentMoniker": "MastersThesis\\Logger\\LoggingHeader.h",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\LoggingHeader.h",
-              "RelativeToolTip": "MastersThesis\\Logger\\LoggingHeader.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwsAAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-11T15:19:50.289Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "IMessage.h",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\IMessage.h",
-              "RelativeDocumentMoniker": "MastersThesis\\Logger\\IMessage.h",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\IMessage.h",
-              "RelativeToolTip": "MastersThesis\\Logger\\IMessage.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-11T14:28:16.734Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "ConsoleLogger.cpp",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ConsoleLogger.cpp",
-              "RelativeDocumentMoniker": "MastersThesis\\Logger\\ConsoleLogger.cpp",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ConsoleLogger.cpp",
-              "RelativeToolTip": "MastersThesis\\Logger\\ConsoleLogger.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Title": "AlertMessage.cpp",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\AlertMessage.cpp",
+              "RelativeDocumentMoniker": "MastersThesis\\Logger\\AlertMessage.cpp",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\AlertMessage.cpp",
+              "RelativeToolTip": "MastersThesis\\Logger\\AlertMessage.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-03-11T14:49:24.22Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "PassMessage.h",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\PassMessage.h",
-              "RelativeDocumentMoniker": "MastersThesis\\Logger\\PassMessage.h",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\PassMessage.h",
-              "RelativeToolTip": "MastersThesis\\Logger\\PassMessage.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwoAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-11T14:03:58.786Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "DefaultMessage.h",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\DefaultMessage.h",
-              "RelativeDocumentMoniker": "MastersThesis\\Logger\\DefaultMessage.h",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\DefaultMessage.h",
-              "RelativeToolTip": "MastersThesis\\Logger\\DefaultMessage.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAHAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-11T14:03:49.77Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "AlertMessage.h",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\AlertMessage.h",
-              "RelativeDocumentMoniker": "MastersThesis\\Logger\\AlertMessage.h",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\AlertMessage.h",
-              "RelativeToolTip": "MastersThesis\\Logger\\AlertMessage.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-11T14:03:24.556Z",
+              "WhenOpened": "2025-03-13T15:28:22.836Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "WarningMessage.h",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\WarningMessage.h",
-              "RelativeDocumentMoniker": "MastersThesis\\Logger\\WarningMessage.h",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\WarningMessage.h",
-              "RelativeToolTip": "MastersThesis\\Logger\\WarningMessage.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAACAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-11T14:04:14.832Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "ConsoleLogger.h",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ConsoleLogger.h",
-              "RelativeDocumentMoniker": "MastersThesis\\Logger\\ConsoleLogger.h",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ConsoleLogger.h",
-              "RelativeToolTip": "MastersThesis\\Logger\\ConsoleLogger.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwQAAAAUAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-11T14:11:25.174Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "FileLogger.h",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\FileLogger.h",
-              "RelativeDocumentMoniker": "MastersThesis\\Logger\\FileLogger.h",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\FileLogger.h",
-              "RelativeToolTip": "MastersThesis\\Logger\\FileLogger.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwMAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-11T14:07:59.157Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "ILogger.h",
               "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ILogger.h",
               "RelativeDocumentMoniker": "MastersThesis\\Logger\\ILogger.h",
               "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ILogger.h",
               "RelativeToolTip": "MastersThesis\\Logger\\ILogger.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAABCAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-11T14:00:02.787Z",
+              "WhenOpened": "2025-03-13T15:27:48.108Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 4,
+              "Title": "FileLogger.cpp",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\FileLogger.cpp",
+              "RelativeDocumentMoniker": "MastersThesis\\Logger\\FileLogger.cpp",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\FileLogger.cpp",
+              "RelativeToolTip": "MastersThesis\\Logger\\FileLogger.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-03-13T14:49:47.96Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FileLogger.h",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\FileLogger.h",
+              "RelativeDocumentMoniker": "MastersThesis\\Logger\\FileLogger.h",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\FileLogger.h",
+              "RelativeToolTip": "MastersThesis\\Logger\\FileLogger.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvxAAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-03-13T14:49:40.796Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ConsoleLogger.h",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ConsoleLogger.h",
+              "RelativeDocumentMoniker": "MastersThesis\\Logger\\ConsoleLogger.h",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ConsoleLogger.h",
+              "RelativeToolTip": "MastersThesis\\Logger\\ConsoleLogger.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwQAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-03-13T14:37:34.373Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ConsoleLogger.cpp",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ConsoleLogger.cpp",
+              "RelativeDocumentMoniker": "MastersThesis\\Logger\\ConsoleLogger.cpp",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\ConsoleLogger.cpp",
+              "RelativeToolTip": "MastersThesis\\Logger\\ConsoleLogger.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-03-13T14:22:26.817Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Source.cpp",
               "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Source.cpp",
               "RelativeDocumentMoniker": "MastersThesis\\Source.cpp",
               "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Source.cpp",
               "RelativeToolTip": "MastersThesis\\Source.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-03-11T11:23:53.633Z"
+              "WhenOpened": "2025-03-11T11:23:53.633Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "WarningMessage.cpp",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\WarningMessage.cpp",
+              "RelativeDocumentMoniker": "MastersThesis\\Logger\\WarningMessage.cpp",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\WarningMessage.cpp",
+              "RelativeToolTip": "MastersThesis\\Logger\\WarningMessage.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwgAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-03-13T14:38:09.74Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "PassMessage.cpp",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\PassMessage.cpp",
+              "RelativeDocumentMoniker": "MastersThesis\\Logger\\PassMessage.cpp",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\PassMessage.cpp",
+              "RelativeToolTip": "MastersThesis\\Logger\\PassMessage.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwgAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-03-13T14:38:06.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DefaultMessage.cpp",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\DefaultMessage.cpp",
+              "RelativeDocumentMoniker": "MastersThesis\\Logger\\DefaultMessage.cpp",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Logger\\DefaultMessage.cpp",
+              "RelativeToolTip": "MastersThesis\\Logger\\DefaultMessage.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwwAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-03-13T14:38:00.939Z",
+              "EditorCaption": ""
             }
           ]
         }
