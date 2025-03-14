@@ -5,6 +5,7 @@
 
 #include "IO/InputBuffer/GeneralBufferHeader.h"
 #include "IO/Reader/GeneralReaderHeader.h"
+#include "Logger/FileLogger.h"
 
 const std::string kProblemInfoPath = "\\Data\\Input\\ProblemInfo.txt";
 const std::string kInputAreaPath = "\\Data\\Input\\InputArea.txt";
