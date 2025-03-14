@@ -4,9 +4,14 @@ int main() {
     std::unique_ptr<ILogger> main_logger = std::make_unique<ConsoleLogger>();
     main_logger->write_default_message(std::make_unique<DefaultMessage>("Program started working."));
 
-    EquationInfoReader eq_reader;
-    eq_reader.read();
-    auto buf = eq_reader.get_buffer();
+    std::unique_ptr<EquationInfoReader> info_reader = std::make_unique<EquationInfoReader>();
+    info_reader->read();
+    auto info_buff = info_reader->get_buffer();
+
+    std::unique_ptr<TimeReader> time_reader = std::make_unique<TimeReader>();
+    time_reader->read();
+    auto time_buff = time_reader->get_buffer();
+
 
     main_logger->write_default_message(std::make_unique<DefaultMessage>("Program finished working."));
     return 0;
