@@ -1,2 +1,7 @@
 ﻿  AreaReader.cpp
+  EquationInfoReader.cpp
+D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\IO\Reader\EquationInfoReader.cpp(31,23): warning C4244: инициализация: преобразование "unsigned long" в "uint16_t", возможна потеря данных
+  TimeReader.cpp
+  Source.cpp
+  Создание кода...
   MastersThesis.vcxproj -> D:\CodeRepos\Maga_dir\dissert\MastersThesis\x64\Debug\MastersThesis.exe

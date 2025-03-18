@@ -3,32 +3,32 @@
   "WorkspaceRootPath": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\Reader\\AreaReader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\IO\\Reader\\AreaReader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Data\\Input\\InputArea.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Data\\Input\\InputArea.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\InputBuffer\\AreaBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\IO\\InputBuffer\\AreaBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\Reader\\AreaReader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\IO\\Reader\\AreaReader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\ParametersHeader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\ParametersHeader.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\InputBuffer\\IBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
       "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\IO\\InputBuffer\\IBuffer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\Reader\\TimeReader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
-      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\IO\\Reader\\TimeReader.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Meshes\\IMesh.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Mesh\\Meshes\\IMesh.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Meshes\\CartesianMesh.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Mesh\\Meshes\\CartesianMesh.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Builder\\CartesianBuilder.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Mesh\\Builder\\CartesianBuilder.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Builder\\IMeshBuilder.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Mesh\\Builder\\IMeshBuilder.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{5BA35017-9345-48E8-AD57-2A0809C5B2F0}|MastersThesis\\MastersThesis.vcxproj|solutionrelative:MastersThesis\\Source.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,118 +38,97 @@
       "DocumentGroups": [
         {
           "DockedWidth": 79,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "AreaReader.cpp",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\Reader\\AreaReader.cpp",
-              "RelativeDocumentMoniker": "MastersThesis\\IO\\Reader\\AreaReader.cpp",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\Reader\\AreaReader.cpp",
-              "RelativeToolTip": "MastersThesis\\IO\\Reader\\AreaReader.cpp",
-              "ViewState": "AgIAAFoAAAAAAAAAAAAAAGwAAAAjAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-03-18T06:06:23.557Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "IBuffer.h",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\InputBuffer\\IBuffer.h",
-              "RelativeDocumentMoniker": "MastersThesis\\IO\\InputBuffer\\IBuffer.h",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\InputBuffer\\IBuffer.h",
-              "RelativeToolTip": "MastersThesis\\IO\\InputBuffer\\IBuffer.h",
-              "ViewState": "AgIAACMAAAAAAAAAAIAwwDYAAAAgAAAAAAAAAA==",
+              "Title": "ParametersHeader.h",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\ParametersHeader.h",
+              "RelativeDocumentMoniker": "MastersThesis\\ParametersHeader.h",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\ParametersHeader.h",
+              "RelativeToolTip": "MastersThesis\\ParametersHeader.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-14T16:38:49.874Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "TimeReader.cpp",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\Reader\\TimeReader.cpp",
-              "RelativeDocumentMoniker": "MastersThesis\\IO\\Reader\\TimeReader.cpp",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\Reader\\TimeReader.cpp",
-              "RelativeToolTip": "MastersThesis\\IO\\Reader\\TimeReader.cpp",
-              "ViewState": "AgIAABUAAAAAAAAAAIAywBwAAAA7AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-03-14T15:46:41.609Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "AreaReader.h",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\Reader\\AreaReader.h",
-              "RelativeDocumentMoniker": "MastersThesis\\IO\\Reader\\AreaReader.h",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\Reader\\AreaReader.h",
-              "RelativeToolTip": "MastersThesis\\IO\\Reader\\AreaReader.h",
-              "ViewState": "AgIAAAAAAAAAAAAAAADwvwsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-14T07:43:09.272Z",
+              "WhenOpened": "2025-03-18T13:55:36.244Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Source.cpp",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Source.cpp",
-              "RelativeDocumentMoniker": "MastersThesis\\Source.cpp",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Source.cpp",
-              "RelativeToolTip": "MastersThesis\\Source.cpp",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
-              "WhenOpened": "2025-03-11T11:23:53.633Z",
+              "Title": "IBuffer.h",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\InputBuffer\\IBuffer.h",
+              "RelativeDocumentMoniker": "MastersThesis\\IO\\InputBuffer\\IBuffer.h",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\InputBuffer\\IBuffer.h",
+              "RelativeToolTip": "MastersThesis\\IO\\InputBuffer\\IBuffer.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-03-18T13:54:34.056Z",
               "EditorCaption": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "Orientation": 0,
-      "VerticalTabListWidth": 256,
-      "FloatingWindowState": {
-        "Id": "3817cca2-8cfc-4f0e-9f17-2ab572fe5baa",
-        "Display": 1,
-        "X": 278,
-        "Y": 178,
-        "Width": 1440,
-        "Height": 671,
-        "WindowState": 0
-      },
-      "DocumentGroups": [
-        {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 0,
-          "Children": [
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IMeshBuilder.h",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Builder\\IMeshBuilder.h",
+              "RelativeDocumentMoniker": "MastersThesis\\Mesh\\Builder\\IMeshBuilder.h",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Builder\\IMeshBuilder.h",
+              "RelativeToolTip": "MastersThesis\\Mesh\\Builder\\IMeshBuilder.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-03-18T13:44:38.272Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "CartesianBuilder.h",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Builder\\CartesianBuilder.h",
+              "RelativeDocumentMoniker": "MastersThesis\\Mesh\\Builder\\CartesianBuilder.h",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Builder\\CartesianBuilder.h",
+              "RelativeToolTip": "MastersThesis\\Mesh\\Builder\\CartesianBuilder.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-03-18T13:44:22.871Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "InputArea.txt",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Data\\Input\\InputArea.txt",
-              "RelativeDocumentMoniker": "MastersThesis\\Data\\Input\\InputArea.txt",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Data\\Input\\InputArea.txt",
-              "RelativeToolTip": "MastersThesis\\Data\\Input\\InputArea.txt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2025-03-18T06:04:44.37Z",
+              "Title": "IMesh.h",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Meshes\\IMesh.h",
+              "RelativeDocumentMoniker": "MastersThesis\\Mesh\\Meshes\\IMesh.h",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Meshes\\IMesh.h",
+              "RelativeToolTip": "MastersThesis\\Mesh\\Meshes\\IMesh.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-03-18T13:43:59.203Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "AreaBuffer.h",
-              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\InputBuffer\\AreaBuffer.h",
-              "RelativeDocumentMoniker": "MastersThesis\\IO\\InputBuffer\\AreaBuffer.h",
-              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\IO\\InputBuffer\\AreaBuffer.h",
-              "RelativeToolTip": "MastersThesis\\IO\\InputBuffer\\AreaBuffer.h",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAAAA4AAAAhAAAAAAAAAA==",
+              "Title": "CartesianMesh.h",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Meshes\\CartesianMesh.h",
+              "RelativeDocumentMoniker": "MastersThesis\\Mesh\\Meshes\\CartesianMesh.h",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Mesh\\Meshes\\CartesianMesh.h",
+              "RelativeToolTip": "MastersThesis\\Mesh\\Meshes\\CartesianMesh.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAADwvwgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
-              "WhenOpened": "2025-03-18T06:46:34.385Z",
+              "WhenOpened": "2025-03-18T13:44:14.204Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Source.cpp",
+              "DocumentMoniker": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Source.cpp",
+              "RelativeDocumentMoniker": "MastersThesis\\Source.cpp",
+              "ToolTip": "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\MastersThesis\\Source.cpp",
+              "RelativeToolTip": "MastersThesis\\Source.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAATAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-03-11T11:23:53.633Z",
               "EditorCaption": ""
             }
           ]

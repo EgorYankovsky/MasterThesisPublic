@@ -79,6 +79,18 @@
     <Filter Include="Исходные файлы\Logger">
       <UniqueIdentifier>{1f879ec9-518a-43b6-b375-23229f6247f8}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\Mesh\Meshes">
+      <UniqueIdentifier>{a083385a-4e7f-4781-a015-47bf29c7b0e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Mesh\Builders">
+      <UniqueIdentifier>{af3fa286-b908-419c-be32-7061991ad5b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Mesh\Meshes">
+      <UniqueIdentifier>{91e362f2-d2c6-431c-947d-6efcdf922880}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Mesh\Builders">
+      <UniqueIdentifier>{8a0684fa-93dd-4eb9-956b-429b35cc9cbb}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source.cpp">
@@ -115,9 +127,6 @@
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
       <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="Mesh\IMesh.h">
-      <Filter>Файлы заголовков\Mesh</Filter>
     </ClInclude>
     <ClInclude Include="IO\Reader\AreaReader.h">
       <Filter>Файлы заголовков\IO\Reader</Filter>
@@ -178,6 +187,33 @@
     </ClInclude>
     <ClInclude Include="Logger\MessagesHeader.h">
       <Filter>Файлы заголовков\Logging\Messages</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Meshes\CartesianMesh.h">
+      <Filter>Файлы заголовков\Mesh\Meshes</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Meshes\CylindricalMesh.h">
+      <Filter>Файлы заголовков\Mesh\Meshes</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Meshes\IMesh.h">
+      <Filter>Файлы заголовков\Mesh\Meshes</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Meshes\SphericalMesh.h">
+      <Filter>Файлы заголовков\Mesh\Meshes</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Builder\CartesianBuilder.h">
+      <Filter>Файлы заголовков\Mesh\Builders</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Builder\CylindricalBuilder.h">
+      <Filter>Файлы заголовков\Mesh\Builders</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Builder\IMeshBuilder.h">
+      <Filter>Файлы заголовков\Mesh\Builders</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Builder\SphericalBuilder.h">
+      <Filter>Файлы заголовков\Mesh\Builders</Filter>
+    </ClInclude>
+    <ClInclude Include="ParametersHeader.h">
+      <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -161,7 +161,15 @@
     <ClInclude Include="Logger\PassMessage.h" />
     <ClInclude Include="Logger\WarningMessage.h" />
     <ClInclude Include="MainHeader.h" />
-    <ClInclude Include="Mesh\IMesh.h" />
+    <ClInclude Include="Mesh\Builder\CartesianBuilder.h" />
+    <ClInclude Include="Mesh\Builder\CylindricalBuilder.h" />
+    <ClInclude Include="Mesh\Builder\IMeshBuilder.h" />
+    <ClInclude Include="Mesh\Builder\SphericalBuilder.h" />
+    <ClInclude Include="Mesh\Meshes\CartesianMesh.h" />
+    <ClInclude Include="Mesh\Meshes\CylindricalMesh.h" />
+    <ClInclude Include="Mesh\Meshes\IMesh.h" />
+    <ClInclude Include="Mesh\Meshes\SphericalMesh.h" />
+    <ClInclude Include="ParametersHeader.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Data\Input\InputArea.txt" />
