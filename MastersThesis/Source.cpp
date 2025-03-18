@@ -1,6 +1,7 @@
 #include "MainHeader.h"
 
 int main() {
+
     std::unique_ptr<ILogger> main_logger = std::make_unique<ConsoleLogger>();
     main_logger->write_default_message(std::make_unique<DefaultMessage>("Program started working."));
 
@@ -12,6 +13,9 @@ int main() {
     time_reader->read();
     auto time_buff = time_reader->get_buffer();
 
+    std::unique_ptr<AreaReader> area_reader = std::make_unique<AreaReader>();
+    area_reader->read();
+    auto area_buff = area_reader->get_buffer();
 
     main_logger->write_default_message(std::make_unique<DefaultMessage>("Program finished working."));
     return 0;
