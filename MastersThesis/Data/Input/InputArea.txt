@@ -1,15 +1,12 @@
 [Mesh type. Calculation of (entire field/anomaly)] entire field
 [System of axes (Cartesian/cylindrical/spherical)] Cartesian
 
-[Nodes amount above x] 10
 [Nodes x] 0.0 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0
 [Info about delimiters above x] 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0
 
-[Nodes amount above y] 10
 [Nodes y] 0.0 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0
 [Info about delimiters above y] 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0
 
-[Nodes amount above z] 10
 [Nodes z] 0.0 1.0 2.0 3.0 4.0 5.0 6.0 7.0 8.0 9.0
 [Info about delimiters above z] 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0 1 1.0
 

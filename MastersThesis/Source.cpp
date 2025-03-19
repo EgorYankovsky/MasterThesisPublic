@@ -1,5 +1,7 @@
 #include "MainHeader.h"
 
+#include "Mesh/Builder/TimeBuilder.h"
+
 int main() {
     std::unique_ptr<ILogger> main_logger = std::make_unique<ConsoleLogger>();
     main_logger->write_default_message(std::make_unique<DefaultMessage>("Program started working."));
@@ -14,7 +16,8 @@ int main() {
     auto area_buff = area_reader->get_buffer();
     main_logger->write_pass_message(std::make_unique<PassMessage>("All buffers read."));
 
-
+    TimeBuilder tb;
+    auto time_mesh = tb.generate(time_buff);
 
     main_logger->write_pass_message(std::make_unique<PassMessage>("Program finished working."));
     return 0;

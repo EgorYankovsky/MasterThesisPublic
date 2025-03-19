@@ -123,6 +123,9 @@
     <ClCompile Include="Logger\WarningMessage.cpp">
       <Filter>Исходные файлы\Logger</Filter>
     </ClCompile>
+    <ClCompile Include="Mesh\Builder\TimeBuilder.cpp">
+      <Filter>Исходные файлы\Mesh\Builders</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
@@ -214,6 +217,12 @@
     </ClInclude>
     <ClInclude Include="ParametersHeader.h">
       <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Meshes\TimeMesh.h">
+      <Filter>Файлы заголовков\Mesh\Meshes</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Builder\TimeBuilder.h">
+      <Filter>Файлы заголовков\Mesh\Builders</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
