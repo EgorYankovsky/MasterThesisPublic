@@ -26,6 +26,9 @@ void FileLogger::write_alert_message(std::unique_ptr<AlertMessage> msg) {
     std::ofstream fout(kPathToLogFile, std::ios::out | std::ios::app);
     fout << msg->build_message();
     fout.close();
+    std::unique_ptr<ConsoleLogger> exit_logger = std::make_unique<ConsoleLogger>();
+    exit_logger->write_alert_message(std::make_unique<AlertMessage>("Fatal error. Check Log.txt."));
+    exit(-1);
 }
 
 void FileLogger::write_warning_message(std::unique_ptr<WarningMessage> msg) {
@@ -33,9 +36,8 @@ void FileLogger::write_warning_message(std::unique_ptr<WarningMessage> msg) {
     std::ofstream fout(kPathToLogFile, std::ios::out | std::ios::app);
     fout << msg->build_message();
     fout.close();
-    std::unique_ptr<ConsoleLogger> exit_logger = std::make_unique<ConsoleLogger>();
-    exit_logger->write_alert_message(std::make_unique<AlertMessage>("Fatal error. Check Log.txt."));
-    exit(-1);
+    std::unique_ptr<ConsoleLogger> console_logger = std::make_unique<ConsoleLogger>();
+    console_logger->write_warning_message(std::make_unique<WarningMessage>("Some runtime warning arose. Check Log.txt."));
 }
 
 void FileLogger::write_default_message(std::unique_ptr<DefaultMessage> msg) {

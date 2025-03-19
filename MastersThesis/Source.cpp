@@ -17,8 +17,8 @@ int main() {
     main_logger->write_pass_message(std::make_unique<PassMessage>("All buffers read."));
 
     TimeBuilder tb;
-    auto time_mesh = tb.generate(time_buff);
+    tb.generate(time_buff, info_buff);
 
-    main_logger->write_pass_message(std::make_unique<PassMessage>("Program finished working."));
+    main_logger->write_pass_message(std::make_unique<PassMessage>("Program finished working successfully."));
     return 0;
 }
