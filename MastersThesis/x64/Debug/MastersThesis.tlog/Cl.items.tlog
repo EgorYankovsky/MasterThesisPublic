@@ -7,5 +7,8 @@ D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Logger\DefaultMessage.
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Logger\FileLogger.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\FileLogger.obj
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Logger\PassMessage.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\PassMessage.obj
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Logger\WarningMessage.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\WarningMessage.obj
+D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Mesh\Builder\CartesianBuilder.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\CartesianBuilder.obj
+D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Mesh\Builder\CylindricalBuilder.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\CylindricalBuilder.obj
+D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Mesh\Builder\SphericalBuilder.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\SphericalBuilder.obj
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Mesh\Builder\TimeBuilder.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\TimeBuilder.obj
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Source.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\Source.obj

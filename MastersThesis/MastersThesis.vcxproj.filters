@@ -126,6 +126,15 @@
     <ClCompile Include="Mesh\Builder\TimeBuilder.cpp">
       <Filter>Исходные файлы\Mesh\Builders</Filter>
     </ClCompile>
+    <ClCompile Include="Mesh\Builder\CartesianBuilder.cpp">
+      <Filter>Исходные файлы\Mesh\Builders</Filter>
+    </ClCompile>
+    <ClCompile Include="Mesh\Builder\CylindricalBuilder.cpp">
+      <Filter>Исходные файлы\Mesh\Builders</Filter>
+    </ClCompile>
+    <ClCompile Include="Mesh\Builder\SphericalBuilder.cpp">
+      <Filter>Исходные файлы\Mesh\Builders</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
@@ -223,6 +232,12 @@
     </ClInclude>
     <ClInclude Include="Mesh\Builder\TimeBuilder.h">
       <Filter>Файлы заголовков\Mesh\Builders</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Builder\GeneralBuilderHeader.h">
+      <Filter>Файлы заголовков\Mesh\Builders</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh\Meshes\GeneralMeshesHeader.h">
+      <Filter>Файлы заголовков\Mesh\Meshes</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

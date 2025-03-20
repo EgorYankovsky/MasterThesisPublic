@@ -11,7 +11,7 @@ void FileLogger::write_header() {
         exit(-1);
     }
     fout.clear();
-    std::string msg = "Debug info file logger running.";
+    std::string msg = "Debug info file logger.";
     for (size_t i(0); i < msg.size() + 4; ++i) fout << "*";
     fout << std::endl;
     fout << "* " << msg << " *" << std::endl;

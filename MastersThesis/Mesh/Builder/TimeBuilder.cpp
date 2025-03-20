@@ -10,6 +10,8 @@ std::shared_ptr<TimeMesh> TimeBuilder::generate(const std::shared_ptr<TimeBuffer
         return nullptr_t();
     }
     try {
+        if (tb->_times.size() - 1 != tb->_times_partition_information.size()) 
+            throw std::exception("Wrong data at time info file. ");
         for (size_t i(0); i < tb->_times.size() - 1; ++i) {
             auto n = tb->_times_partition_information[i].delimiters_amount;
             auto k = tb->_times_partition_information[i].coefficient;

@@ -137,6 +137,9 @@
     <ClCompile Include="Logger\FileLogger.cpp" />
     <ClCompile Include="Logger\PassMessage.cpp" />
     <ClCompile Include="Logger\WarningMessage.cpp" />
+    <ClCompile Include="Mesh\Builder\CartesianBuilder.cpp" />
+    <ClCompile Include="Mesh\Builder\CylindricalBuilder.cpp" />
+    <ClCompile Include="Mesh\Builder\SphericalBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\TimeBuilder.cpp" />
     <ClCompile Include="Source.cpp" />
   </ItemGroup>
@@ -164,11 +167,13 @@
     <ClInclude Include="MainHeader.h" />
     <ClInclude Include="Mesh\Builder\CartesianBuilder.h" />
     <ClInclude Include="Mesh\Builder\CylindricalBuilder.h" />
+    <ClInclude Include="Mesh\Builder\GeneralBuilderHeader.h" />
     <ClInclude Include="Mesh\Builder\IMeshBuilder.h" />
     <ClInclude Include="Mesh\Builder\SphericalBuilder.h" />
     <ClInclude Include="Mesh\Builder\TimeBuilder.h" />
     <ClInclude Include="Mesh\Meshes\CartesianMesh.h" />
     <ClInclude Include="Mesh\Meshes\CylindricalMesh.h" />
+    <ClInclude Include="Mesh\Meshes\GeneralMeshesHeader.h" />
     <ClInclude Include="Mesh\Meshes\IMesh.h" />
     <ClInclude Include="Mesh\Meshes\SphericalMesh.h" />
     <ClInclude Include="Mesh\Meshes\TimeMesh.h" />

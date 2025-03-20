@@ -16,8 +16,13 @@ int main() {
     auto area_buff = area_reader->get_buffer();
     main_logger->write_pass_message(std::make_unique<PassMessage>("All buffers read."));
 
+
+    CartesianBuilder cb(area_buff, info_buff);
+    auto c = cb.generate();
+
     TimeBuilder tb;
-    tb.generate(time_buff, info_buff);
+    auto a = tb.generate(time_buff, info_buff);
+    
 
     main_logger->write_pass_message(std::make_unique<PassMessage>("Program finished working successfully."));
     return 0;
