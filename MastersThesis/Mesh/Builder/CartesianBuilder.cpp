@@ -116,11 +116,11 @@ CartesianMesh CartesianBuilder::generate() {
         logger->write_alert_message("One of input buffers wasn't initialized during Cartesian mesh generation.");
     try {
         if (_ab->_nodes_first_axis.size() - 1 != _ab->_nodes_first_axis_partition_information.size())
-            throw std::exception("Wrong data at area info file above x-axis points. ");
+            throw std::invalid_argument("Wrong data at area info file above x-axis points. ");
         if (_ab->_nodes_second_axis.size() - 1 != _ab->_nodes_second_axis_partition_information.size())
-            throw std::exception("Wrong data at area info file above y-axis points. ");
+            throw std::invalid_argument("Wrong data at area info file above y-axis points. ");
         if (_ab->_nodes_third_axis.size() - 1 != _ab->_nodes_third_axis_partition_information.size())
-            throw std::exception("Wrong data at area info file above z-axis points. ");
+            throw std::invalid_argument("Wrong data at area info file above z-axis points. ");
         mesh_ptr._immutable_areas = _ab->_areas;
         mesh_ptr._immutable_borders = _ab->_borders;
 
@@ -128,6 +128,9 @@ CartesianMesh CartesianBuilder::generate() {
         if (_ab->_nodes_second_axis.size() != 0) generate_points_above_second_axis(mesh_ptr);
         if (_ab->_nodes_third_axis.size() != 0) generate_points_above_third_axis(mesh_ptr);
         generate_points(mesh_ptr);
+    }
+    catch (const std::invalid_argument& ia) {
+        logger->write_alert_message("Invalid argument exception at CartesianBuilder::generate." + std::string(ia.what()));
     }
     catch (const std::exception& ex) {
         logger->write_alert_message("Critical error. " + std::string(ex.what()));

@@ -91,6 +91,9 @@
     <Filter Include="Исходные файлы\Mesh\Builders">
       <UniqueIdentifier>{8a0684fa-93dd-4eb9-956b-429b35cc9cbb}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы ресурсов\Anomalies">
+      <UniqueIdentifier>{921cd9d0-6941-49f9-9aa7-f360a51490ee}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source.cpp">
@@ -151,9 +154,6 @@
     </ClInclude>
     <ClInclude Include="IO\Reader\TimeReader.h">
       <Filter>Файлы заголовков\IO\Reader</Filter>
-    </ClInclude>
-    <ClInclude Include="IO\InputBuffer\AreaBuffer.h">
-      <Filter>Файлы заголовков\IO\InputBuffer</Filter>
     </ClInclude>
     <ClInclude Include="IO\InputBuffer\IBuffer.h">
       <Filter>Файлы заголовков\IO\InputBuffer</Filter>
@@ -239,6 +239,12 @@
     <ClInclude Include="Mesh\Meshes\GeneralMeshesHeader.h">
       <Filter>Файлы заголовков\Mesh\Meshes</Filter>
     </ClInclude>
+    <ClInclude Include="IO\InputBuffer\2DAreaBuffer.h">
+      <Filter>Файлы заголовков\IO\InputBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\InputBuffer\3DAreaBuffer.h">
+      <Filter>Файлы заголовков\IO\InputBuffer</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="Data\Input\InputArea.txt">
@@ -249,6 +255,12 @@
     </Text>
     <Text Include="Data\Input\ProblemInfo.txt">
       <Filter>Файлы ресурсов</Filter>
+    </Text>
+    <Text Include="Data\Input\Anomalies\Anomaly1.txt">
+      <Filter>Файлы ресурсов\Anomalies</Filter>
+    </Text>
+    <Text Include="Data\Input\Anomalies\Anomaly2.txt">
+      <Filter>Файлы ресурсов\Anomalies</Filter>
     </Text>
   </ItemGroup>
 </Project>

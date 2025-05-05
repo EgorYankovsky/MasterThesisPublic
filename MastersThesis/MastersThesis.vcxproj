@@ -144,7 +144,8 @@
     <ClCompile Include="Source.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="IO\InputBuffer\AreaBuffer.h" />
+    <ClInclude Include="IO\InputBuffer\2DAreaBuffer.h" />
+    <ClInclude Include="IO\InputBuffer\3DAreaBuffer.h" />
     <ClInclude Include="IO\InputBuffer\EquationInfoBuffer.h" />
     <ClInclude Include="IO\InputBuffer\GeneralBufferHeader.h" />
     <ClInclude Include="IO\InputBuffer\IBuffer.h" />
@@ -180,6 +181,8 @@
     <ClInclude Include="ParametersHeader.h" />
   </ItemGroup>
   <ItemGroup>
+    <Text Include="Data\Input\Anomalies\Anomaly1.txt" />
+    <Text Include="Data\Input\Anomalies\Anomaly2.txt" />
     <Text Include="Data\Input\InputArea.txt" />
     <Text Include="Data\Input\ProblemInfo.txt" />
     <Text Include="Data\Input\TimeMesh.txt" />

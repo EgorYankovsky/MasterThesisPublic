@@ -15,13 +15,17 @@ static void read_buffers(EquationInfoBuffer& eib, TimeBuffer& tb, AreaBuffer& ab
 int main() {
     ConsoleLogger main_logger;
     main_logger.write_default_message("Program started working.");
+    
     EquationInfoBuffer info_buff;
     TimeBuffer time_buff; AreaBuffer area_buff;
     read_buffers(info_buff, time_buff, area_buff);
+    
     main_logger.write_pass_message("All buffers read.");
+    
     CartesianBuilder cb(area_buff, info_buff); auto c = cb.generate();
     TimeBuilder tb; auto a = tb.generate(time_buff, info_buff);
     
+
 
     main_logger.write_pass_message("Program finished working successfully.");
     return 0;
