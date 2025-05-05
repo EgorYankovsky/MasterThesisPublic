@@ -87,8 +87,6 @@ void CartesianBuilder::generate_local_elements_points(std::shared_ptr<CartesianM
                 auto coefs = select_element_parameters(mesh_ptr, mesh_ptr->_x[i], mesh_ptr->_x[i + 1],
                                                                  mesh_ptr->_y[j], mesh_ptr->_y[j + 1],
                                                                  mesh_ptr->_z[k], mesh_ptr->_z[k + 1]);
-                //mesh_ptr->_points_elements.push_back(LocalElement(std::array<size_t, 8> {}, 
-                //                                                    coefs[0], coefs[1], coefs[2]));
                 mesh_ptr->_points_elements.emplace_back(std::array<size_t, 8> {},
                                                         coefs[0], coefs[1], coefs[2]);
             }
@@ -111,9 +109,9 @@ std::array<double_t, 3> CartesianBuilder::select_element_parameters(const std::s
 std::shared_ptr<CartesianMesh> CartesianBuilder::generate() {
     std::shared_ptr<CartesianMesh> mesh_ptr = std::make_shared<CartesianMesh>();
     std::unique_ptr<FileLogger> logger = std::make_unique<FileLogger>();
-    logger->write_default_message(std::make_unique<DefaultMessage>("Cartesian mesh generation begins."));
+    logger->write_default_message("Cartesian mesh generation begins.");
     if (_eib == nullptr_t() || _ab == nullptr_t())
-        logger->write_alert_message(std::make_unique<AlertMessage>("One of input buffers wasn't initialized during Cartesian mesh generation."));
+        logger->write_alert_message("One of input buffers wasn't initialized during Cartesian mesh generation.");
     try {
         if (_ab->_nodes_first_axis.size() - 1 != _ab->_nodes_first_axis_partition_information.size())
             throw std::exception("Wrong data at area info file above x-axis points. ");
@@ -132,8 +130,8 @@ std::shared_ptr<CartesianMesh> CartesianBuilder::generate() {
 
     }
     catch (const std::exception& ex) {
-        logger->write_alert_message(std::make_unique<AlertMessage>("Critical error. " + std::string(ex.what())));
+        logger->write_alert_message("Critical error. " + std::string(ex.what()));
     }
-    logger->write_default_message(std::make_unique<DefaultMessage>("Cartesian mesh generated."));
+    logger->write_default_message("Cartesian mesh generated.");
     return mesh_ptr;
 }

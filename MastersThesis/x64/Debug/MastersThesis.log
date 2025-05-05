@@ -1,3 +1,4 @@
-﻿  CartesianBuilder.cpp
-D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Mesh\Builder\CartesianBuilder.cpp(109,1): warning C4715: CartesianBuilder::select_element_parameters: значение возвращается не при всех путях выполнения
+﻿  TimeBuilder.cpp
+  Source.cpp
+  Создание кода...
   MastersThesis.vcxproj -> D:\CodeRepos\Maga_dir\dissert\MastersThesis\x64\Debug\MastersThesis.exe

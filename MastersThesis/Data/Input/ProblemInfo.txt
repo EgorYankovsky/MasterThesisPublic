@@ -1,4 +1,4 @@
-[Equation type (elliptical/parabolic/hyperbolic)] elliptical
+[Equation type (elliptical/parabolic/hyperbolic)] parabolic
 [Dimension (1/2/3)] 3
 [Amount of additional layers] 0
 [Regular expression of anomaly file] Anomaly*.txt

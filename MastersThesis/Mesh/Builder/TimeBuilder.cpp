@@ -4,9 +4,9 @@ std::shared_ptr<TimeMesh> TimeBuilder::generate(const std::shared_ptr<TimeBuffer
     std::shared_ptr<TimeMesh> mesh_ptr = std::make_shared<TimeMesh>();
     mesh_ptr->_time_nodes = *(new std::vector<double_t>());
     std::unique_ptr<FileLogger> logger = std::make_unique<FileLogger>();
-    logger->write_default_message(std::make_unique<DefaultMessage>("Time mesh generation begins."));
+    logger->write_default_message("Time mesh generation begins.");
     if (eib->_equation_type == EquationType::Elliptical) {
-        logger->write_warning_message(std::make_unique<WarningMessage>("Equation type is elliptical. Time mesh is unnecessary. Careful - nullptr was returned."));
+        logger->write_warning_message("Equation type is elliptical. Time mesh is unnecessary. Careful - nullptr was returned.");
         return nullptr_t();
     }
     try {
@@ -30,8 +30,8 @@ std::shared_ptr<TimeMesh> TimeBuilder::generate(const std::shared_ptr<TimeBuffer
         mesh_ptr->_time_nodes.push_back(*(tb->_times.rbegin()));
     }
     catch (const std::exception& ex) {
-        logger->write_alert_message(std::make_unique<AlertMessage>("Unexpected error. " + std::string(ex.what())));
+        logger->write_alert_message("Unexpected error. " + std::string(ex.what()));
     }
-    logger->write_pass_message(std::make_unique<PassMessage>("Time mesh generated"));
+    logger->write_pass_message("Time mesh generated");
     return mesh_ptr;
 }
