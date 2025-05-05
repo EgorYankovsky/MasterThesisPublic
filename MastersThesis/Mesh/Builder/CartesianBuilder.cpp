@@ -87,7 +87,9 @@ void CartesianBuilder::generate_local_elements_points(std::shared_ptr<CartesianM
                 auto coefs = select_element_parameters(mesh_ptr, mesh_ptr->_x[i], mesh_ptr->_x[i + 1],
                                                                  mesh_ptr->_y[j], mesh_ptr->_y[j + 1],
                                                                  mesh_ptr->_z[k], mesh_ptr->_z[k + 1]);
-                mesh_ptr->_points_elements.emplace_back(std::array<double_t, 8> {},
+                //mesh_ptr->_points_elements.push_back(LocalElement(std::array<size_t, 8> {}, 
+                //                                                    coefs[0], coefs[1], coefs[2]));
+                mesh_ptr->_points_elements.emplace_back(std::array<size_t, 8> {},
                                                         coefs[0], coefs[1], coefs[2]);
             }
 }

@@ -1,9 +1,3 @@
-﻿  AreaReader.cpp
-  EquationInfoReader.cpp
-D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\IO\Reader\EquationInfoReader.cpp(31,23): warning C4244: инициализация: преобразование "unsigned long" в "uint16_t", возможна потеря данных
-  TimeReader.cpp
-  CartesianBuilder.cpp
-  TimeBuilder.cpp
-  Source.cpp
-  Создание кода...
+﻿  CartesianBuilder.cpp
+D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Mesh\Builder\CartesianBuilder.cpp(109,1): warning C4715: CartesianBuilder::select_element_parameters: значение возвращается не при всех путях выполнения
   MastersThesis.vcxproj -> D:\CodeRepos\Maga_dir\dissert\MastersThesis\x64\Debug\MastersThesis.exe
