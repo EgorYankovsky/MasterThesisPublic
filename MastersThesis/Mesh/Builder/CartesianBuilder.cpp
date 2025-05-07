@@ -1,10 +1,10 @@
 #include "CartesianBuilder.h"
 
-void CartesianBuilder::generate_points_above_first_axis(CartesianMesh& mesh_ptr) {
-    for (size_t i(0); i < _ab->_nodes_first_axis.size() - 1; ++i) {
-        auto n = _ab->_nodes_first_axis_partition_information[i].delimiters_amount;
-        auto k = _ab->_nodes_first_axis_partition_information[i].coefficient;
-        auto x0_i = _ab->_nodes_first_axis[i]; auto x1_i = _ab->_nodes_first_axis[i + 1];
+void CartesianBuilder::generate_points_above_x(CartesianMesh& mesh_ptr) {
+    for (size_t i(0); i < _ab->_nodes_x.size() - 1; ++i) {
+        auto n = _ab->_nodes_x_partition_information[i].delimiters_amount;
+        auto k = _ab->_nodes_x_partition_information[i].coefficient;
+        auto x0_i = _ab->_nodes_x[i]; auto x1_i = _ab->_nodes_x[i + 1];
 
         double_t delimeter(0.0);
         for (size_t ii(0); ii < n; ++ii) delimeter += pow(k, ii);
@@ -16,14 +16,14 @@ void CartesianBuilder::generate_points_above_first_axis(CartesianMesh& mesh_ptr)
             sum += pow(k, ii);
         }
     }
-    mesh_ptr._x.push_back(*(_ab->_nodes_first_axis.rbegin()));
+    mesh_ptr._x.push_back(*(_ab->_nodes_x.rbegin()));
 }
 
-void CartesianBuilder::generate_points_above_second_axis(CartesianMesh& mesh_ptr) {
-    for (size_t i(0); i < _ab->_nodes_second_axis.size() - 1; ++i) {
-        auto n = _ab->_nodes_second_axis_partition_information[i].delimiters_amount;
-        auto k = _ab->_nodes_second_axis_partition_information[i].coefficient;
-        auto y0_i = _ab->_nodes_second_axis[i]; auto y1_i = _ab->_nodes_second_axis[i + 1];
+void CartesianBuilder::generate_points_above_y(CartesianMesh& mesh_ptr) {
+    for (size_t i(0); i < _ab->_nodes_y.size() - 1; ++i) {
+        auto n = _ab->_nodes_y_partition_information[i].delimiters_amount;
+        auto k = _ab->_nodes_y_partition_information[i].coefficient;
+        auto y0_i = _ab->_nodes_y[i]; auto y1_i = _ab->_nodes_y[i + 1];
 
         double_t delimeter(0.0);
         for (size_t ii(0); ii < n; ++ii) delimeter += pow(k, ii);
@@ -35,14 +35,14 @@ void CartesianBuilder::generate_points_above_second_axis(CartesianMesh& mesh_ptr
             sum += pow(k, ii);
         }
     }
-    mesh_ptr._y.push_back(*(_ab->_nodes_second_axis.rbegin()));
+    mesh_ptr._y.push_back(*(_ab->_nodes_y.rbegin()));
 }
 
-void CartesianBuilder::generate_points_above_third_axis(CartesianMesh& mesh_ptr) {
-    for (size_t i(0); i < _ab->_nodes_third_axis.size() - 1; ++i) {
-        auto n = _ab->_nodes_third_axis_partition_information[i].delimiters_amount;
-        auto k = _ab->_nodes_third_axis_partition_information[i].coefficient;
-        auto z0_i = _ab->_nodes_third_axis[i]; auto z1_i = _ab->_nodes_third_axis[i + 1];
+void CartesianBuilder::generate_points_above_z(CartesianMesh& mesh_ptr) {
+    for (size_t i(0); i < _ab->_nodes_z.size() - 1; ++i) {
+        auto n = _ab->_nodes_z_partition_information[i].delimiters_amount;
+        auto k = _ab->_nodes_z_partition_information[i].coefficient;
+        auto z0_i = _ab->_nodes_z[i]; auto z1_i = _ab->_nodes_z[i + 1];
 
         double_t delimeter(0.0);
         for (size_t ii(0); ii < n; ++ii) delimeter += pow(k, ii);
@@ -54,7 +54,7 @@ void CartesianBuilder::generate_points_above_third_axis(CartesianMesh& mesh_ptr)
             sum += pow(k, ii);
         }
     }
-    mesh_ptr._z.push_back(*(_ab->_nodes_third_axis.rbegin()));
+    mesh_ptr._z.push_back(*(_ab->_nodes_z.rbegin()));
 }
 
 void CartesianBuilder::generate_ribs(CartesianMesh& mesh_ptr) {
@@ -88,8 +88,8 @@ void CartesianBuilder::generate_local_elements_points(CartesianMesh& mesh_ptr) {
                 auto coefs = select_element_parameters(mesh_ptr, mesh_ptr._x[i], mesh_ptr._x[i + 1],
                                                                  mesh_ptr._y[j], mesh_ptr._y[j + 1],
                                                                  mesh_ptr._z[k], mesh_ptr._z[k + 1]);
-                mesh_ptr._points_elements.emplace_back(std::array<size_t, 8> {},
-                                                        coefs[0], coefs[1], coefs[2]);
+                //mesh_ptr._points_elements.emplace_back(std::array<size_t, 8> {},
+                //                                        coefs[0], coefs[1], coefs[2]);
             }
 }
 
@@ -115,18 +115,18 @@ CartesianMesh CartesianBuilder::generate() {
     if (_eib == nullptr_t() || _ab == nullptr_t())
         logger->write_alert_message("One of input buffers wasn't initialized during Cartesian mesh generation.");
     try {
-        if (_ab->_nodes_first_axis.size() - 1 != _ab->_nodes_first_axis_partition_information.size())
+        if (_ab->_nodes_x.size() - 1 != _ab->_nodes_x_partition_information.size())
             throw std::invalid_argument("Wrong data at area info file above x-axis points. ");
-        if (_ab->_nodes_second_axis.size() - 1 != _ab->_nodes_second_axis_partition_information.size())
+        if (_ab->_nodes_y.size() - 1 != _ab->_nodes_y_partition_information.size())
             throw std::invalid_argument("Wrong data at area info file above y-axis points. ");
-        if (_ab->_nodes_third_axis.size() - 1 != _ab->_nodes_third_axis_partition_information.size())
+        if (_ab->_nodes_z.size() - 1 != _ab->_nodes_z_partition_information.size())
             throw std::invalid_argument("Wrong data at area info file above z-axis points. ");
         mesh_ptr._immutable_areas = _ab->_areas;
         mesh_ptr._immutable_borders = _ab->_borders;
 
-        if (_ab->_nodes_first_axis.size() != 0) generate_points_above_first_axis(mesh_ptr);
-        if (_ab->_nodes_second_axis.size() != 0) generate_points_above_second_axis(mesh_ptr);
-        if (_ab->_nodes_third_axis.size() != 0) generate_points_above_third_axis(mesh_ptr);
+        if (_ab->_nodes_x.size() != 0) generate_points_above_x(mesh_ptr);
+        if (_ab->_nodes_y.size() != 0) generate_points_above_y(mesh_ptr);
+        if (_ab->_nodes_z.size() != 0) generate_points_above_z(mesh_ptr);
         generate_points(mesh_ptr);
     }
     catch (const std::invalid_argument& ia) {

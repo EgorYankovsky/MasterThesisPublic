@@ -1,4 +1,5 @@
-D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\IO\Reader\AreaReader.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\AreaReader.obj
+D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\IO\Reader\AreaReader2D.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\AreaReader2D.obj
+D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\IO\Reader\AreaReader3D.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\AreaReader3D.obj
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\IO\Reader\EquationInfoReader.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\EquationInfoReader.obj
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\IO\Reader\TimeReader.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\TimeReader.obj
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Logger\AlertMessage.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\AlertMessage.obj
@@ -9,6 +10,5 @@ D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Logger\PassMessage.cpp
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Logger\WarningMessage.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\WarningMessage.obj
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Mesh\Builder\CartesianBuilder.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\CartesianBuilder.obj
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Mesh\Builder\CylindricalBuilder.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\CylindricalBuilder.obj
-D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Mesh\Builder\SphericalBuilder.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\SphericalBuilder.obj
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Mesh\Builder\TimeBuilder.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\TimeBuilder.obj
 D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\Source.cpp;D:\CodeRepos\Maga_dir\dissert\MastersThesis\MastersThesis\x64\Debug\Source.obj

@@ -128,7 +128,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="IO\Reader\AreaReader.cpp" />
+    <ClCompile Include="IO\Reader\AreaReader2D.cpp" />
+    <ClCompile Include="IO\Reader\AreaReader3D.cpp" />
     <ClCompile Include="IO\Reader\EquationInfoReader.cpp" />
     <ClCompile Include="IO\Reader\TimeReader.cpp" />
     <ClCompile Include="Logger\AlertMessage.cpp" />
@@ -139,7 +140,6 @@
     <ClCompile Include="Logger\WarningMessage.cpp" />
     <ClCompile Include="Mesh\Builder\CartesianBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\CylindricalBuilder.cpp" />
-    <ClCompile Include="Mesh\Builder\SphericalBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\TimeBuilder.cpp" />
     <ClCompile Include="Source.cpp" />
   </ItemGroup>
@@ -148,12 +148,11 @@
     <ClInclude Include="IO\InputBuffer\3DAreaBuffer.h" />
     <ClInclude Include="IO\InputBuffer\EquationInfoBuffer.h" />
     <ClInclude Include="IO\InputBuffer\GeneralBufferHeader.h" />
-    <ClInclude Include="IO\InputBuffer\IBuffer.h" />
     <ClInclude Include="IO\InputBuffer\TimeBuffer.h" />
-    <ClInclude Include="IO\Reader\AreaReader.h" />
+    <ClInclude Include="IO\Reader\AreaReader2D.h" />
+    <ClInclude Include="IO\Reader\AreaReader3D.h" />
     <ClInclude Include="IO\Reader\EquationInfoReader.h" />
     <ClInclude Include="IO\Reader\GeneralReaderHeader.h" />
-    <ClInclude Include="IO\Reader\IReader.h" />
     <ClInclude Include="IO\Reader\TimeReader.h" />
     <ClInclude Include="Logger\AlertMessage.h" />
     <ClInclude Include="Logger\ConsoleLogger.h" />
@@ -169,14 +168,10 @@
     <ClInclude Include="Mesh\Builder\CartesianBuilder.h" />
     <ClInclude Include="Mesh\Builder\CylindricalBuilder.h" />
     <ClInclude Include="Mesh\Builder\GeneralBuilderHeader.h" />
-    <ClInclude Include="Mesh\Builder\IMeshBuilder.h" />
-    <ClInclude Include="Mesh\Builder\SphericalBuilder.h" />
     <ClInclude Include="Mesh\Builder\TimeBuilder.h" />
     <ClInclude Include="Mesh\Meshes\CartesianMesh.h" />
     <ClInclude Include="Mesh\Meshes\CylindricalMesh.h" />
     <ClInclude Include="Mesh\Meshes\GeneralMeshesHeader.h" />
-    <ClInclude Include="Mesh\Meshes\IMesh.h" />
-    <ClInclude Include="Mesh\Meshes\SphericalMesh.h" />
     <ClInclude Include="Mesh\Meshes\TimeMesh.h" />
     <ClInclude Include="ParametersHeader.h" />
   </ItemGroup>

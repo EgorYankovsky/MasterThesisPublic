@@ -99,9 +99,6 @@
     <ClCompile Include="Source.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="IO\Reader\AreaReader.cpp">
-      <Filter>Исходные файлы\IO\Reader</Filter>
-    </ClCompile>
     <ClCompile Include="IO\Reader\EquationInfoReader.cpp">
       <Filter>Исходные файлы\IO\Reader</Filter>
     </ClCompile>
@@ -135,28 +132,22 @@
     <ClCompile Include="Mesh\Builder\CylindricalBuilder.cpp">
       <Filter>Исходные файлы\Mesh\Builders</Filter>
     </ClCompile>
-    <ClCompile Include="Mesh\Builder\SphericalBuilder.cpp">
-      <Filter>Исходные файлы\Mesh\Builders</Filter>
+    <ClCompile Include="IO\Reader\AreaReader2D.cpp">
+      <Filter>Исходные файлы\IO\Reader</Filter>
+    </ClCompile>
+    <ClCompile Include="IO\Reader\AreaReader3D.cpp">
+      <Filter>Исходные файлы\IO\Reader</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="IO\Reader\AreaReader.h">
-      <Filter>Файлы заголовков\IO\Reader</Filter>
-    </ClInclude>
     <ClInclude Include="IO\Reader\EquationInfoReader.h">
-      <Filter>Файлы заголовков\IO\Reader</Filter>
-    </ClInclude>
-    <ClInclude Include="IO\Reader\IReader.h">
       <Filter>Файлы заголовков\IO\Reader</Filter>
     </ClInclude>
     <ClInclude Include="IO\Reader\TimeReader.h">
       <Filter>Файлы заголовков\IO\Reader</Filter>
-    </ClInclude>
-    <ClInclude Include="IO\InputBuffer\IBuffer.h">
-      <Filter>Файлы заголовков\IO\InputBuffer</Filter>
     </ClInclude>
     <ClInclude Include="IO\InputBuffer\TimeBuffer.h">
       <Filter>Файлы заголовков\IO\InputBuffer</Filter>
@@ -206,22 +197,10 @@
     <ClInclude Include="Mesh\Meshes\CylindricalMesh.h">
       <Filter>Файлы заголовков\Mesh\Meshes</Filter>
     </ClInclude>
-    <ClInclude Include="Mesh\Meshes\IMesh.h">
-      <Filter>Файлы заголовков\Mesh\Meshes</Filter>
-    </ClInclude>
-    <ClInclude Include="Mesh\Meshes\SphericalMesh.h">
-      <Filter>Файлы заголовков\Mesh\Meshes</Filter>
-    </ClInclude>
     <ClInclude Include="Mesh\Builder\CartesianBuilder.h">
       <Filter>Файлы заголовков\Mesh\Builders</Filter>
     </ClInclude>
     <ClInclude Include="Mesh\Builder\CylindricalBuilder.h">
-      <Filter>Файлы заголовков\Mesh\Builders</Filter>
-    </ClInclude>
-    <ClInclude Include="Mesh\Builder\IMeshBuilder.h">
-      <Filter>Файлы заголовков\Mesh\Builders</Filter>
-    </ClInclude>
-    <ClInclude Include="Mesh\Builder\SphericalBuilder.h">
       <Filter>Файлы заголовков\Mesh\Builders</Filter>
     </ClInclude>
     <ClInclude Include="ParametersHeader.h">
@@ -244,6 +223,12 @@
     </ClInclude>
     <ClInclude Include="IO\InputBuffer\3DAreaBuffer.h">
       <Filter>Файлы заголовков\IO\InputBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\Reader\AreaReader2D.h">
+      <Filter>Файлы заголовков\IO\Reader</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\Reader\AreaReader3D.h">
+      <Filter>Файлы заголовков\IO\Reader</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
