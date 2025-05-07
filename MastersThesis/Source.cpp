@@ -10,8 +10,8 @@ static void read_buffers(EquationInfoBuffer& eib, TimeBuffer& tb, AreaBuffer2D& 
     tb = time_reader.get_buffer();
     AreaReader2D entire_field_reader; entire_field_reader.read();
     ab = entire_field_reader.get_buffer();
-    //AreaReader3D anomalies_fields; anomalies_fields.read();
-    //anb = anomalies_fields.get_buffer();
+    AreaReader3D anomaly_field; anomaly_field.read();
+    anb = anomaly_field.get_buffers();
 }
 
 int main() {
