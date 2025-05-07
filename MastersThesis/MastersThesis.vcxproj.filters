@@ -94,6 +94,9 @@
     <Filter Include="Файлы ресурсов\Anomalies">
       <UniqueIdentifier>{921cd9d0-6941-49f9-9aa7-f360a51490ee}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы ресурсов\Interim">
+      <UniqueIdentifier>{14f83aa4-e575-4b59-a9b3-39f9cd9e4f29}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source.cpp">
@@ -137,6 +140,9 @@
     </ClCompile>
     <ClCompile Include="IO\Reader\AreaReader3D.cpp">
       <Filter>Исходные файлы\IO\Reader</Filter>
+    </ClCompile>
+    <ClCompile Include="IO\Writer\MeshWriter.cpp">
+      <Filter>Исходные файлы\IO\Writer</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -229,6 +235,9 @@
     </ClInclude>
     <ClInclude Include="IO\Reader\AreaReader3D.h">
       <Filter>Файлы заголовков\IO\Reader</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\Writer\MeshWriter.h">
+      <Filter>Файлы заголовков\IO\Writer</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

@@ -133,6 +133,7 @@
     <ClCompile Include="IO\Reader\AreaReader3D.cpp" />
     <ClCompile Include="IO\Reader\EquationInfoReader.cpp" />
     <ClCompile Include="IO\Reader\TimeReader.cpp" />
+    <ClCompile Include="IO\Writer\MeshWriter.cpp" />
     <ClCompile Include="Logger\AlertMessage.cpp" />
     <ClCompile Include="Logger\ConsoleLogger.cpp" />
     <ClCompile Include="Logger\DefaultMessage.cpp" />
@@ -155,6 +156,7 @@
     <ClInclude Include="IO\Reader\EquationInfoReader.h" />
     <ClInclude Include="IO\Reader\GeneralReaderHeader.h" />
     <ClInclude Include="IO\Reader\TimeReader.h" />
+    <ClInclude Include="IO\Writer\MeshWriter.h" />
     <ClInclude Include="Logger\AlertMessage.h" />
     <ClInclude Include="Logger\ConsoleLogger.h" />
     <ClInclude Include="Logger\DefaultMessage.h" />
