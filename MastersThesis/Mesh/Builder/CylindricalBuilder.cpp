@@ -4,18 +4,18 @@ void CylindricalBuilder::generate_points_above_r(CylindricalMesh& mesh) {
     for (size_t i(0); i < _ab->_nodes_r.size() - 1; ++i) {
         auto n = _ab->_nodes_r_partition_information[i].delimiters_amount;
         auto k = _ab->_nodes_r_partition_information[i].coefficient;
-        auto x0_i = _ab->_nodes_r[i]; auto x1_i = _ab->_nodes_r[i + 1];
+        auto r0_i = _ab->_nodes_r[i]; auto r1_i = _ab->_nodes_r[i + 1];
 
         double_t delimeter(0.0);
         for (size_t ii(0); ii < n; ++ii) delimeter += pow(k, ii);
-        auto deltX = (x1_i - x0_i) / delimeter;
+        auto deltX = (r1_i - r0_i) / delimeter;
 
         double_t sum(0.0);
         for (size_t ii(0); ii < n; ++ii) {
-            mesh._r.push_back(x0_i + deltX * sum);
+            mesh._r.push_back(r0_i + deltX * sum);
             sum += pow(k, ii);
         }
-        mesh._immutable_r_indexes[i + 1] = mesh._r.size() - 1;
+        mesh._immutable_r_indexes[i + 1] = mesh._r.size();
     }
     mesh._r.push_back(*(_ab->_nodes_r.rbegin()));
 }
@@ -35,7 +35,7 @@ void CylindricalBuilder::generate_points_above_z(CylindricalMesh& mesh) {
             mesh._z.push_back(z0_i + deltZ * sum);
             sum += pow(k, ii);
         }
-        mesh._immutable_z_indexes[i + 1] = mesh._z.size() - 1;
+        mesh._immutable_z_indexes[i + 1] = mesh._z.size();
     }
     mesh._z.push_back(*(_ab->_nodes_z.rbegin()));
 }
@@ -58,21 +58,23 @@ void CylindricalBuilder::generate_borders(CylindricalMesh& mesh) {
         border.edges[2] = mesh._immutable_z_indexes[border.edges[2]];
         border.edges[3] = mesh._immutable_z_indexes[border.edges[3]];
     }
-
-    auto sr = mesh._r.size();
+    
+    auto sr = mesh._r.size();    
+    auto sz = mesh._z.size();
     for (const auto& border : mesh._immutable_borders) {
         if (border.edges[0] == border.edges[1] && border.edges[2] == border.edges[3])
             throw new std::runtime_error("Unexpected point border. Possible error in InputArea.txt. Check file and run again.");
-        if (border.edges[0] == border.edges[1]) {   // border || oy
-            for (size_t i(border.edges[2]); i < border.edges[3]; i += sr) {
+        if (border.edges[0] == border.edges[1]) {   // border || oz
+            for (size_t i(border.edges[0]); i < sr * sz - sr; i += sr) {
                 mesh._borders.emplace_back(border.border_type, border.formula_num,
-                                           std::array<size_t, 4> {border.edges[0], border.edges[1], i, i + sr});
+                                           std::pair<size_t, size_t> {i, i + sr});
             }
         }
-        else if (border.edges[2] == border.edges[3]) {    // border || ox
+        else if (border.edges[2] == border.edges[3]) {    // border || or
             for (size_t i(border.edges[0]); i < border.edges[1]; ++i) {
                 mesh._borders.emplace_back(border.border_type, border.formula_num,
-                    std::array<size_t, 4> {i, i + 1, border.edges[2], border.edges[3]});
+                                           std::pair<size_t, size_t> {border.edges[2] * sr + i, 
+                                                                      border.edges[2] * sr + i + 1});
             }
         }
         else throw new std::runtime_error("Unexpected diagonal border. Possible error in InputArea.txt. Check file and run again.");
@@ -97,8 +99,8 @@ std::array<double_t, 3> CylindricalBuilder::select_element_parameters(const Cyli
                                                                       const double_t z_min, const double_t z_max)
 {
     for (const auto& area : _ab->_areas)
-        if (area.area[0] <= r_min && r_max <= area.area[1] &&
-            area.area[2] <= z_min && z_max <= area.area[3])
+        if (_ab->_nodes_r[area.area[0]] <= r_min && r_max <= _ab->_nodes_r[area.area[1]] &&
+            _ab->_nodes_z[area.area[2]] <= z_min && z_max <= _ab->_nodes_z[area.area[3]])
             return std::array<double_t, 3>  {area.mu, area.gamma, area.sigma};
 }
 

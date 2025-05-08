@@ -1,8 +1,8 @@
 #include "MeshWriter.h"
 
-std::string MeshWriter::output_path_2D_mesh = "..\\..\\Data\\Interim\\Mesh2D\\";
+std::string MeshWriter::output_path_2D_mesh = "Data\\Interim\\Mesh2D\\";
 std::string MeshWriter::output_path_3D_mesh = "";
-std::string MeshWriter::output_path_time_mesh = "..\\..\\Data\\Interim\\MeshTime\\";
+std::string MeshWriter::output_path_time_mesh = "Data\\Interim\\MeshTime\\";
 
 void MeshWriter::write_2D_mesh(const CylindricalMesh* mesh) {
     std::unique_ptr<FileLogger> logger = std::make_unique<FileLogger>();
@@ -13,6 +13,7 @@ void MeshWriter::write_2D_mesh(const CylindricalMesh* mesh) {
         std::ofstream fout(output_path_2D_mesh + "Points.txt");
         if (!fout.is_open()) throw std::runtime_error("File isn't opened.");
         fout << "[Points amount] " << mesh->get_points().size() << std::endl;
+        fout << "<r_i> <z_i>" << std::endl;
         for (const auto& point : mesh->get_points())
             fout << std::setprecision(15) << std::scientific << point.r << " " << point.z << std::endl;
         fout.close();
@@ -25,7 +26,7 @@ void MeshWriter::write_2D_mesh(const CylindricalMesh* mesh) {
         fout << "<points references> <mu> <sigma> <gamma>" << std::endl;
         for (const auto& elem : mesh->get_local_elements()) {
             fout << elem.area[0] << " " << elem.area[1] << " " << elem.area[2] << " " << elem.area[3] << " ";
-            fout << std::setprecision(15) << std::scientific << elem.mu << " " << elem.sigma << " " << elem.gamma;
+            fout << std::setprecision(15) << std::scientific << elem.mu << " " << elem.sigma << " " << elem.gamma << std::endl;
         }
         fout.close();
         logger->write_default_message("Elements written");
@@ -36,10 +37,8 @@ void MeshWriter::write_2D_mesh(const CylindricalMesh* mesh) {
         fout << "[Borders amount] " << mesh->get_borders().size() << std::endl;
         fout << "<border type> <fotmula num> <points references>" << std::endl;
         for (const auto& border : mesh->get_borders())
-            fout << border.border_type << " " << border.formula_num << " " << border.edges[0] << " " 
-                                                                           << border.edges[1] << " " 
-                                                                           << border.edges[2] << " " 
-                                                                           << border.edges[3] << std::endl;
+            fout << border.border_type << " " << border.formula_num << " " << border.edge_points.first << " " 
+                                                                           << border.edge_points.second << std::endl;
         fout.close();
         logger->write_default_message("Borders written");
     }

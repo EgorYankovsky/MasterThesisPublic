@@ -7,8 +7,10 @@
 *.o
 *.obj
 Log.txt
-Debug\**
+Debug/**
 
+**/Mesh2D/**
+**/MeshTime/**
 # Precompiled Headers
 *.gch
 *.pch
