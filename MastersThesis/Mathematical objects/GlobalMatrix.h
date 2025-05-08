@@ -16,20 +16,20 @@ private:
     bool _is_portrait_generated = false;
     inline bool is_portrait_generated() const { return _is_portrait_generated; }
 
-    void add_local_matrix_values(const std::array<size_t, 12> localRibs, const LocalMatrix& G, const LocalMatrix& M);
+    void add_local_matrix_values(const std::array<size_t, 12> local_ribs, const LocalMatrix& G, const LocalMatrix& M);
 
     double_t get_al_value(size_t i, size_t j) const;
     double_t get_au_value(size_t i, size_t j) const;
     
-
 public:
     inline size_t get_size() const { return _di.size(); }
 
-    void generate_portrait(std::vector<std::array<size_t, 13>> areas, size_t ribsAmount);
+    void generate_portrait(std::vector<LocalElement>* elements, size_t points_amount);
+    
     void fill(std::vector<std::array<size_t, 13>> areas, std::vector<std::array<double_t, 3>> points,
-        std::vector<std::pair<size_t, size_t>> generatedRibs, std::vector<std::pair<size_t, std::pair<double_t, double_t>>> areasInfo);
+        std::vector<std::pair<size_t, size_t>> generated_ribs, std::vector<std::pair<size_t, std::pair<double_t, double_t>>> areas_info);
 
-    void commit_boundary_conditions(std::vector<std::array<size_t, 6>> borderRibs);
+    void commit_boundary_conditions(std::vector<std::array<size_t, 6>> border_ribs);
 
     std::vector<double_t> _al{};
     std::vector<double_t> _au{};

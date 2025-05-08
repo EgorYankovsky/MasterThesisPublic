@@ -51,25 +51,26 @@ double GlobalMatrix::get_au_value(size_t i, size_t j) const {
     return 0.0;
 }
 
-void GlobalMatrix::generate_portrait(std::vector<std::array<size_t, 13>> areas, size_t ribsAmount) {
-    _ig.resize(ribsAmount + 1);
+void GlobalMatrix::generate_portrait(std::vector<LocalElement>* elements, size_t points_amount) {
+    _ig.resize(points_amount + 1);
 
-    std::vector<std::vector<size_t>> additionalVector(ribsAmount);
+    std::vector<std::vector<size_t>> additional_vector(points_amount);
     
-    for (const auto& area : areas)
-        for (size_t i(1); i < 13; ++i)
-            for (size_t j(1); j < 13; ++j)
-                if (area[j] < area[i] and std::find(additionalVector[area[i]].begin(), additionalVector[area[i]].end(), area[j]) == additionalVector[area[i]].end()) {
-                    additionalVector[area[i]].push_back(area[j]);
-                    std::sort(additionalVector[area[i]].begin(), additionalVector[area[i]].end());
+    for (const auto& element : *elements)
+        for (size_t i(1); i < 5; ++i)
+            for (size_t j(1); j < 5; ++j)
+                if (element.area[j] < element.area[i] and 
+                    std::find(additional_vector[element.area[i]].begin(), additional_vector[element.area[i]].end(), element.area[j]) == additional_vector[element.area[i]].end()) {
+                    additional_vector[element.area[i]].push_back(element.area[j]);
+                    std::sort(additional_vector[element.area[i]].begin(), additional_vector[element.area[i]].end());
                 }
 
     _ig[0] = 0;
-    for (size_t i(0); i < ribsAmount; i++) {
-        _ig[i + 1] = _ig[i] + additionalVector[i].size();
-        _jg.insert(_jg.end(), additionalVector[i].begin(), additionalVector[i].end());
+    for (size_t i(0); i < points_amount; i++) {
+        _ig[i + 1] = _ig[i] + additional_vector[i].size();
+        _jg.insert(_jg.end(), additional_vector[i].begin(), additional_vector[i].end());
     }
-    _di.resize(ribsAmount);
+    _di.resize(points_amount);
     _al.resize(_jg.size());
     _au.resize(_jg.size());
 }
@@ -141,21 +142,21 @@ void GlobalMatrix::commit_boundary_conditions(std::vector<std::array<size_t, 6>>
     }
 }
 
-double GlobalMatrix::get_value(size_t i, size_t j) {
+double_t GlobalMatrix::get_value(size_t i, size_t j) {
     if (i == j) return _di[i];
     else if (i - j < 0) get_au_value(i, j);
     else if (i - j > 0) get_al_value(j, i);
     //return 0.0;
 }
 
-double GlobalMatrix::operator()(size_t i, size_t j) const {
+double_t GlobalMatrix::operator()(size_t i, size_t j) const {
 
     if (i == j) return _di[i];
     else if (i - j < 0) get_au_value(i, j);
     else if (i - j > 0) get_al_value(i, j);
 }
 
-double& GlobalMatrix::operator()(size_t i, size_t j)
+double_t& GlobalMatrix::operator()(size_t i, size_t j)
 {
     //Logger::ConsoleOutput("Can't set value for global matrix.", NotificationColor::Alert);
     exit(-1);
