@@ -26,9 +26,10 @@ int main() {
     main_logger.write_pass_message("All buffers read.");
     
     CylindricalBuilder mesh_builder_2D(entire_field_buff, info_buff); auto mesh_2D = mesh_builder_2D.generate();
-    MeshWriter::write_2D_mesh(&mesh_2D);
-    main_logger.write_pass_message("2D mesh written.");
-    //TimeBuilder time_builder; auto time_mesh = time_builder.generate(time_buff, info_buff);
+    main_logger.write_pass_message("2D mesh built."); MeshWriter::write_2D_mesh(&mesh_2D);
+    
+    TimeBuilder time_builder; auto time_mesh = time_builder.generate(time_buff, info_buff);
+    main_logger.write_pass_message("Time mesh built."); MeshWriter::write_time_mesh(&time_mesh);
 
 
 

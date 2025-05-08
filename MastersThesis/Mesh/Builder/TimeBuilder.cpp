@@ -1,13 +1,13 @@
 #include "TimeBuilder.h"
 
-TimeMesh* TimeBuilder::generate(const TimeBuffer& tb, const EquationInfoBuffer& eib) {
-    auto mesh_ptr = new TimeMesh();
-    mesh_ptr->_time_nodes = *(new std::vector<double_t>());
+TimeMesh TimeBuilder::generate(const TimeBuffer& tb, const EquationInfoBuffer& eib) {
+    TimeMesh mesh;
+    mesh._time_nodes = *(new std::vector<double_t>());
     std::unique_ptr<FileLogger> logger = std::make_unique<FileLogger>();
     logger->write_default_message("Time mesh generation begins.");
     if (eib._equation_type == EquationType::Elliptical) {
-        logger->write_warning_message("Equation type is elliptical. Time mesh is unnecessary. Careful - nullptr was returned.");
-        return nullptr_t();
+        logger->write_warning_message("Equation type is elliptical. Time mesh is unnecessary. Careful - empty mesh was returned.");
+        return mesh;
     }
     try {
         if (tb._times.size() - 1 != tb._times_partition_information.size()) 
@@ -23,15 +23,15 @@ TimeMesh* TimeBuilder::generate(const TimeBuffer& tb, const EquationInfoBuffer& 
 
             double_t sum(0.0);
             for (size_t ii(0); ii < n; ++ii) {
-                mesh_ptr->_time_nodes.push_back(t0_i + deltT * sum);
+                mesh._time_nodes.push_back(t0_i + deltT * sum);
                 sum += pow(k, ii);
             }
         }
-        mesh_ptr->_time_nodes.push_back(*(tb._times.rbegin()));
+        mesh._time_nodes.push_back(*(tb._times.rbegin()));
     }
     catch (const std::exception& ex) {
         logger->write_alert_message("Unexpected error. " + std::string(ex.what()));
     }
     logger->write_pass_message("Time mesh generated");
-    return mesh_ptr;
+    return mesh;
 }
