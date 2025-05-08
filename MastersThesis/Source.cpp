@@ -31,7 +31,10 @@ int main() {
     TimeBuilder time_builder; auto time_mesh = time_builder.generate(time_buff, info_buff);
     main_logger.write_pass_message("Time mesh built."); MeshWriter::write_time_mesh(&time_mesh);
 
-
+    main_logger.write_default_message("2D task solving started.");
+    FEM2D fem2D(&mesh_2D, &time_mesh, info_buff.get_equation_type());
+    fem2D.solve();
+    main_logger.write_pass_message("2D task solved.");
 
     main_logger.write_pass_message("Program finished working successfully.");
     return 0;

@@ -129,6 +129,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="FEM\FEM2D.cpp" />
     <ClCompile Include="IO\Reader\AreaReader2D.cpp" />
     <ClCompile Include="IO\Reader\AreaReader3D.cpp" />
     <ClCompile Include="IO\Reader\EquationInfoReader.cpp" />
@@ -140,12 +141,18 @@
     <ClCompile Include="Logger\FileLogger.cpp" />
     <ClCompile Include="Logger\PassMessage.cpp" />
     <ClCompile Include="Logger\WarningMessage.cpp" />
+    <ClCompile Include="Mathematical objects\GlobalMatrix.cpp" />
+    <ClCompile Include="Mathematical objects\GlobalVector.cpp" />
+    <ClCompile Include="Mathematical objects\LocalMatrix.cpp" />
+    <ClCompile Include="Mathematical objects\LocalVector.cpp" />
     <ClCompile Include="Mesh\Builder\CartesianBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\CylindricalBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\TimeBuilder.cpp" />
     <ClCompile Include="Source.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="FEM\FEM2D.h" />
+    <ClInclude Include="Functions\Functions.h" />
     <ClInclude Include="IO\InputBuffer\2DAreaBuffer.h" />
     <ClInclude Include="IO\InputBuffer\3DAreaBuffer.h" />
     <ClInclude Include="IO\InputBuffer\EquationInfoBuffer.h" />
@@ -168,6 +175,10 @@
     <ClInclude Include="Logger\PassMessage.h" />
     <ClInclude Include="Logger\WarningMessage.h" />
     <ClInclude Include="MainHeader.h" />
+    <ClInclude Include="Mathematical objects\GlobalMatrix.h" />
+    <ClInclude Include="Mathematical objects\GlobalVector.h" />
+    <ClInclude Include="Mathematical objects\LocalMatrix.h" />
+    <ClInclude Include="Mathematical objects\LocalVector.h" />
     <ClInclude Include="Mesh\Builder\CartesianBuilder.h" />
     <ClInclude Include="Mesh\Builder\CylindricalBuilder.h" />
     <ClInclude Include="Mesh\Builder\GeneralBuilderHeader.h" />

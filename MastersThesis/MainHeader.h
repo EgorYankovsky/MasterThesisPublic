@@ -8,6 +8,7 @@
 #include "Logger/FileLogger.h"
 #include "Mesh/Builder/GeneralBuilderHeader.h"
 #include "IO/Writer/MeshWriter.h"
+#include "FEM/FEM2D.h"
 
 const std::string kProblemInfoPath = "\\Data\\Input\\ProblemInfo.txt";
 const std::string kInputAreaPath = "\\Data\\Input\\InputArea.txt";

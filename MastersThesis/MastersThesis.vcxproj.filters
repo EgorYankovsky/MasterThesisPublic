@@ -144,6 +144,21 @@
     <ClCompile Include="IO\Writer\MeshWriter.cpp">
       <Filter>Исходные файлы\IO\Writer</Filter>
     </ClCompile>
+    <ClCompile Include="FEM\FEM2D.cpp">
+      <Filter>Исходные файлы\FEM</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\GlobalMatrix.cpp">
+      <Filter>Исходные файлы\Mathematical objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\GlobalVector.cpp">
+      <Filter>Исходные файлы\Mathematical objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\LocalMatrix.cpp">
+      <Filter>Исходные файлы\Mathematical objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\LocalVector.cpp">
+      <Filter>Исходные файлы\Mathematical objects</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
@@ -238,6 +253,24 @@
     </ClInclude>
     <ClInclude Include="IO\Writer\MeshWriter.h">
       <Filter>Файлы заголовков\IO\Writer</Filter>
+    </ClInclude>
+    <ClInclude Include="FEM\FEM2D.h">
+      <Filter>Файлы заголовков\FEM</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\GlobalMatrix.h">
+      <Filter>Файлы заголовков\Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\GlobalVector.h">
+      <Filter>Файлы заголовков\Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\LocalMatrix.h">
+      <Filter>Файлы заголовков\Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\LocalVector.h">
+      <Filter>Файлы заголовков\Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Functions\Functions.h">
+      <Filter>Файлы заголовков\Functions</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
