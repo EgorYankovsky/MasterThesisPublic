@@ -148,6 +148,9 @@
     <ClCompile Include="Mesh\Builder\CartesianBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\CylindricalBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\TimeBuilder.cpp" />
+    <ClCompile Include="Solver\LOS.cpp" />
+    <ClCompile Include="Solver\LULOS.cpp" />
+    <ClCompile Include="Solver\PardisoSolver.cpp" />
     <ClCompile Include="Source.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -188,6 +191,11 @@
     <ClInclude Include="Mesh\Meshes\GeneralMeshesHeader.h" />
     <ClInclude Include="Mesh\Meshes\TimeMesh.h" />
     <ClInclude Include="ParametersHeader.h" />
+    <ClInclude Include="Solver\ISolver.h" />
+    <ClInclude Include="Solver\LOS.h" />
+    <ClInclude Include="Solver\LULOS.h" />
+    <ClInclude Include="Solver\PardisoSolver.h" />
+    <ClInclude Include="Solver\Solvers.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Data\Input\Anomalies\Anomaly1.txt" />

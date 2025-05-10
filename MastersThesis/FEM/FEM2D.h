@@ -8,6 +8,7 @@
 #include "..\Logger\FileLogger.h"
 #include "..\Mathematical objects\GlobalMatrix.h"
 #include "..\Mathematical objects\GlobalVector.h"
+#include "..\Solver\Solvers.h"
 
 class FEM2D {
 private:
@@ -16,6 +17,8 @@ private:
 	EquationType _equation_type;
 	CylindricalMesh* _mesh2D;
 	TimeMesh* _time_mesh;
+
+	ISolver* _solver = nullptr_t();
 
 	void solve_parabolic();
 	void solve_elliptical();
@@ -32,6 +35,8 @@ public:
 	}
 	~FEM2D() { };
 
+	
+	inline void set_solver(ISolver* solver) { _solver = solver; };
 	void solve();
 	void write_answer();
 };

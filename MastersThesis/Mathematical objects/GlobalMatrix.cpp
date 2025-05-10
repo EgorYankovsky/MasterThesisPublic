@@ -69,8 +69,7 @@ void GlobalMatrix::fill(std::vector<LocalElement>* elements, std::vector<Point2D
 
 void GlobalMatrix::commit_boundary_conditions(std::vector<Border2D>* borders) {
     for (auto border = borders->begin(); border != borders->end(); border++) {
-        switch ((*border).border_type)
-        {
+        switch ((*border).border_type) {
         case 1:
             for (size_t j(_ig[(*border).edge_points.first]); j < _ig[(*border).edge_points.first + 1]; ++j) _al[j] = 0.0;
             _di[(*border).edge_points.first] = 1.0;
@@ -102,12 +101,6 @@ double_t GlobalMatrix::operator()(size_t i, size_t j) const {
     else if (i < j) return get_au_value(j, i);
     else if (i > j) return get_al_value(i, j);
 }
-
-//double_t& GlobalMatrix::operator()(size_t i, size_t j)
-//{
-//    //Logger::ConsoleOutput("Can't set value for global matrix.", NotificationColor::Alert);
-//    exit(-1);
-//}
 
 GlobalMatrix::GlobalMatrix() {
 }

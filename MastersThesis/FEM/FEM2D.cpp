@@ -20,33 +20,30 @@ void FEM2D::solve_elliptical() {
         A.fill(&local_elements, &points);
         b.fill(&local_elements, &points, 0.0);
         fl->write_default_message("Matrix and vector filled values.");
-        for (size_t i(0); i < A.get_size(); ++i) {
-            for (size_t j(0); j < A.get_size(); ++j) {
-                std::cout << std::fixed << std::setprecision(2) << abs(A(i, j)) << " ";
-            }
-            std::cout << "\t\t\t" << b(i) << std::endl;
-        }
+        //for (size_t i(0); i < A.get_size(); ++i) {
+        //    for (size_t j(0); j < A.get_size(); ++j) {
+        //        std::cout << std::fixed << std::setprecision(2) << abs(A(i, j)) << " ";
+        //    }
+        //    std::cout << "\t\t\t" << b(i) << std::endl;
+        //}
         A.commit_boundary_conditions(&borders);
         b.commit_boundary_conditions(&borders, &points, 0.0);
         fl->write_default_message("Matrix and vector committed boundary conditions.");
 
-        std::cout << std::endl;
-        std::cout << std::endl;
-        std::cout << std::endl;
-        std::cout << std::endl;
+        if (_solver == nullptr_t()) throw new std::runtime_error("Solver set as null pointer.");
+        auto x = _solver->solve(A, b);
+        
+        //std::cout << std::endl;
+        //std::cout << std::endl;
+        //std::cout << std::endl;
+        //std::cout << std::endl;
 
-        for (size_t i(0); i < A.get_size(); ++i) {
-            for (size_t j(0); j < A.get_size(); ++j) {
-                std::cout << std::fixed << std::setprecision(2) << abs(A(i, j)) << " ";
-            }
-            std::cout << "\t\t\t" << b(i) << std::endl;
-        }
-        std::cout << std::endl;
-        std::cout << std::endl;
-        std::cout << std::endl;
-        std::cout << std::endl;
-        //for (size_t i(0); i < b.get_size(); ++i) std::cout << b(i) << std::endl;
-
+        //for (size_t i(0); i < A.get_size(); ++i) {
+        //    for (size_t j(0); j < A.get_size(); ++j) {
+        //        std::cout << std::fixed << std::setprecision(2) << abs(A(i, j)) << " ";
+        //    }
+        //    std::cout << "\t\t\t" << b(i) << std::endl;
+        //}
     }
     catch (std::runtime_error& rterr) {
         fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
@@ -54,6 +51,7 @@ void FEM2D::solve_elliptical() {
     catch (std::exception& ex) {
         fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
     }
+    fl->write_pass_message("Solve elliptical finished.");
     delete fl;
 }
 

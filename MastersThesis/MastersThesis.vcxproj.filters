@@ -159,6 +159,15 @@
     <ClCompile Include="Mathematical objects\LocalVector.cpp">
       <Filter>Исходные файлы\Mathematical objects</Filter>
     </ClCompile>
+    <ClCompile Include="Solver\LOS.cpp">
+      <Filter>Исходные файлы\Solver</Filter>
+    </ClCompile>
+    <ClCompile Include="Solver\LULOS.cpp">
+      <Filter>Исходные файлы\Solver</Filter>
+    </ClCompile>
+    <ClCompile Include="Solver\PardisoSolver.cpp">
+      <Filter>Исходные файлы\Solver</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
@@ -271,6 +280,21 @@
     </ClInclude>
     <ClInclude Include="Functions\Functions.h">
       <Filter>Файлы заголовков\Functions</Filter>
+    </ClInclude>
+    <ClInclude Include="Solver\ISolver.h">
+      <Filter>Файлы заголовков\Solver</Filter>
+    </ClInclude>
+    <ClInclude Include="Solver\LOS.h">
+      <Filter>Файлы заголовков\Solver</Filter>
+    </ClInclude>
+    <ClInclude Include="Solver\LULOS.h">
+      <Filter>Файлы заголовков\Solver</Filter>
+    </ClInclude>
+    <ClInclude Include="Solver\PardisoSolver.h">
+      <Filter>Файлы заголовков\Solver</Filter>
+    </ClInclude>
+    <ClInclude Include="Solver\Solvers.h">
+      <Filter>Файлы заголовков\Solver</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
