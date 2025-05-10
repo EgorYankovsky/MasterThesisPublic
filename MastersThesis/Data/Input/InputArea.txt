@@ -2,7 +2,7 @@
 [System of axes (Cartesian/cylindrical/spherical)] cylindrical
 
 [Nodes r (node_r)] 0.0 1.5 3.0
-[Info about delimiters above r (delimiters_amount coefficient)] 2 1.0 2 1.0
+[Info about delimiters above r (delimiters_amount coefficient)] 1 1.0 1 1.0
 
 [Nodes z (node_z)] 0.0 4.0
 [Info about delimiters above z (delimiters_amount coefficient)] 3 1.0

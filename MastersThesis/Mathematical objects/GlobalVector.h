@@ -9,7 +9,7 @@ class GlobalVector
 {
 private:
     std::vector<double> _values{};
-    void add_local_vector_values(const std::array<size_t, 12> localRibs, const LocalVector& b);
+    void add_local_vector_values(LocalElement local_element, const LocalVector& local_vector);
 
 public:
     size_t get_size() const { return _values.size(); }
@@ -17,13 +17,14 @@ public:
     inline double operator() (size_t i) const { return i < get_size() ? _values[i] : throw "Index run out of Vector range."; };
     double& operator() (size_t i);
 
-    GlobalVector();
+    GlobalVector() {};
     GlobalVector(size_t size) { _values.resize(size); };
     ~GlobalVector() {}
 
-    void fill(std::vector<std::array<size_t, 13>> areas, std::vector<std::array<double, 3>> points,
-        std::vector<std::pair<size_t, size_t>> generatedRibs);
+    void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time);
     void commit_boundary_conditions(std::vector<std::array<size_t, 6>> borderRibs, std::vector<std::array<double, 3>> points, std::vector<std::pair<size_t, size_t>> generatedRibs);
+
+    void commit_boundary_conditions(std::vector<Border2D>* borders, std::vector<Point2D>* points);
 
     double norma() const;
 

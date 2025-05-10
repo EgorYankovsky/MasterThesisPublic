@@ -36,7 +36,7 @@ private:
 
 
 public:
-    LocalMatrix(LocalElement local_element, std::vector<Point2D>& points, double_t lambda, double_t gamma, bool is_revert = false);
+    LocalMatrix(LocalElement local_element, std::vector<Point2D>& points, const double_t klambda, const double_t kgamma, bool is_revert = false);
     ~LocalMatrix() {}
     double operator() (size_t i, size_t j) const;
     size_t get_size() const { return _size; };

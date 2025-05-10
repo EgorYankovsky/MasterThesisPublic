@@ -1,11 +1,11 @@
 #include "LocalMatrix.h"
 
-LocalMatrix::LocalMatrix(LocalElement local_element, std::vector<Point2D>& points, double_t lambda, double_t gamma, bool is_revert) {
-    _lambda = lambda;
-    _gamma = gamma;
-    _rk0 = points[local_element.area[0]].r;
-    _hr = points[local_element.area[1]].r - points[local_element.area[0]].r;
-    _hz = points[local_element.area[2]].z - points[local_element.area[0]].z;
+LocalMatrix::LocalMatrix(LocalElement klocal_element, std::vector<Point2D>& kpoints, const double_t klambda, const double_t kgamma, bool is_revert) {
+    _lambda = klambda;
+    _gamma = kgamma;
+    _rk0 = kpoints[klocal_element.area[0]].r;
+    _hr = kpoints[klocal_element.area[1]].r - kpoints[klocal_element.area[0]].r;
+    _hz = kpoints[klocal_element.area[2]].z - kpoints[klocal_element.area[0]].z;
     _is_revert = is_revert;
     auto d = _rk0 / _hr;
     _mr1 = { { { (1.0 + d) * (1.0 + d), -1.0 * d * (1.0 + d) },
