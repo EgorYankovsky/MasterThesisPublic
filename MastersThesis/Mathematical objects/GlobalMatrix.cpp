@@ -6,23 +6,16 @@ void GlobalMatrix::add_local_matrix_values(const LocalElement& element, const Lo
         size_t jj(0);
         for (const auto& j : element.area) {
             size_t ind(0);
-            double value = 0.0;
-            if (i - j == 0) {
-                value = M(ii, jj);
-                _di[i] += value;
-            }
-            else if (i - j < 0) {
+            double_t value = M(ii, jj);
+            if (i == j) _di[i] += value;
+            else if (i < j) {
                 ind = _ig[j];
-                for (; ind <= _ig[j + 1] - 1; ind++)
-                    if (_jg[ind] == i) break;
-                value = M(ii, jj);
+                for (; ind <= _ig[j + 1] - 1; ind++) if (_jg[ind] == i) break;
                 _au[ind] += value;
             }
-            else if (i - j > 0) {
+            else if (i > j) {
                 ind = _ig[i];
-                for (; ind <= _ig[i + 1] - 1; ind++)
-                    if (_jg[ind] == j) break;
-                value = M(ii, jj);
+                for (; ind <= _ig[i + 1] - 1; ind++) if (_jg[ind] == j) break;
                 _al[ind] += value;
             }
             ++jj;
@@ -31,14 +24,14 @@ void GlobalMatrix::add_local_matrix_values(const LocalElement& element, const Lo
     }
 }
 
-double GlobalMatrix::get_al_value(size_t i, size_t j) const {
+double_t GlobalMatrix::get_al_value(size_t i, size_t j) const {
     for (size_t ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
         if (_jg[_ig[i] + ii] == j) return _al[_ig[i] + ii];    
     return 0.0;
 }
 
-double GlobalMatrix::get_au_value(size_t i, size_t j) const {
-    for (int ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
+double_t GlobalMatrix::get_au_value(size_t i, size_t j) const {
+    for (size_t ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
         if (_jg[_ig[i] + ii] == j) return _au[_ig[i] + ii];
     return 0.0;
 }
@@ -81,18 +74,11 @@ void GlobalMatrix::commit_boundary_conditions(std::vector<Border2D>* borders) {
         case 1:
             for (size_t j(_ig[(*border).edge_points.first]); j < _ig[(*border).edge_points.first + 1]; ++j) _al[j] = 0.0;
             _di[(*border).edge_points.first] = 1.0;
-            for (size_t j(0); j < _jg.size(); ++j) if (_jg[j] = (*border).edge_points.first) _au[j] = 0.0;
+            for (size_t j(0); j < _jg.size(); ++j) if (_jg[j] == (*border).edge_points.first) _au[j] = 0.0;
 
             for (size_t j(_ig[(*border).edge_points.second]); j < _ig[(*border).edge_points.second + 1]; ++j) _al[j] = 0.0;
             _di[(*border).edge_points.second] = 1.0;
-            for (size_t j(0); j < _jg.size(); ++j) if (_jg[j] = (*border).edge_points.second) _au[j] = 0.0;
-
-
-            //for (size_t i(2); i < 6; ++i) {
-            //    for (size_t j(_ig[rib[i]]); j < _ig[rib[i] + 1]; ++j) _al[j] = 0;
-            //    _di[rib[i]] = 1.0;
-            //    for (size_t j = 0; j < _jg.size(); ++j)
-            //        if (_jg[j] == rib[i]) _au[j] = 0;
+            for (size_t j(0); j < _jg.size(); ++j) if (_jg[j] == (*border).edge_points.second) _au[j] = 0.0;
             break;
         case 2:
             break;
@@ -112,17 +98,16 @@ double_t GlobalMatrix::get_value(size_t i, size_t j) {
 }
 
 double_t GlobalMatrix::operator()(size_t i, size_t j) const {
-
     if (i == j) return _di[i];
-    else if (i - j < 0) get_au_value(i, j);
-    else if (i - j > 0) get_al_value(i, j);
+    else if (i < j) return get_au_value(j, i);
+    else if (i > j) return get_al_value(i, j);
 }
 
-double_t& GlobalMatrix::operator()(size_t i, size_t j)
-{
-    //Logger::ConsoleOutput("Can't set value for global matrix.", NotificationColor::Alert);
-    exit(-1);
-}
+//double_t& GlobalMatrix::operator()(size_t i, size_t j)
+//{
+//    //Logger::ConsoleOutput("Can't set value for global matrix.", NotificationColor::Alert);
+//    exit(-1);
+//}
 
 GlobalMatrix::GlobalMatrix() {
 }

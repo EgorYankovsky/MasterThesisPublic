@@ -30,7 +30,7 @@ public:
 		this->_time_mesh = time_mesh; 
 		_equation_type = equation_type;
 	}
-	~FEM2D() { delete _mesh2D, _time_mesh; };
+	~FEM2D() { };
 
 	void solve();
 	void write_answer();

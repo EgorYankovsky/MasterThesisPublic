@@ -22,9 +22,8 @@ public:
     ~GlobalVector() {}
 
     void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time);
-    void commit_boundary_conditions(std::vector<std::array<size_t, 6>> borderRibs, std::vector<std::array<double, 3>> points, std::vector<std::pair<size_t, size_t>> generatedRibs);
 
-    void commit_boundary_conditions(std::vector<Border2D>* borders, std::vector<Point2D>* points);
+    void commit_boundary_conditions(std::vector<Border2D>* borders, std::vector<Point2D>* points, double_t time);
 
     double norma() const;
 
