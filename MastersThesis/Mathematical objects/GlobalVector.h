@@ -27,8 +27,8 @@ public:
 
     double norma() const;
 
-    friend double operator* (const GlobalVector v1, const GlobalVector v2);
-    friend GlobalVector operator* (const double a, const GlobalVector v);
+    friend double_t operator* (const GlobalVector v1, const GlobalVector v2);
+    friend GlobalVector operator* (const double_t a, const GlobalVector v);
     friend GlobalVector operator+ (const GlobalVector v1, const GlobalVector v2);
     friend GlobalVector operator- (const GlobalVector v1, const GlobalVector v2);
 };

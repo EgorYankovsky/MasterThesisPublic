@@ -37,20 +37,20 @@ void GlobalVector::commit_boundary_conditions(std::vector<Border2D>* borders, st
     }
 }
 
-double GlobalVector::norma() const {
-    double sum(0.0);
+double_t GlobalVector::norma() const {
+    double_t sum(0.0);
     for (const auto& value : _values) sum += value * value;
     return sqrt(sum);
 }
 
-double operator*(const GlobalVector v1, const GlobalVector v2) {
+double_t operator*(const GlobalVector v1, const GlobalVector v2) {
     if (v1.get_size() != v2.get_size()) exit(-1);// Logger::ConsoleOutput("During vector multiplication vectors have different size", NotificationColor::Alert);
-    double sum(0.0);
+    double_t sum(0.0);
     for (size_t i(0); i < v1.get_size(); ++i) sum += v1(i) * v2(i);
     return sum;
 }
 
-GlobalVector operator*(const double a, const GlobalVector v) {
+GlobalVector operator*(const double_t a, const GlobalVector v) {
     GlobalVector result(v.get_size());
     for (size_t i(0); i < v.get_size(); ++i) result(i) = a * v(i);
     return result;

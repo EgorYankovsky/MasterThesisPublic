@@ -32,18 +32,6 @@ void FEM2D::solve_elliptical() {
 
         if (_solver == nullptr_t()) throw new std::runtime_error("Solver set as null pointer.");
         auto x = _solver->solve(A, b);
-        
-        //std::cout << std::endl;
-        //std::cout << std::endl;
-        //std::cout << std::endl;
-        //std::cout << std::endl;
-
-        //for (size_t i(0); i < A.get_size(); ++i) {
-        //    for (size_t j(0); j < A.get_size(); ++j) {
-        //        std::cout << std::fixed << std::setprecision(2) << abs(A(i, j)) << " ";
-        //    }
-        //    std::cout << "\t\t\t" << b(i) << std::endl;
-        //}
     }
     catch (std::runtime_error& rterr) {
         fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
