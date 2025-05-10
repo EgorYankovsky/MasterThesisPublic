@@ -22,10 +22,10 @@ void GlobalVector::commit_boundary_conditions(std::vector<Border2D>* borders, st
         case 1:            
             _values[(*border).edge_points.first] = Functions::BoundaryI((*points)[(*border).edge_points.first].r, 
                                                                         (*points)[(*border).edge_points.first].z, 
-                                                                        time);
-            _values[(*border).edge_points.second] = Functions::BoundaryI((*points)[(*border).edge_points.first].r,
-                                                                        (*points)[(*border).edge_points.first].z,
-                                                                        time);
+                                                                         time);
+            _values[(*border).edge_points.second] = Functions::BoundaryI((*points)[(*border).edge_points.second].r,
+                                                                         (*points)[(*border).edge_points.second].z,
+                                                                          time);
             break;
         case 2:
             break;

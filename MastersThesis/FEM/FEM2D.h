@@ -18,6 +18,8 @@ private:
 	CylindricalMesh* _mesh2D;
 	TimeMesh* _time_mesh;
 
+	GlobalVector _solution;
+
 	ISolver* _solver = nullptr_t();
 
 	void solve_parabolic();

@@ -1,5 +1,7 @@
 #include "GlobalMatrix.h"
 
+#include <filesystem>
+
 void GlobalMatrix::add_local_matrix_values(const LocalElement& element, const LocalMatrix& M) {
     size_t ii(0);
     for (const auto& i : element.area) {
@@ -63,6 +65,14 @@ void GlobalMatrix::fill(std::vector<LocalElement>* elements, std::vector<Point2D
     if (!_is_portrait_generated) throw std::runtime_error("Matrix portrait wasn't generated.");
     for (auto element = elements->begin(); element != elements->end(); element++) {
         LocalMatrix local_matrix(*element, *points, (*element).mu, (*element).mu, true);
+
+        for (size_t i(0); i < local_matrix.get_size(); ++i) {
+            for (size_t j(0); j < local_matrix.get_size(); ++j) {
+                std::cout << std::fixed << std::setprecision(5) << local_matrix(i, j) << " ";
+            }
+            std::cout << std::endl;
+        }
+
         add_local_matrix_values(*element, local_matrix);
     }
 }

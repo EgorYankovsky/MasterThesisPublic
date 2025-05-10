@@ -31,7 +31,7 @@ void FEM2D::solve_elliptical() {
         fl->write_default_message("Matrix and vector committed boundary conditions.");
 
         if (_solver == nullptr_t()) throw new std::runtime_error("Solver set as null pointer.");
-        auto x = _solver->solve(A, b);
+        _solution = _solver->solve(A, b);
     }
     catch (std::runtime_error& rterr) {
         fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
@@ -48,4 +48,6 @@ void FEM2D::solve() {
 }
 
 void FEM2D::write_answer() {
+    for (size_t i(0); i < _solution.get_size(); ++i)
+        std::cout << std::scientific << std::setprecision(15) << _solution(i) << std::endl;
 }
