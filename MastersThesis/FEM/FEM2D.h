@@ -25,6 +25,8 @@ private:
 	void solve_parabolic();
 	void solve_elliptical();
 
+	void symmetrize(GlobalMatrix& m, GlobalVector& v);
+
 public:
 	FEM2D() { _mesh2D = nullptr_t(); _time_mesh = nullptr_t(); _equation_type = EquationType::NotStated; };
 	FEM2D(CylindricalMesh* mesh, EquationType equation_type) : _mesh2D(mesh), _equation_type(equation_type) { 

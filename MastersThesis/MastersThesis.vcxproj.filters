@@ -296,6 +296,9 @@
     <ClInclude Include="Solver\Solvers.h">
       <Filter>Файлы заголовков\Solver</Filter>
     </ClInclude>
+    <ClInclude Include="Solver\stdafx.h">
+      <Filter>Файлы заголовков\Solver</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="Data\Input\InputArea.txt">

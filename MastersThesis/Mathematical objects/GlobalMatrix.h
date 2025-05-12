@@ -37,6 +37,8 @@ public:
     std::vector<size_t> _ig{};
     std::vector<size_t> _jg{};
 
+    void copy(GlobalMatrix m);
+
     inline double_t al(size_t i) const { return i < _al.size() ? _al[i] : throw "_al argument out of range."; }
     inline double_t au(size_t i) const { return i < _au.size() ? _au[i] : throw "_au argument out of range."; }
     inline double_t di(size_t i) const { return i < _di.size() ? _di[i] : throw "_di argument out of range."; }
@@ -50,6 +52,8 @@ public:
     //double_t& operator() (size_t i, size_t j);        // setter.
 
     GlobalMatrix();
+    GlobalMatrix(std::vector<double_t> al, std::vector<double_t> au, std::vector<double_t> di,
+        std::vector<size_t> ig, std::vector<size_t> jg) : _al(al), _au(au), _di(di), _ig(ig), _jg(jg) {};
     ~GlobalMatrix();
 
     friend GlobalVector operator*(const GlobalMatrix A, const GlobalVector b);

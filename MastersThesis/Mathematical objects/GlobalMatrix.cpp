@@ -28,7 +28,7 @@ void GlobalMatrix::add_local_matrix_values(const LocalElement& element, const Lo
 
 double_t GlobalMatrix::get_al_value(size_t i, size_t j) const {
     for (size_t ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
-        if (_jg[_ig[i] + ii] == j) return _al[_ig[i] + ii];    
+        if (_jg[_ig[i] + ii] == j) return _al[_ig[i] + ii];
     return 0.0;
 }
 
@@ -66,12 +66,12 @@ void GlobalMatrix::fill(std::vector<LocalElement>* elements, std::vector<Point2D
     for (auto element = elements->begin(); element != elements->end(); element++) {
         LocalMatrix local_matrix(*element, *points, (*element).mu, (*element).mu, true);
 
-        for (size_t i(0); i < local_matrix.get_size(); ++i) {
-            for (size_t j(0); j < local_matrix.get_size(); ++j) {
-                std::cout << std::fixed << std::setprecision(5) << local_matrix(i, j) << " ";
-            }
-            std::cout << std::endl;
-        }
+        //for (size_t i(0); i < local_matrix.get_size(); ++i) {
+        //    for (size_t j(0); j < local_matrix.get_size(); ++j) {
+        //        std::cout << std::fixed << std::setprecision(5) << local_matrix(i, j) << " ";
+        //    }
+        //    std::cout << std::endl;
+        //}
 
         add_local_matrix_values(*element, local_matrix);
     }
@@ -97,6 +97,14 @@ void GlobalMatrix::commit_boundary_conditions(std::vector<Border2D>* borders) {
             break;
         }
     }
+}
+
+void GlobalMatrix::copy(GlobalMatrix m) {
+    _ig = m._ig;
+    _jg = m._jg;
+    _di = m._di;
+    _al = m._al;
+    _au = m._au;
 }
 
 double_t GlobalMatrix::get_value(size_t i, size_t j) {

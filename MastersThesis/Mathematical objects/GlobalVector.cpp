@@ -9,6 +9,13 @@ double& GlobalVector::operator()(size_t i) {
     return _values[i];
 }
 
+GlobalVector::GlobalVector(double* values) {
+    while (values != NULL) {
+        _values.push_back(*values);
+        values++;
+    }
+}
+
 void GlobalVector::fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time) {
     for (auto element = elements->begin(); element != elements->end(); element++) {
         LocalVector local_vector(*element, *points, time);

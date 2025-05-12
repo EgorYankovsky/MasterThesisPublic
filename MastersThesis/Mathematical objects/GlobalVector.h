@@ -19,10 +19,12 @@ public:
 
     GlobalVector() {};
     GlobalVector(size_t size) { _values.resize(size); };
+    GlobalVector(std::vector<double> values) : _values(values) {};
+    GlobalVector(double* values);
     ~GlobalVector() {}
 
     void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time);
-
+    inline void copy(GlobalVector v) { _values = v._values; }
     void commit_boundary_conditions(std::vector<Border2D>* borders, std::vector<Point2D>* points, double_t time);
 
     double norma() const;
