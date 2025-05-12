@@ -15,7 +15,6 @@ private:
 
     bool _is_portrait_generated = false;
     inline bool is_portrait_generated() const { return _is_portrait_generated; }
-
     void add_local_matrix_values(const LocalElement& element, const LocalMatrix& M);
 
     double_t get_al_value(size_t i, size_t j) const;

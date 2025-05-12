@@ -1,10 +1,8 @@
 #include "LULOS.h"
 
 void LULOS::partitial_lu(GlobalMatrix& A) {
-    for (size_t i(0); i < A.get_size(); ++i)
-    {
-        for (size_t j(A._ig[i]); j < A._ig[i + 1]; ++j)
-        {
+    for (size_t i(0); i < A.get_size(); ++i) {
+        for (size_t j(A._ig[i]); j < A._ig[i + 1]; ++j) {
             auto jCol = A._jg[j];
             auto jk = A._ig[jCol];
             auto k = A._ig[i];
@@ -49,11 +47,9 @@ GlobalVector LULOS::backward(GlobalMatrix A, GlobalVector b) {
 }
 
 GlobalVector LULOS::solve(GlobalMatrix A, GlobalVector b) {
-    GlobalVector x(b.get_size());
-    GlobalVector x_(b.get_size());
+    GlobalVector x(b.get_size()); GlobalVector x_(b.get_size());
     
-    GlobalMatrix LU; LU.copy(A);
-    partitial_lu(LU);
+    GlobalMatrix LU; LU.copy(A); partitial_lu(LU);
     GlobalVector r = forward(LU, b - A * x);
     GlobalVector r0; r0.copy(r);
     GlobalVector z = backward(LU, r);
@@ -65,14 +61,10 @@ GlobalVector LULOS::solve(GlobalMatrix A, GlobalVector b) {
     GlobalVector z_(b.get_size());
     GlobalVector p_(b.get_size());
     
-    double_t alph = 0.0;
-    double_t beta = 0.0;
+    double_t alph = 0.0; double_t beta = 0.0;
     size_t iter = 0;
     do {
-        x_ = x;
-        z_ = z;
-        r_ = r;
-        p_ = p;
+        x_ = x; z_ = z; r_ = r; p_ = p;
         alph = (p_ * r_) / (p_ * p_);
         x = x_ + alph * z_;
         r = r_ - alph * p_;
@@ -83,6 +75,6 @@ GlobalVector LULOS::solve(GlobalMatrix A, GlobalVector b) {
         iter++;
         if (iter % 5 == 0) std::cout << std::scientific << std::setprecision(15) << r.norma() / b.norma() << std::endl;
     } while (iter < _max_iter && (r.norma() * r.norma()) / (r0.norma() * r0.norma()) >= _eps * _eps);
-    std::cout << "LOS computation finished.\nTotal iterations: " << iter << ".\nResidual: " << r.norma() / b.norma() << std::endl;
+    std::cout << "LULOS computation finished.\nTotal iterations: " << iter << ".\nResidual: " << r.norma() / b.norma() << std::endl;
     return x;
 }

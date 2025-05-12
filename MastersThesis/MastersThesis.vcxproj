@@ -46,6 +46,7 @@
     <CharacterSet>Unicode</CharacterSet>
     <UseIntelMPI>true</UseIntelMPI>
     <UseInteloneMKL>Parallel</UseInteloneMKL>
+    <UseILP64Interfaces1A>true</UseILP64Interfaces1A>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
@@ -55,6 +56,7 @@
     <CharacterSet>Unicode</CharacterSet>
     <UseIntelMPI>true</UseIntelMPI>
     <UseInteloneMKL>Parallel</UseInteloneMKL>
+    <UseILP64Interfaces1A>true</UseILP64Interfaces1A>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -154,6 +156,7 @@
     <ClCompile Include="Mesh\Builder\TimeBuilder.cpp" />
     <ClCompile Include="Solver\LOS.cpp" />
     <ClCompile Include="Solver\LULOS.cpp" />
+    <ClCompile Include="Solver\MCG.cpp" />
     <ClCompile Include="Solver\PardisoSolver.cpp" />
     <ClCompile Include="Source.cpp" />
   </ItemGroup>
@@ -198,6 +201,7 @@
     <ClInclude Include="Solver\ISolver.h" />
     <ClInclude Include="Solver\LOS.h" />
     <ClInclude Include="Solver\LULOS.h" />
+    <ClInclude Include="Solver\MCG.h" />
     <ClInclude Include="Solver\PardisoSolver.h" />
     <ClInclude Include="Solver\Solvers.h" />
     <ClInclude Include="Solver\stdafx.h" />

@@ -168,6 +168,9 @@
     <ClCompile Include="Solver\PardisoSolver.cpp">
       <Filter>Исходные файлы\Solver</Filter>
     </ClCompile>
+    <ClCompile Include="Solver\MCG.cpp">
+      <Filter>Исходные файлы\Solver</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
@@ -297,6 +300,9 @@
       <Filter>Файлы заголовков\Solver</Filter>
     </ClInclude>
     <ClInclude Include="Solver\stdafx.h">
+      <Filter>Файлы заголовков\Solver</Filter>
+    </ClInclude>
+    <ClInclude Include="Solver\MCG.h">
       <Filter>Файлы заголовков\Solver</Filter>
     </ClInclude>
   </ItemGroup>
