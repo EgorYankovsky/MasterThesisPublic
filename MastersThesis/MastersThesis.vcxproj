@@ -44,9 +44,9 @@
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
-    <UseIntelMPI>true</UseIntelMPI>
-    <UseInteloneMKL>Parallel</UseInteloneMKL>
-    <UseILP64Interfaces1A>true</UseILP64Interfaces1A>
+    <UseIntelMPI>false</UseIntelMPI>
+    <UseInteloneMKL>Sequential</UseInteloneMKL>
+    <UseILP64Interfaces1A>false</UseILP64Interfaces1A>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
@@ -54,9 +54,9 @@
     <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
-    <UseIntelMPI>true</UseIntelMPI>
-    <UseInteloneMKL>Parallel</UseInteloneMKL>
-    <UseILP64Interfaces1A>true</UseILP64Interfaces1A>
+    <UseIntelMPI>false</UseIntelMPI>
+    <UseInteloneMKL>Sequential</UseInteloneMKL>
+    <UseILP64Interfaces1A>false</UseILP64Interfaces1A>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">

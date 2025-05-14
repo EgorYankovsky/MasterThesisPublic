@@ -1,28 +1,116 @@
 #include "PardisoSolver.h"
 
-GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
-    MKL_INT pt[64]{}; for (size_t i(0); i < 64; ++i) pt[i] = 0;
-    MKL_INT maxfct = 1;
-    MKL_INT mnum = 1;
-    MKL_INT mtype = 2; // (2) -> symmetric / (-2) -> non symmetric.
-    MKL_INT phase = 13; // (22) -> solve SLAE / (13) -> analysis, factorization and substitution.
-    MKL_INT n = A.get_size();
-    double* al = A._al.data();
-    //double* au = A._au.data();
-    double* di = A._di.data();
-	
-    MKL_INT* ia = (MKL_INT*)A._ig.data();
-    MKL_INT* ja = (MKL_INT*)A._jg.data();
-    MKL_INT* perm = NULL; perm = new MKL_INT[b.get_size()];
-    MKL_INT nrhs = 1;
-    MKL_INT iparm[64]{};
-    iparm[0] = 1; for (size_t i = 1; i < 64; ++i) iparm[i] = 0;
-    MKL_INT msglvl = 1;
-    double* pr = &b(0);
-    double* x = NULL; x = new double[b.get_size()];
-    MKL_INT error = 0;
+void PardisoSolver::FromRSFToCSR_Real_1_Sym(int nb, int* ig, int* sz_ia, int* sz_ja) {
+	*sz_ia = nb + 1;
+	*sz_ja = ig[nb] + nb;
+}
 
-	PARDISOINIT(pt, &mtype, iparm);
+void PardisoSolver::FromRSFToCSR_Real_2_Sym(int nb, int* ig, int* jg, double* di, double* gg, MKL_INT* ia, MKL_INT* ja, double* a) {
+	int i, j, k;
+	std::vector<MKL_INT> adr;
+	adr.resize(nb, 0);
+	for (i = 0; i < nb; i++) {
+		adr[i] += 1;
+		for (j = ig[i]; j <= ig[i + 1] - 1; j++) {
+			k = jg[j];
+			adr[k]++;
+		}
+	}
+	// ia
+	ia[0] = 0;
+	for (i = 0; i < nb; i++)
+		ia[i + 1] = ia[i] + adr[i];
+
+	// ja,  a
+	for (i = 0; i < ig[nb] + nb; i++)
+		a[i] = 0;
+
+	for (i = 0; i < nb; i++)
+		adr[i] = ia[i];
+
+	for (i = 0; i < nb; i++) {
+		ja[adr[i]] = i;
+		a[adr[i]] = di[i];
+		adr[i]++;
+	}
+
+	for (i = 0; i < nb; i++) {
+		for (j = ig[i]; j <= ig[i + 1] - 1; j++) {
+			k = jg[j];
+			ja[adr[k]] = i;
+			a[adr[k]] = gg[j];
+			adr[k]++;
+		}
+	}
+}
+
+GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
+	int i;
+
+	int ig_n_1 = 0;
+	int sz_ia = 0;
+	int sz_ja = 0;
+
+	int nb;
+	int* ig = NULL;
+	int* jg = NULL;
+	double* di = NULL;
+	double* ggl = NULL;
+
+	MKL_INT pt[64]; for (int i(0); i < 64; ++i) pt[i] = 0;
+	MKL_INT maxfct = 1;
+	MKL_INT	mnum = 1;
+	MKL_INT mtype = 2;
+	MKL_INT phase = 13;
+	MKL_INT n = 0;
+	double* a = NULL;
+	MKL_INT* ia = NULL;
+	MKL_INT* ja = NULL;
+	MKL_INT* perm = NULL;
+	MKL_INT nrhs = 1;
+	MKL_INT iparm[64];
+	iparm[0] = 1;
+	for (i = 1; i < 64; i++) iparm[i] = 0;
+	iparm[0] = 1;
+	MKL_INT msglvl = 1;
+	double* pr = NULL;
+	double* x = NULL;
+	MKL_INT error = 0;
+
+	nb = static_cast<int>(b.get_size());
+	ig = new int[nb + 1];
+	for (size_t ii(0); ii < nb + 1; ++ii) ig[ii] = static_cast<int>(A._ig[ii]);
+	ig_n_1 = ig[nb];
+	jg = new int[ig_n_1];
+	for (size_t ii(0); ii < ig_n_1; ++ii) jg[ii] = static_cast<int>(A._jg[ii]);
+	di = new double[nb];
+	for (size_t ii(0); ii < nb; ++ii) di[ii] = static_cast<double>(A._di[ii]);
+	ggl = new double[ig_n_1];
+	for (size_t ii(0); ii < ig_n_1; ++ii) ggl[ii] = static_cast<double>(A._al[ii]);
+	pr = new double[nb];
+	for (size_t ii(0); ii < nb; ++ii) pr[ii] = static_cast<double>(b(ii));
+
+	FromRSFToCSR_Real_1_Sym(nb, ig, &sz_ia, &sz_ja);
+
+	ia = new MKL_INT[sz_ia];
+	ja = new MKL_INT[sz_ja];
+	a = new double[sz_ja];
+
+	FromRSFToCSR_Real_2_Sym(nb, ig, jg, di, ggl, ia, ja, a);
+
+	for (i = 0; i < sz_ia; i++) ia[i]++;
+	for (i = 0; i < sz_ja; i++) ja[i]++;
+
+	if (ig) { delete[] ig; ig = NULL; }
+	if (jg) { delete[] jg; jg = NULL; }
+	if (di) { delete[] di; di = NULL; }
+	if (ggl) { delete[] ggl; ggl = NULL; }
+
+
+	// PARDISO
+	n = nb;
+	x = new double[nb];
+	perm = new MKL_INT[nb];
 
 	PARDISO(
 		pt,			// 1
@@ -31,7 +119,7 @@ GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
 		&mtype,		// 4
 		&phase,		// 5
 		&n,			// 6
-		al,			// 7
+		a,			// 7
 		ia,			// 8
 		ja,			// 9
 		perm,		// 10
@@ -40,25 +128,35 @@ GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
 		&msglvl,	// 13
 		pr,			// 14
 		x,			// 15
-		&error		// 16
-	);
+		&error);	// 16
 
-	phase = -1; // Close process.
-	PARDISO(pt, &maxfct, &mnum, &mtype,
-		&phase, &n, al, ia,
-		ja, perm, &nrhs, iparm,
-		&msglvl, pr, x, &error);
+	GlobalVector ans(x, nb);
 
-	std::cout << "info=" << error << std::endl;
+	phase = -1;
 
-	if (al) { delete[] al;  al = NULL; }
+	PARDISO(
+		pt,
+		&maxfct,
+		&mnum,
+		&mtype,
+		&phase,
+		&n,
+		a,
+		ia,
+		ja,
+		perm,
+		&nrhs,
+		iparm,
+		&msglvl,
+		pr,
+		x,
+		&error);
+
+	if (a) { delete[] a;  a = NULL; }
 	if (x) { delete[] x;  x = NULL; }
 	if (pr) { delete[] pr; pr = NULL; }
 	if (ia) { delete[] ia; ia = NULL; }
 	if (ja) { delete[] ja; ja = NULL; }
 	if (perm) { delete[] perm; perm = NULL; }
-
-	GlobalVector ans(x);
-
     return ans;
 }
