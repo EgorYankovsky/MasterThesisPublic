@@ -4,7 +4,7 @@ void GlobalVector::add_local_vector_values(LocalElement local_element, const Loc
     for (size_t i(0); i < 4; ++i) _values[local_element.area[i]] += local_vector(i);
 }
 
-double& GlobalVector::operator()(size_t i) {
+double_t& GlobalVector::operator()(size_t i) {
     //if (i >= get_size()) 
     return _values[i];
 }

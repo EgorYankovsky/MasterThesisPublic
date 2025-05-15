@@ -17,6 +17,10 @@ int main() {
     ConsoleLogger main_logger;
     main_logger.write_default_message("Program started working.");
 
+    FolderManager::clear_interim_folder();
+    FolderManager::clear_output_folder();
+    main_logger.write_pass_message("Writable folders cleaned.");
+
     EquationInfoBuffer info_buff;
     TimeBuffer time_buff; AreaBuffer2D entire_field_buff;
     std::vector<AreaBuffer3D> anomalies{};
@@ -32,7 +36,7 @@ int main() {
 
     main_logger.write_default_message("2D task solving started.");
     FEM2D fem2D(&mesh_2D, &time_mesh, info_buff.get_equation_type());
-    fem2D.set_solver(new PardisoSolver());
+    fem2D.set_solver(new MCG());
     fem2D.solve();
     fem2D.write_answer();
     main_logger.write_pass_message("2D task solved.");

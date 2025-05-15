@@ -3,9 +3,20 @@
 #include <filesystem>
 
 
-const std::string FEM2D::_output_path = "Data\\Output\\";
+const std::string FEM2D::_output_path = "Data\\Output\\AxisymmetricProblem\\";
 
 void FEM2D::solve_parabolic() {
+    FileLogger* fl = new FileLogger();
+    try {
+
+    }
+    catch (std::runtime_error& rterr) {
+        fl->write_alert_message("Error at FEM2D::solve_parabolic. " + std::string(rterr.what()));
+    }
+    catch (std::exception& ex) {
+        fl->write_alert_message("Unexpected exception at FEM2D::solve_parabolic. " + std::string(ex.what()));
+    }
+    delete fl;
 }
 
 void FEM2D::solve_elliptical() {
@@ -13,7 +24,6 @@ void FEM2D::solve_elliptical() {
     try {
         auto local_elements = _mesh2D->get_local_elements();
         auto points = _mesh2D->get_points();
-        auto borders = _mesh2D->get_borders();
         GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
         GlobalVector b(_mesh2D->get_points().size());
         fl->write_default_message("Matrix and vector generated.");
@@ -27,10 +37,8 @@ void FEM2D::solve_elliptical() {
         //    }
         //    std::cout << "\t\t\t" << b(i) << std::endl;
         //}
-        A.commit_boundary_conditions(&borders);
-        b.commit_boundary_conditions(&borders, &points, 0.0);
+        commit_boundary_condition(A, b, 0.0);
         fl->write_default_message("Matrix and vector committed boundary conditions.");
-        symmetrize(A, b);
         if (_solver == nullptr_t()) throw new std::runtime_error("Solver set as null pointer.");
         _solution = _solver->solve(A, b);
     }
@@ -44,10 +52,24 @@ void FEM2D::solve_elliptical() {
     delete fl;
 }
 
-void FEM2D::symmetrize(GlobalMatrix& m, GlobalVector& v) {
+void FEM2D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time) {
     auto borders = _mesh2D->get_borders();
-    for (const auto& border : borders)
-        if (border.border_type == 1)
+    auto points = _mesh2D->get_points();
+    for (const auto& border : borders) {
+        switch (border.border_type) {
+        case 1:
+            for (size_t j(m._ig[border.edge_points.first]); j < m._ig[border.edge_points.first + 1]; ++j) m._al[j] = 0.0;
+            m._di[border.edge_points.first] = 1.0;
+            for (size_t j(0); j < m._jg.size(); ++j) if (m._jg[j] == border.edge_points.first) m._au[j] = 0.0;
+            for (size_t j(m._ig[border.edge_points.second]); j < m._ig[border.edge_points.second + 1]; ++j) m._al[j] = 0.0;
+            m._di[border.edge_points.second] = 1.0;
+            for (size_t j(0); j < m._jg.size(); ++j) if (m._jg[j] == border.edge_points.second) m._au[j] = 0.0;
+            v._values[border.edge_points.first] = Functions::BoundaryI(points[border.edge_points.first].r,
+                                                                       points[border.edge_points.first].z, 
+                                                                       time);
+            v._values[border.edge_points.second] = Functions::BoundaryI(points[border.edge_points.second].r,
+                                                                        points[border.edge_points.second].z,
+                                                                        time);
             for (size_t i(0); i < m._ig.size() - 1; ++i)
                 for (size_t j(0); j < m._ig[i + 1] - m._ig[i]; ++j) {
                     if ((border.edge_points.first == m._jg[m._ig[i] + j] or border.edge_points.second == m._jg[m._ig[i] + j]) and
@@ -62,10 +84,28 @@ void FEM2D::symmetrize(GlobalMatrix& m, GlobalVector& v) {
                         m._au[m._ig[i] + j] = 0;
                     }
                 }
+
+            break;
+        case 2:
+        case 3:
+        default:
+            break;
+        }
+    }
 }
 
 void FEM2D::solve() {
-    solve_elliptical();
+    switch (_equation_type) {
+    case EquationType::Elliptical:
+        solve_elliptical();
+        break;
+    case EquationType::Parabolic:
+        solve_parabolic();
+        break;
+    case EquationType::Hyperbolic:
+    default:
+        break;
+    }
 }
 
 void FEM2D::write_answer() {

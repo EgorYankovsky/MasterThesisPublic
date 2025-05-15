@@ -14,8 +14,8 @@ private:
 public:
     size_t get_size() const { return _values.size(); }
 
-    inline double operator() (size_t i) const { return i < get_size() ? _values[i] : throw "Index run out of Vector range."; };
-    double& operator() (size_t i);
+    inline double_t operator() (size_t i) const { return i < get_size() ? _values[i] : throw "Index run out of Vector range."; };
+    double_t& operator() (size_t i);
 
     GlobalVector() {};
     GlobalVector(size_t size) { _values.resize(size); };
@@ -27,10 +27,12 @@ public:
     inline void copy(GlobalVector v) { _values = v._values; }
     void commit_boundary_conditions(std::vector<Border2D>* borders, std::vector<Point2D>* points, double_t time);
 
-    double norma() const;
+    double_t norma() const;
 
     friend double_t operator* (const GlobalVector v1, const GlobalVector v2);
     friend GlobalVector operator* (const double_t a, const GlobalVector v);
     friend GlobalVector operator+ (const GlobalVector v1, const GlobalVector v2);
     friend GlobalVector operator- (const GlobalVector v1, const GlobalVector v2);
+
+    friend class FEM2D;
 };

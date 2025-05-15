@@ -97,6 +97,12 @@
     <Filter Include="Файлы ресурсов\Interim">
       <UniqueIdentifier>{14f83aa4-e575-4b59-a9b3-39f9cd9e4f29}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\FolderManager">
+      <UniqueIdentifier>{edec742a-549d-4a5c-9533-9f6ce668d3a6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\FolderManager">
+      <UniqueIdentifier>{6c6378b2-4d5a-4e12-afb5-2591169abba7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source.cpp">
@@ -170,6 +176,9 @@
     </ClCompile>
     <ClCompile Include="Solver\MCG.cpp">
       <Filter>Исходные файлы\Solver</Filter>
+    </ClCompile>
+    <ClCompile Include="FolderManager\FolderManager.cpp">
+      <Filter>Исходные файлы\FolderManager</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -304,6 +313,9 @@
     </ClInclude>
     <ClInclude Include="Solver\MCG.h">
       <Filter>Файлы заголовков\Solver</Filter>
+    </ClInclude>
+    <ClInclude Include="FolderManager\FolderManager.h">
+      <Filter>Файлы заголовков\FolderManager</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

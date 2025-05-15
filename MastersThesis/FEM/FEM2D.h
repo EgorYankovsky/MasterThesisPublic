@@ -25,6 +25,8 @@ private:
 	void solve_parabolic();
 	void solve_elliptical();
 
+	void commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time = 0.0);
+
 	void symmetrize(GlobalMatrix& m, GlobalVector& v);
 
 public:
@@ -43,4 +45,6 @@ public:
 	inline void set_solver(ISolver* solver) { _solver = solver; };
 	void solve();
 	void write_answer();
+
+	friend class GlobalVector;
 };

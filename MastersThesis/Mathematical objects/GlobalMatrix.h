@@ -48,7 +48,7 @@ public:
     double_t get_value(size_t i, size_t j);
 
     double_t operator() (size_t i, size_t j) const;   // getter.
-    //double_t& operator() (size_t i, size_t j);        // setter.
+    //double_t& operator() (size_t i, size_t j);      // setter.
 
     GlobalMatrix();
     GlobalMatrix(std::vector<double_t> al, std::vector<double_t> au, std::vector<double_t> di,
