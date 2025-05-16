@@ -148,15 +148,23 @@ GlobalMatrix operator*(double_t c, GlobalMatrix& A) {
     return A;
 }
 
-GlobalMatrix operator+(const GlobalMatrix M1, GlobalMatrix M2)
-{
-    for (int i = 0; i < M1._di.size(); i++)
+GlobalMatrix operator+(const GlobalMatrix M1, GlobalMatrix M2) {
+    for (size_t i = 0; i < M1._di.size(); ++i)
         M2._di[i] += M1._di[i];
-    for (int i = 0; i < M1._al.size(); i++)
-    {
+    for (size_t i = 0; i < M1._al.size(); ++i) {
         M2._al[i] += M1._al[i];
         M2._au[i] += M1._au[i];
     }
     return M2;
+}
+
+GlobalMatrix operator-(GlobalMatrix M1, const GlobalMatrix M2) {
+    for (size_t i = 0; i < M1._di.size(); ++i)
+        M1._di[i] -= M2._di[i];
+    for (size_t i = 0; i < M1._al.size(); ++i) {
+        M1._al[i] -= M2._al[i];
+        M1._au[i] -= M2._au[i];
+    }
+    return M1;
 }
  

@@ -1,15 +1,15 @@
 #include "Krank_Nicholson.h"
 
-void Krank_NicholsonScheme::basis_1(GlobalMatrix& A, GlobalMatrix& M, GlobalVector& v)
+/*void Krank_NicholsonScheme::basis_1(GlobalMatrix& A, GlobalMatrix& M, GlobalVector& v)
 {
     double t = time[layer];
     double t1 = time[layer - 1];
 
     double deltaT = t - t1;
 
-    A = ((1 / deltaT) * M + (0.5 * A));
+    A = (1.0 / deltaT) * M + (0.5 * A);
 
-    v = 
+    v = v
     
     double[] temp = new double[B.Length];
 
@@ -29,9 +29,48 @@ void Krank_NicholsonScheme::basis_1(GlobalMatrix& A, GlobalMatrix& M, GlobalVect
     temp = GMatrix.MatrixByVectorMultiplication(q[layer - 1]);
     for (int i = 0; i < B.Length; i++)
         B[i] -= 1.0 / 2.0 * temp[i];
+}*/
+
+void Krank_NicholsonScheme::basis_1(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
+                                    CylindricalMesh* mesh, TimeMesh* time_mesh,
+                                    std::vector<GlobalVector>* solutions, size_t& time_iter) {
+    // (1 / delt_t * M + 0.5 * (G + Ms3))q_j = 0.5 * (b_j + b_j_1) + (1 / delt_t * M - 0.5 * (G + Ms3)) q_j_1
+    auto local_elements = mesh->get_local_elements();
+    auto points = mesh->get_points();
+    double_t t_i = time_mesh->get_time_nodes()[time_iter];
+    double_t t_i_1 = time_mesh->get_time_nodes()[time_iter - 1];
+    double_t deltaT = t_i - t_i_1;
+    A = (1.0 / deltaT) * M + (0.5 * A);
+    GlobalVector b_i_1(mesh->get_points().size()); b_i_1.fill(&local_elements, &points, t_i_1);
+    GlobalVector b_i(mesh->get_points().size()); b_i.fill(&local_elements, &points, t_i);
+    b = 0.5 * (b_i + b_i_1) + (1.0 / deltaT * M - 0.5 * A) * (*solutions)[time_iter - 1];
 }
 
-void Krank_NicholsonScheme::basis_2(GlobalMatrix& A, GlobalMatrix& M, GlobalVector& v)
+void Krank_NicholsonScheme::basis_2(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
+                                    CylindricalMesh* mesh, TimeMesh* time_mesh,
+                                    std::vector<GlobalVector>* solutions, size_t& time_iter) {
+    // Написать коэффициенты красиво здесь.
+    if (time_iter == 0) {
+        auto solution0 = solutions->begin(); 
+        solutions->push_back(*solution0);
+        time_iter++;
+    }
+
+}
+
+void Krank_NicholsonScheme::basis_3(GlobalMatrix& A, const GlobalMatrix M, GlobalVector& b,
+                                    CylindricalMesh* mesh, TimeMesh* time_mesh,
+                                    std::vector<GlobalVector>* solutions, size_t& time_iter) {
+    // Тема, ну посчитай коэффициенты, пожалуйста. :`-(
+    if (time_iter == 0) {
+        auto solution0 = solutions->begin();
+        solutions->push_back(*solution0);
+        solutions->push_back(*solution0);
+        time_iter += 2;
+    }
+}
+
+/*void Krank_NicholsonScheme::basis_2(GlobalMatrix& A, GlobalMatrix& M, GlobalVector& v)
 {
     double t = time[layer];
     double t1 = time[layer - 1];
@@ -65,13 +104,15 @@ void Krank_NicholsonScheme::basis_2(GlobalMatrix& A, GlobalMatrix& M, GlobalVect
     temp = MMatrix.MatrixByVectorMultiplication(q[layer - 1]);
     for (int i = 0; i < B.Length; i++)
         B[i] += 2.0 / (deltaT * deltaT) * temp[i];
-}
+}*/
 
-void Krank_NicholsonScheme::apply(GlobalMatrix& A, GlobalMatrix& M, GlobalVector& v) {
-	switch (_time_basis)
-	{
-		case 2:	basis_2(A, M, v); break;
-		case 3:	basis_3(A, M, v); break;
-		default: break;
-	}
+void Krank_NicholsonScheme::apply(GlobalMatrix& A, const GlobalMatrix M, GlobalVector& b,
+                                  CylindricalMesh* mesh, TimeMesh* time_mesh,
+                                  std::vector<GlobalVector>* solutions, size_t& time_iter) {
+    switch (_time_basis) {
+        case 1: basis_1(A, M, b, mesh, time_mesh, solutions, time_iter); break;
+        case 2: basis_2(A, M, b, mesh, time_mesh, solutions, time_iter); break;
+        case 3: basis_3(A, M, b, mesh, time_mesh, solutions, time_iter); break;
+        default: break;
+    }
 }

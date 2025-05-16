@@ -35,6 +35,7 @@ public:
         this->_di.resize(M._di.size());
         this->_al.resize(M._al.size());
         this->_au.resize(M._au.size());
+        _is_portrait_generated = true;
     };
 
     std::vector<double_t> _al{};
@@ -65,5 +66,6 @@ public:
 
     friend GlobalVector operator*(const GlobalMatrix A, const GlobalVector b);
     friend GlobalMatrix operator*(double_t c, GlobalMatrix& A);
-    friend GlobalMatrix operator+(const  GlobalMatrix M1, GlobalMatrix M2);
+    friend GlobalMatrix operator+(const GlobalMatrix M1, GlobalMatrix M2);
+    friend GlobalMatrix operator-(GlobalMatrix M1, const GlobalMatrix M2);
 };

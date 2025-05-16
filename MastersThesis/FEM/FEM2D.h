@@ -39,11 +39,9 @@ public:
 		this->_mesh2D = mesh2D; 
 		this->_time_mesh = time_mesh; 
 		_equation_type = equation_type;
-		switch (time_sceme) {
-			case TimeScheme::Explicit: _time_scheme = new ExplicitScheme(time_basis); break;
-			case TimeScheme::Implicit: _time_scheme = new ImplicitScheme(time_basis); break;
-			case TimeScheme::Krank_Nicholson: _time_scheme = new Krank_NicholsonScheme(); break;
-		}
+		if (time_sceme == TimeScheme::Explicit) _time_scheme = new ExplicitScheme(time_basis);
+		else if (time_sceme == TimeScheme::Implicit) _time_scheme = new ImplicitScheme(time_basis);
+		else if (time_sceme == TimeScheme::Krank_Nicholson) _time_scheme = new Krank_NicholsonScheme(time_basis);
 	}
 	~FEM2D() { };
 

@@ -3,10 +3,21 @@
 #include "ITimeScheme.h"
 
 class ImplicitScheme final : public ITimeScheme {
-
+private:
+    void basis_1(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
+                 CylindricalMesh* mesh, TimeMesh* time_mesh,
+                 std::vector<GlobalVector>* solutions, size_t& time_iter);
+    void basis_2(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
+                 CylindricalMesh* mesh, TimeMesh* time_mesh,
+                 std::vector<GlobalVector>* solutions, size_t& time_iter);
+    void basis_3(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
+                 CylindricalMesh* mesh, TimeMesh* time_mesh,
+                 std::vector<GlobalVector>* solutions, size_t& time_iter);
 public:
     ImplicitScheme(int16_t time_basis) { this->_time_basis = time_basis; }
     ~ImplicitScheme() {};
 
-    void apply(GlobalMatrix& A, GlobalMatrix& M, GlobalVector& b) override;
+    void apply(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
+               CylindricalMesh* mesh, TimeMesh* time_mesh,
+               std::vector<GlobalVector>* solutions, size_t& time_iter) override;
 };
