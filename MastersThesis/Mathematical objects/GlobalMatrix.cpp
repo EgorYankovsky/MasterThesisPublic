@@ -61,10 +61,10 @@ void GlobalMatrix::generate_portrait(std::vector<LocalElement>* elements, size_t
     _is_portrait_generated = true;
 }
 
-void GlobalMatrix::fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points) {
+void GlobalMatrix::fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, bool is_mrr) {
     if (!_is_portrait_generated) throw std::runtime_error("Matrix portrait wasn't generated.");
     for (auto element = elements->begin(); element != elements->end(); element++) {
-        LocalMatrix local_matrix(*element, *points, (*element).mu, (*element).mu, true);
+        LocalMatrix local_matrix(*element, *points, (*element).mu, (*element).mu, is_mrr);
 
         //for (size_t i(0); i < local_matrix.get_size(); ++i) {
         //    for (size_t j(0); j < local_matrix.get_size(); ++j) {

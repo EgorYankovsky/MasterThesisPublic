@@ -2,13 +2,24 @@
 
 #include <filesystem>
 
-
 const std::string FEM2D::_output_path = "Data\\Output\\AxisymmetricProblem\\";
 
 void FEM2D::solve_parabolic() {
     FileLogger* fl = new FileLogger();
     try {
-
+        auto local_elements = _mesh2D->get_local_elements();
+        auto points = _mesh2D->get_points();
+        GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
+        GlobalVector b(_mesh2D->get_points().size());
+        A.fill(&local_elements, &points); // A = G + Mrr
+        b.fill(&local_elements, &points, _time_mesh->get_time_nodes()[0]);
+        for (const auto& time_iter : _time_mesh->get_time_nodes()) {
+            if (time_iter == _time_mesh->get_time_nodes()[0]) continue;
+            _time_scheme->apply(A, b);
+            commit_boundary_condition(A, b);
+            auto x = _solver->solve(A, b);
+            _solutions.push_back(x);
+        }
     }
     catch (std::runtime_error& rterr) {
         fl->write_alert_message("Error at FEM2D::solve_parabolic. " + std::string(rterr.what()));
@@ -27,7 +38,7 @@ void FEM2D::solve_elliptical() {
         GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
         GlobalVector b(_mesh2D->get_points().size());
         fl->write_default_message("Matrix and vector generated.");
-        A.fill(&local_elements, &points);
+        A.fill(&local_elements, &points); // A = G + Mrr
         b.fill(&local_elements, &points, 0.0);
         fl->write_default_message("Matrix and vector filled values.");
         //for (size_t i(0); i < A.get_size(); ++i) {
@@ -40,7 +51,8 @@ void FEM2D::solve_elliptical() {
         commit_boundary_condition(A, b, 0.0);
         fl->write_default_message("Matrix and vector committed boundary conditions.");
         if (_solver == nullptr_t()) throw new std::runtime_error("Solver set as null pointer.");
-        _solution = _solver->solve(A, b);
+        auto x = _solver->solve(A, b);
+        _solutions.push_back(x);
     }
     catch (std::runtime_error& rterr) {
         fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
@@ -109,6 +121,10 @@ void FEM2D::solve() {
 }
 
 void FEM2D::write_answer() {
-    for (size_t i(0); i < _solution.get_size(); ++i)
-        std::cout << std::scientific << std::setprecision(15) << _solution(i) << std::endl;
+    std::cout << "Solutions amount: " << _solutions.size() << std::endl;
+    for (size_t i(0); i < _solutions.size(); ++i) {
+        std::cout << "Solution: " << i << std::endl;
+        for (size_t j(0); j < _solutions[i].get_size(); ++j)
+            std::cout << std::scientific << std::setprecision(15) << _solutions[i](j)<< std::endl;
+    }
 }

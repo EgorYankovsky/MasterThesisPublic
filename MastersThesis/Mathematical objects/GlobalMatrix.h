@@ -25,7 +25,7 @@ public:
 
     void generate_portrait(std::vector<LocalElement>* elements, size_t points_amount) noexcept;
     
-    void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
+    void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, bool is_mrr = true);
 
     void commit_boundary_conditions(std::vector<Border2D>* borders);
 

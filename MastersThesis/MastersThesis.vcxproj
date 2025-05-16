@@ -160,6 +160,9 @@
     <ClCompile Include="Solver\MCG.cpp" />
     <ClCompile Include="Solver\PardisoSolver.cpp" />
     <ClCompile Include="Source.cpp" />
+    <ClCompile Include="TimeScheme\ExplicitScheme.cpp" />
+    <ClCompile Include="TimeScheme\ImplicitScheme.cpp" />
+    <ClCompile Include="TimeScheme\Krank_Nicholson.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="FEM\FEM2D.h" />
@@ -207,6 +210,11 @@
     <ClInclude Include="Solver\PardisoSolver.h" />
     <ClInclude Include="Solver\Solvers.h" />
     <ClInclude Include="Solver\stdafx.h" />
+    <ClInclude Include="TimeScheme\ExplicitScheme.h" />
+    <ClInclude Include="TimeScheme\GeneralTimeSchemeHeader.h" />
+    <ClInclude Include="TimeScheme\ImplicitScheme.h" />
+    <ClInclude Include="TimeScheme\ITimeScheme.h" />
+    <ClInclude Include="TimeScheme\Krank_Nicholson.h" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="Data\Input\Anomalies\Anomaly1.txt" />

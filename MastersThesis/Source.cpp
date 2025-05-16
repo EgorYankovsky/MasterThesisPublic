@@ -35,7 +35,8 @@ int main() {
     main_logger.write_pass_message("Time mesh built."); MeshWriter::write_time_mesh(&time_mesh);
 
     main_logger.write_default_message("2D task solving started.");
-    FEM2D fem2D(&mesh_2D, &time_mesh, info_buff.get_equation_type());
+    FEM2D fem2D(&mesh_2D, info_buff.get_equation_type());
+    //FEM2D fem2D(&mesh_2D, &time_mesh, info_buff.get_equation_type(), time_buff.get_time_sceme(), time_buff.get_time_basis());
     fem2D.set_solver(new MCG());
     fem2D.solve();
     fem2D.write_answer();
