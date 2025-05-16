@@ -24,6 +24,7 @@ private:
 
 	ISolver* _solver = nullptr_t();
 
+	void solve_hyperbolic();
 	void solve_parabolic();
 	void solve_elliptical();
 

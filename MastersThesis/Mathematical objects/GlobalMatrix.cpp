@@ -138,3 +138,25 @@ GlobalVector operator*(const GlobalMatrix A, const GlobalVector b) {
     }
     return ans;
 }
+
+GlobalMatrix operator*(double_t c, GlobalMatrix& A) {
+    for (size_t i(0); i < A._jg.size(); ++i) {
+        A._al[i] *= c; A._au[i] *= c;
+    }
+    for (size_t i(0); i < A._di.size(); ++i)
+        A._di[i] *= c;
+    return A;
+}
+
+GlobalMatrix operator+(const GlobalMatrix M1, GlobalMatrix M2)
+{
+    for (int i = 0; i < M1._di.size(); i++)
+        M2._di[i] += M1._di[i];
+    for (int i = 0; i < M1._al.size(); i++)
+    {
+        M2._al[i] += M1._al[i];
+        M2._au[i] += M1._au[i];
+    }
+    return M2;
+}
+ 
