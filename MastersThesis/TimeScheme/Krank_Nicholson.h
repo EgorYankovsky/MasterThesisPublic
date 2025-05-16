@@ -7,5 +7,5 @@ public:
     Krank_NicholsonScheme() {}
     ~Krank_NicholsonScheme() {};
 
-    void apply(GlobalMatrix& m, GlobalVector& v) override;
+    void apply(GlobalMatrix& A, GlobalMatrix& M, GlobalVector& v) override;
 };

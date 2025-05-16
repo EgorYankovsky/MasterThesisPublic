@@ -10,12 +10,14 @@ void FEM2D::solve_parabolic() {
         auto local_elements = _mesh2D->get_local_elements();
         auto points = _mesh2D->get_points();
         GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
+        GlobalMatrix M; M.copy_portrait(A);
         GlobalVector b(_mesh2D->get_points().size());
         A.fill(&local_elements, &points); // A = G + Mrr
+        M.fill(&local_elements, &points, false); // Matrix of mass for time partition.
         b.fill(&local_elements, &points, _time_mesh->get_time_nodes()[0]);
         for (const auto& time_iter : _time_mesh->get_time_nodes()) {
             if (time_iter == _time_mesh->get_time_nodes()[0]) continue;
-            _time_scheme->apply(A, b);
+            _time_scheme->apply(A, M, b);
             commit_boundary_condition(A, b);
             auto x = _solver->solve(A, b);
             _solutions.push_back(x);

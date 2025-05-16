@@ -29,6 +29,14 @@ public:
 
     void commit_boundary_conditions(std::vector<Border2D>* borders);
 
+    inline void copy_portrait(GlobalMatrix M) {
+        this->_ig = M._ig;
+        this->_jg = M._jg;
+        this->_di.resize(M._di.size());
+        this->_al.resize(M._al.size());
+        this->_au.resize(M._au.size());
+    };
+
     std::vector<double_t> _al{};
     std::vector<double_t> _au{};
     std::vector<double_t> _di{};

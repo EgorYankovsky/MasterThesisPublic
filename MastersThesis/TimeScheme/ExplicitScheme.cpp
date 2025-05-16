@@ -1,5 +1,5 @@
 #include "ExplicitScheme.h"
 
-void ExplicitScheme::apply(GlobalMatrix& m, GlobalVector& v) {
+void ExplicitScheme::apply(GlobalMatrix& A, GlobalMatrix& M, GlobalVector& v) {
 
 }

@@ -7,6 +7,6 @@ class ITimeScheme {
 protected:
 	int16_t _time_basis = -1;
 public:
-	virtual void apply(GlobalMatrix& m, GlobalVector& v) = 0;
+	virtual void apply(GlobalMatrix& A, GlobalMatrix& M, GlobalVector& v) = 0;
 	virtual ~ITimeScheme() = default;
 };
