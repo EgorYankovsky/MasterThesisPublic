@@ -117,16 +117,10 @@ void FEM2D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t
 
 void FEM2D::solve() {
     switch (_equation_type) {
-    case EquationType::Elliptical:
-        solve_elliptical();
-        break;
-    case EquationType::Parabolic:
-        solve_parabolic();
-        break;
-    case EquationType::Hyperbolic:
-        solve_hyperbolic();
-    default:
-        break;
+    case EquationType::Elliptical: solve_elliptical(); break;
+    case EquationType::Parabolic:  solve_parabolic();  break;
+    case EquationType::Hyperbolic: solve_hyperbolic(); break;
+    default: break;
     }
 }
 
