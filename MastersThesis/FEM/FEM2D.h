@@ -26,7 +26,7 @@ private:
 
 	void solve_hyperbolic();
 	void solve_parabolic();
-	void solve_elliptical();
+	void solve_elliptical(double_t time = 0.0);
 
 	void commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time = 0.0);
 

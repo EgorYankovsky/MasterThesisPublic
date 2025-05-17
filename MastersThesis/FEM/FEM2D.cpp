@@ -7,9 +7,12 @@ const std::string FEM2D::_output_path = "Data\\Output\\AxisymmetricProblem\\";
 void FEM2D::solve_parabolic() {
     FileLogger* fl = new FileLogger();
     try {
-        solve_elliptical();
+        //solve_elliptical(_time_mesh->get_time_nodes()[0]);
         auto local_elements = _mesh2D->get_local_elements();
         auto points = _mesh2D->get_points();
+
+        GlobalVector zeros(_mesh2D->get_points().size()); for (auto& zero : zeros._values) zero = 0.0;
+        _solutions.push_back(zeros);
 
         // GMrr = G + Mrr
         GlobalMatrix GMrr; GMrr.generate_portrait(&local_elements, _mesh2D->get_points().size());
@@ -36,7 +39,7 @@ void FEM2D::solve_parabolic() {
     delete fl;
 }
 
-void FEM2D::solve_elliptical() {
+void FEM2D::solve_elliptical(double_t time) {
     FileLogger* fl = new FileLogger();
     try {
         auto local_elements = _mesh2D->get_local_elements();
@@ -45,7 +48,7 @@ void FEM2D::solve_elliptical() {
         GlobalVector b(_mesh2D->get_points().size());
         fl->write_default_message("Matrix and vector generated.");
         A.fill(&local_elements, &points, true); // A = G + Mrr
-        b.fill(&local_elements, &points, 0.0);
+        b.fill(&local_elements, &points, time);
         fl->write_default_message("Matrix and vector filled values.");
         //for (size_t i(0); i < A.get_size(); ++i) {
         //    for (size_t j(0); j < A.get_size(); ++j) {
@@ -54,7 +57,7 @@ void FEM2D::solve_elliptical() {
         //    }
         //    std::cout << "\t\t\t" << b(i) << std::endl;
         //}
-        commit_boundary_condition(A, b, 0.0);
+        commit_boundary_condition(A, b, time);
         fl->write_default_message("Matrix and vector committed boundary conditions.");
         if (_solver == nullptr_t()) throw new std::runtime_error("Solver set as null pointer.");
         auto x = _solver->solve(A, b);
