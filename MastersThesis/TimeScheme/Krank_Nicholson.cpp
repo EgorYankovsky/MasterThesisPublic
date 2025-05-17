@@ -40,10 +40,11 @@ void Krank_NicholsonScheme::basis_1(GlobalMatrix& A, GlobalMatrix M, GlobalVecto
     double_t t_i = time_mesh->get_time_nodes()[time_iter];
     double_t t_i_1 = time_mesh->get_time_nodes()[time_iter - 1];
     double_t deltaT = t_i - t_i_1;
+    GlobalMatrix A1; A1.copy(A);
     A = (1.0 / deltaT) * M + (0.5 * A);
     GlobalVector b_i_1(mesh->get_points().size()); b_i_1.fill(&local_elements, &points, t_i_1);
     GlobalVector b_i(mesh->get_points().size()); b_i.fill(&local_elements, &points, t_i);
-    b = 0.5 * (b_i + b_i_1) + (1.0 / deltaT * M - 0.5 * A) * (*solutions)[time_iter - 1];
+    b = 0.5 * (b_i + b_i_1) + (1.0 / deltaT * M - 0.5 * A1) * (*solutions)[time_iter - 1];
 }
 
 void Krank_NicholsonScheme::basis_2(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,

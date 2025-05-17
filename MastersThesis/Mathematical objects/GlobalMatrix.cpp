@@ -139,32 +139,36 @@ GlobalVector operator*(const GlobalMatrix A, const GlobalVector b) {
     return ans;
 }
 
-GlobalMatrix operator*(double_t c, GlobalMatrix& A) {
+GlobalMatrix operator*(double_t c, GlobalMatrix A) {
+    GlobalMatrix ans; ans.copy_portrait(A);
     for (size_t i(0); i < A._jg.size(); ++i) {
-        A._al[i] *= c; A._au[i] *= c;
+        ans._al[i] = c * A._al[i]; ans._au[i] = c * A._au[i];
     }
     for (size_t i(0); i < A._di.size(); ++i)
-        A._di[i] *= c;
-    return A;
+        ans._di[i] = c * A._di[i];
+    return ans;
 }
 
-GlobalMatrix operator+(const GlobalMatrix M1, GlobalMatrix M2) {
+GlobalMatrix operator+(GlobalMatrix M1, GlobalMatrix M2) {
+    GlobalMatrix ans; ans.copy_portrait(M1);
     for (size_t i = 0; i < M1._di.size(); ++i)
-        M2._di[i] += M1._di[i];
+        ans._di[i] = M1._di[i] + M2._di[i];
     for (size_t i = 0; i < M1._al.size(); ++i) {
-        M2._al[i] += M1._al[i];
-        M2._au[i] += M1._au[i];
+        ans._al[i] = M1._al[i] + M2._al[i];
+        ans._au[i] = M1._au[i] + M2._au[i];
     }
-    return M2;
+    return ans;
 }
 
-GlobalMatrix operator-(GlobalMatrix M1, const GlobalMatrix M2) {
+GlobalMatrix operator-(GlobalMatrix M1, GlobalMatrix M2) {
+    GlobalMatrix ans; ans.copy_portrait(M1);
+
     for (size_t i = 0; i < M1._di.size(); ++i)
-        M1._di[i] -= M2._di[i];
+        ans._di[i] = M1._di[i] - M2._di[i];
     for (size_t i = 0; i < M1._al.size(); ++i) {
-        M1._al[i] -= M2._al[i];
-        M1._au[i] -= M2._au[i];
+        ans._al[i] = M1._al[i] - M2._al[i];
+        ans._au[i] = M1._au[i] - M2._au[i];
     }
-    return M1;
+    return ans;
 }
  

@@ -65,7 +65,7 @@ public:
     ~GlobalMatrix();
 
     friend GlobalVector operator*(const GlobalMatrix A, const GlobalVector b);
-    friend GlobalMatrix operator*(double_t c, GlobalMatrix& A);
-    friend GlobalMatrix operator+(const GlobalMatrix M1, GlobalMatrix M2);
-    friend GlobalMatrix operator-(GlobalMatrix M1, const GlobalMatrix M2);
+    friend GlobalMatrix operator*(double_t c, const GlobalMatrix A);
+    friend GlobalMatrix operator+(GlobalMatrix M1, GlobalMatrix M2);
+    friend GlobalMatrix operator-(GlobalMatrix M1, GlobalMatrix M2);
 };

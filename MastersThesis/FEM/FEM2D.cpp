@@ -13,7 +13,7 @@ void FEM2D::solve_parabolic() {
 
         // GMrr = G + Mrr
         GlobalMatrix GMrr; GMrr.generate_portrait(&local_elements, _mesh2D->get_points().size());
-        GMrr.fill(&local_elements, &points);
+        GMrr.fill(&local_elements, &points, true);
 
         // Matrix of mass for time partition.
         GlobalMatrix M; M.copy_portrait(GMrr); M.fill(&local_elements, &points, false);
@@ -44,7 +44,7 @@ void FEM2D::solve_elliptical() {
         GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
         GlobalVector b(_mesh2D->get_points().size());
         fl->write_default_message("Matrix and vector generated.");
-        A.fill(&local_elements, &points); // A = G + Mrr
+        A.fill(&local_elements, &points, true); // A = G + Mrr
         b.fill(&local_elements, &points, 0.0);
         fl->write_default_message("Matrix and vector filled values.");
         //for (size_t i(0); i < A.get_size(); ++i) {
