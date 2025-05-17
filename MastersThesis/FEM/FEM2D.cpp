@@ -22,7 +22,7 @@ void FEM2D::solve_parabolic() {
             GlobalMatrix A; A.copy(GMrr);
             GlobalVector b(_mesh2D->get_points().size());
             _time_scheme->apply(A, M, b, _mesh2D, _time_mesh, &_solutions, i);
-            commit_boundary_condition(A, b);
+            commit_boundary_condition(A, b, _time_mesh->get_time_nodes()[i]);
             auto x = _solver->solve(A, b);
             _solutions.push_back(x);
         }
