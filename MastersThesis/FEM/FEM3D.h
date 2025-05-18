@@ -1,0 +1,54 @@
+#pragma once
+
+#include <string>
+
+#include "..\Mesh\Meshes\CylindricalMesh.h"
+#include "..\Mesh\Meshes\TimeMesh.h"
+#include "..\ParametersHeader.h"
+#include "..\Logger\FileLogger.h"
+#include "..\Mathematical objects\GlobalMatrix.h"
+#include "..\Mathematical objects\GlobalVector.h"
+#include "..\Solver\Solvers.h"
+#include "..\TimeScheme\GeneralTimeSchemeHeader.h"
+
+class FEM3D {
+private:
+	static const std::string _output_path;
+
+	EquationType _equation_type;
+	CartesianMesh* _mesh3D;
+	TimeMesh* _time_mesh;
+	ITimeScheme* _time_scheme = nullptr_t();
+
+	std::vector<GlobalVector> _solutions;
+
+	ISolver* _solver = nullptr_t();
+
+	void solve_hyperbolic();
+	void solve_parabolic();
+	void solve_elliptical(double_t time = 0.0);
+
+	void commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time = 0.0);
+
+public:
+	FEM3D() { _mesh3D = nullptr_t(); _time_mesh = nullptr_t(); _equation_type = EquationType::NotStated; };
+	FEM3D(CartesianMesh* mesh, EquationType equation_type) : _mesh3D(mesh), _equation_type(equation_type) { 
+		_time_mesh = nullptr_t();
+	};
+	FEM3D(CartesianMesh* mesh2D, TimeMesh* time_mesh, EquationType equation_type, TimeScheme time_sceme, int16_t time_basis) {
+		this->_mesh3D = mesh2D; 
+		this->_time_mesh = time_mesh; 
+		_equation_type = equation_type;
+		if (time_sceme == TimeScheme::Explicit) _time_scheme = new ExplicitScheme(time_basis);
+		else if (time_sceme == TimeScheme::Implicit) _time_scheme = new ImplicitScheme(time_basis);
+		else if (time_sceme == TimeScheme::Krank_Nicholson) _time_scheme = new Krank_NicholsonScheme(time_basis);
+	}
+	~FEM3D() { };
+
+	
+	inline void set_solver(ISolver* solver) { _solver = solver; };
+	void solve();
+	void write_answer();
+
+	friend class GlobalVector;
+};

@@ -195,6 +195,9 @@
     <ClCompile Include="TimeScheme\Krank_Nicholson.cpp">
       <Filter>Исходные файлы\TimeScheme</Filter>
     </ClCompile>
+    <ClCompile Include="FEM\FEM3D.cpp">
+      <Filter>Исходные файлы\FEM</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
@@ -346,6 +349,9 @@
     </ClInclude>
     <ClInclude Include="TimeScheme\GeneralTimeSchemeHeader.h">
       <Filter>Файлы заголовков\TimeScheme</Filter>
+    </ClInclude>
+    <ClInclude Include="FEM\FEM3D.h">
+      <Filter>Файлы заголовков\FEM</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

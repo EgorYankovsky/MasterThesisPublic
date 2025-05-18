@@ -136,6 +136,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="FEM\FEM2D.cpp" />
+    <ClCompile Include="FEM\FEM3D.cpp" />
     <ClCompile Include="FolderManager\FolderManager.cpp" />
     <ClCompile Include="IO\Reader\AreaReader2D.cpp" />
     <ClCompile Include="IO\Reader\AreaReader3D.cpp" />
@@ -166,6 +167,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="FEM\FEM2D.h" />
+    <ClInclude Include="FEM\FEM3D.h" />
     <ClInclude Include="FolderManager\FolderManager.h" />
     <ClInclude Include="Functions\Functions.h" />
     <ClInclude Include="IO\InputBuffer\2DAreaBuffer.h" />

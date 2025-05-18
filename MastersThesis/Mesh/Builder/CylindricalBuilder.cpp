@@ -78,7 +78,6 @@ void CylindricalBuilder::generate_borders(CylindricalMesh& mesh) {
             }
         }
         else throw new std::runtime_error("Unexpected diagonal border. Possible error in InputArea.txt. Check file and run again.");
-
     }
 }
 
