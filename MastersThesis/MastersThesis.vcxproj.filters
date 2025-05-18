@@ -198,6 +198,15 @@
     <ClCompile Include="FEM\FEM3D.cpp">
       <Filter>Исходные файлы\FEM</Filter>
     </ClCompile>
+    <ClCompile Include="Mathematical objects\LocalMatrixG3D.cpp">
+      <Filter>Исходные файлы\Mathematical objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\LocalMatrixM3D.cpp">
+      <Filter>Исходные файлы\Mathematical objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\LocalVector3D.cpp">
+      <Filter>Исходные файлы\Mathematical objects</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
@@ -352,6 +361,15 @@
     </ClInclude>
     <ClInclude Include="FEM\FEM3D.h">
       <Filter>Файлы заголовков\FEM</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\LocalMatrixG3D.h">
+      <Filter>Файлы заголовков\Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\LocalMatrixM3D.h">
+      <Filter>Файлы заголовков\Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\LocalVector3D.h">
+      <Filter>Файлы заголовков\Mathematical objects</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

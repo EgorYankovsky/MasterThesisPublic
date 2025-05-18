@@ -35,8 +35,8 @@ public:
 	FEM3D(CartesianMesh* mesh, EquationType equation_type) : _mesh3D(mesh), _equation_type(equation_type) { 
 		_time_mesh = nullptr_t();
 	};
-	FEM3D(CartesianMesh* mesh2D, TimeMesh* time_mesh, EquationType equation_type, TimeScheme time_sceme, int16_t time_basis) {
-		this->_mesh3D = mesh2D; 
+	FEM3D(CartesianMesh* mesh3D, TimeMesh* time_mesh, EquationType equation_type, TimeScheme time_sceme, int16_t time_basis) {
+		this->_mesh3D = mesh3D; 
 		this->_time_mesh = time_mesh; 
 		_equation_type = equation_type;
 		if (time_sceme == TimeScheme::Explicit) _time_scheme = new ExplicitScheme(time_basis);

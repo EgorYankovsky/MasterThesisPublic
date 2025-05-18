@@ -10,6 +10,7 @@ Log.txt
 **/Debug/**
 
 **/Mesh2D/**
+**/Mesh3D/**
 **/MeshTime/**
 # Precompiled Headers
 *.gch

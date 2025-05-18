@@ -9,6 +9,7 @@
 #include "Mesh/Builder/GeneralBuilderHeader.h"
 #include "IO/Writer/MeshWriter.h"
 #include "FEM/FEM2D.h"
+#include "FEM/FEM3D.h"
 #include "Solver/Solvers.h"
 #include "FolderManager/FolderManager.h"
 

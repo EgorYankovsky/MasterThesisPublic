@@ -1,0 +1,34 @@
+#pragma once
+
+#include <array>
+
+#include "..\ParametersHeader.h"
+#include "..\Functions\Functions.h"
+
+class LocalVector{
+private:
+    size_t _size = 4;
+    
+    double_t _r0;
+    double_t _r1;
+    double_t _z0;
+    double_t _z1;
+    double_t _hr;
+    double_t _hz;
+    double_t _t;
+
+    std::array<std::array<double_t, 2>, 2> _m2r = {{{1.0, 1.0},
+                                                    {1.0, 3.0}}};
+    std::array<std::array<double_t, 2>, 2> _mz =  {{{2.0, 1.0},
+                                                    {1.0, 2.0}}};
+    std::array<std::array<double_t, 2>, 2> _m1r = {{{2.0, 1.0},
+                                                    {1.0, 2.0}}};
+    std::array<std::array<double_t, 2>, 2> _mr;
+
+public:
+    LocalVector(LocalElement local_element, std::vector<Point2D>& points, double_t time);
+    ~LocalVector() {};
+
+    double_t operator() (size_t i) const;
+    size_t get_size() const { return _size; }
+};

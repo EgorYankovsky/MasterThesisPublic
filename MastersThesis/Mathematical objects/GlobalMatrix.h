@@ -6,6 +6,8 @@
 
 #include "..\Logger\FileLogger.h"
 #include "LocalMatrix.h"
+#include "LocalMatrixG3D.h"
+#include "LocalMatrixM3D.h"
 #include "GlobalVector.h"
 
 
@@ -16,6 +18,8 @@ private:
     bool _is_portrait_generated = false;
     inline bool is_portrait_generated() const { return _is_portrait_generated; }
     void add_local_matrix_values(const LocalElement& element, const LocalMatrix& M);
+    void add_local_matrixG_values(const LocalElementVector& element, const LocalMatrixG3D& M);
+    void add_local_matrixM_values(const LocalElementVector& element, const LocalMatrixM3D& M);
 
     double_t get_al_value(size_t i, size_t j) const;
     double_t get_au_value(size_t i, size_t j) const;
@@ -24,10 +28,11 @@ public:
     inline size_t get_size() const noexcept { return _di.size(); }
 
     void generate_portrait(std::vector<LocalElement>* elements, size_t points_amount) noexcept;
-    
-    void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, bool is_mrr = true);
+    void generate_portrait(std::vector<LocalElementVector>* elements, size_t points_amount) noexcept;
 
-    void commit_boundary_conditions(std::vector<Border2D>* borders);
+    void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, bool is_mrr = true);
+    void fillG(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs);
+    void fillM(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs);
 
     inline void copy_portrait(GlobalMatrix M) {
         this->_ig = M._ig;

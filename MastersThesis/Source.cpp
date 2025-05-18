@@ -47,6 +47,10 @@ int main() {
     for (const auto& anomaly : anomalies) {
         CartesianBuilder mesh_builder_3D(anomaly, info_buff); auto mesh_3D = mesh_builder_3D.generate();
         main_logger.write_pass_message("3D mesh built."); MeshWriter::write_3D_mesh(&mesh_3D, 1);
+        FEM3D fem3D(&mesh_3D, &time_mesh, info_buff.get_equation_type(), time_buff.get_time_sceme(), time_buff.get_time_basis());
+        fem3D.set_solver(new MCG());
+        fem3D.solve();
+        fem3D.write_answer();
         break;
     }
 

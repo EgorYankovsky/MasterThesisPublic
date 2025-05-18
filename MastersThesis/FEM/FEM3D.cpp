@@ -37,7 +37,7 @@ void FEM3D::solve_parabolic() {
         fl->write_alert_message("Unexpected exception at FEM2D::solve_parabolic. " + std::string(ex.what()));
     }
     delete fl;
-}
+}*/
 
 void FEM3D::solve_elliptical(double_t time) {
     FileLogger* fl = new FileLogger();
@@ -73,6 +73,8 @@ void FEM3D::solve_elliptical(double_t time) {
     delete fl;
 }
 
+
+/*
 void FEM3D::solve_hyperbolic() {}
 
 
@@ -116,7 +118,7 @@ void FEM3D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t
             break;
         }
     }
-}
+}*/
 
 void FEM3D::solve() {
     switch (_equation_type) {
@@ -127,6 +129,7 @@ void FEM3D::solve() {
     }
 }
 
+/*
 void FEM3D::write_answer() {
     std::cout << "Solutions amount: " << _solutions.size() << std::endl;
     for (size_t i(0); i < _solutions.size(); ++i) {

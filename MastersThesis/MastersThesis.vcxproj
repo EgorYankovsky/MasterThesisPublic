@@ -152,7 +152,10 @@
     <ClCompile Include="Mathematical objects\GlobalMatrix.cpp" />
     <ClCompile Include="Mathematical objects\GlobalVector.cpp" />
     <ClCompile Include="Mathematical objects\LocalMatrix.cpp" />
+    <ClCompile Include="Mathematical objects\LocalMatrixG3D.cpp" />
+    <ClCompile Include="Mathematical objects\LocalMatrixM3D.cpp" />
     <ClCompile Include="Mathematical objects\LocalVector.cpp" />
+    <ClCompile Include="Mathematical objects\LocalVector3D.cpp" />
     <ClCompile Include="Mesh\Builder\CartesianBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\CylindricalBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\TimeBuilder.cpp" />
@@ -195,7 +198,10 @@
     <ClInclude Include="Mathematical objects\GlobalMatrix.h" />
     <ClInclude Include="Mathematical objects\GlobalVector.h" />
     <ClInclude Include="Mathematical objects\LocalMatrix.h" />
+    <ClInclude Include="Mathematical objects\LocalMatrixG3D.h" />
+    <ClInclude Include="Mathematical objects\LocalMatrixM3D.h" />
     <ClInclude Include="Mathematical objects\LocalVector.h" />
+    <ClInclude Include="Mathematical objects\LocalVector3D.h" />
     <ClInclude Include="Mesh\Builder\CartesianBuilder.h" />
     <ClInclude Include="Mesh\Builder\CylindricalBuilder.h" />
     <ClInclude Include="Mesh\Builder\GeneralBuilderHeader.h" />
