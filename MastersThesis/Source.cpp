@@ -54,7 +54,6 @@ int main() {
         break;
     }
 
-
     main_logger.write_pass_message("Program finished working successfully.");
     return 0;
 }

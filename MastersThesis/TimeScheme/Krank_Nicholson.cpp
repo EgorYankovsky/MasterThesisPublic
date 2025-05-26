@@ -71,6 +71,23 @@ void Krank_NicholsonScheme::basis_3(GlobalMatrix& A, const GlobalMatrix M, Globa
     }
 }
 
+void Krank_NicholsonScheme::basis_1(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
+    CartesianMesh* mesh, TimeMesh* time_mesh,
+    std::vector<GlobalVector>* solutions, size_t& time_iter) {
+}
+
+void Krank_NicholsonScheme::basis_2(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, CartesianMesh* mesh, TimeMesh* time_mesh, std::vector<GlobalVector>* solutions, size_t& time_iter)
+{
+}
+
+void Krank_NicholsonScheme::basis_3(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, CartesianMesh* mesh, TimeMesh* time_mesh, std::vector<GlobalVector>* solutions, size_t& time_iter)
+{
+}
+
+
+void Krank_NicholsonScheme::apply_initial_conditions(std::vector<GlobalVector>* solutions, CartesianMesh* mesh, double_t current_time) {
+}
+
 /*void Krank_NicholsonScheme::basis_2(GlobalMatrix& A, GlobalMatrix& M, GlobalVector& v)
 {
     double t = time[layer];
@@ -116,4 +133,8 @@ void Krank_NicholsonScheme::apply(GlobalMatrix& A, const GlobalMatrix M, GlobalV
         case 3: basis_3(A, M, b, mesh, time_mesh, solutions, time_iter); break;
         default: break;
     }
+}
+
+void Krank_NicholsonScheme::apply(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, CartesianMesh* mesh, TimeMesh* time_mesh, std::vector<GlobalVector>* solutions, size_t& time_iter)
+{
 }

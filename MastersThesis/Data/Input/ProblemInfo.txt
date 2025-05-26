@@ -1,2 +1,2 @@
-[Equation type (elliptical/parabolic/hyperbolic)] elliptical
+[Equation type (elliptical/parabolic/hyperbolic)] parabolic
 [Amount of additional layers] 2

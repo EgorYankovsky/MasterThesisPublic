@@ -8,26 +8,26 @@ void FEM3D::solve_parabolic() {
     FileLogger* fl = new FileLogger();
     try {
         //solve_elliptical(_time_mesh->get_time_nodes()[0]);
-        //auto local_elements = _mesh3D->get_local_elements();
-        //auto points = _mesh3D->get_points();
-
+        auto local_elements = _mesh3D->get_local_elements();
+        auto points = _mesh3D->get_points();
+        auto ribs = _mesh3D->get_ribs();
         //GlobalVector zeros(_mesh3D->get_points().size()); for (auto& zero : zeros._values) zero = 0.0;
         //_solutions.push_back(zeros);
 
         // GMrr = G + Mrr
-        //GlobalMatrix GMrr; GMrr.generate_portrait(&local_elements, _mesh3D->get_points().size());
-        //GMrr.fill(&local_elements, &points, true);
 
-        // Matrix of mass for time partition.
-        //GlobalMatrix M; M.copy_portrait(GMrr); M.fill(&local_elements, &points, false);
+        GlobalMatrix G; G.generate_portrait(&local_elements, _mesh3D->get_ribs().size());
+        GlobalMatrix M; M.copy_portrait(G);
+        G.fillG(&local_elements, &ribs);
+        M.fillM(&local_elements, &ribs);
 
-        for (size_t i(1); i < _time_mesh->get_time_nodes().size(); ++i) {
-            //GlobalMatrix A; A.copy(GMrr);
-            GlobalVector b(_mesh3D->get_points().size());
-            //_time_scheme->apply(A, M, b, _mesh3D, _time_mesh, &_solutions, i);
-            //commit_boundary_condition(A, b, _time_mesh->get_time_nodes()[i]);
-            //auto x = _solver->solve(A, b);
-            //_solutions.push_back(x);
+        for (size_t i(0); i < _time_mesh->get_time_nodes().size(); ++i) {
+            GlobalMatrix A; A.copy(G);
+            GlobalVector b(_mesh3D->get_ribs().size());
+            _time_scheme->apply(A, M, b, _mesh3D, _time_mesh, &_solutions, i);
+            commit_boundary_condition(A, b, _time_mesh->get_time_nodes()[i]);
+            auto x = _solver->solve(A, b);
+            _solutions.push_back(x);
         }
     }
     catch (std::runtime_error& rterr) {
