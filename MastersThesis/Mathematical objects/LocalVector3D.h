@@ -4,31 +4,20 @@
 
 #include "..\ParametersHeader.h"
 #include "..\Functions\Functions.h"
+#include "LocalMatrixM3D.h"
 
-class LocalVector{
+class LocalVector3D {
 private:
-    size_t _size = 4;
-    
-    double_t _r0;
-    double_t _r1;
-    double_t _z0;
-    double_t _z1;
-    double_t _hr;
-    double_t _hz;
+    const size_t _size = 12;
+    double_t _x0; double_t _x1;
+    double_t _y0; double_t _y1;
+    double_t _z0; double_t _z1;
+    double_t _xm; double_t _ym; double_t _zm;
     double_t _t;
-
-    std::array<std::array<double_t, 2>, 2> _m2r = {{{1.0, 1.0},
-                                                    {1.0, 3.0}}};
-    std::array<std::array<double_t, 2>, 2> _mz =  {{{2.0, 1.0},
-                                                    {1.0, 2.0}}};
-    std::array<std::array<double_t, 2>, 2> _m1r = {{{2.0, 1.0},
-                                                    {1.0, 2.0}}};
-    std::array<std::array<double_t, 2>, 2> _mr;
-
+    LocalMatrixM3D* M = nullptr_t();
 public:
-    LocalVector(LocalElement local_element, std::vector<Point2D>& points, double_t time);
-    ~LocalVector() {};
-
+    LocalVector3D(LocalElementVector local_element, std::vector<Rib>& ribs, double_t time);
+    ~LocalVector3D() {};
     double_t operator() (size_t i) const;
     size_t get_size() const { return _size; }
 };

@@ -4,6 +4,14 @@ void GlobalVector::add_local_vector_values(LocalElement local_element, const Loc
     for (size_t i(0); i < 4; ++i) _values[local_element.area[i]] += local_vector(i);
 }
 
+void GlobalVector::add_local_vector_values(std::array<size_t, 12> local_element, const LocalVector3D& local_vector) {
+    //std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
+    //                                          (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
+    //                                          (*element).area[4], (*element).area[5], (*element).area[6], (*element).area[7] };
+
+    for (uint8_t i(0); i < 12; ++i) _values[local_element[i]] += local_vector(i);
+}
+
 double_t& GlobalVector::operator()(size_t i) {
     //if (i >= get_size()) 
     return _values[i];
@@ -21,6 +29,18 @@ void GlobalVector::fill(std::vector<LocalElement>* elements, std::vector<Point2D
     }
 }
 
+void GlobalVector::fill(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs, double_t time) {
+    for (auto element = elements->begin(); element != elements->end(); ++element) {
+        LocalVector3D local_vector(*element, *ribs, time);
+        std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
+                                                  (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
+                                                  (*element).area[4], (*element).area[5], (*element).area[6], (*element).area[7] };
+        add_local_vector_values(_local_element, local_vector);
+    }
+}
+
+
+/*
 void GlobalVector::commit_boundary_conditions(std::vector<Border2D>* borders, std::vector<Point2D>* points, double_t time) {
     for (auto border = borders->begin(); border != borders->end(); border++) {
         switch ((*border).border_type) {
@@ -41,6 +61,7 @@ void GlobalVector::commit_boundary_conditions(std::vector<Border2D>* borders, st
         }    
     }
 }
+*/
 
 double_t GlobalVector::norma() const {
     double_t sum(0.0);

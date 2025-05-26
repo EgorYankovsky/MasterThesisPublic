@@ -18,8 +18,8 @@ private:
     bool _is_portrait_generated = false;
     inline bool is_portrait_generated() const { return _is_portrait_generated; }
     void add_local_matrix_values(const LocalElement& element, const LocalMatrix& M);
-    void add_local_matrixG_values(const LocalElementVector& element, const LocalMatrixG3D& M);
-    void add_local_matrixM_values(const LocalElementVector& element, const LocalMatrixM3D& M);
+    void add_local_matrixG_values(const std::array<size_t, 12>& element, const LocalMatrixG3D& M);
+    void add_local_matrixM_values(const std::array<size_t, 12>& element, const LocalMatrixM3D& M);
 
     double_t get_al_value(size_t i, size_t j) const;
     double_t get_au_value(size_t i, size_t j) const;
@@ -64,10 +64,10 @@ public:
     double_t operator() (size_t i, size_t j) const;   // getter.
     //double_t& operator() (size_t i, size_t j);      // setter.
 
-    GlobalMatrix();
+    GlobalMatrix() {};
     GlobalMatrix(std::vector<double_t> al, std::vector<double_t> au, std::vector<double_t> di,
         std::vector<size_t> ig, std::vector<size_t> jg) : _al(al), _au(au), _di(di), _ig(ig), _jg(jg) {};
-    ~GlobalMatrix();
+    ~GlobalMatrix() {};
 
     friend GlobalVector operator*(const GlobalMatrix A, const GlobalVector b);
     friend GlobalMatrix operator*(double_t c, const GlobalMatrix A);

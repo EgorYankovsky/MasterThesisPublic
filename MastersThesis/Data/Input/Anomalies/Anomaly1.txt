@@ -1,13 +1,13 @@
 [Mesh type. Calculation of (entire field/anomaly)] anomaly
 [System of axes (Cartesian/cylindrical/spherical)] Cartesian
 
-[Nodes x (node_x)] 0.0 1.0
+[Nodes x (node_x)] 0.0 2.0
 [Info about delimiters above x (delimiters_amount coefficient)] 2 1.0
 
-[Nodes y (node_y)] 0.0 1.0
+[Nodes y (node_y)] 0.0 2.0
 [Info about delimiters above y (delimiters_amount coefficient)] 2 1.0
 
-[Nodes z (node_z)] 0.0 1.0
+[Nodes z (node_z)] 0.0 2.0
 [Info about delimiters above z (delimiters_amount coefficient)] 2 1.0
 
 [Areas amount] 1
