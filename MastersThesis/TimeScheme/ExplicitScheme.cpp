@@ -62,6 +62,29 @@ void ExplicitScheme::basis_2(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
 
 void ExplicitScheme::basis_3(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, CartesianMesh* mesh, TimeMesh* time_mesh, std::vector<GlobalVector>* solutions, size_t& time_iter)
 {
+    while (solutions->size() < 3) {
+        apply_initial_conditions(solutions, mesh, time_mesh->get_time_nodes()[time_iter]);
+        ++time_iter;
+    }
+    auto local_elements = mesh->get_local_elements();
+    auto points = mesh->get_points();
+    auto ribs = mesh->get_ribs();
+    double_t t_i = time_mesh->get_time_nodes()[time_iter];
+    double_t t_i_1 = time_mesh->get_time_nodes()[time_iter - 1];
+    double_t t_i_2 = time_mesh->get_time_nodes()[time_iter - 2];
+    double_t t_i_3 = time_mesh->get_time_nodes()[time_iter - 3];
+
+    double_t deltT01 = t_i - t_i_1;
+    double_t deltT02 = t_i - t_i_2;
+    double_t deltT03 = t_i - t_i_3;
+    double_t deltT12 = t_i_1 - t_i_2;
+    double_t deltT13 = t_i_1 - t_i_3;
+    double_t deltT23 = t_i_2 - t_i_3;
+
+    GlobalMatrix A1; A1.copy(A);
+    A = (deltT12 * deltT13 / (deltT03 * deltT02 * deltT01)) * M;
+    GlobalVector b_i_1(mesh->get_ribs().size()); b_i_1.fill(&local_elements, &ribs, t_i_1);
+    b = b_i_1 - deltT01 * deltT12 / (deltT23 * deltT13 * deltT03) * M * (*solutions)[time_iter - 3] + deltT01 * deltT13 / (deltT23 * deltT12 * deltT02) * M * (*solutions)[time_iter - 2]  - (deltT01 * (deltT13 + deltT12) - deltT13 * deltT12) / (deltT13 * deltT12 * deltT01) * M * (*solutions)[time_iter - 1] - A1 * (*solutions)[time_iter - 1];
 }
 
 void ExplicitScheme::apply_initial_conditions(std::vector<GlobalVector>* solutions, 
