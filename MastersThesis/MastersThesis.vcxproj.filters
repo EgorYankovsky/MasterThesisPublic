@@ -371,6 +371,9 @@
     <ClInclude Include="Mathematical objects\LocalVector3D.h">
       <Filter>Файлы заголовков\Mathematical objects</Filter>
     </ClInclude>
+    <ClInclude Include="Functions\BasisFunctions.h">
+      <Filter>Файлы заголовков\Functions</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="Data\Input\InputArea.txt">

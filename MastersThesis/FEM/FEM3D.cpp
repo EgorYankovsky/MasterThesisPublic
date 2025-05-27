@@ -4,6 +4,15 @@
 
 const std::string FEM3D::_output_path = "Data\\Output\\AxisymmetricProblem\\";
 
+std::pair<size_t, size_t> get_indexes(std::vector<double_t>* points, double_t value) {
+    std::pair<size_t, size_t> ans;
+    if (points->empty()) return std::pair<size_t, size_t> {ULLONG_MAX, ULLONG_MAX};
+    if (value == points->front()) return std::pair<size_t, size_t> {0, 1};
+    if (value == points->back()) return std::pair<size_t, size_t> {points->size() - 1, points->size()};
+    auto index = std::lower_bound(points->begin(), points->end(), value) - points->begin();
+    return std::pair<size_t, size_t> {index - 1, index};
+}
+
 void FEM3D::solve_parabolic() {
     FileLogger* fl = new FileLogger();
     try {
@@ -260,4 +269,64 @@ void FEM3D::write_answer() {
         for (size_t j(0); j < _solutions[i].get_size(); ++j)
             std::cout << std::scientific << std::setprecision(15) << _solutions[i](j)<< std::endl;
     }
+}
+
+void FEM3D::write_test_output() {
+    auto elements = _mesh3D->get_local_elements();
+    auto ribs = _mesh3D->get_ribs();
+    auto times = _time_mesh->get_time_nodes();
+    for (auto time_iter : times) {
+        for (auto& element : elements) {
+            double_t xm = 0.5 * (ribs[element.area[0]].p1->x + ribs[element.area[0]].p2->x);
+            double_t ym = 0.5 * (ribs[element.area[1]].p1->y + ribs[element.area[1]].p2->y);
+            double_t zm = 0.5 * (ribs[element.area[4]].p1->z + ribs[element.area[4]].p2->z);
+            auto vector_ans = get_soluton_at(xm, ym, zm, time_iter);
+            std::cout << "Time: " << time_iter << ". A(" << xm << ", " << ym << ", " << zm << ") = ("
+                << vector_ans[0] << ", " << vector_ans[1] << ", " << vector_ans[2] << ")" << std::endl;
+        }
+    }
+}
+
+vector3D FEM3D::get_soluton_at(double_t x, double_t y, double_t z, double_t t) {
+    FileLogger* fl = new FileLogger();
+    vector3D ans{ 0.0, 0.0, 0.0 };
+    auto elements = _mesh3D->get_local_elements();
+    try {
+        if (x < _mesh3D->get_points().begin()->x or (_mesh3D->get_points().end() - 1)->x < x or
+            y < _mesh3D->get_points().begin()->y or (_mesh3D->get_points().end() - 1)->y < y or
+            z < _mesh3D->get_points().begin()->z or (_mesh3D->get_points().end() - 1)->z < z or
+            t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t)
+            throw new std::runtime_error("Point out of area.");
+        size_t time_index(0);
+        while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;
+        
+        auto indexes_x = get_indexes(&_mesh3D->get_x_coordinates(), x);
+        auto indexes_y = get_indexes(&_mesh3D->get_y_coordinates(), y);
+        auto indexes_z = get_indexes(&_mesh3D->get_z_coordinates(), z);
+        auto nx = _mesh3D->get_x_coordinates().size() - 1;
+        auto nxy = nx * (_mesh3D->get_y_coordinates().size() - 1);
+        auto element_index = indexes_x.first + indexes_y.first * nx + indexes_z.first * nxy;
+
+        double_t x0 = _mesh3D->get_x_coordinates()[indexes_x.first]; double_t x1 = _mesh3D->get_x_coordinates()[indexes_x.second];
+        double_t y0 = _mesh3D->get_y_coordinates()[indexes_y.first]; double_t y1 = _mesh3D->get_y_coordinates()[indexes_y.second];
+        double_t z0 = _mesh3D->get_z_coordinates()[indexes_z.first]; double_t z1 = _mesh3D->get_z_coordinates()[indexes_z.second];
+
+        double_t eps = (x - x0) / (x1 - x0); double_t nu = (y - y0) / (y1 - y0); double_t khi = (z - z0) / (z1 - z0);
+        auto& element = elements[element_index];
+        std::vector<double_t> q{};
+        for (const auto& element_rib : element.area) q.push_back(_solutions[time_index](element_rib));
+        q = { q[0], q[3], q[8], q[11],
+              q[1], q[2], q[9], q[10],
+              q[4], q[5], q[6], q[7] };
+        ans = BasisFunction::count_3D(q, eps, nu, khi);
+    }
+    catch (std::runtime_error& rterr) {
+        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+    }
+    catch (std::exception& ex) {
+        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+    }
+    fl->write_pass_message("Written solution at: " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(z) + " " + std::to_string(t));
+    delete fl;
+    return ans;
 }

@@ -11,6 +11,7 @@
 #include "..\Mathematical objects\GlobalVector.h"
 #include "..\Solver\Solvers.h"
 #include "..\TimeScheme\GeneralTimeSchemeHeader.h"
+#include "..\Functions\BasisFunctions.h"
 
 class FEM3D {
 private:
@@ -50,6 +51,11 @@ public:
 	inline void set_solver(ISolver* solver) { _solver = solver; };
 	void solve();
 	void write_answer();
+	void write_test_output();
+
+	vector3D get_soluton_at(double_t x, double_t y, double_t z, double_t t);
+
+	friend std::pair<size_t, size_t> get_indexes(std::vector<double_t>* points, double_t value);
 
 	friend class GlobalVector;
 };
