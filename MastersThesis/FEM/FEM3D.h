@@ -51,7 +51,7 @@ public:
 	inline void set_solver(ISolver* solver) { _solver = solver; };
 	void solve();
 	void write_answer();
-	void write_test_output();
+	void write_test_output_at_every_time(double_t x, double_t y, double_t z);
 
 	vector3D get_soluton_at(double_t x, double_t y, double_t z, double_t t);
 

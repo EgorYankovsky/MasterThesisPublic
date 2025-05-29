@@ -50,7 +50,7 @@ int main() {
         FEM3D fem3D(&mesh_3D, &time_mesh, info_buff.get_equation_type(), time_buff.get_time_sceme(), time_buff.get_time_basis());
         fem3D.set_solver(new LOS());
         fem3D.solve();
-        fem3D.write_test_output();
+        fem3D.write_test_output_at_every_time(1.0, 1.0, 1.0);
         //fem3D.write_answer();
         break;
     }

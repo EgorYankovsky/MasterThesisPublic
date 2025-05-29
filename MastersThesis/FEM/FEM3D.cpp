@@ -271,23 +271,28 @@ void FEM3D::write_answer() {
     }
 }
 
-void FEM3D::write_test_output() {
+void FEM3D::write_test_output_at_every_time(double_t x, double_t y, double_t z) {
     auto elements = _mesh3D->get_local_elements();
     auto ribs = _mesh3D->get_ribs();
     auto times = _time_mesh->get_time_nodes();
-    //if (times.size() == 0) times.push_back(0.0);
+    vector3D quadric_diff{ 0.0, 0.0, 0.0 };
     for (auto time_iter : times) {
         std::cout << "Time: " << time_iter << std::endl;
-        for (auto& element : elements) {
-            double_t xm = 0.5 * (ribs[element.area[0]].p1->x + ribs[element.area[0]].p2->x);
-            double_t ym = 0.5 * (ribs[element.area[1]].p1->y + ribs[element.area[1]].p2->y);
-            double_t zm = 0.5 * (ribs[element.area[4]].p1->z + ribs[element.area[4]].p2->z);
-            auto vector_ans = get_soluton_at(xm, ym, zm, time_iter);
-            std::cout << "A(" << xm << ", " << ym << ", " << zm << ") = ("
-                << vector_ans[0] << ", " << vector_ans[1] << ", " << vector_ans[2] << ")" << std::endl;
-        }
+        auto vector_num_ans = get_soluton_at(x, y, z, time_iter);
+        std::cout << "A(" << x << ", " << y << ", " << z << ") = ("
+            << vector_num_ans[0] << ", " << vector_num_ans[1] << ", " << vector_num_ans[2] << ")" << std::endl;
+        auto vector_theor_ans = Functions::A(x, y, z, time_iter);
+        quadric_diff[0] += pow(vector_theor_ans[0] - vector_num_ans[0], 2);
+        quadric_diff[1] += pow(vector_theor_ans[1] - vector_num_ans[1], 2);
+        quadric_diff[2] += pow(vector_theor_ans[2] - vector_num_ans[2], 2);
         std::cout << std::endl;
     }
+    quadric_diff[0] = sqrt(quadric_diff[0]) / _time_mesh->get_time_nodes().size();
+    quadric_diff[1] = sqrt(quadric_diff[1]) / _time_mesh->get_time_nodes().size();
+    quadric_diff[2] = sqrt(quadric_diff[2]) / _time_mesh->get_time_nodes().size();
+    std::cout << "Average quadric difference: " << quadric_diff[0] << " "
+                                                << quadric_diff[1] << " "
+                                                << quadric_diff[2] << std::endl;
 }
 
 vector3D FEM3D::get_soluton_at(double_t x, double_t y, double_t z, double_t t) {
