@@ -275,15 +275,18 @@ void FEM3D::write_test_output() {
     auto elements = _mesh3D->get_local_elements();
     auto ribs = _mesh3D->get_ribs();
     auto times = _time_mesh->get_time_nodes();
+    //if (times.size() == 0) times.push_back(0.0);
     for (auto time_iter : times) {
+        std::cout << "Time: " << time_iter << std::endl;
         for (auto& element : elements) {
             double_t xm = 0.5 * (ribs[element.area[0]].p1->x + ribs[element.area[0]].p2->x);
             double_t ym = 0.5 * (ribs[element.area[1]].p1->y + ribs[element.area[1]].p2->y);
             double_t zm = 0.5 * (ribs[element.area[4]].p1->z + ribs[element.area[4]].p2->z);
             auto vector_ans = get_soluton_at(xm, ym, zm, time_iter);
-            std::cout << "Time: " << time_iter << ". A(" << xm << ", " << ym << ", " << zm << ") = ("
+            std::cout << "A(" << xm << ", " << ym << ", " << zm << ") = ("
                 << vector_ans[0] << ", " << vector_ans[1] << ", " << vector_ans[2] << ")" << std::endl;
         }
+        std::cout << std::endl;
     }
 }
 
@@ -294,11 +297,13 @@ vector3D FEM3D::get_soluton_at(double_t x, double_t y, double_t z, double_t t) {
     try {
         if (x < _mesh3D->get_points().begin()->x or (_mesh3D->get_points().end() - 1)->x < x or
             y < _mesh3D->get_points().begin()->y or (_mesh3D->get_points().end() - 1)->y < y or
-            z < _mesh3D->get_points().begin()->z or (_mesh3D->get_points().end() - 1)->z < z or
-            t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t)
-            throw new std::runtime_error("Point out of area.");
+            z < _mesh3D->get_points().begin()->z or (_mesh3D->get_points().end() - 1)->z < z)
+            throw new std::runtime_error("Point out of space area.");
         size_t time_index(0);
-        while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;
+        if (_time_mesh->get_time_nodes().size() > 1 and 
+            (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))
+            throw new std::runtime_error("Point out of time area.");
+        else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;
         
         auto indexes_x = get_indexes(&_mesh3D->get_x_coordinates(), x);
         auto indexes_y = get_indexes(&_mesh3D->get_y_coordinates(), y);
