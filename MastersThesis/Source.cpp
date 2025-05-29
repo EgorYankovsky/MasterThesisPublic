@@ -34,16 +34,17 @@ int main() {
     TimeBuilder time_builder; auto time_mesh = time_builder.generate(time_buff, info_buff);
     main_logger.write_pass_message("Time mesh built."); MeshWriter::write_time_mesh(&time_mesh);
     
-    /*
+    
     main_logger.write_default_message("2D task solving started.");
     //FEM2D fem2D(&mesh_2D, info_buff.get_equation_type());
     FEM2D fem2D(&mesh_2D, &time_mesh, info_buff.get_equation_type(), time_buff.get_time_sceme(), time_buff.get_time_basis());
     fem2D.set_solver(new MCG());
     fem2D.solve();
-    fem2D.write_answer();
+    fem2D.write_test_output_at_every_time(2.5, 2.5);
+    //fem2D.write_answer();
     main_logger.write_pass_message("2D task solved.");
-    */
-
+    
+    return 0;
     for (const auto& anomaly : anomalies) {
         CartesianBuilder mesh_builder_3D(anomaly, info_buff); auto mesh_3D = mesh_builder_3D.generate();
         main_logger.write_pass_message("3D mesh built."); MeshWriter::write_3D_mesh(&mesh_3D, 1);

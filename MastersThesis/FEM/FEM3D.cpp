@@ -86,10 +86,7 @@ void FEM3D::solve_elliptical(double_t time) {
     delete fl;
 }
 
-
-
 void FEM3D::solve_hyperbolic() {}
-
 
 void FEM3D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time) {
     /*

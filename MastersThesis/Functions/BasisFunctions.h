@@ -7,6 +7,11 @@ using vector3D = std::array<double_t, 3>;
 
 class BasisFunction {
 private:
+    inline static double_t BF1(double_t q, double_t eps, double_t khi) { return q * LF1(eps) * LF1(khi); }
+    inline static double_t BF2(double_t q, double_t eps, double_t khi) { return q * LF2(eps) * LF1(khi); }
+    inline static double_t BF3(double_t q, double_t eps, double_t khi) { return q * LF1(eps) * LF2(khi); }
+    inline static double_t BF4(double_t q, double_t eps, double_t khi) { return q * LF2(eps) * LF2(khi); }
+
     inline static double_t BF1(double_t q, double_t eps, double_t nu, double_t khi) { return q * LF1(nu) * LF1(khi); }
     inline static double_t BF2(double_t q, double_t eps, double_t nu, double_t khi) { return q * LF2(nu) * LF1(khi); }
     inline static double_t BF3(double_t q, double_t eps, double_t nu, double_t khi) { return q * LF1(nu) * LF2(khi); }
@@ -26,8 +31,9 @@ private:
     inline static double_t LF2(double_t v) { return v; }
 
 public:
-	static double_t count_2D(std::vector<double_t>* q, double_t r, double_t z) {
-		return 0.0;
+	static double_t count_2D(std::vector<double_t>& q, double_t eps, double_t khi) {
+		return BF1(q[0], eps, khi) + BF2(q[1], eps, khi)
+             + BF3(q[2], eps, khi) + BF4(q[3], eps, khi);
 	}
 
 	static vector3D count_3D(std::vector<double_t>& q, double_t eps, double_t nu, double_t khi) {

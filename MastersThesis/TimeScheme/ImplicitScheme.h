@@ -23,6 +23,8 @@ private:
                  CartesianMesh* mesh, TimeMesh* time_mesh,
                  std::vector<GlobalVector>* solutions, size_t& time_iter);
     void apply_initial_conditions(std::vector<GlobalVector>* solutions, 
+                                  CylindricalMesh* mesh, double_t current_time);
+    void apply_initial_conditions(std::vector<GlobalVector>* solutions, 
                                   CartesianMesh* mesh, double_t current_time);
 
 public:
