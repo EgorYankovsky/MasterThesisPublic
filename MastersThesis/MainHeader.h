@@ -12,6 +12,8 @@
 #include "FEM/FEM3D.h"
 #include "Solver/Solvers.h"
 #include "FolderManager/FolderManager.h"
+#include "Tasks/DirectTask.h"
+#include "Tasks/InverseTask.h"
 
 const std::string kProblemInfoPath = "\\Data\\Input\\ProblemInfo.txt";
 const std::string kInputAreaPath = "\\Data\\Input\\InputArea.txt";

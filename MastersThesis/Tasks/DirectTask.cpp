@@ -1,0 +1,42 @@
+#include "DirectTask.h"
+
+void DirectTask::build_axisymmetric_mesh(AreaBuffer2D& area_buffer, EquationInfoBuffer& info_buffer) {
+    CylindricalBuilder mesh_builder_2D(area_buffer, info_buffer);
+    _mesh2D = mesh_builder_2D.generate();
+    MeshWriter::write_2D_mesh(&_mesh2D);
+}
+
+void DirectTask::build_anomalous_mesh(std::vector<AreaBuffer3D>& anomalies, EquationInfoBuffer& info_buffer) {
+}
+
+void DirectTask::build_time_mesh(TimeBuffer& time_buff, EquationInfoBuffer& info_buffer) {
+    TimeBuilder time_builder; 
+    _time_mesh = time_builder.generate(time_buff, info_buffer);
+    MeshWriter::write_time_mesh(&_time_mesh);
+}
+
+void DirectTask::calculate_axisymmetric_field(ISolver* solver) {
+    FileLogger* fl = new FileLogger();
+    try {
+        fl->write_default_message("DirectTask: calculating axisymmetric field begun.");
+        _fem2D = new FEM2D(&_mesh2D, &_time_mesh, _equation_type, _time_scheme, _time_basis);
+        _fem2D->set_solver(solver);
+        _fem2D->solve();
+        _fem2D->write_answer();
+    }
+    catch (std::runtime_error& rt_err) {
+        fl->write_alert_message("Runtime error occurred in DirectTask::calculate_axisymmetric_field: " + std::string(rt_err.what()));
+    }
+    catch (std::exception& ex) {
+        fl->write_alert_message("Exception occurred in DirectTask::calculate_axisymmetric_field: " + std::string(ex.what()));
+    }
+    fl->write_pass_message("Axisymmetric field calculated");
+    delete fl;
+}
+
+void DirectTask::calculate_anomalous_fields(ISolver* solver) {
+
+}
+
+void DirectTask::measure_electromagnetic_field() {
+}

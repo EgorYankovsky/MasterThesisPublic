@@ -109,6 +109,12 @@
     <Filter Include="Исходные файлы\TimeScheme">
       <UniqueIdentifier>{40046dc4-c849-4c8b-baaa-1cf4794be24b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\Tasks">
+      <UniqueIdentifier>{d9daf42b-4ea7-466a-9a26-191be661610d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Tasks">
+      <UniqueIdentifier>{37474b05-f26c-4b5f-832a-97301d4bdd87}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source.cpp">
@@ -206,6 +212,15 @@
     </ClCompile>
     <ClCompile Include="Mathematical objects\LocalVector3D.cpp">
       <Filter>Исходные файлы\Mathematical objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\DirectTask.cpp">
+      <Filter>Исходные файлы\Tasks</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\InverseTask.cpp">
+      <Filter>Исходные файлы\Tasks</Filter>
+    </ClCompile>
+    <ClCompile Include="IO\Reader\ReceiversReader.cpp">
+      <Filter>Исходные файлы\IO\Reader</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -374,6 +389,15 @@
     <ClInclude Include="Functions\BasisFunctions.h">
       <Filter>Файлы заголовков\Functions</Filter>
     </ClInclude>
+    <ClInclude Include="Tasks\DirectTask.h">
+      <Filter>Файлы заголовков\Tasks</Filter>
+    </ClInclude>
+    <ClInclude Include="Tasks\InverseTask.h">
+      <Filter>Файлы заголовков\Tasks</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\Reader\ReceiversReader.h">
+      <Filter>Файлы заголовков\IO\Reader</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="Data\Input\InputArea.txt">
@@ -390,6 +414,9 @@
     </Text>
     <Text Include="Data\Input\Anomalies\Anomaly2.txt">
       <Filter>Файлы ресурсов\Anomalies</Filter>
+    </Text>
+    <Text Include="Data\Input\Receivers.txt">
+      <Filter>Файлы ресурсов</Filter>
     </Text>
   </ItemGroup>
 </Project>
