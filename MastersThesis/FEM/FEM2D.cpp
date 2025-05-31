@@ -4,21 +4,24 @@
 
 const std::string FEM2D::_output_path = "Data\\Output\\AxisymmetricProblem\\";
 
-void FEM2D::solve_parabolic() {
+void FEM2D::solve_parabolic(double_t induction_loop_radius, double_t electric_current_density) {
     FileLogger* fl = new FileLogger();
     try {
         auto local_elements = _mesh2D->get_local_elements();
         auto points = _mesh2D->get_points();
 
-        // GMrr = G + Mrr
-        GlobalMatrix GMrr; GMrr.generate_portrait(&local_elements, _mesh2D->get_points().size());
-        GMrr.fill(&local_elements, &points, true);
+        solve_elliptical(induction_loop_radius, electric_current_density, 0.0);
 
+        GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
+
+        GlobalMatrix G; G.copy_portrait(A); G.fillG(&local_elements, &points);
+        GlobalMatrix Mrr; Mrr.copy_portrait(A); Mrr.fillMrr(&local_elements, &points);
         // Matrix of mass for time partition.
-        GlobalMatrix M; M.copy_portrait(GMrr); M.fill(&local_elements, &points, false);
+        GlobalMatrix M; M.copy_portrait(A); M.fillM(&local_elements, &points);
+        A = G + Mrr;
 
-        for (size_t i(0); i < _time_mesh->get_time_nodes().size(); ++i) {
-            GlobalMatrix A; A.copy(GMrr);
+        
+        for (size_t i(1); i < _time_mesh->get_time_nodes().size(); ++i) {
             GlobalVector b(_mesh2D->get_points().size());
             _time_scheme->apply(A, M, b, _mesh2D, _time_mesh, &_solutions, i);
             commit_boundary_condition(A, b, _time_mesh->get_time_nodes()[i]);
@@ -35,7 +38,7 @@ void FEM2D::solve_parabolic() {
     delete fl;
 }
 
-void FEM2D::solve_elliptical(double_t time) {
+void FEM2D::solve_elliptical(double_t induction_loop_radius, double_t electric_current_density, double_t time) {
     FileLogger* fl = new FileLogger();
     try {
         auto local_elements = _mesh2D->get_local_elements();
@@ -43,8 +46,12 @@ void FEM2D::solve_elliptical(double_t time) {
         GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
         GlobalVector b(_mesh2D->get_points().size());
         fl->write_default_message("Matrix and vector generated.");
-        A.fill(&local_elements, &points, true); // A = G + Mrr
-        b.fill(&local_elements, &points, time);
+        
+        GlobalMatrix G; G.copy_portrait(A); G.fillG(&local_elements, &points);
+        GlobalMatrix Mrr; Mrr.copy_portrait(A); Mrr.fillMrr(&local_elements, &points);
+        A = G + Mrr;
+
+        b.fill(&local_elements, &points, time, induction_loop_radius, electric_current_density);
         fl->write_default_message("Matrix and vector filled values.");
         commit_boundary_condition(A, b, time);
         fl->write_default_message("Matrix and vector committed boundary conditions.");
@@ -62,7 +69,7 @@ void FEM2D::solve_elliptical(double_t time) {
     delete fl;
 }
 
-void FEM2D::solve_hyperbolic() {}
+void FEM2D::solve_hyperbolic(double_t induction_loop_radius, double_t electric_current_density) {}
 
 void FEM2D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time) {
     auto borders = _mesh2D->get_borders();
@@ -106,11 +113,11 @@ void FEM2D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t
     }
 }
 
-void FEM2D::solve() {
+void FEM2D::solve(double_t induction_loop_radius, double_t electric_current_density) {
     switch (_equation_type) {
-    case EquationType::Elliptical: solve_elliptical(); break;
-    case EquationType::Parabolic:  solve_parabolic();  break;
-    case EquationType::Hyperbolic: solve_hyperbolic(); break;
+    case EquationType::Elliptical: solve_elliptical(induction_loop_radius, electric_current_density); break;
+    case EquationType::Parabolic:  solve_parabolic(induction_loop_radius, electric_current_density);  break;
+    case EquationType::Hyperbolic: solve_hyperbolic(induction_loop_radius, electric_current_density); break;
     default: break;
     }
 }

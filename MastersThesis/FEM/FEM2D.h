@@ -25,9 +25,9 @@ private:
 
 	ISolver* _solver = nullptr_t();
 
-	void solve_hyperbolic();
-	void solve_parabolic();
-	void solve_elliptical(double_t time = 0.0);
+	void solve_hyperbolic(double_t induction_loop_radius, double_t electric_current_density);
+	void solve_parabolic(double_t induction_loop_radius, double_t electric_current_density);
+	void solve_elliptical(double_t induction_loop_radius, double_t electric_current_density, double_t time = 0.0);
 
 	void commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time = 0.0);
 
@@ -48,7 +48,7 @@ public:
 
 	
 	inline void set_solver(ISolver* solver) { _solver = solver; };
-	void solve();
+	void solve(double_t induction_loop_radius, double_t electric_current_density);
 	void write_answer();
 
 	void write_test_output_at_every_time(double_t r, double_t z);

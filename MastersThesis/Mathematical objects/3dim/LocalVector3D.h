@@ -2,8 +2,8 @@
 
 #include <array>
 
-#include "..\ParametersHeader.h"
-#include "..\Functions\Functions.h"
+#include "..\..\ParametersHeader.h"
+#include "..\..\Functions\Functions.h"
 #include "LocalMatrixM3D.h"
 
 class LocalVector3D {

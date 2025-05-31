@@ -115,6 +115,18 @@
     <Filter Include="Исходные файлы\Tasks">
       <UniqueIdentifier>{37474b05-f26c-4b5f-832a-97301d4bdd87}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\Mathematical objects\2dim">
+      <UniqueIdentifier>{c108bb82-4982-4b91-9a27-749375486799}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Mathematical objects\3dim">
+      <UniqueIdentifier>{a5f2f0ce-d980-4151-93bf-8f2bce7d2241}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Mathematical objects\2dim">
+      <UniqueIdentifier>{0eb3ff07-aafa-4aa9-bc63-62710d322d5c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Mathematical objects\3dim">
+      <UniqueIdentifier>{9f974d65-5cef-441a-b441-5db1980eab89}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source.cpp">
@@ -171,12 +183,6 @@
     <ClCompile Include="Mathematical objects\GlobalVector.cpp">
       <Filter>Исходные файлы\Mathematical objects</Filter>
     </ClCompile>
-    <ClCompile Include="Mathematical objects\LocalMatrix.cpp">
-      <Filter>Исходные файлы\Mathematical objects</Filter>
-    </ClCompile>
-    <ClCompile Include="Mathematical objects\LocalVector.cpp">
-      <Filter>Исходные файлы\Mathematical objects</Filter>
-    </ClCompile>
     <ClCompile Include="Solver\LOS.cpp">
       <Filter>Исходные файлы\Solver</Filter>
     </ClCompile>
@@ -204,15 +210,6 @@
     <ClCompile Include="FEM\FEM3D.cpp">
       <Filter>Исходные файлы\FEM</Filter>
     </ClCompile>
-    <ClCompile Include="Mathematical objects\LocalMatrixG3D.cpp">
-      <Filter>Исходные файлы\Mathematical objects</Filter>
-    </ClCompile>
-    <ClCompile Include="Mathematical objects\LocalMatrixM3D.cpp">
-      <Filter>Исходные файлы\Mathematical objects</Filter>
-    </ClCompile>
-    <ClCompile Include="Mathematical objects\LocalVector3D.cpp">
-      <Filter>Исходные файлы\Mathematical objects</Filter>
-    </ClCompile>
     <ClCompile Include="Tasks\DirectTask.cpp">
       <Filter>Исходные файлы\Tasks</Filter>
     </ClCompile>
@@ -221,6 +218,27 @@
     </ClCompile>
     <ClCompile Include="IO\Reader\ReceiversReader.cpp">
       <Filter>Исходные файлы\IO\Reader</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\3dim\LocalMatrixG3D.cpp">
+      <Filter>Исходные файлы\Mathematical objects\3dim</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\3dim\LocalMatrixM3D.cpp">
+      <Filter>Исходные файлы\Mathematical objects\3dim</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\3dim\LocalVector3D.cpp">
+      <Filter>Исходные файлы\Mathematical objects\3dim</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\2dim\LocalMatrixG2D.cpp">
+      <Filter>Исходные файлы\Mathematical objects\2dim</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\2dim\LocalMatrixM2D.cpp">
+      <Filter>Исходные файлы\Mathematical objects\2dim</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\2dim\LocalMatrixMrr2D.cpp">
+      <Filter>Исходные файлы\Mathematical objects\2dim</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\2dim\LocalVector2D.cpp">
+      <Filter>Исходные файлы\Mathematical objects\2dim</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -320,18 +338,6 @@
     <ClInclude Include="FEM\FEM2D.h">
       <Filter>Файлы заголовков\FEM</Filter>
     </ClInclude>
-    <ClInclude Include="Mathematical objects\GlobalMatrix.h">
-      <Filter>Файлы заголовков\Mathematical objects</Filter>
-    </ClInclude>
-    <ClInclude Include="Mathematical objects\GlobalVector.h">
-      <Filter>Файлы заголовков\Mathematical objects</Filter>
-    </ClInclude>
-    <ClInclude Include="Mathematical objects\LocalMatrix.h">
-      <Filter>Файлы заголовков\Mathematical objects</Filter>
-    </ClInclude>
-    <ClInclude Include="Mathematical objects\LocalVector.h">
-      <Filter>Файлы заголовков\Mathematical objects</Filter>
-    </ClInclude>
     <ClInclude Include="Functions\Functions.h">
       <Filter>Файлы заголовков\Functions</Filter>
     </ClInclude>
@@ -377,15 +383,6 @@
     <ClInclude Include="FEM\FEM3D.h">
       <Filter>Файлы заголовков\FEM</Filter>
     </ClInclude>
-    <ClInclude Include="Mathematical objects\LocalMatrixG3D.h">
-      <Filter>Файлы заголовков\Mathematical objects</Filter>
-    </ClInclude>
-    <ClInclude Include="Mathematical objects\LocalMatrixM3D.h">
-      <Filter>Файлы заголовков\Mathematical objects</Filter>
-    </ClInclude>
-    <ClInclude Include="Mathematical objects\LocalVector3D.h">
-      <Filter>Файлы заголовков\Mathematical objects</Filter>
-    </ClInclude>
     <ClInclude Include="Functions\BasisFunctions.h">
       <Filter>Файлы заголовков\Functions</Filter>
     </ClInclude>
@@ -397,6 +394,33 @@
     </ClInclude>
     <ClInclude Include="IO\Reader\ReceiversReader.h">
       <Filter>Файлы заголовков\IO\Reader</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\GlobalMatrix.h">
+      <Filter>Файлы заголовков\Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\GlobalVector.h">
+      <Filter>Файлы заголовков\Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\2dim\LocalMatrixG2D.h">
+      <Filter>Файлы заголовков\Mathematical objects\2dim</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\2dim\LocalMatrixM2D.h">
+      <Filter>Файлы заголовков\Mathematical objects\2dim</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\2dim\LocalMatrixMrr2D.h">
+      <Filter>Файлы заголовков\Mathematical objects\2dim</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\2dim\LocalVector2D.h">
+      <Filter>Файлы заголовков\Mathematical objects\2dim</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\3dim\LocalMatrixG3D.h">
+      <Filter>Файлы заголовков\Mathematical objects\3dim</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\3dim\LocalMatrixM3D.h">
+      <Filter>Файлы заголовков\Mathematical objects\3dim</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\3dim\LocalVector3D.h">
+      <Filter>Файлы заголовков\Mathematical objects\3dim</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

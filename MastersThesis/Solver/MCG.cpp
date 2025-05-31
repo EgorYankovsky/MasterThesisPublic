@@ -22,7 +22,7 @@ GlobalVector MCG::solve(GlobalMatrix A, GlobalVector b) {
         z = r + beta * z_;
 
         iter++;
-        if (iter % 5 == 0) std::cout << r.norma() / b.norma() << std::endl;
+        if (iter % 5 == 0) std::cout << std::scientific << std::setprecision(15) << r.norma() / b.norma() << std::endl;
     } while (iter < _max_iter && r.norma() / b.norma() >= _eps);
     std::cout << "MCG computation finished.\nTotal iterations: " << iter << ".\nResidual: " << r.norma() / b.norma() << std::endl;
     return x;

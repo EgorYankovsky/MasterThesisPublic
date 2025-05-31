@@ -3,7 +3,7 @@
 #include <array>
 #include <cmath>
 
-#include "..\ParametersHeader.h"
+#include "..\..\ParametersHeader.h"
 
 class LocalMatrixM3D {
 private:

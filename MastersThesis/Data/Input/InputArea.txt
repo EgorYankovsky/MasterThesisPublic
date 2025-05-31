@@ -1,19 +1,23 @@
 [Mesh type. Calculation of (entire field/anomaly)] entire field
 [System of axes (Cartesian/cylindrical/spherical)] cylindrical
 
-[Nodes r (node_r)] 1.0 4.0
-[Info about delimiters above r (delimiters_amount coefficient)] 3 1.0
+[Nodes r (node_r)] 0.001 100.0 77781.0
+[Info about delimiters above r (delimiters_amount coefficient)] 5 1.0 70 1.0415
 
-[Nodes z (node_z)] 1.0 4.0
-[Info about delimiters above z (delimiters_amount coefficient)] 3 1.0
+[Nodes z (node_z)] -50000.0 -10000.0 -5000.0 -2500.0 0.0 50000.0
+[Info about delimiters above z (delimiters_amount coefficient)] 15 0.99 15 0.999 15 0.9999 15 1.0 15 1.166
 
-[Areas amount] 1
+[Areas amount] 5
 [Areas description (r0 r_n z0 z_n mu_i(mu0 = 1,25663706127 * 10 ** -6) gamma_i sigma_i)] 
-0 1 0 1 1.0 1.0 1.0
+0 2 0 1 mu0 0.0 0.0005
+0 2 1 2 mu0 0.0 0.001
+0 2 2 3 mu0 0.0 0.005
+0 2 3 4 mu0 0.0 0.01
+0 2 4 5 mu0 0.0 0.0
 
-[Borders amount] 4 
+[Borders amount] 4
 [Borders info (borderType formula r0 r_k z_0 z_k)]
-1 1 0 1 0 0
-1 1 0 1 1 1
-1 1 1 1 0 1
-1 1 0 0 0 1
+1 1 0 2 0 0
+1 1 0 2 5 5
+1 1 2 2 0 5
+1 1 0 0 0 5

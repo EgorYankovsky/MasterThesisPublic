@@ -2,10 +2,10 @@
 
 #include <array>
 
-#include "..\ParametersHeader.h"
-#include "..\Functions\Functions.h"
+#include "..\..\ParametersHeader.h"
+#include "..\..\Functions\Functions.h"
 
-class LocalVector{
+class LocalVector2D {
 private:
     size_t _size = 4;
     
@@ -26,8 +26,8 @@ private:
     std::array<std::array<double_t, 2>, 2> _mr;
 
 public:
-    LocalVector(LocalElement local_element, std::vector<Point2D>& points, double_t time);
-    ~LocalVector() {};
+    LocalVector2D(LocalElement local_element, std::vector<Point2D>& points, double_t time);
+    ~LocalVector2D() {};
 
     double_t operator() (size_t i) const;
     size_t get_size() const { return _size; }

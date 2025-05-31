@@ -3,14 +3,13 @@
 #include <vector>
 #include <array>
 
-#include "LocalVector.h"
-#include "LocalVector3D.h"
+#include "2dim/LocalVector2D.h"
+#include "3dim/LocalVector3D.h"
 
-class GlobalVector
-{
+class GlobalVector {
 private:
     std::vector<double> _values{};
-    void add_local_vector_values(LocalElement local_element, const LocalVector& local_vector);
+    void add_local_vector_values(LocalElement local_element, const LocalVector2D& local_vector);
     void add_local_vector_values(std::array<size_t, 12> local_element, const LocalVector3D& local_vector);
 
 public:
@@ -27,6 +26,8 @@ public:
 
     void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time);
     void fill(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs, double_t time);
+    void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time, 
+              double_t induction_loop_radius, double_t electric_current_density);
     inline void copy(GlobalVector v) { _values = v._values; }
     //void commit_boundary_conditions(std::vector<Border2D>* borders, std::vector<Point2D>* points, double_t time);
 

@@ -1,6 +1,6 @@
-#include "LocalVector.h"
+#include "LocalVector2D.h"
 
-LocalVector::LocalVector(LocalElement local_element, std::vector<Point2D>& points, double_t time) {
+LocalVector2D::LocalVector2D(LocalElement local_element, std::vector<Point2D>& points, double_t time) {
     _r0 = points[local_element.area[0]].r;
     _r1 = points[local_element.area[1]].r;
     _t = time;
@@ -15,7 +15,7 @@ LocalVector::LocalVector(LocalElement local_element, std::vector<Point2D>& point
         }
 }
 
-double_t LocalVector::operator()(size_t i) const {
+double_t LocalVector2D::operator()(size_t i) const {
     switch (i) {
     case 0:
         return _mr[0][0] * _mz[0][0] * Functions::F(_r0, _z0, _t) +

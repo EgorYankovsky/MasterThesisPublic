@@ -1,6 +1,6 @@
 #include "GlobalVector.h"
 
-void GlobalVector::add_local_vector_values(LocalElement local_element, const LocalVector& local_vector) {
+void GlobalVector::add_local_vector_values(LocalElement local_element, const LocalVector2D& local_vector) {
     for (size_t i(0); i < 4; ++i) _values[local_element.area[i]] += local_vector(i);
 }
 
@@ -24,7 +24,7 @@ GlobalVector::GlobalVector(double* values, int size) {
 
 void GlobalVector::fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time) {
     for (auto element = elements->begin(); element != elements->end(); element++) {
-        LocalVector local_vector(*element, *points, time);
+        LocalVector2D local_vector(*element, *points, time);
         add_local_vector_values(*element, local_vector);
     }
 }
@@ -36,6 +36,24 @@ void GlobalVector::fill(std::vector<LocalElementVector>* elements, std::vector<R
                                                   (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
                                                   (*element).area[4], (*element).area[5], (*element).area[6], (*element).area[7] };
         add_local_vector_values(_local_element, local_vector);
+    }
+}
+
+void GlobalVector::fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time, 
+                        double_t induction_loop_radius, double_t electric_current_density) {
+    if (time != 0.0) return;
+    Point2D source{ induction_loop_radius, 0.0 };
+    for (auto element = elements->begin(); element != elements->end(); element++) {
+        double_t r0 = points->at(element->area[0]).r; double_t r1 = points->at(element->area[3]).r;
+        double_t z0 = points->at(element->area[0]).z; double_t z1 = points->at(element->area[3]).z;
+        if (r0 <= source.r and source.r <= r1 and z0 <= source.z and source.z <= z1) {
+            // Just for linear basis!
+            _values[element->area[0]] = (r1 - source.r) / (r1 - r0) * (z1 - source.z) / (z1 - z0) * electric_current_density;
+            _values[element->area[1]] = (source.r - r0) / (r1 - r0) * (z1 - source.z) / (z1 - z0) * electric_current_density;
+            _values[element->area[2]] = (r1 - source.r) / (r1 - r0) * (source.z - z0) / (z1 - z0) * electric_current_density;
+            _values[element->area[3]] = (source.r - r0) / (r1 - r0) * (source.z - z0) / (z1 - z0) * electric_current_density;
+            return;
+        }
     }
 }
 

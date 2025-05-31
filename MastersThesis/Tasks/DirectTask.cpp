@@ -1,5 +1,8 @@
 #include "DirectTask.h"
 
+double_t DirectTask::electric_current_density = 0.0;
+double_t DirectTask::induction_loop_radius = 0.0;
+
 void DirectTask::build_axisymmetric_mesh(AreaBuffer2D& area_buffer, EquationInfoBuffer& info_buffer) {
     CylindricalBuilder mesh_builder_2D(area_buffer, info_buffer);
     _mesh2D = mesh_builder_2D.generate();
@@ -21,7 +24,7 @@ void DirectTask::calculate_axisymmetric_field(ISolver* solver) {
         fl->write_default_message("DirectTask: calculating axisymmetric field begun.");
         _fem2D = new FEM2D(&_mesh2D, &_time_mesh, _equation_type, _time_scheme, _time_basis);
         _fem2D->set_solver(solver);
-        _fem2D->solve();
+        _fem2D->solve(induction_loop_radius, electric_current_density);
         _fem2D->write_answer();
     }
     catch (std::runtime_error& rt_err) {

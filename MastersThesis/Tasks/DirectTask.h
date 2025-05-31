@@ -21,7 +21,14 @@ private:
 	std::vector<CartesianMesh> _mesh3D;
 
 	TimeMesh _time_mesh;
+
+	std::vector<Receiver>* _receivers = nullptr_t();
+
 public:
+
+	static double_t electric_current_density;
+	static double_t induction_loop_radius;
+
 	void build_axisymmetric_mesh(AreaBuffer2D& area_buffer, EquationInfoBuffer& info_buffer);
 	void build_anomalous_mesh(std::vector<AreaBuffer3D>& anomalies, EquationInfoBuffer& info_buffer);
 	void build_time_mesh(TimeBuffer& time_buff, EquationInfoBuffer& info_buffer);
@@ -31,7 +38,11 @@ public:
 
 	void measure_electromagnetic_field();
 
-	DirectTask(EquationType equation_type, TimeScheme time_scheme, uint16_t time_basis) : 
-		_equation_type(equation_type), _time_scheme(time_scheme), _time_basis(time_basis) {};
+	DirectTask(EquationType equation_type, TimeScheme time_scheme, uint16_t time_basis, std::vector<Receiver>* receivers,
+		double_t electric_current_density, double_t induction_loop_radius) : _equation_type(equation_type), _time_scheme(time_scheme), 
+		_time_basis(time_basis), _receivers(receivers) {
+		this->electric_current_density = electric_current_density;
+		this->induction_loop_radius = induction_loop_radius;
+	};
 	~DirectTask() {};
 };
