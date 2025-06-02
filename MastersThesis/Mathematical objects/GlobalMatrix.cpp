@@ -194,9 +194,9 @@ void GlobalMatrix::fillG(std::vector<LocalElement>* elements, std::vector<Point2
     if (!_is_portrait_generated) throw std::runtime_error("Matrix portrait wasn't generated.");
     for (auto element = elements->begin(); element != elements->end(); element++) {
         LocalMatrixG2D local_matrix(*element, *points, (*element).mu);
-        //for (size_t i(0); i < local_matrix.get_size(); ++i) {
-        //    for (size_t j(0); j < local_matrix.get_size(); ++j) {
-        //        std::cout << std::scientific << std::setprecision(5) << local_matrix(i, j) << " ";
+        //for (size_t i(0); i < 4; ++i) {
+        //    for (size_t j(0); j < 4; ++j) {
+        //        std::cout << std::scientific << std::setprecision(15) << local_matrix(i, j) << " ";
         //    }
         //    std::cout << std::endl;
         //}
@@ -222,8 +222,8 @@ void GlobalMatrix::fillMrr(std::vector<LocalElement>* elements, std::vector<Poin
     if (!_is_portrait_generated) throw std::runtime_error("Matrix portrait wasn't generated.");
     for (auto element = elements->begin(); element != elements->end(); element++) {
         LocalMatrixMrr2D local_matrix(*element, *points, (*element).mu);
-        //for (size_t i(0); i < local_matrix.get_size(); ++i) {
-        //    for (size_t j(0); j < local_matrix.get_size(); ++j) {
+        //for (size_t i(0); i < 4; ++i) {
+        //    for (size_t j(0); j < 4; ++j) {
         //        std::cout << std::scientific << std::setprecision(5) << local_matrix(i, j) << " ";
         //    }
         //    std::cout << std::endl;

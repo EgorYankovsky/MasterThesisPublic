@@ -103,7 +103,6 @@ void FEM2D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t
                         m._au[m._ig[i] + j] = 0;
                     }
                 }
-
             break;
         case 2:
         case 3:
