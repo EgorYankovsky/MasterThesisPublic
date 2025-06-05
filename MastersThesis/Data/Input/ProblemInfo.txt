@@ -1,4 +1,4 @@
 [Equation type (elliptical/parabolic/hyperbolic)] parabolic
 [Amount of additional layers] 2
-[Electric current density] 1.0
-[Radius of the induction loop] 100.0
+[Electric current density] 10.0
+[Radius of the induction loop] 10.0

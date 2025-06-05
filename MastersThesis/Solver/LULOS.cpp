@@ -38,9 +38,8 @@ GlobalVector LULOS::forward(GlobalMatrix A, GlobalVector b) {
 
 GlobalVector LULOS::backward(GlobalMatrix A, GlobalVector b) {
     GlobalVector result; result.copy(b);
-    for (int i(A.get_size() - 1); i > 0; --i) { // >= !
-        // std::cout << i << std::endl;
-        for (int j(A._ig[i + 1] - 1); j > A._ig[i]; --j) // >= !
+    for (int i(A.get_size() - 1); i >= 0; --i) {
+        for (int j(A._ig[i + 1] - 1); j >= static_cast<int>(A._ig[i]); --j)
             result(A._jg[j]) -= A._au[j] * result(i);
     }
     return result;
@@ -49,6 +48,18 @@ GlobalVector LULOS::backward(GlobalMatrix A, GlobalVector b) {
 GlobalVector LULOS::solve(GlobalMatrix A, GlobalVector b) {
     GlobalVector x(b.get_size()); GlobalVector x_(b.get_size());
     
+    std::cout << max(abs(*std::max_element(A._di.begin(), A._di.end())), abs(*std::min_element(A._di.begin(), A._di.end()))) << std::endl;
+    std::cout << max(abs(*std::max_element(A._al.begin(), A._al.end())), abs(*std::min_element(A._al.begin(), A._al.end()))) << std::endl;
+    std::cout << max(abs(*std::max_element(A._au.begin(), A._au.end())), abs(*std::min_element(A._au.begin(), A._au.end()))) << std::endl;
+    std::cout << *std::max_element(A._di.begin(), A._di.end()) << std::endl;
+    std::cout << *std::max_element(A._al.begin(), A._al.end()) << std::endl;
+    std::cout << *std::max_element(A._au.begin(), A._au.end()) << std::endl;
+    std::cout << *std::min_element(A._di.begin(), A._di.end()) << std::endl;
+    std::cout << *std::min_element(A._al.begin(), A._al.end()) << std::endl;
+    std::cout << *std::min_element(A._au.begin(), A._au.end()) << std::endl;
+
+
+
     GlobalMatrix LU; LU.copy(A); partitial_lu(LU);
     GlobalVector r = forward(LU, b - A * x);
     GlobalVector r0; r0.copy(r);
@@ -65,6 +76,8 @@ GlobalVector LULOS::solve(GlobalMatrix A, GlobalVector b) {
     size_t iter = 0;
     do {
         x_ = x; z_ = z; r_ = r; p_ = p;
+        auto wewa = p_ * r_;
+        auto bwwe = p_ * p_;
         alph = (p_ * r_) / (p_ * p_);
         x = x_ + alph * z_;
         r = r_ - alph * p_;

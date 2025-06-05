@@ -300,8 +300,7 @@ GlobalVector operator*(const GlobalMatrix A, const GlobalVector b) {
             ans(A._jg[A._ig[i] + j]) += A._au[A._ig[i] + j] * b(i);
         }
         ans(i) += A._di[i] * b(i);
-    }
-    return ans;
+    } return ans;
 }
 
 GlobalMatrix operator*(double_t c, GlobalMatrix A) {
