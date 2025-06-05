@@ -34,9 +34,9 @@ int main() {
     direct_task.build_axisymmetric_mesh(entire_field_buff, info_buff); main_logger.write_pass_message("2D mesh built.");
     direct_task.build_time_mesh(time_buff, info_buff); main_logger.write_pass_message("Time mesh built.");
     main_logger.write_default_message("2D task solving started.");
-    direct_task.calculate_axisymmetric_field(new LULOS());
+    direct_task.calculate_axisymmetric_field(new LOS());
     main_logger.write_pass_message("2D task solved.");
-    direct_task.measure_electromagnetic_field();
+    direct_task.measure_intensity_of_electromagnetic_field();
     
     return 0;
     for (const auto& anomaly : anomalies) {

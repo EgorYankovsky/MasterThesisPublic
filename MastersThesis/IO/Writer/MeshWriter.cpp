@@ -8,7 +8,6 @@ void MeshWriter::write_2D_mesh(const CylindricalMesh* mesh) {
     std::unique_ptr<FileLogger> logger = std::make_unique<FileLogger>();
     logger->write_default_message("Started output writing points, local elements and borders of 2D mesh.");
     try {
-       
         // Create output buffer and write points.
         std::ofstream fout(output_path_2D_mesh + "Points.txt");
         if (!fout.is_open()) throw std::runtime_error("File isn't opened.");

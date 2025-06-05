@@ -25,6 +25,7 @@ void DirectTask::calculate_axisymmetric_field(ISolver* solver) {
         _fem2D = new FEM2D(&_mesh2D, &_time_mesh, _equation_type, _time_scheme, _time_basis);
         _fem2D->set_solver(solver);
         _fem2D->solve(induction_loop_radius, electric_current_density);
+        _fem2D->calculate_intensity_of_electromagnetic_field();
         _fem2D->write_answer();
     }
     catch (std::runtime_error& rt_err) {
@@ -41,5 +42,45 @@ void DirectTask::calculate_anomalous_fields(ISolver* solver) {
 
 }
 
-void DirectTask::measure_electromagnetic_field() {
+void DirectTask::measure_intensity_of_electromagnetic_field() {
+    FileLogger* fl = new FileLogger();
+    try {
+        auto _time = _time_mesh.get_time_nodes();
+        _indications_of_intensity_of_electromagnetic_field.resize(_time.size());
+        for (const auto& time_sec : _time) {
+            std::vector<double_t> values{}; values.push_back(time_sec);
+            for (size_t i(0); i < _receivers->size(); ++i) {
+                auto r_i = sqrt(_receivers->at(i).x * _receivers->at(i).x + _receivers->at(i).y * _receivers->at(i).y);
+                auto z_i = _receivers->at(i).z;
+                values.push_back(_fem2D->get_E_at(r_i, z_i, time_sec));
+            }
+            _indications_of_intensity_of_electromagnetic_field.push_back(values);
+        }
+    }
+    catch (std::runtime_error& rt_err) {
+        fl->write_alert_message("Runtime error occurred in DirectTask::measure_electromagnetic_field: " + std::string(rt_err.what()));
+    }
+    catch (std::exception& ex) {
+        fl->write_alert_message("Exception occurred in DirectTask::measure_electromagnetic_field: " + std::string(ex.what()));
+    }
+    fl->write_pass_message("Electromagnetic field measured.");
+    delete fl;
+}
+
+void DirectTask::measure_EMF_of_electromagnetic_field() {
+    FileLogger* fl = new FileLogger();
+    try {
+        auto _time = _time_mesh.get_time_nodes();
+        for (const auto& time_sec : _time) {
+            
+        }
+    }
+    catch (std::runtime_error& rt_err) {
+        fl->write_alert_message("Runtime error occurred in DirectTask::measure_electromagnetic_field: " + std::string(rt_err.what()));
+    }
+    catch (std::exception& ex) {
+        fl->write_alert_message("Exception occurred in DirectTask::measure_electromagnetic_field: " + std::string(ex.what()));
+    }
+    fl->write_pass_message("Electromagnetic field measured.");
+    delete fl;
 }

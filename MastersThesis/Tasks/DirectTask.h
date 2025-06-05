@@ -24,6 +24,9 @@ private:
 
 	std::vector<Receiver>* _receivers = nullptr_t();
 
+	std::vector<std::vector<double_t>> _indications_of_intensity_of_electromagnetic_field;
+	std::vector<std::vector<double_t>> _indications_of_EMF_of_electromagnetic_field;
+
 public:
 
 	static double_t electric_current_density;
@@ -36,7 +39,14 @@ public:
 	void calculate_axisymmetric_field(ISolver* solver);
 	void calculate_anomalous_fields(ISolver* solver);
 
-	void measure_electromagnetic_field();
+	void measure_intensity_of_electromagnetic_field(); // E.
+	void measure_EMF_of_electromagnetic_field(); // ÝÄÑ.
+
+	inline std::vector<std::vector<double_t>> 
+	get_indications_of_intensity_of_electromagnetic_field() const { return _indications_of_intensity_of_electromagnetic_field; }
+
+	inline std::vector<std::vector<double_t>>
+	get_indications_of_EMF_of_electromagnetic_field() const { return _indications_of_EMF_of_electromagnetic_field; }
 
 	DirectTask(EquationType equation_type, TimeScheme time_scheme, uint16_t time_basis, std::vector<Receiver>* receivers,
 		double_t electric_current_density, double_t induction_loop_radius) : _equation_type(equation_type), _time_scheme(time_scheme), 

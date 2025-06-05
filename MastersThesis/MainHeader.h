@@ -14,6 +14,7 @@
 #include "FolderManager/FolderManager.h"
 #include "Tasks/DirectTask.h"
 #include "Tasks/InverseTask.h"
+#include "IO/Writer/MeasureWriter.h"
 
 const std::string kProblemInfoPath = "\\Data\\Input\\ProblemInfo.txt";
 const std::string kInputAreaPath = "\\Data\\Input\\InputArea.txt";

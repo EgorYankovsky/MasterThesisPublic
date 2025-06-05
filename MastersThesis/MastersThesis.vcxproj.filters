@@ -243,6 +243,9 @@
     <ClCompile Include="Solver\CholeskyLOS.cpp">
       <Filter>Исходные файлы\Solver</Filter>
     </ClCompile>
+    <ClCompile Include="IO\Writer\MeasureWriter.cpp">
+      <Filter>Исходные файлы\IO\Writer</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
@@ -427,6 +430,9 @@
     </ClInclude>
     <ClInclude Include="Solver\CholeskyLOS.h">
       <Filter>Файлы заголовков\Solver</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\Writer\MeasureWriter.h">
+      <Filter>Файлы заголовков\IO\Writer</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

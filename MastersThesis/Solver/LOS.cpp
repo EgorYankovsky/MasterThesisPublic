@@ -33,7 +33,7 @@ LOS::solve(GlobalMatrix A, GlobalVector b) {
 
     z = r;
     p = A * r;
-
+    auto start_time = std::chrono::high_resolution_clock::now();
     int iter = 0;
     do {
         x_ = x; z_ = z;
@@ -51,7 +51,10 @@ LOS::solve(GlobalMatrix A, GlobalVector b) {
         if (iter % 5 == 0) std::cout << std::scientific << std::setprecision(15) << r.norma() / b.norma() << std::endl;
         iter++;
     } while (iter < _max_iter && r.norma() / b.norma() >= _eps);
+    auto end_time = std::chrono::high_resolution_clock::now();
     std::cout << "LOS computation finished.\nTotal iterations: " << iter << ".\nResidual: " << r.norma() / b.norma() << std::endl;
+    std::cout << "Time spent (s): " << std::chrono::duration_cast<std::chrono::seconds>(end_time - start_time).count() << std::endl;
+    
     for (size_t i(0); i < D.size(); ++i) x(i) = x(i) * D[i];
     return x;
 }
