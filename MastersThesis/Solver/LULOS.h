@@ -4,6 +4,7 @@
 
 class LULOS final : public ISolver {
 private:
+    void jacobi_preconditioning(GlobalMatrix& A, GlobalVector& b, const std::vector<double_t>& D);
     void partitial_lu(GlobalMatrix &A);
     GlobalVector forward(GlobalMatrix A, GlobalVector b);
     GlobalVector backward(GlobalMatrix A, GlobalVector b);

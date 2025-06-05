@@ -1,6 +1,20 @@
 #include "LULOS.h"
 
-void LULOS::partitial_lu(GlobalMatrix& A) {
+void 
+LULOS::jacobi_preconditioning(GlobalMatrix& A, GlobalVector& b, const std::vector<double_t>& D) {
+    for (size_t i(0); i < A.get_size(); ++i) {
+        //A._di[i] = 1.0;
+        A._di[i] *= (D[i] * D[i]);
+        b(i) *= D[i];
+        for (size_t j(A._ig[i]); j < A._ig[i + 1]; ++j) {
+            A._al[j] *= D[i] * D[A._jg[j]];
+            A._au[j] *= D[i] * D[A._jg[j]];
+        }
+    }
+}
+
+void 
+LULOS::partitial_lu(GlobalMatrix& A) {
     for (size_t i(0); i < A.get_size(); ++i) {
         for (size_t j(A._ig[i]); j < A._ig[i + 1]; ++j) {
             auto jCol = A._jg[j];
@@ -26,7 +40,8 @@ void LULOS::partitial_lu(GlobalMatrix& A) {
     }
 }
 
-GlobalVector LULOS::forward(GlobalMatrix A, GlobalVector b) {
+GlobalVector 
+LULOS::forward(GlobalMatrix A, GlobalVector b) {
     GlobalVector result; result.copy(b);
     for (size_t i(0); i < A.get_size(); ++i) {
         for (size_t j(A._ig[i]); j < A._ig[i + 1]; ++j)
@@ -36,29 +51,26 @@ GlobalVector LULOS::forward(GlobalMatrix A, GlobalVector b) {
     return result;
 }
 
-GlobalVector LULOS::backward(GlobalMatrix A, GlobalVector b) {
+GlobalVector 
+LULOS::backward(GlobalMatrix A, GlobalVector b) {
     GlobalVector result; result.copy(b);
-    for (int i(A.get_size() - 1); i >= 0; --i) {
-        for (int j(A._ig[i + 1] - 1); j >= static_cast<int>(A._ig[i]); --j)
+    for (int i(A.get_size() - 1); i >= 0; --i) { // >= !
+        for (int j(A._ig[i + 1] - 1); j >= static_cast<int>(A._ig[i]); --j) // >= !
             result(A._jg[j]) -= A._au[j] * result(i);
     }
     return result;
 }
 
-GlobalVector LULOS::solve(GlobalMatrix A, GlobalVector b) {
+GlobalVector 
+LULOS::solve(GlobalMatrix A, GlobalVector b) {
     GlobalVector x(b.get_size()); GlobalVector x_(b.get_size());
     
-    std::cout << max(abs(*std::max_element(A._di.begin(), A._di.end())), abs(*std::min_element(A._di.begin(), A._di.end()))) << std::endl;
-    std::cout << max(abs(*std::max_element(A._al.begin(), A._al.end())), abs(*std::min_element(A._al.begin(), A._al.end()))) << std::endl;
-    std::cout << max(abs(*std::max_element(A._au.begin(), A._au.end())), abs(*std::min_element(A._au.begin(), A._au.end()))) << std::endl;
-    std::cout << *std::max_element(A._di.begin(), A._di.end()) << std::endl;
-    std::cout << *std::max_element(A._al.begin(), A._al.end()) << std::endl;
-    std::cout << *std::max_element(A._au.begin(), A._au.end()) << std::endl;
-    std::cout << *std::min_element(A._di.begin(), A._di.end()) << std::endl;
-    std::cout << *std::min_element(A._al.begin(), A._al.end()) << std::endl;
-    std::cout << *std::min_element(A._au.begin(), A._au.end()) << std::endl;
+    // D = diag(A) ^ (-0.5)
+    std::vector<double_t> D{};
+    for (auto matrix_diag_iter = A._di.begin(); matrix_diag_iter != A._di.end(); matrix_diag_iter++)
+        D.push_back(1.0 / sqrt(*matrix_diag_iter));
 
-
+    jacobi_preconditioning(A, b, D);
 
     GlobalMatrix LU; LU.copy(A); partitial_lu(LU);
     GlobalVector r = forward(LU, b - A * x);
@@ -76,8 +88,6 @@ GlobalVector LULOS::solve(GlobalMatrix A, GlobalVector b) {
     size_t iter = 0;
     do {
         x_ = x; z_ = z; r_ = r; p_ = p;
-        auto wewa = p_ * r_;
-        auto bwwe = p_ * p_;
         alph = (p_ * r_) / (p_ * p_);
         x = x_ + alph * z_;
         r = r_ - alph * p_;
@@ -89,5 +99,6 @@ GlobalVector LULOS::solve(GlobalMatrix A, GlobalVector b) {
         if (iter % 5 == 0) std::cout << std::scientific << std::setprecision(15) << r.norma() / b.norma() << std::endl;
     } while (iter < _max_iter && (r.norma() * r.norma()) / (r0.norma() * r0.norma()) >= _eps * _eps);
     std::cout << "LULOS computation finished.\nTotal iterations: " << iter << ".\nResidual: " << r.norma() / b.norma() << std::endl;
+    for (size_t i(0); i < D.size(); ++i) x(i) = x(i) * D[i];
     return x;
 }
