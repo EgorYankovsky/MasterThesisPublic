@@ -1,20 +1,33 @@
 #include "LOS.h"
 
-GlobalVector LOS::solve(GlobalMatrix A, GlobalVector b) {
-    GlobalVector x(b.get_size());
-    GlobalVector x_(b.get_size());
-    
-    GlobalVector r(b.get_size());
-    GlobalVector r_(b.get_size());
+void
+LOS::jacobi_preconditioning(GlobalMatrix& A, GlobalVector& b, const std::vector<double_t>& D) {
+    for (size_t i(0); i < A.get_size(); ++i) {
+        A._di[i] = 1.0;
+        //A._di[i] *= (D[i] * D[i]);
+        b(i) *= D[i];
+        for (size_t j(A._ig[i]); j < A._ig[i + 1]; ++j) {
+            A._al[j] *= D[i] * D[A._jg[j]];
+            A._au[j] *= D[i] * D[A._jg[j]];
+        }
+    }
+}
 
-    GlobalVector z(b.get_size());
-    GlobalVector z_(b.get_size());
+GlobalVector 
+LOS::solve(GlobalMatrix A, GlobalVector b) {
 
-    GlobalVector p(b.get_size());
-    GlobalVector p_(b.get_size());
+    // D = diag(A) ^ (-0.5)
+    std::vector<double_t> D{};
+    for (auto matrix_diag_iter = A._di.begin(); matrix_diag_iter != A._di.end(); matrix_diag_iter++)
+        D.push_back(1.0 / sqrt(*matrix_diag_iter));
+    jacobi_preconditioning(A, b, D);
 
-    double_t alph = 0.0;
-    double_t beta = 0.0;
+    GlobalVector x(b.get_size()); GlobalVector x_(b.get_size());
+    GlobalVector r(b.get_size()); GlobalVector r_(b.get_size());
+    GlobalVector z(b.get_size()); GlobalVector z_(b.get_size());
+    GlobalVector p(b.get_size()); GlobalVector p_(b.get_size());
+
+    double_t alph = 0.0; double_t beta = 0.0;
 
     r = b - A * x;
 
@@ -22,12 +35,9 @@ GlobalVector LOS::solve(GlobalMatrix A, GlobalVector b) {
     p = A * r;
 
     int iter = 0;
-    do
-    {
-        x_ = x;
-        z_ = z;
-        r_ = r;
-        p_ = p;
+    do {
+        x_ = x; z_ = z;
+        r_ = r; p_ = p;
 
         alph = (p_ * r_) / (p_ * p_);
 
@@ -42,64 +52,6 @@ GlobalVector LOS::solve(GlobalMatrix A, GlobalVector b) {
         iter++;
     } while (iter < _max_iter && r.norma() / b.norma() >= _eps);
     std::cout << "LOS computation finished.\nTotal iterations: " << iter << ".\nResidual: " << r.norma() / b.norma() << std::endl;
+    for (size_t i(0); i < D.size(); ++i) x(i) = x(i) * D[i];
     return x;
 }
-
-/*
-public class LOS(int maxIter = 100_000, double eps = 1E-15) : ISolver
-{
-    private int _maxIter = maxIter;
-
-    private double _eps = eps;
-
-    public (GlobalVector, GlobalVector) Solve(GlobalMatrix A, GlobalVector b)
-    {
-        GlobalVector x = new(b.Size);
-        GlobalVector x_ = new(b.Size);
-
-        GlobalVector r = new(b.Size);
-        GlobalVector r_ = new(b.Size);
-
-        GlobalVector z = new(b.Size);
-        GlobalVector z_ = new(b.Size);
-
-        GlobalVector p = new(b.Size);
-        GlobalVector p_ = new(b.Size);
-
-        double alph = 0.0D;
-        double beta = 0.0D;
-
-        r = b - A * x;
-        z = r;
-        p = A * r;
-
-        int iter = 0;
-        do
-        {
-            x_ = x;
-            z_ = z;
-            r_ = r;
-            p_ = p;
-
-            alph = (p_ * r_) / (p_ * p_);
-
-            x = x_ + alph * z_;
-            r = r_ - alph * p_;
-
-            beta = -1.0D * (p_ * (A * r)) / (p_ * p_);
-            z = r + beta * z_;
-            p = A * r + beta * p_;
-
-            iter++;
-            if (iter % 10 == 0)
-                Console.WriteLine($"{r.Norma() / b.Norma():E15}");
-        } while (iter < _maxIter && r.Norma() / b.Norma() >= _eps);
-
-        Console.WriteLine(
-        $@"Computing finished!
-Total iterations: {iter}
-Relative residuality: {r.Norma() / b.Norma():E15}");
-        return (x, x_);
-    }
-}
-*/
