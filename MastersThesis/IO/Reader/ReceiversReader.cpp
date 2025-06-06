@@ -44,5 +44,5 @@ void ReceiversReader::read(const std::string& file_path) {
     catch (const std::exception&) {
         read_logger->write_alert_message("Unexpected failure during reading equation info file.");
     }
-    read_logger->write_pass_message("Equation info file read.");
+    read_logger->write_pass_message("Receivers info file read.");
 }

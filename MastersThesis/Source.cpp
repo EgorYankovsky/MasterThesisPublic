@@ -2,7 +2,7 @@
 
 //#include "Mesh/Builder/TimeBuilder.h"
 
-static void read_buffers(EquationInfoBuffer& eib, TimeBuffer& tb, AreaBuffer2D& ab, std::vector<AreaBuffer3D>& anb, std::vector<Receiver> receivers) {
+static void read_buffers(EquationInfoBuffer& eib, TimeBuffer& tb, AreaBuffer2D& ab, std::vector<AreaBuffer3D>& anb, std::vector<Receiver>& receivers) {
     EquationInfoReader info_reader; info_reader.read();
     eib = info_reader.get_buffer();
     TimeReader time_reader; time_reader.read();
@@ -49,7 +49,7 @@ int main() {
     direct_task.build_axisymmetric_mesh(entire_field_buff, info_buff); main_logger.write_pass_message("2D mesh built.");
     direct_task.build_time_mesh(time_buff, info_buff); main_logger.write_pass_message("Time mesh built.");
     main_logger.write_default_message("2D task solving started.");
-    direct_task.calculate_axisymmetric_field(new LOS());
+    direct_task.calculate_axisymmetric_field(new PardisoSolver());
     main_logger.write_pass_message("2D task solved.");
     direct_task.measure_intensity_of_electromagnetic_field();
     

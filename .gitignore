@@ -12,6 +12,7 @@ Log.txt
 **/Mesh2D/**
 **/Mesh3D/**
 **/MeshTime/**
+**/Measures/**
 # Precompiled Headers
 *.gch
 *.pch

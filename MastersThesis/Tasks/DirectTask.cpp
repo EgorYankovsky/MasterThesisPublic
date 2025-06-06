@@ -46,7 +46,6 @@ void DirectTask::measure_intensity_of_electromagnetic_field() {
     FileLogger* fl = new FileLogger();
     try {
         auto _time = _time_mesh.get_time_nodes();
-        _indications_of_intensity_of_electromagnetic_field.resize(_time.size());
         for (const auto& time_sec : _time) {
             std::vector<double_t> values{}; values.push_back(time_sec);
             for (size_t i(0); i < _receivers->size(); ++i) {
@@ -55,8 +54,8 @@ void DirectTask::measure_intensity_of_electromagnetic_field() {
                 values.push_back(_fem2D->get_E_at(r_i, z_i, time_sec));
             }
             _indications_of_intensity_of_electromagnetic_field.push_back(values);
-            MeasureWriter::write_E(&_indications_of_intensity_of_electromagnetic_field);
         }
+        MeasureWriter::write_E(&_indications_of_intensity_of_electromagnetic_field);
     }
     catch (std::runtime_error& rt_err) {
         fl->write_alert_message("Runtime error occurred in DirectTask::measure_electromagnetic_field: " + std::string(rt_err.what()));
