@@ -55,6 +55,7 @@ void DirectTask::measure_intensity_of_electromagnetic_field() {
                 values.push_back(_fem2D->get_E_at(r_i, z_i, time_sec));
             }
             _indications_of_intensity_of_electromagnetic_field.push_back(values);
+            MeasureWriter::write_E(&_indications_of_intensity_of_electromagnetic_field);
         }
     }
     catch (std::runtime_error& rt_err) {

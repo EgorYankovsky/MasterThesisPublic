@@ -144,7 +144,7 @@ FEM2D::calculate_intensity_of_electromagnetic_field() {
 }
 
 void 
-FEM2D::write_answer() {
+FEM2D::console_write_answer() {
     std::cout << "Solutions amount: " << _solutions.size() << std::endl;
     for (size_t i(0); i < _solutions.size(); ++i) {
         std::cout << "Solution: " << i << std::endl;

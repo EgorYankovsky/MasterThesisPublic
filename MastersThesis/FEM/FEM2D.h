@@ -11,6 +11,7 @@
 #include "..\Solver\Solvers.h"
 #include "..\TimeScheme\GeneralTimeSchemeHeader.h"
 #include "..\Functions\BasisFunctions.h"
+#include "..\IO\Writer\SolutionWriter.h"
 
 class FEM2D {
 private:
@@ -57,7 +58,8 @@ public:
 	
 	void calculate_intensity_of_electromagnetic_field();
 
-	void write_answer();
+	void write_answer() { SolutionWriter::write_2D(&_solutions); }
+	void console_write_answer();
 
 	void write_test_output_at_every_time(double_t r, double_t z);
 	double_t get_soluton_at(double_t r, double_t z, double_t t);

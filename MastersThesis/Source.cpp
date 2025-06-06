@@ -19,8 +19,23 @@ int main() {
     ConsoleLogger main_logger;
     main_logger.write_default_message("Program started working.");
 
-    FolderManager::clear_interim_folder();
-    FolderManager::clear_output_folder();
+    if (FolderManager::is_2D_mesh_exists() and FolderManager::is_2D_solution_exists()) {
+        main_logger.write_default_message("Detected mesh and solution for 2D problem. Shall I delete them? [y/n]");
+        std::string user_ans;
+        std::cin >> user_ans;
+        if (user_ans == "y") {
+            FolderManager::clear_interim_folder();
+            FolderManager::clear_output_folder();
+        }
+        else {
+            // read that.
+        }
+    }
+    else {
+        FolderManager::clear_interim_folder();
+        FolderManager::clear_output_folder();
+    }
+
     main_logger.write_pass_message("Writable folders cleaned.");
 
     EquationInfoBuffer info_buff;

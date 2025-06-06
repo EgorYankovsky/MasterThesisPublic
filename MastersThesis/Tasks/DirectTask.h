@@ -6,6 +6,7 @@
 #include "..\IO\InputBuffer\GeneralBufferHeader.h"
 #include "..\Mesh\Builder\GeneralBuilderHeader.h"
 #include "..\IO\Writer\MeshWriter.h"
+#include "..\IO\Writer\MeasureWriter.h"
 
 
 class DirectTask {

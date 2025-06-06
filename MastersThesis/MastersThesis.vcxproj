@@ -145,6 +145,7 @@
     <ClCompile Include="IO\Reader\TimeReader.cpp" />
     <ClCompile Include="IO\Writer\MeasureWriter.cpp" />
     <ClCompile Include="IO\Writer\MeshWriter.cpp" />
+    <ClCompile Include="IO\Writer\SolutionWriter.cpp" />
     <ClCompile Include="Logger\AlertMessage.cpp" />
     <ClCompile Include="Logger\ConsoleLogger.cpp" />
     <ClCompile Include="Logger\DefaultMessage.cpp" />
@@ -194,6 +195,7 @@
     <ClInclude Include="IO\Reader\TimeReader.h" />
     <ClInclude Include="IO\Writer\MeasureWriter.h" />
     <ClInclude Include="IO\Writer\MeshWriter.h" />
+    <ClInclude Include="IO\Writer\SolutionWriter.h" />
     <ClInclude Include="Logger\AlertMessage.h" />
     <ClInclude Include="Logger\ConsoleLogger.h" />
     <ClInclude Include="Logger\DefaultMessage.h" />

@@ -13,13 +13,13 @@ private:
 	static std::string _path_to_write_EMF;
 	static std::string _path_to_write_B;
 	static std::string _path_to_write_H;
-	void write(std::vector<std::vector<double_t>>* measures, std::string path);
+	void static write(std::vector<std::vector<double_t>>* measures, std::string path);
 public:
 
-	inline void write_E(std::vector<std::vector<double_t>>* measures) { write(measures, _path_to_write_E); }
-	inline void write_EMF(std::vector<std::vector<double_t>>* measures) { write(measures, _path_to_write_EMF); }
-	inline void write_B(std::vector<std::vector<double_t>>* measures) { write(measures, _path_to_write_B); }
-	inline void write_H(std::vector<std::vector<double_t>>* measures) { write(measures, _path_to_write_H); }
+	inline static void write_E(std::vector<std::vector<double_t>>* measures) { write(measures, _path_to_write_E); }
+	inline static void write_EMF(std::vector<std::vector<double_t>>* measures) { write(measures, _path_to_write_EMF); }
+	inline static void write_B(std::vector<std::vector<double_t>>* measures) { write(measures, _path_to_write_B); }
+	inline static void write_H(std::vector<std::vector<double_t>>* measures) { write(measures, _path_to_write_H); }
 
 	~MeasureWriter() = delete;
 };

@@ -24,7 +24,8 @@ void ImplicitScheme::basis_2(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
                              CylindricalMesh* mesh, TimeMesh* time_mesh, 
                              std::vector<GlobalVector>* solutions, size_t& time_iter) {
     while (solutions->size() < 2) {
-        apply_initial_conditions(solutions, mesh, time_mesh->get_time_nodes()[time_iter]);
+        //apply_initial_conditions(solutions, mesh, time_mesh->get_time_nodes()[time_iter]);
+        solutions->push_back(solutions->at(0));
         ++time_iter;
     }
     auto local_elements = mesh->get_local_elements();
@@ -47,7 +48,8 @@ void ImplicitScheme::basis_3(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
                              CylindricalMesh* mesh, TimeMesh* time_mesh, 
                              std::vector<GlobalVector>* solutions, size_t& time_iter) {
     while (solutions->size() < 3) {
-        apply_initial_conditions(solutions, mesh, time_mesh->get_time_nodes()[time_iter]);
+        //apply_initial_conditions(solutions, mesh, time_mesh->get_time_nodes()[time_iter]);
+        solutions->push_back(solutions->at(0));
         ++time_iter;
     }
     auto local_elements = mesh->get_local_elements();
