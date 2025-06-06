@@ -53,6 +53,10 @@ FEM2D::solve_elliptical(double_t induction_loop_radius, double_t electric_curren
         GlobalMatrix Mrr; Mrr.copy_portrait(A); Mrr.fillMrr(&local_elements, &points);
         A = G + Mrr;
 
+        for (size_t i(0); i < G._di.size(); ++i)
+            if (G._di[i] <= 0.0)
+                continue;
+
         b.fill(&local_elements, &points, time, induction_loop_radius, electric_current_density);
         fl->write_default_message("Matrix and vector filled values.");
         commit_boundary_condition(A, b, time);

@@ -30,6 +30,7 @@ LULOS::partitial_lu(GlobalMatrix& A) {
                 sumU += A._au[k] * A._al[jk];
             }
             A._al[j] -= sumL;
+            //A._al[j] /= A._di[jCol];
             A._au[j] -= sumU;
             A._au[j] /= A._di[jCol];
         }
