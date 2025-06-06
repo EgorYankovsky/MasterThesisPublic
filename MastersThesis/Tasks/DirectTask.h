@@ -28,6 +28,8 @@ private:
 	std::vector<std::vector<double_t>> _indications_of_intensity_of_electromagnetic_field;
 	std::vector<std::vector<double_t>> _indications_of_EMF_of_electromagnetic_field;
 
+	const double_t _pi = 3.141592653589793;
+
 public:
 
 	static double_t electric_current_density;

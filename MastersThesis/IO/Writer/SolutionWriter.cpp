@@ -1,7 +1,7 @@
 #include "SolutionWriter.h"
 
-std::string SolutionWriter::_2D_solution_path = "Data/Output/Entire-field";
-std::string SolutionWriter::_3D_solution_path = "Data/Output/Anomalies";
+std::string SolutionWriter::_2D_solution_path = "Data/Output/Entire-field/";
+std::string SolutionWriter::_3D_solution_path = "Data/Output/Anomalies/";
 
 void SolutionWriter::write(std::vector<GlobalVector>* solutions, std::string path) {
     std::unique_ptr<FileLogger> logger = std::make_unique<FileLogger>();
@@ -18,6 +18,7 @@ void SolutionWriter::write(std::vector<GlobalVector>* solutions, std::string pat
                 fout << std::scientific << std::setprecision(15) << (*solution_iter).operator()(i) << std::endl;
             }
             logger->write_default_message("Solution" + std::to_string(current_solution) + " written.");
+            ++current_solution;
             fout.close();
         }
     }

@@ -16,7 +16,7 @@ void ImplicitScheme::basis_1(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
     double_t deltaT = t_i - t_i_1;
     GlobalMatrix A1; A1.copy(A);
     A = (1.0 / deltaT) * M + A1;
-    GlobalVector b_i(mesh->get_points().size()); b_i.fill(&local_elements, &points, t_i);
+    GlobalVector b_i(mesh->get_points().size()); b_i.fill(&local_elements, &points, t_i, 10.0, 0.0);
     b = b_i + (1.0 / deltaT * M) * (*solutions)[time_iter - 1];
 }
 
@@ -40,7 +40,7 @@ void ImplicitScheme::basis_2(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
 
     GlobalMatrix A1; A1.copy(A);
     A = (deltT + deltT0) / (deltT * deltT0) * M + A1;
-    GlobalVector b_i(mesh->get_points().size()); b_i.fill(&local_elements, &points, t_i);
+    GlobalVector b_i(mesh->get_points().size()); b_i.fill(&local_elements, &points, t_i, 10.0, 0.0);
     b = b_i - deltT0 / (deltT * deltT1) * M * (*solutions)[time_iter - 2] + deltT / (deltT1 * deltT0) * M * (*solutions)[time_iter - 1];
 }
 
@@ -68,7 +68,7 @@ void ImplicitScheme::basis_3(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
 
     GlobalMatrix A1; A1.copy(A);
     A = (1 / deltT03 + 1 / deltT02 + 1 / deltT01) * M + A1;
-    GlobalVector b_i(mesh->get_points().size()); b_i.fill(&local_elements, &points, t_i);
+    GlobalVector b_i(mesh->get_points().size()); b_i.fill(&local_elements, &points, t_i, 10.0, 0.0);
     b = b_i + deltT02 * deltT01 / (deltT23 * deltT13 * deltT03) * M * (*solutions)[time_iter - 3] - deltT03 * deltT01 / (deltT23 * deltT12 * deltT02) * M * (*solutions)[time_iter - 2] + deltT03 * deltT02 / (deltT13 * deltT12 * deltT01) * M * (*solutions)[time_iter - 1];
 }
 

@@ -1,5 +1,7 @@
 #include "DirectTask.h"
 
+#include <math.h>
+
 double_t DirectTask::electric_current_density = 0.0;
 double_t DirectTask::induction_loop_radius = 0.0;
 
@@ -72,8 +74,16 @@ void DirectTask::measure_EMF_of_electromagnetic_field() {
     try {
         auto _time = _time_mesh.get_time_nodes();
         for (const auto& time_sec : _time) {
-            
+            std::vector<double_t> values{}; values.push_back(time_sec);
+            for (size_t i(0); i < _receivers->size(); ++i) {
+                auto r_i = sqrt(_receivers->at(i).x * _receivers->at(i).x + _receivers->at(i).y * _receivers->at(i).y);
+                auto z_i = _receivers->at(i).z;
+                values.push_back(_fem2D->get_E_at(r_i, z_i, time_sec));
+            }
+            for (auto& value : values) value *= 2.0 * _pi * induction_loop_radius;
+            _indications_of_EMF_of_electromagnetic_field.push_back(values);
         }
+        MeasureWriter::write_EMF(&_indications_of_EMF_of_electromagnetic_field);
     }
     catch (std::runtime_error& rt_err) {
         fl->write_alert_message("Runtime error occurred in DirectTask::measure_electromagnetic_field: " + std::string(rt_err.what()));

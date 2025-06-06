@@ -140,7 +140,13 @@ FEM2D::calculate_intensity_of_electromagnetic_field() {
         GlobalVector current_E(_solutions[i].get_size());
         for (size_t j(0); j < _solutions[i].get_size(); ++j)
             current_E(j) = -1.0 * ((_A[i + 1](j) - _A[i - 1](j) / (delt_h_l + delt_h_r)));
+        _E.push_back(current_E);
     }
+    double_t delt_h(*(current_time_iter + 1) - *current_time_iter);
+    GlobalVector last_E((*(_solutions.end() - 1)).get_size());
+    for (size_t j(0); j < (*(_solutions.end() - 1)).get_size(); ++j)
+        last_E(j) = -1.0 * (((*(_A.end() - 1))(j) - (*(_A.end() - 2))(j) / delt_h));
+    _E.push_back(last_E);
 }
 
 void 
@@ -277,7 +283,7 @@ FEM2D::get_E_at(double_t r, double_t z, double_t t) {
         double_t eps = (r - r0) / (r1 - r0); double_t khi = (z - z0) / (z1 - z0);
         auto& element = elements[element_index];
         std::vector<double_t> q{};
-        for (const auto& element_rib : element.area) q.push_back(_A[time_index](element_rib));
+        for (const auto& element_rib : element.area) q.push_back(_E[time_index](element_rib));
         ans = BasisFunction::count_2D(q, eps, khi);
     }
     catch (std::runtime_error& rterr) {

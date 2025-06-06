@@ -13,7 +13,7 @@ MeasureWriter::write(std::vector<std::vector<double_t>>* measures, std::string p
         // Create output buffer and write points.
         std::ofstream fout(path);
         if (!fout.is_open()) throw std::runtime_error("File isn't opened.");
-        fout << "[Time sec]\t\t"; for (size_t i(0); i < measures->at(0).size() - 1; ++i) fout << "[Receiver " << i + 1 << "]\t";
+        fout << "[Time sec]\t\t"; for (size_t i(0); i < measures->at(0).size() - 1; ++i) fout << "[Receiver " << i + 1 << "]\t\t";
         fout << std::endl;
         for (auto measure = measures->begin(); measure != measures->end(); ++measure) {
             for (auto value = measure->begin(); value != measure->end(); ++value)

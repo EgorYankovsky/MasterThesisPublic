@@ -52,6 +52,7 @@ int main() {
     direct_task.calculate_axisymmetric_field(new PardisoSolver());
     main_logger.write_pass_message("2D task solved.");
     direct_task.measure_intensity_of_electromagnetic_field();
+    direct_task.measure_EMF_of_electromagnetic_field();
     
     return 0;
     for (const auto& anomaly : anomalies) {
