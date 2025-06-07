@@ -3,8 +3,8 @@
 void 
 LULOS::jacobi_preconditioning(GlobalMatrix& A, GlobalVector& b, const std::vector<double_t>& D) {
     for (size_t i(0); i < A.get_size(); ++i) {
-        A._di[i] = 1.0;
-        //A._di[i] *= (D[i] * D[i]);
+        //A._di[i] = 1.0;
+        A._di[i] *= (D[i] * D[i]);
         b(i) *= D[i];
         for (size_t j(A._ig[i]); j < A._ig[i + 1]; ++j) {
             A._al[j] *= D[i] * D[A._jg[j]];
@@ -39,6 +39,7 @@ LULOS::partitial_lu(GlobalMatrix& A) {
             sumD += A._al[j] * A._au[j];
         A._di[i] -= sumD;
     }
+
 }
 
 GlobalVector 
@@ -70,23 +71,26 @@ LULOS::solve(GlobalMatrix A, GlobalVector b) {
     std::vector<double_t> D{};
     for (auto matrix_diag_iter = A._di.begin(); matrix_diag_iter != A._di.end(); matrix_diag_iter++)
         D.push_back(1.0 / sqrt(*matrix_diag_iter));
-    
+
     jacobi_preconditioning(A, b, D);
 
     GlobalMatrix LU; LU.copy(A); partitial_lu(LU);
-
-    size_t small_amount(0);
-    for (size_t i(0); i < LU._di.size(); ++i)
-        if (abs(LU._di[i]) < 1e-3) {
-            std::cout << i << " " << LU._di[i] << std::endl;
-            small_amount++;
-        }
-    std::cout << small_amount << std::endl;
-
-
+    
+    //for (size_t i = 0; i < LU._di.size(); ++i) {
+    //    if (std::abs(LU._di[i]) < 1e-10 or LU._di[i] < 0.0)
+    //        std::cerr << "Small diagonal at i=" << i << ": " << LU._di[i] << std::endl;
+    //}
+    //size_t small_amount(0);
+    //for (size_t i(0); i < LU._di.size(); ++i)
+    //    if (abs(LU._di[i]) < 1e-3) {
+    //        std::cout << i << " " << LU._di[i] << std::endl;
+    //        small_amount++;
+    //    }
+    //std::cout << small_amount << std::endl;
 
 
     GlobalVector r = forward(LU, b - A * x);
+
     GlobalVector r0; r0.copy(r);
     GlobalVector z = backward(LU, r);
     GlobalVector p = forward(LU, A * z);

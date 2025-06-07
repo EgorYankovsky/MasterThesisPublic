@@ -1,7 +1,7 @@
 #include "LocalMatrixG2D.h"
 
 LocalMatrixG2D::LocalMatrixG2D(LocalElement local_element, std::vector<Point2D>& points, const double_t klambda) {
-    _lambda = klambda;
+    _lambda = 1.0 / klambda;
     _rk0 = points[local_element.area[0]].r;
     _hr = points[local_element.area[1]].r - points[local_element.area[0]].r;
     _hz = points[local_element.area[2]].z - points[local_element.area[0]].z;

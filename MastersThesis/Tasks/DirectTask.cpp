@@ -80,7 +80,7 @@ void DirectTask::measure_EMF_of_electromagnetic_field() {
                 auto z_i = _receivers->at(i).z;
                 values.push_back(_fem2D->get_E_at(r_i, z_i, time_sec));
             }
-            for (auto& value : values) value *= 2.0 * _pi * induction_loop_radius;
+            for (size_t i(1); i < values.size(); ++i) values[i] *= 2.0 * _pi * induction_loop_radius;
             _indications_of_EMF_of_electromagnetic_field.push_back(values);
         }
         MeasureWriter::write_EMF(&_indications_of_EMF_of_electromagnetic_field);
