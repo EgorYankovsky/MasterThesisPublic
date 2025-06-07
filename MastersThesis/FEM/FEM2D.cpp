@@ -82,32 +82,42 @@ void
 FEM2D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time) {
     auto borders = _mesh2D->get_borders();
     auto points = _mesh2D->get_points();
-    std::set<size_t> commited_points{};
+    std::unordered_set<size_t> commited_points{};
     for (const auto& border : borders) {
         switch (border.border_type) {
         case 1:
-            for (size_t j(m._ig[border.edge_points.first]); j < m._ig[border.edge_points.first + 1]; ++j) m._al[j] = 0.0;
-            m._di[border.edge_points.first] = 1.0;
-            for (size_t i = 0; i < m._ig.size() - 1; ++i)
-                for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
-                    if (m._jg[j] == border.edge_points.first) {
-                        m._au[j] = 0.0;
-                        break;
-                    }
-            for (size_t j(m._ig[border.edge_points.second]); j < m._ig[border.edge_points.second + 1]; ++j) m._al[j] = 0.0;
-            m._di[border.edge_points.second] = 1.0;
-            for (size_t i = 0; i < m._ig.size() - 1; ++i)
-                for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
-                    if (m._jg[j] == border.edge_points.second) {
-                        m._au[j] = 0.0;
-                        break;
-                    }            
-            v._values[border.edge_points.first] = Functions::BoundaryI(points[border.edge_points.first].r,
-                                                                       points[border.edge_points.first].z, 
-                                                                       time);
-            v._values[border.edge_points.second] = Functions::BoundaryI(points[border.edge_points.second].r,
-                                                                        points[border.edge_points.second].z,
-                                                                        time);
+            if (commited_points.find(border.edge_points.first) == commited_points.end()) {
+                for (size_t j(m._ig[border.edge_points.first]); j < m._ig[border.edge_points.first + 1]; ++j) m._al[j] = 0.0;
+                m._di[border.edge_points.first] = 1.0;
+                for (size_t i = 0; i < m._ig.size() - 1; ++i)
+                    for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
+                        if (m._jg[j] == border.edge_points.first) {
+                            m._au[j] = 0.0;
+                            break;
+                        }
+                v._values[border.edge_points.first] = Functions::BoundaryI(points[border.edge_points.first].r,
+                    points[border.edge_points.first].z,
+                    time);
+                commited_points.insert(border.edge_points.first);
+            }
+
+            if (commited_points.find(border.edge_points.second) == commited_points.end()) {
+                for (size_t j(m._ig[border.edge_points.second]); j < m._ig[border.edge_points.second + 1]; ++j) m._al[j] = 0.0;
+                m._di[border.edge_points.second] = 1.0;
+                for (size_t i = 0; i < m._ig.size() - 1; ++i)
+                    for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
+                        if (m._jg[j] == border.edge_points.second) {
+                            m._au[j] = 0.0;
+                            break;
+                        }
+                v._values[border.edge_points.second] = Functions::BoundaryI(points[border.edge_points.second].r,
+                    points[border.edge_points.second].z,
+                    time);
+                commited_points.insert(border.edge_points.second);
+
+            }
+
+
             for (size_t i(0); i < m._ig.size() - 1; ++i)
                 for (size_t j(0); j < m._ig[i + 1] - m._ig[i]; ++j) {
                     if ((border.edge_points.first == m._jg[m._ig[i] + j] or border.edge_points.second == m._jg[m._ig[i] + j]) and

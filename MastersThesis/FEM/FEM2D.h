@@ -2,6 +2,7 @@
 
 #include <string>
 #include <set>
+#include <unordered_set>
 
 #include "..\Mesh\Meshes\CylindricalMesh.h"
 #include "..\Mesh\Meshes\TimeMesh.h"
