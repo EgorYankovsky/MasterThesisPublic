@@ -54,6 +54,8 @@ FEM2D::solve_elliptical(double_t induction_loop_radius, double_t electric_curren
         A = G + Mrr;
 
         b.fill(&local_elements, &points, time, induction_loop_radius, electric_current_density);
+        for (size_t i(0); i < b.get_size(); ++i) if (b(i) != 0.0) std::cout << i << std::endl;
+
         fl->write_default_message("Matrix and vector filled values.");
         commit_boundary_condition(A, b, time);
         fl->write_default_message("Matrix and vector committed boundary conditions.");
@@ -145,11 +147,11 @@ FEM2D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time
     for (const auto& border : borders) {
         switch (border.border_type) {
         case 1:
-            m._di[border.edge_points.first] += 10e+20;
+            m._di[border.edge_points.first] *= 10e+20;
             v._values[border.edge_points.first] += Functions::BoundaryI(points[border.edge_points.first].r,
                                                                         points[border.edge_points.first].z,
                                                                         time) * 10e+20;
-            m._di[border.edge_points.second] += 10e+20;
+            m._di[border.edge_points.second] *= 10e+20;
             v._values[border.edge_points.second] += Functions::BoundaryI(points[border.edge_points.first].r,
                                                                                 points[border.edge_points.second].z,
                                                                                 time) * 10e+20;
