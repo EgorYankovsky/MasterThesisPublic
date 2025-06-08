@@ -13,16 +13,17 @@ FEM2D::solve_parabolic(double_t induction_loop_radius, double_t electric_current
 
         solve_elliptical(induction_loop_radius, electric_current_density, 0.0);
 
-        GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
+        //GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
 
-        GlobalMatrix G; G.copy_portrait(A); G.fillG(&local_elements, &points);
-        GlobalMatrix Mrr; Mrr.copy_portrait(A); Mrr.fillMrr(&local_elements, &points);
+        GlobalMatrix G; G.generate_portrait(&local_elements, _mesh2D->get_points().size()); G.fillG(&local_elements, &points);
+        GlobalMatrix Mrr; Mrr.copy_portrait(G); Mrr.fillMrr(&local_elements, &points);
         // Matrix of mass for time partition.
-        GlobalMatrix M; M.copy_portrait(A); M.fillM(&local_elements, &points);
-        A = G + Mrr;
+        GlobalMatrix M; M.copy_portrait(G); M.fillM(&local_elements, &points);
+        //A = G + Mrr;
 
         
         for (size_t i(1); i < _time_mesh->get_time_nodes().size(); ++i) {
+            GlobalMatrix A; A = G + Mrr;
             GlobalVector b(_mesh2D->get_points().size());
             _time_scheme->apply(A, M, b, _mesh2D, _time_mesh, &_solutions, i);
             commit_boundary_condition(A, b, _time_mesh->get_time_nodes()[i]);
