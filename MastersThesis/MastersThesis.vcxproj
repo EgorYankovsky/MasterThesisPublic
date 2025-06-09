@@ -138,6 +138,7 @@
     <ClCompile Include="FEM\FEM2D.cpp" />
     <ClCompile Include="FEM\FEM3D.cpp" />
     <ClCompile Include="FolderManager\FolderManager.cpp" />
+    <ClCompile Include="IO\InputBuffer\3DAreaBuffer.cpp" />
     <ClCompile Include="IO\Reader\AreaReader2D.cpp" />
     <ClCompile Include="IO\Reader\AreaReader3D.cpp" />
     <ClCompile Include="IO\Reader\EquationInfoReader.cpp" />
@@ -245,6 +246,7 @@
     <Text Include="Data\Input\Anomalies\Anomaly1.txt" />
     <Text Include="Data\Input\Anomalies\Anomaly2.txt" />
     <Text Include="Data\Input\InputArea.txt" />
+    <Text Include="Data\Input\InputArea3D.txt" />
     <Text Include="Data\Input\ProblemInfo.txt" />
     <Text Include="Data\Input\Receivers.txt" />
     <Text Include="Data\Input\TimeMesh.txt" />

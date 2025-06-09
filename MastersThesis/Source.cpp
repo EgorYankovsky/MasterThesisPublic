@@ -2,15 +2,15 @@
 
 //#include "Mesh/Builder/TimeBuilder.h"
 
-static void read_buffers(EquationInfoBuffer& eib, TimeBuffer& tb, AreaBuffer2D& ab, std::vector<AreaBuffer3D>& anb, std::vector<Receiver>& receivers) {
+static void read_buffers(EquationInfoBuffer& eib, TimeBuffer& tb, AreaBuffer3D& ab, std::vector<AreaBuffer3D>& anb, std::vector<Receiver>& receivers) {
     EquationInfoReader info_reader; info_reader.read();
     eib = info_reader.get_buffer();
     TimeReader time_reader; time_reader.read();
     tb = time_reader.get_buffer();
-    AreaReader2D entire_field_reader; entire_field_reader.read();
-    ab = entire_field_reader.get_buffer();
-    AreaReader3D anomaly_field_reader; anomaly_field_reader.read();
-    anb = anomaly_field_reader.get_buffers();
+    AreaReader3D entire_field_reader; entire_field_reader.read_entire_field();
+    ab = entire_field_reader.get_entire_field_buffer();
+    AreaReader3D anomaly_field_reader; anomaly_field_reader.read_anomalies();
+    anb = anomaly_field_reader.get_anomalies_buffers();
     ReceiversReader receivers_reader; receivers_reader.read();
     receivers = receivers_reader.get_buffer();
 }
@@ -39,10 +39,14 @@ int main() {
     main_logger.write_pass_message("Writable folders cleaned.");
 
     EquationInfoBuffer info_buff;
-    TimeBuffer time_buff; AreaBuffer2D entire_field_buff;
+    TimeBuffer time_buff; AreaBuffer3D entire_field_buff;
     std::vector<AreaBuffer3D> anomalies{};
     std::vector<Receiver> receivers{};
-    read_buffers(info_buff, time_buff, entire_field_buff, anomalies, receivers); main_logger.write_pass_message("All buffers read.");
+    read_buffers(info_buff, time_buff, 
+                 entire_field_buff, anomalies, receivers); 
+    main_logger.write_pass_message("All buffers read.");
+    
+    
     
     DirectTask direct_task(info_buff.get_equation_type(), time_buff.get_time_sceme(), time_buff.get_time_basis(), &receivers,
                            info_buff.get_electric_current_density(), info_buff.get_induction_loop_radius());

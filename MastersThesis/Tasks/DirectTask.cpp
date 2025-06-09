@@ -11,6 +11,13 @@ void DirectTask::build_axisymmetric_mesh(AreaBuffer2D& area_buffer, EquationInfo
     MeshWriter::write_2D_mesh(&_mesh2D);
 }
 
+void DirectTask::build_axisymmetric_mesh(AreaBuffer3D& area_buffer, EquationInfoBuffer& info_buffer) {
+    auto a = area_buffer.get_converted_to_2D();
+    CylindricalBuilder mesh_builder_2D(a, info_buffer);
+    _mesh2D = mesh_builder_2D.generate();
+    MeshWriter::write_2D_mesh(&_mesh2D);
+}
+
 void DirectTask::build_anomalous_mesh(std::vector<AreaBuffer3D>& anomalies, EquationInfoBuffer& info_buffer) {
 }
 

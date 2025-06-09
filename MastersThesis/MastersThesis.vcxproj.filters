@@ -249,6 +249,9 @@
     <ClCompile Include="IO\Writer\SolutionWriter.cpp">
       <Filter>Исходные файлы\IO\Writer</Filter>
     </ClCompile>
+    <ClCompile Include="IO\InputBuffer\3DAreaBuffer.cpp">
+      <Filter>Исходные файлы\IO\InputBuffer</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
@@ -458,6 +461,9 @@
       <Filter>Файлы ресурсов\Anomalies</Filter>
     </Text>
     <Text Include="Data\Input\Receivers.txt">
+      <Filter>Файлы ресурсов</Filter>
+    </Text>
+    <Text Include="Data\Input\InputArea3D.txt">
       <Filter>Файлы ресурсов</Filter>
     </Text>
   </ItemGroup>

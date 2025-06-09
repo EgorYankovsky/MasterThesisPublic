@@ -1,10 +1,10 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-immutable_r = [0.001, 10000.0]
-immutable_r_k = [(500, 1.01775)]
+immutable_r = [-25000.0, 0.0, 25000.0]
+immutable_r_k = [(75, 0.9229), (75, 1.0835)]
 
-immutable_z = [-10000.0, -1500.0, -500.0, -100.0, 0.0, 10000.0]
+immutable_z = [-15000.0, -1500.0, -500.0, -100.0, 0.0, 15000.0]
 immutable_z_k = [(105, 0.9903), (25, 1.0), (25, 0.894), (87, 1.0), (162, 1.055)]
 
 r, z = [], []

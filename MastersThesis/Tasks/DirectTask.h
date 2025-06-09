@@ -36,6 +36,7 @@ public:
 	static double_t induction_loop_radius;
 
 	void build_axisymmetric_mesh(AreaBuffer2D& area_buffer, EquationInfoBuffer& info_buffer);
+	void build_axisymmetric_mesh(AreaBuffer3D& area_buffer, EquationInfoBuffer& info_buffer);
 	void build_anomalous_mesh(std::vector<AreaBuffer3D>& anomalies, EquationInfoBuffer& info_buffer);
 	void build_time_mesh(TimeBuffer& time_buff, EquationInfoBuffer& info_buffer);
 	
