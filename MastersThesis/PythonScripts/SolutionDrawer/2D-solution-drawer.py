@@ -12,18 +12,12 @@ q = []
 
 def read_points():    
     with open(POINTS_PATH, 'r') as file:
-        # Читаем первую строку с количеством точек
         first_line = file.readline().strip()
-        # Извлекаем количество точек (последнее число в строке)
         points_amount = int(first_line.split()[-1])
-        
-        # Пропускаем строку с заголовками <r_i> <z_i>
         next(file)
-        
-        # Читаем остальные строки с точками
         for line in file:
             line = line.strip()
-            if line:  # Пропускаем пустые строки
+            if line:
                 r, z = map(float, line.split())
                 points.append((r, z))
 
@@ -34,7 +28,7 @@ def read_solutions():
         with open(p, 'r') as file:
             for line in file:
                 line = line.strip()
-                if line:  # Пропускаем пустые строки
+                if line:
                     try:
                         weight = float(line)
                         q_i.append(weight)
@@ -68,9 +62,7 @@ def make_gif():
         format='GIF',
         append_images=frames[1:],
         save_all=True,
-        duration=200,  # Задержка между кадрами (мс)
-        loop=0         # 0 - бесконечный цикл
-    )
+        duration=200, loop=0)
 
 read_points()
 read_solutions()
