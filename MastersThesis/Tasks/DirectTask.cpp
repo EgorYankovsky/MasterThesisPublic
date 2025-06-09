@@ -35,7 +35,7 @@ void DirectTask::calculate_axisymmetric_field(ISolver* solver) {
         _fem2D->set_solver(solver);
         _fem2D->solve(induction_loop_radius, electric_current_density);
         _fem2D->calculate_intensity_of_electromagnetic_field();
-        _fem2D->write_answer();
+        _fem2D->write_answer(); // ! Parallel
     }
     catch (std::runtime_error& rt_err) {
         fl->write_alert_message("Runtime error occurred in DirectTask::calculate_axisymmetric_field: " + std::string(rt_err.what()));

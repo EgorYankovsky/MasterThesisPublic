@@ -45,9 +45,7 @@ int main() {
     read_buffers(info_buff, time_buff, 
                  entire_field_buff, anomalies, receivers); 
     main_logger.write_pass_message("All buffers read.");
-    
-    
-    
+
     DirectTask direct_task(info_buff.get_equation_type(), time_buff.get_time_sceme(), time_buff.get_time_basis(), &receivers,
                            info_buff.get_electric_current_density(), info_buff.get_induction_loop_radius());
     direct_task.build_axisymmetric_mesh(entire_field_buff, info_buff); main_logger.write_pass_message("2D mesh built.");
@@ -55,8 +53,9 @@ int main() {
     main_logger.write_default_message("2D task solving started.");
     direct_task.calculate_axisymmetric_field(new PardisoSolver());
     main_logger.write_pass_message("2D task solved.");
-    direct_task.measure_intensity_of_electromagnetic_field();
-    direct_task.measure_EMF_of_electromagnetic_field();
+    
+    direct_task.measure_intensity_of_electromagnetic_field(); // ! Parallel (E)
+    direct_task.measure_EMF_of_electromagnetic_field(); // ! Parallel (ÝÄÑ)
     
     return 0;
     for (const auto& anomaly : anomalies) {
