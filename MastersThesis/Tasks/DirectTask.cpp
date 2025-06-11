@@ -174,11 +174,9 @@ void DirectTask::convert_2D_task_to_3D_answer() {
             
             // Calculate Ax and Ay components
             double Ax = 0.0, Ay = 0.0;
-            if (r > 1e-10) { // Avoid division by zero
-                const double r_inv = 1.0 / r;
-                Ax = -Y * r_inv * A;
-                Ay = X * r_inv * A;
-            }
+            const double r_inv = r == 0 ? 0.0 : 1.0 / r;
+            Ax = -Y * r_inv * A;
+            Ay = X * r_inv * A;
 
             // Calculate final solution component
             current_solution(j) = Ax * antinormal[0] + Ay * antinormal[1];
@@ -208,7 +206,7 @@ void DirectTask::MEGA_OUTPUT() {
         auto& curr_sol = _fem3D->at(0)._solutions[i];
         fout.open("Data\\Output\\Entire-field-3D\\Solution" + std::to_string(i) + ".txt");
         for (size_t j(0); j < curr_sol.get_size(); ++j) {
-            fout << std::scientific << std::setprecision(15) << curr_sol(i) << std::endl;
+            fout << std::scientific << std::setprecision(15) << curr_sol(j) << std::endl;
         }
         fout.close();
     }
