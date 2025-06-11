@@ -6,11 +6,13 @@ AreaBuffer2D AreaBuffer3D::get_converted_to_2D() const {
     result._nodes_r = std::vector<double_t>{0.001, sqrt(last_x * last_x + last_y * last_y)};
     for (auto i = (_nodes_x_partition_information.end() - _nodes_x_partition_information.begin()) / 2;
         i < _nodes_x_partition_information.size(); ++i)
-        result._nodes_r_partition_information.emplace_back(_nodes_x_partition_information[i].delimiters_amount * 2,
+        result._nodes_r_partition_information.emplace_back(_nodes_x_partition_information[i].delimiters_amount * 8,
                                                            _nodes_x_partition_information[i].coefficient);
     result._nodes_z = _nodes_z;
-    result._nodes_z_partition_information = _nodes_z_partition_information;
-    
+    for (const auto& partition : _nodes_z_partition_information)
+        result._nodes_z_partition_information.emplace_back(partition.delimiters_amount * 2, 
+                                                           partition.coefficient);
+
     for (auto iter_area = _areas.begin(); iter_area != _areas.end(); iter_area++) {
         auto& area = *iter_area;
         AreaDescription2D ad2;

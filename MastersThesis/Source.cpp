@@ -20,7 +20,7 @@ int main() {
     main_logger.write_default_message("Program started working.");
 
     if (FolderManager::is_2D_mesh_exists() and FolderManager::is_2D_solution_exists()) {
-        main_logger.write_default_message("Detected mesh and solution for 2D problem. Shall I delete them? [y/n]");
+        main_logger.write_warning_message("Detected mesh and solution for 2D problem. Shall I delete them? [y/n]");
         std::string user_ans;
         std::cin >> user_ans;
         if (user_ans == "y") {
@@ -48,6 +48,7 @@ int main() {
 
     DirectTask direct_task(info_buff.get_equation_type(), time_buff.get_time_sceme(), time_buff.get_time_basis(), &receivers,
                            info_buff.get_electric_current_density(), info_buff.get_induction_loop_radius());
+    // Solving cylindrical problem.
     direct_task.build_axisymmetric_mesh(entire_field_buff, info_buff); main_logger.write_pass_message("2D mesh built.");
     direct_task.build_time_mesh(time_buff, info_buff); main_logger.write_pass_message("Time mesh built.");
     main_logger.write_default_message("2D task solving started.");
@@ -57,15 +58,20 @@ int main() {
     direct_task.measure_intensity_of_electromagnetic_field(); // ! Parallel (E)
     direct_task.measure_EMF_of_electromagnetic_field(); // ! Parallel (ÝÄÑ)
     
+    // Converting solution to 3D answer.
+    direct_task.build_anomalous_mesh(entire_field_buff, info_buff, NAN);
+    direct_task.convert_2D_task_to_3D_answer();
+    direct_task.MEGA_TEST_METOD(receivers);
+    direct_task.MEGA_OUTPUT();
+
     return 0;
-    for (const auto& anomaly : anomalies) {
-        //CartesianBuilder mesh_builder_3D(anomaly, info_buff); auto mesh_3D = mesh_builder_3D.generate();
-        //main_logger.write_pass_message("3D mesh built."); MeshWriter::write_3D_mesh(&mesh_3D, 1);
-        //FEM3D fem3D(&mesh_3D, &time_mesh, info_buff.get_equation_type(), time_buff.get_time_sceme(), time_buff.get_time_basis());
-        //fem3D.set_solver(new LOS());
-        //fem3D.solve();
-        //fem3D.write_test_output_at_every_time(1.0, 1.0, 1.0);
-        //fem3D.write_answer();
+    for (size_t i(0); i < anomalies.size(); ++i) {
+        direct_task.build_anomalous_mesh(anomalies[i], info_buff, i);
+        main_logger.write_default_message("3D task " + std::to_string(i) + " solving started.");
+        direct_task.calculate_anomalous_field(new PardisoSolver(), i);
+        main_logger.write_pass_message("3D task " + std::to_string(i) + " solved.");
+        direct_task.measure_intensity_of_electromagnetic_field(); // ! Parallel (E)
+        direct_task.measure_EMF_of_electromagnetic_field(); // ! Parallel (ÝÄÑ)
         break;
     }
 

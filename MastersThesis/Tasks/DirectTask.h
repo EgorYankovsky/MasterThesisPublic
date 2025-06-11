@@ -37,14 +37,16 @@ public:
 
 	void build_axisymmetric_mesh(AreaBuffer2D& area_buffer, EquationInfoBuffer& info_buffer);
 	void build_axisymmetric_mesh(AreaBuffer3D& area_buffer, EquationInfoBuffer& info_buffer);
-	void build_anomalous_mesh(std::vector<AreaBuffer3D>& anomalies, EquationInfoBuffer& info_buffer);
+	void build_anomalous_mesh(AreaBuffer3D& anomaly, EquationInfoBuffer& info_buffer, size_t anomaly_num);
 	void build_time_mesh(TimeBuffer& time_buff, EquationInfoBuffer& info_buffer);
 	
 	void calculate_axisymmetric_field(ISolver* solver);
-	void calculate_anomalous_fields(ISolver* solver);
+	void calculate_anomalous_field(ISolver* solver, size_t task_number);
 
 	void measure_intensity_of_electromagnetic_field(); // E.
 	void measure_EMF_of_electromagnetic_field(); // ÝÄÑ.
+
+	void convert_2D_task_to_3D_answer();
 
 	inline std::vector<std::vector<double_t>> 
 	get_indications_of_intensity_of_electromagnetic_field() const { return _indications_of_intensity_of_electromagnetic_field; }
@@ -59,4 +61,8 @@ public:
 		this->induction_loop_radius = induction_loop_radius;
 	};
 	~DirectTask() {};
+
+	void MEGA_TEST_METOD(std::vector<Receiver>& receivers);
+
+	void MEGA_OUTPUT();
 };

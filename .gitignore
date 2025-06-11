@@ -8,7 +8,7 @@
 *.obj
 Log.txt
 **/Debug/**
-
+**/Release/**
 **/Mesh2D/**
 **/Mesh3D/**
 **/MeshTime/**
@@ -37,3 +37,4 @@ Log.txt
 *.png
 
 **/Solutions/**
+**/Entire-field-3D/**

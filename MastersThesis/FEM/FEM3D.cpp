@@ -20,23 +20,22 @@ void FEM3D::solve_parabolic() {
         auto local_elements = _mesh3D->get_local_elements();
         auto points = _mesh3D->get_points();
         auto ribs = _mesh3D->get_ribs();
-        //GlobalVector zeros(_mesh3D->get_points().size()); for (auto& zero : zeros._values) zero = 0.0;
+        
+        // Solution of elliptical task at the beginning.
+        GlobalVector zeros(_mesh3D->get_ribs().size());
         //_solutions.push_back(zeros);
 
-        // GMrr = G + Mrr
-
         GlobalMatrix G; G.generate_portrait(&local_elements, _mesh3D->get_ribs().size());
-        GlobalMatrix M; M.copy_portrait(G);
         G.fillG(&local_elements, &ribs);
-        M.fillM(&local_elements, &ribs);
+        GlobalMatrix M; M.copy_portrait(G); M.fillM(&local_elements, &ribs);
 
         for (size_t i(0); i < _time_mesh->get_time_nodes().size(); ++i) {
             GlobalMatrix A; A.copy(G);
             GlobalVector b(_mesh3D->get_ribs().size());
-            _time_scheme->apply(A, M, b, _mesh3D, _time_mesh, &_solutions, i);
+            //_time_scheme->apply(A, M, b, _mesh3D, _time_mesh, &_solutions, i);
             commit_boundary_condition(A, b, _time_mesh->get_time_nodes()[i]);
             auto x = _solver->solve(A, b);
-            _solutions.push_back(x);
+            //_solutions.push_back(x);
         }
     }
     catch (std::runtime_error& rterr) {
@@ -74,7 +73,7 @@ void FEM3D::solve_elliptical(double_t time) {
         fl->write_default_message("Matrix and vector committed boundary conditions.");
         if (_solver == nullptr_t()) throw new std::runtime_error("Solver set as null pointer.");
         auto x = _solver->solve(A, b);
-        _solutions.push_back(x);
+        //_solutions.push_back(x);
     }
     catch (std::runtime_error& rterr) {
         fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
@@ -261,11 +260,11 @@ void FEM3D::solve() {
 
 void FEM3D::write_answer() {
     std::cout << "Solutions amount: " << _solutions.size() << std::endl;
-    for (size_t i(0); i < _solutions.size(); ++i) {
-        std::cout << "Solution: " << i << std::endl;
-        for (size_t j(0); j < _solutions[i].get_size(); ++j)
-            std::cout << std::scientific << std::setprecision(15) << _solutions[i](j)<< std::endl;
-    }
+    //for (size_t i(0); i < _solutions.size(); ++i) {
+    //    std::cout << "Solution: " << i << std::endl;
+    //    for (size_t j(0); j < _solutions[i].get_size(); ++j)
+    //        std::cout << std::scientific << std::setprecision(15) << _solutions[i](j)<< std::endl;
+    //}
 }
 
 void FEM3D::write_test_output_at_every_time(double_t x, double_t y, double_t z) {
@@ -290,6 +289,33 @@ void FEM3D::write_test_output_at_every_time(double_t x, double_t y, double_t z) 
     std::cout << "Average quadric difference: " << quadric_diff[0] << " "
                                                 << quadric_diff[1] << " "
                                                 << quadric_diff[2] << std::endl;
+}
+
+void FEM3D::add_solution(GlobalVector& q){
+    _solutions.push_back(q);
+}
+
+void
+FEM3D::calculate_intensity_of_electromagnetic_field() {
+    auto _time = _time_mesh->get_time_nodes();
+    //_A = _solutions;
+    //GlobalVector zeros(_A[0].get_size());
+    //_E.push_back(zeros);
+    auto current_time_iter = _time.begin();
+    for (size_t i(1); i < _solutions.size() - 1; ++i) {
+        current_time_iter++;
+        double_t delt_h_l(*current_time_iter - *(current_time_iter - 1));
+        double_t delt_h_r(*(current_time_iter + 1) - *current_time_iter);
+        //GlobalVector current_E(_solutions[i].get_size());
+        //for (size_t j(0); j < _solutions[i].get_size(); ++j)
+        //    current_E(j) = -1.0 * ((_A[i + 1](j) - _A[i - 1](j) / (delt_h_l + delt_h_r)));
+        //_E.push_back(current_E);
+    }
+    double_t delt_h(*(current_time_iter + 1) - *current_time_iter);
+    //GlobalVector last_E((*(_solutions.end() - 1)).get_size());
+    //for (size_t j(0); j < (*(_solutions.end() - 1)).get_size(); ++j)
+    //    last_E(j) = -1.0 * (((*(_A.end() - 1))(j) - (*(_A.end() - 2))(j) / delt_h));
+    //_E.push_back(last_E);
 }
 
 vector3D FEM3D::get_soluton_at(double_t x, double_t y, double_t z, double_t t) {
@@ -336,4 +362,24 @@ vector3D FEM3D::get_soluton_at(double_t x, double_t y, double_t z, double_t t) {
     fl->write_pass_message("Written solution at: " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(z) + " " + std::to_string(t));
     delete fl;
     return ans;
+}
+
+vector3D FEM3D::get_A_at(double_t x, double_t y, double_t z, double_t t) {
+    return vector3D();
+}
+
+vector3D FEM3D::get_E_at(double_t x, double_t y, double_t z, double_t t) {
+    return vector3D();
+}
+
+vector3D FEM3D::get_EMF_at(double_t x, double_t y, double_t z, double_t t) {
+    return vector3D();
+}
+
+vector3D FEM3D::get_B_at(double_t x, double_t y, double_t z, double_t t) {
+    return vector3D();
+}
+
+vector3D FEM3D::get_H_at(double_t x, double_t y, double_t z, double_t t) {
+    return vector3D();
 }

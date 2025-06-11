@@ -60,21 +60,23 @@ void CartesianBuilder::generate_points_above_z(CartesianMesh& mesh) {
     mesh._z.push_back(*(_ab->_nodes_z.rbegin()));
 }
 
+
+
 void CartesianBuilder::generate_ribs(CartesianMesh& mesh) {
     auto nx = mesh._x.size(); auto ny = mesh._y.size(); auto nz = mesh._z.size();
     auto nxy = nx * ny;
     for (size_t k(0); k < nz; ++k) {
         for (size_t j(0); j < ny; ++j) {
             for (size_t i(0); i < nx - 1; ++i)
-                mesh._ribs.push_back(Rib(&mesh._points[k * nxy + nx * j + i], &mesh._points[k * nxy + nx * j + i + 1]));
+                mesh._ribs.push_back(Rib(k * nxy + nx * j + i, k * nxy + nx * j + i + 1));
             if (j != ny - 1)
                 for (size_t i(0); i < nx; ++i)
-                    mesh._ribs.push_back(Rib(&mesh._points[k * nxy + nx * j + i], &mesh._points[k * nxy + nx * (j + 1) + i]));
+                    mesh._ribs.push_back(Rib(k * nxy + nx * j + i, k * nxy + nx * (j + 1) + i));
         }
         if (k != nz - 1)
             for (size_t j(0); j < ny; ++j)
                 for (size_t i(0); i < nx; ++i)
-                    mesh._ribs.push_back(Rib(Rib(&mesh._points[k * nxy + nx * j + i], &mesh._points[(k + 1) * nxy + nx * j + i])));
+                    mesh._ribs.push_back(Rib(k * nxy + nx * j + i, (k + 1) * nxy + nx * j + i));
     }
 }
 
@@ -194,9 +196,9 @@ void CartesianBuilder::generate_local_elements_vectors(CartesianMesh& mesh) {
                 double_t sigmai = 0.0;
 
                 auto parameters = select_element_parameters(mesh,
-                    mesh._ribs[curr].p1->x, mesh._ribs[curr].p2->x,
-                    mesh._ribs[curr + rx].p1->y, mesh._ribs[curr + rx].p2->y,
-                    mesh._ribs[curr + rxy - j * rx].p1->z, mesh._ribs[curr + rxy - j * rx].p2->z);
+                    mesh._points[mesh._ribs[curr].p1_index].x, mesh._points[mesh._ribs[curr].p1_index].x,
+                    mesh._points[mesh._ribs[curr + rx].p1_index].y, mesh._points[mesh._ribs[curr + rx].p2_index].y,
+                    mesh._points[mesh._ribs[curr + rxy - j * rx].p1_index].z, mesh._points[mesh._ribs[curr + rxy - j * rx].p2_index].z);
 
                 std::array<size_t, 12> arr_i = { curr, curr + rx, curr + rx + 1, curr + rx + nx,
                     curr + rxy - j * rx, curr + rxy + 1 - j * rx, curr + rxy + nx - j * rx, curr + rxy + nx + 1 - j * rx,

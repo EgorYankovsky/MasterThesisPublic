@@ -18,7 +18,10 @@ void DirectTask::build_axisymmetric_mesh(AreaBuffer3D& area_buffer, EquationInfo
     MeshWriter::write_2D_mesh(&_mesh2D);
 }
 
-void DirectTask::build_anomalous_mesh(std::vector<AreaBuffer3D>& anomalies, EquationInfoBuffer& info_buffer) {
+void DirectTask::build_anomalous_mesh(AreaBuffer3D& anomaly, EquationInfoBuffer& info_buff, size_t anomaly_num) {
+    CartesianBuilder mesh_builder_3D(anomaly, info_buff); auto mesh_3D = mesh_builder_3D.generate();
+    _mesh3D.push_back(mesh_3D);
+    //MeshWriter::write_3D_mesh(&mesh_3D, anomaly_num);
 }
 
 void DirectTask::build_time_mesh(TimeBuffer& time_buff, EquationInfoBuffer& info_buffer) {
@@ -47,8 +50,25 @@ void DirectTask::calculate_axisymmetric_field(ISolver* solver) {
     delete fl;
 }
 
-void DirectTask::calculate_anomalous_fields(ISolver* solver) {
-
+void DirectTask::calculate_anomalous_field(ISolver* solver, size_t task_number) {
+    FileLogger* fl = new FileLogger();
+    try {
+        fl->write_default_message("DirectTask: calculating anomaly field begun.");
+        FEM3D* fem3D = new FEM3D(&_mesh3D[task_number], &_time_mesh, _equation_type, _time_scheme, _time_basis);
+        fem3D->set_solver(solver);
+        fem3D->solve();
+        fem3D->calculate_intensity_of_electromagnetic_field();
+        fem3D->write_answer();
+        _fem3D->push_back(*fem3D);
+    }
+    catch (std::runtime_error& rt_err) {
+        fl->write_alert_message("Runtime error occurred in DirectTask::calculate_axisymmetric_field: " + std::string(rt_err.what()));
+    }
+    catch (std::exception& ex) {
+        fl->write_alert_message("Exception occurred in DirectTask::calculate_axisymmetric_field: " + std::string(ex.what()));
+    }
+    fl->write_pass_message("Axisymmetric field calculated");
+    delete fl;
 }
 
 void DirectTask::measure_intensity_of_electromagnetic_field() {
@@ -100,4 +120,96 @@ void DirectTask::measure_EMF_of_electromagnetic_field() {
     }
     fl->write_pass_message("Electromagnetic field measured.");
     delete fl;
+}
+
+void DirectTask::convert_2D_task_to_3D_answer() {
+    auto ribs = _mesh3D[0].get_ribs();
+    auto time = _time_mesh.get_time_nodes();
+    auto points = _mesh3D[0].get_points();
+    
+    // Pre-allocate memory for FEM3D vector
+    _fem3D = new std::vector<FEM3D>();
+    _fem3D->reserve(1);
+    _fem3D->push_back(FEM3D(&_mesh3D[0], &_time_mesh, _equation_type, _time_scheme, _time_basis));
+
+    // Process each time step
+    for (size_t i = 0; i < time.size(); ++i) {
+        GlobalVector current_solution(ribs.size());
+        for (int iii(0); iii < 65; ++iii) std::cout << "-";
+        std::cout << std::endl;
+        // Parallelize the loop over ribs
+        #pragma omp parallel for
+        for (size_t j = 0; j < ribs.size(); ++j) {
+            if (j % 1000 == 0) {
+                #pragma omp critical  
+                {
+                    std::cout << j << std::endl;
+                }
+            }
+
+            // Get rib endpoints
+            const auto& p1 = points[ribs[j].p1_index];
+            const auto& p2 = points[ribs[j].p2_index];
+            
+            // Calculate midpoint coordinates
+            const double X = 0.5 * (p1.x + p2.x);
+            const double Y = 0.5 * (p1.y + p2.y);
+            const double Z = 0.5 * (p1.z + p2.z);
+
+            // Calculate rib length once
+            const double rib_length = ribs[j].get_length(&points);
+            
+            // Calculate antinormal vector
+            const vector3D antinormal = {
+                (p2.x - p1.x) / rib_length,
+                (p2.y - p1.y) / rib_length,
+                (p2.z - p1.z) / rib_length
+            };
+
+            // Calculate radial distance
+            const double r = sqrt(X * X + Y * Y);
+            
+            // Get A value from 2D solution
+            const double A = _fem2D->get_A_at(r, Z, time[i]);
+            
+            // Calculate Ax and Ay components
+            double Ax = 0.0, Ay = 0.0;
+            if (r > 1e-10) { // Avoid division by zero
+                const double r_inv = 1.0 / r;
+                Ax = -Y * r_inv * A;
+                Ay = X * r_inv * A;
+            }
+
+            // Calculate final solution component
+            current_solution(j) = Ax * antinormal[0] + Ay * antinormal[1];
+        }
+        _fem3D->at(0).add_solution(current_solution);
+    }
+}
+
+void DirectTask::MEGA_TEST_METOD(std::vector<Receiver>& receivers) {
+    std::ofstream fout("Data\\Output\\Measures\\A3D.txt");
+    auto times = _time_mesh.get_time_nodes();
+    for (const auto& time : times) {
+        for (const auto& receiver : receivers) {
+            auto s1 = _fem3D->at(0).get_soluton_at(receiver.x, receiver.y, receiver.z, time);
+            auto s11 = sqrt(s1[0] * s1[0] + s1[1] * s1[1] + s1[2] * s1[2]);
+            fout << std::scientific << std::setprecision(15) << s11 << " ";
+        }
+        fout << std::endl;
+    }
+    fout.close();
+}
+
+void DirectTask::MEGA_OUTPUT() {
+    std::ofstream fout;
+    auto times = _time_mesh.get_time_nodes();
+    for (size_t i(0); i < times.size(); ++i) {
+        auto& curr_sol = _fem3D->at(0)._solutions[i];
+        fout.open("Data\\Output\\Entire-field-3D\\Solution" + std::to_string(i) + ".txt");
+        for (size_t j(0); j < curr_sol.get_size(); ++j) {
+            fout << std::scientific << std::setprecision(15) << curr_sol(i) << std::endl;
+        }
+        fout.close();
+    }
 }

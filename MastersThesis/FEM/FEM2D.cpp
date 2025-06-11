@@ -320,9 +320,9 @@ FEM2D::get_A_at(double_t r, double_t z, double_t t) {
     double_t ans(0.0);
     auto elements = _mesh2D->get_local_elements();
     try {
-        if (r < _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r < r or
-            z < _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z < z)
-            throw new std::runtime_error("Point out of space area.");
+        if (r <= _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r <= r or
+            z <= _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z <= z)
+            return 0.0;
         size_t time_index(0);
         if (_time_mesh->get_time_nodes().size() > 1 and
             (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))
@@ -349,7 +349,7 @@ FEM2D::get_A_at(double_t r, double_t z, double_t t) {
     catch (std::exception& ex) {
         fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
     }
-    fl->write_pass_message("Written solution at: " + std::to_string(r) + " " + std::to_string(z) + " " + std::to_string(t));
+    //fl->write_pass_message("Written solution at: " + std::to_string(r) + " " + std::to_string(z) + " " + std::to_string(t));
     delete fl;
     return ans;
 }

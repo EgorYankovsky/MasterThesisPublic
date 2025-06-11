@@ -254,7 +254,7 @@ void GlobalMatrix::fillM(std::vector<LocalElementVector>* elements, std::vector<
 void GlobalMatrix::fillG(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs) {
     if (!is_portrait_generated()) throw std::runtime_error("Matrix portrait wasn't generated.");
     for (auto element = elements->begin(); element != elements->end(); element++) {
-        LocalMatrixG3D local_matrix(*element, *ribs, (*element).mu);
+        LocalMatrixG3D local_matrix(*element, *ribs, 1.0 / (*element).mu);
 
         std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
                                                   (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
