@@ -27,6 +27,12 @@ private:
 
 	ISolver* _solver = nullptr_t();
 
+	std::vector<GlobalVector> _A{};
+	std::vector<GlobalVector> _E{};
+	std::vector<GlobalVector> _EMF{};
+	std::vector<GlobalVector> _B{};
+	std::vector<GlobalVector> _H{};
+
 	void solve_hyperbolic();
 	void solve_parabolic();
 	void solve_elliptical(double_t time = 0.0);
@@ -67,6 +73,8 @@ public:
 	vector3D get_B_at(double_t x, double_t y, double_t z, double_t t);
 	vector3D get_H_at(double_t x, double_t y, double_t z, double_t t);
 	double_t get_sigma_at(double_t x, double_t y, double_t z);
+
+	void measure_intensity_of_anomalious_field(const std::vector<Receiver>& receivers, TimeMesh* time_mesh);
 
 	friend std::pair<size_t, size_t> get_indexes(const std::vector<double_t>& points, double_t value);
 

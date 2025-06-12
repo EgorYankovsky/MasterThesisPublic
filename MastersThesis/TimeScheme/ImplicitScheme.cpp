@@ -102,7 +102,8 @@ void ImplicitScheme::basis_2(GlobalMatrix& A, const GlobalMatrix& M, GlobalVecto
     auto& ribs_r = mesh->get_ribs_ref();
     auto& time_r = time_mesh->get_time_nodes_ref();
     while (solutions->size() < 2) {
-        apply_initial_conditions(solutions, mesh, time_r[time_iter]);
+        //apply_initial_conditions(solutions, mesh, time_r[time_iter]);
+        solutions->push_back(solutions->at(0));
         ++time_iter;
     }
     auto& q_1 = solutions->back();
@@ -127,7 +128,8 @@ void ImplicitScheme::basis_3(GlobalMatrix& A, const GlobalMatrix& M, GlobalVecto
     auto& ribs_r = mesh->get_ribs_ref();
     auto& time_r = time_mesh->get_time_nodes_ref();
     while (solutions->size() < 3) {
-        apply_initial_conditions(solutions, mesh, time_r[time_iter]);
+        //apply_initial_conditions(solutions, mesh, time_r[time_iter]);
+        solutions->push_back(solutions->at(0));
         ++time_iter;
     }
     auto& q_1 = solutions->back();
@@ -148,7 +150,7 @@ void ImplicitScheme::basis_3(GlobalMatrix& A, const GlobalMatrix& M, GlobalVecto
 
     GlobalMatrix A1; A1.copy(A);
     A = (1 / deltT03 + 1/ deltT02 + 1 / deltT01) * M + A1;
-    GlobalVector b_i(ribs_r.size()); b_i.fill(local_elements_r, ribs_r, t_i);
+    GlobalVector b_i(ribs_r.size()); b_i.copy(b);
     b = b_i + deltT02 * deltT01 / (deltT23 * deltT13 * deltT03) * M * q_3 - deltT03 * deltT01 / (deltT23 * deltT12 * deltT02) * M * q_2 + deltT03 * deltT02 / (deltT13 * deltT12 * deltT01) * M * q_1;
 }
 

@@ -159,6 +159,7 @@ void DirectTask::calculate_anomalous_field(ISolver* solver, size_t task_number) 
         fem3D->solve();
         fem3D->calculate_intensity_of_electromagnetic_field();
         fem3D->write_answer();
+        fem3D->measure_intensity_of_anomalious_field(*_receivers, &_time_mesh);
         _fem3D->push_back(*fem3D);
     }
     catch (std::runtime_error& rt_err) {

@@ -44,7 +44,8 @@ LocalVector3D::LocalVector3D(const LocalElementVector& local_element, const std:
     };
 }
 
-LocalVector3D::LocalVector3D(const LocalElementVector& local_element, const std::vector<Point3D>& points, const std::vector<Rib>& ribs, double_t time) {
+LocalVector3D::LocalVector3D(const LocalElementVector& local_element, const std::vector<Point3D>& points, 
+                             const std::vector<Rib>& ribs, double_t time) {
     const auto& r1 = ribs[local_element.area[0]];
     const auto& r2 = ribs[local_element.area[1]];
     const auto& r3 = ribs[local_element.area[4]];

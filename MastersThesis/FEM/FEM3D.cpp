@@ -31,11 +31,12 @@ void FEM3D::solve_parabolic() {
         GlobalMatrix M; M.copy_portrait(G); M.fillM(local_elements_r, points_r, ribs_r);
 
         for (size_t i(1); i < _time_mesh->get_time_nodes().size(); ++i) {
+            std::cout << "Time: " << time_r[i] << std::endl;
             GlobalMatrix A; A.copy(G);
             GlobalVector b(ribs_r.size()); b.fill(local_elements_r, points_r, ribs_r, time_r[i]);
             //GlobalVector b(ribs_r.size()); b.fill(local_elements, points, ribs, i);
             _time_scheme->apply(A, M, b, _mesh3D, _time_mesh, &_solutions, i);
-            commit_boundary_condition(A, b, _time_mesh->get_time_nodes()[i]);
+            commit_boundary_condition(A, b, time_r[i]);
             auto x = _solver->solve(A, b);
             _solutions.push_back(x);
         }
@@ -183,12 +184,7 @@ void FEM3D::solve() {
 }
 
 void FEM3D::write_answer() {
-    std::cout << "Solutions amount: " << _solutions.size() << std::endl;
-    //for (size_t i(0); i < _solutions.size(); ++i) {
-    //    std::cout << "Solution: " << i << std::endl;
-    //    for (size_t j(0); j < _solutions[i].get_size(); ++j)
-    //        std::cout << std::scientific << std::setprecision(15) << _solutions[i](j)<< std::endl;
-    //}
+    std::cout << "3D ans too big. We don't need to write it." << std::endl;
 }
 
 void FEM3D::write_test_output_at_every_time(double_t x, double_t y, double_t z) {
@@ -222,24 +218,24 @@ void FEM3D::add_solution(GlobalVector& q){
 void
 FEM3D::calculate_intensity_of_electromagnetic_field() {
     auto _time = _time_mesh->get_time_nodes();
-    //_A = _solutions;
-    //GlobalVector zeros(_A[0].get_size());
-    //_E.push_back(zeros);
+    _A = _solutions;
+    GlobalVector zeros(_A[0].get_size());
+    _E.push_back(zeros);
     auto current_time_iter = _time.begin();
     for (size_t i(1); i < _solutions.size() - 1; ++i) {
         current_time_iter++;
         double_t delt_h_l(*current_time_iter - *(current_time_iter - 1));
         double_t delt_h_r(*(current_time_iter + 1) - *current_time_iter);
-        //GlobalVector current_E(_solutions[i].get_size());
-        //for (size_t j(0); j < _solutions[i].get_size(); ++j)
-        //    current_E(j) = -1.0 * ((_A[i + 1](j) - _A[i - 1](j) / (delt_h_l + delt_h_r)));
-        //_E.push_back(current_E);
+        GlobalVector current_E(_solutions[i].get_size());
+        for (size_t j(0); j < _solutions[i].get_size(); ++j)
+            current_E(j) = -1.0 * ((_A[i + 1](j) - _A[i - 1](j) / (delt_h_l + delt_h_r)));
+        _E.push_back(current_E);
     }
     double_t delt_h(*(current_time_iter + 1) - *current_time_iter);
-    //GlobalVector last_E((*(_solutions.end() - 1)).get_size());
-    //for (size_t j(0); j < (*(_solutions.end() - 1)).get_size(); ++j)
-    //    last_E(j) = -1.0 * (((*(_A.end() - 1))(j) - (*(_A.end() - 2))(j) / delt_h));
-    //_E.push_back(last_E);
+    GlobalVector last_E((*(_solutions.end() - 1)).get_size());
+    for (size_t j(0); j < (*(_solutions.end() - 1)).get_size(); ++j)
+        last_E(j) = -1.0 * (((*(_A.end() - 1))(j) - (*(_A.end() - 2))(j) / delt_h));
+    _E.push_back(last_E);
 }
 
 vector3D FEM3D::get_soluton_at(double_t x, double_t y, double_t z, double_t t) {
@@ -336,4 +332,19 @@ double_t FEM3D::get_sigma_at(double_t x, double_t y, double_t z) {
     fl->write_pass_message("Returned index at: " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(z));
     delete fl;
     return ans;
+}
+
+void FEM3D::measure_intensity_of_anomalious_field(const std::vector<Receiver>& receivers, TimeMesh* time_mesh) {
+    std::ofstream fout("Data\Output\Measures\AF1.txt");
+    auto& times = time_mesh->get_time_nodes_ref();
+    for (auto& ti : times) {
+        fout << std::scientific << std::setprecision(15) << ti << " ";
+        for (auto& receiver : receivers) {
+            auto v = get_E_at(receiver.x, receiver.y, receiver.z, ti);
+            auto to_write = sqrt(v[0] * v[0] + v[1] * v[1]);
+                fout << std::scientific << std::setprecision(15) << to_write << " ";
+        }
+        fout << std::endl;
+    }
+    fout.close();
 }
