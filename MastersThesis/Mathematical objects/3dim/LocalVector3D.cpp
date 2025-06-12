@@ -1,5 +1,6 @@
 #include "LocalVector3D.h"
 #include "../../Tasks/DirectTask.h"
+#include <omp.h>
 
 LocalVector3D::LocalVector3D(LocalElementVector local_element, std::vector<Rib>& ribs, double_t time) {
     _x0 = ribs[local_element.area[0]].p1->x;
@@ -79,20 +80,50 @@ LocalVector3D::LocalVector3D(LocalElementVector local_element, std::vector<Point
     */
 
     // not value, but vector q
+    std::array<double_t, 12> mults = { 0.0 }; // Инициализируем нулями
 
-    std::array<double_t, 12> mults = {
-        DirectTask::get_E_at_vec(_xm, _y0, _z0, _t)[0],
-        DirectTask::get_E_at_vec(_xm, _y1, _z0, _t)[0],
-        DirectTask::get_E_at_vec(_xm, _y0, _z1, _t)[0],
-        DirectTask::get_E_at_vec(_xm, _y1, _z1, _t)[0],
+    #pragma omp parallel sections num_threads(8)
+        {
+    #pragma omp section
+            mults[0] = DirectTask::get_E_at_vec(_xm, _y0, _z0, _t)[0];
 
-        DirectTask::get_E_at_vec(_x0, _ym, _z0, _t)[1],
-        DirectTask::get_E_at_vec(_x1, _ym, _z0, _t)[1],
-        DirectTask::get_E_at_vec(_x0, _ym, _z1, _t)[1],
-        DirectTask::get_E_at_vec(_x1, _ym, _z1, _t)[1],
+    #pragma omp section
+            mults[1] = DirectTask::get_E_at_vec(_xm, _y1, _z0, _t)[0];
 
-        0.0, 0.0, 0.0, 0.0
-    };
+    #pragma omp section
+            mults[2] = DirectTask::get_E_at_vec(_xm, _y0, _z1, _t)[0];
+
+    #pragma omp section
+            mults[3] = DirectTask::get_E_at_vec(_xm, _y1, _z1, _t)[0];
+
+    #pragma omp section
+            mults[4] = DirectTask::get_E_at_vec(_x0, _ym, _z0, _t)[1];
+
+    #pragma omp section
+            mults[5] = DirectTask::get_E_at_vec(_x1, _ym, _z0, _t)[1];
+
+    #pragma omp section
+            mults[6] = DirectTask::get_E_at_vec(_x0, _ym, _z1, _t)[1];
+
+    #pragma omp section
+            mults[7] = DirectTask::get_E_at_vec(_x1, _ym, _z1, _t)[1];
+
+            // Остальные элементы (8-11) уже инициализированы нулями
+        }
+
+    //std::array<double_t, 12> mults = {
+    //    DirectTask::get_E_at_vec(_xm, _y0, _z0, _t)[0],
+    //    DirectTask::get_E_at_vec(_xm, _y1, _z0, _t)[0],
+    //    DirectTask::get_E_at_vec(_xm, _y0, _z1, _t)[0],
+    //    DirectTask::get_E_at_vec(_xm, _y1, _z1, _t)[0],
+
+    //    DirectTask::get_E_at_vec(_x0, _ym, _z0, _t)[1],
+    //    DirectTask::get_E_at_vec(_x1, _ym, _z0, _t)[1],
+    //    DirectTask::get_E_at_vec(_x0, _ym, _z1, _t)[1],
+    //    DirectTask::get_E_at_vec(_x1, _ym, _z1, _t)[1],
+
+    //    0.0, 0.0, 0.0, 0.0
+    //};
 
     v = {
         4.0 * mults[0] + 2.0 * mults[1] + 2.0 * mults[2] + mults[3],

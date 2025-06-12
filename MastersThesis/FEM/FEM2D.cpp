@@ -372,12 +372,12 @@ double_t FEM2D::get_E_at(double_t r, double_t z, double_t t) {
             throw new std::runtime_error("Point out of time area.");                                                //
         else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;                                    //
 
-        auto arr_r = _mesh2D->get_r_coordinates();
-        auto arr_z = _mesh2D->get_z_coordinates();
+        auto arr_r = _mesh2D->get_r_coordinates_ref();
+        auto arr_z = _mesh2D->get_z_coordinates_ref();
 
         auto indexes_r = get_indexes(&arr_r, r);
         auto indexes_z = get_indexes(&arr_z, z);
-        auto nr = arr_r.size() - 1;
+        auto nr = _mesh2D->get_r_coordinates().size() - 1;
         auto element_index = indexes_r.first + indexes_z.first * nr;
 
         double_t r0 = arr_r[indexes_r.first]; double_t r1 = arr_r[indexes_r.second];

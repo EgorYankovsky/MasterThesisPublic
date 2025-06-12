@@ -69,7 +69,7 @@ void GlobalVector::fill(std::vector<LocalElement>* elements, std::vector<Point2D
 void GlobalVector::fill(std::vector<LocalElementVector>& elements, std::vector<Point3D>& points, std::vector<Rib>& ribs, double_t time) {
     int i(0);
     for (auto element = elements.begin(); element != elements.end(); ++element) {
-        if (i % 100 == 0) std::cout << i << std::endl;
+        //if (i % 100 == 0) std::cout << i << std::endl;
         const auto& p1 = points[ribs[element->area[0]].p1_index];
         const auto& p2 = points[ribs[element->area[11]].p2_index];
         double_t xm = 0.5 * (p1.x + p2.x);
@@ -79,6 +79,7 @@ void GlobalVector::fill(std::vector<LocalElementVector>& elements, std::vector<P
         auto prev_sigma = DirectTask::select_previous_sigma_at(xm, ym, zm);
         auto to_run_sigma = prev_sigma.second == true ? 0.0 : current_sigma - prev_sigma.first;
         if (to_run_sigma != 0.0) {
+            if (i % 100 == 0) std::cout << i << std::endl;
             LocalVector3D local_vector(*element, points, ribs, time);
             std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
                                                       (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
