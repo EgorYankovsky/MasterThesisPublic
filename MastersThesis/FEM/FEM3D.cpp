@@ -8,7 +8,7 @@ std::pair<size_t, size_t> get_indexes(std::vector<double_t>* points, double_t va
     std::pair<size_t, size_t> ans;
     if (points->empty()) return std::pair<size_t, size_t> {ULLONG_MAX, ULLONG_MAX};
     if (value == points->front()) return std::pair<size_t, size_t> {0, 1};
-    if (value == points->back()) return std::pair<size_t, size_t> {points->size() - 1, points->size()};
+    if (value == points->back()) return std::pair<size_t, size_t> {points->size() - 2, points->size() - 1};
     auto index = std::lower_bound(points->begin(), points->end(), value) - points->begin();
     return std::pair<size_t, size_t> {index - 1, index};
 }
@@ -26,16 +26,16 @@ void FEM3D::solve_parabolic() {
         //_solutions.push_back(zeros);
 
         GlobalMatrix G; G.generate_portrait(&local_elements, _mesh3D->get_ribs().size());
-        G.fillG(&local_elements, &ribs);
-        GlobalMatrix M; M.copy_portrait(G); M.fillM(&local_elements, &ribs);
+        G.fillG(&local_elements, &points, &ribs);
+        GlobalMatrix M; M.copy_portrait(G); M.fillM(&local_elements, &points, &ribs);
 
-        for (size_t i(0); i < _time_mesh->get_time_nodes().size(); ++i) {
+        for (size_t i(1); i < _time_mesh->get_time_nodes().size(); ++i) {
             GlobalMatrix A; A.copy(G);
-            GlobalVector b(_mesh3D->get_ribs().size());
-            //_time_scheme->apply(A, M, b, _mesh3D, _time_mesh, &_solutions, i);
+            GlobalVector b(_mesh3D->get_ribs().size()); b.fill(local_elements, points, ribs, _time_mesh->get_time_nodes()[i]);
+            _time_scheme->apply(A, M, b, _mesh3D, _time_mesh, &_solutions, i);
             commit_boundary_condition(A, b, _time_mesh->get_time_nodes()[i]);
             auto x = _solver->solve(A, b);
-            //_solutions.push_back(x);
+            _solutions.push_back(x);
         }
     }
     catch (std::runtime_error& rterr) {
@@ -88,158 +88,79 @@ void FEM3D::solve_elliptical(double_t time) {
 void FEM3D::solve_hyperbolic() {}
 
 void FEM3D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time) {
-    /*
-    *  List<int> consideredBorder = [];
-        foreach (var border in arrBrd) {
-            switch (border[0]) {
-                //  ” - I-„Ó Ó‰‡.
-                case 1:
-                for (int i = 2; i < 6; i++) {
-                    if (consideredBorder.BinarySearch(border[i]) == 0) continue;
-                    consideredBorder.Add(border[i]);
-                    consideredBorder.Sort();
-                    for (int j = m._ig[border[i]]; j < m._ig[border[i] + 1]; j++)
-                        m._al[j] = 0.0D;
-                    m._diag[border[i]] = 1.0D;
-                    for (int j = border[i]; j < m._ig.Length - 1; j++) {
-                        var row = m._jg[m._ig[j] .. m._ig[j + 1]];
-                        if (row.BinarySearch(border[i]) < 0) continue;
-                        for (int jj = 0; jj < row.Count; jj++)
-                            if (row[jj] == border[i])
-                                m._au[m._ig[j] + jj] = 0.0D;
-                    }
-                    v[border[i]] = 0.0D;
-                }
-                break;
-                //  ” - II-„Ó Ó‰‡
-                case 2:
-                    for (int i = 2; i < 6; i++)
-                        v[border[i]] += 0.0D;
-                    break;
-                //  ” - III-„Ó Ó‰‡
-                case 3: throw new ArgumentException("œÓÍ‡ ÌÂÚ ‚ÓÁÏÓÊÌÓÒÚË Û˜ËÚ˚‚‡Ú¸  ” III-„Ó Ó‰‡");
-            }
-        }
-    */
-    
     auto borders = _mesh3D->get_borders();
     auto points = _mesh3D->get_points();
     auto ribs = _mesh3D->get_ribs();
-    std::set<size_t> considered_borders{};
-
+    std::unordered_set<size_t> commited_ribs{};
     for (const auto& border : borders) {
         switch (border.border_type) {
         case 1:
-            for (auto rib_number : border.edges) {
-                if (considered_borders.find(rib_number) == considered_borders.end()) {
-                    considered_borders.emplace(rib_number);
-
-                    for (size_t j(m._ig[rib_number]); j < m._ig[rib_number + 1]; ++j) m._al[j] = 0.0;
-                    m._di[rib_number] = 1.0;
-                    for (size_t j(0); j < m._jg.size(); ++j) if (m._jg[j] == rib_number) m._au[j] = 0.0;
-                    
-                    /*
-                    for (size_t i(0); i < m._ig.size() - 1; ++i)
-                        for (size_t j(0); j < m._ig[i + 1] - m._ig[i]; ++j) {
-                            if ((rib_number == m._jg[m._ig[i] + j] or rib_number == m._jg[m._ig[i] + j]) and
-                                m._al[m._ig[i] + j] != 0) {
-                                auto k = -v(m._jg[m._ig[i] + j]) * m._al[m._ig[i] + j];
-                                v(i) += k;
-                                m._al[m._ig[i] + j] = 0;
-                            }
-                            if ((rib_number == i or rib_number == i) and m._au[m._ig[i] + j] != 0) {
-                                auto k = -v(i) * m._au[m._ig[i] + j];
-                                v(m._jg[m._ig[i] + j]) += k;
-                                m._au[m._ig[i] + j] = 0;
-                            }
-                        }
-                    */
-
-                    /*
-                    for (size_t j = m._ig[rib_number]; j < m._ig[rib_number + 1]; j++) m._al[j] = 0.0;
-                    m._di[rib_number] = 1.0;
-                    for (size_t j(rib_number); j < m._ig.size() - 1; j++) {
-                        //auto row = m._jg[m._ig[j] ..m._ig[j + 1]];
-                        std::vector<size_t> row{};
-                        for (size_t ii(m._ig[j]); ii < m._ig[j + 1]; ++ii) row.push_back(m._jg[ii]);
-                        if (std::find(row.begin(), row.end(), rib_number) == row.end()) continue;
-                        //if (row.BinarySearch(rib_number) < 0) continue;
-                        for (size_t jj(0); jj < row.size(); jj++)
-                            if (row[jj] == rib_number)
-                                m._au[m._ig[j] + jj] = 0.0;
-                    }*/
-
-
-                    /*
-                    *  
-                    foreach (var border in arrBrd)
-                    {
-                    switch (border[0])
-                    {
-                    case 1:
-                    for (int i = 2; i < 6; i++)
-                    {
-                        for (int j = m._ig[border[i]]; j < m._ig[border[i] + 1]; j++)
-                            m._al[j] = 0.0D;
-                        m._diag[border[i]] = 1.0D;
-                        for (int j = 0; j < m._jg.Count; j++)
-                            if (m._jg[j] == border[i])
-                                m._au[j] = 0.0D;
-                    }
-
-                    for (int i = 2; i < 6; i++)
-                    {
-                        var len = arrRibs[border[i]].Length;
-                        var antinormal = ((arrRibs[border[i]].b.X - arrRibs[border[i]].a.X) / len,
-                                          (arrRibs[border[i]].b.Y - arrRibs[border[i]].a.Y) / len,
-                                          (arrRibs[border[i]].b.Z - arrRibs[border[i]].a.Z) / len);
-                        var xm = 0.5D * (arrRibs[border[i]].b.X + arrRibs[border[i]].a.X);
-                        var ym = 0.5D * (arrRibs[border[i]].b.Y + arrRibs[border[i]].a.Y);
-                        var zm = 0.5D * (arrRibs[border[i]].b.Z + arrRibs[border[i]].a.Z);
-
-                        var f = Function.A(xm, ym, zm, t);
-                        var q = antinormal.Item1 * f.Item1 + antinormal.Item2 * f.Item2 + antinormal.Item3 * f.Item3;
-                        v[border[i]] = q;
-                    }
-                    break;
-                    // –ö–£ - II-–≥–æ —Ä–æ–¥–∞
-                    case 2:
-                        for (int i = 2; i < 4; i++)
-                            v[border[i]] += 0.0D;
-                        break;
-                    // –ö–£ - III-–≥–æ —Ä–æ–¥–∞
-                    case 3: throw new ArgumentException("–ü–æ–∫–∞ –Ω–µ—Ç –≤–æ–∑–º–æ–∂–Ω–æ—Å—Ç–∏ —É—á–∏—Ç—ã–≤–∞—Ç—å –ö–£ III-–≥–æ —Ä–æ–¥–∞");
-                    */
-
-                    auto vec_len = ribs[rib_number].get_length();
-                    vector3D norm_vec{ (ribs[rib_number].p2->x - ribs[rib_number].p1->x) / vec_len,
-                                       (ribs[rib_number].p2->y - ribs[rib_number].p1->y),
-                                       (ribs[rib_number].p2->z - ribs[rib_number].p1->z) };
-                    vector3D middle_vec{ 0.5 * (ribs[rib_number].p2->x + ribs[rib_number].p1->x),
-                                         0.5 * (ribs[rib_number].p2->y + ribs[rib_number].p1->y),
-                                         0.5 * (ribs[rib_number].p2->z + ribs[rib_number].p1->z) };
-                    auto ans = Functions::BoundaryI(middle_vec[0], middle_vec[1], middle_vec[2], time);
-                    v(rib_number) = ans[0] * norm_vec[0] + ans[1] * norm_vec[1] + ans[2] * norm_vec[2];
+            
+            for (auto& edge : border.edges) {
+                if (commited_ribs.find(edge) == commited_ribs.end()) {
+                    m._di[edge] *= 10e+20;
+                    v(edge) = 0.0;
+                    commited_ribs.insert(edge);
                 }
             }
-            /*
-            for (int i = 2; i < 6; i++) {
-                if (consideredBorder.BinarySearch(border[i]) == 0) continue;
-                consideredBorder.Add(border[i]);
-                consideredBorder.Sort();
-                for (int j = m._ig[border[i]]; j < m._ig[border[i] + 1]; j++)
-                    m._al[j] = 0.0D;
-                m._diag[border[i]] = 1.0D;
-                for (int j = border[i]; j < m._ig.Length - 1; j++) {
-                    var row = m._jg[m._ig[j] ..m._ig[j + 1]];
-                    if (row.BinarySearch(border[i]) < 0) continue;
-                    for (int jj = 0; jj < row.Count; jj++)
-                        if (row[jj] == border[i])
-                            m._au[m._ig[j] + jj] = 0.0D;
-                }
-                v[border[i]] = 0.0D;
-                */
+
+
+            //m._di[border.edge_points.first] *= 10e+20;
+            //v._values[border.edge_points.first] += Functions::BoundaryI(points[border.edge_points.first].r,
+            //    points[border.edge_points.first].z,
+            //    time) * 10e+20;
+            //m._di[border.edge_points.second] *= 10e+20;
+            //v._values[border.edge_points.second] += Functions::BoundaryI(points[border.edge_points.first].r,
+            //    points[border.edge_points.second].z,
+            //    time) * 10e+20;
+
+
+            //if (commited_points.find(border.edge_points.first) == commited_points.end()) {
+            //    for (size_t j(m._ig[border.edge_points.first]); j < m._ig[border.edge_points.first + 1]; ++j) m._al[j] = 0.0;
+            //    m._di[border.edge_points.first] = 1.0;
+            //    for (size_t i = 0; i < m._ig.size() - 1; ++i)
+            //        for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
+            //            if (m._jg[j] == border.edge_points.first) {
+            //                m._au[j] = 0.0;
+            //                break;
+            //            }
+            //    v._values[border.edge_points.first] = Functions::BoundaryI(points[border.edge_points.first].r,
+            //        points[border.edge_points.first].z,
+            //        time);
+            //    commited_points.insert(border.edge_points.first);
             //}
+
+            //if (commited_points.find(border.edge_points.second) == commited_points.end()) {
+            //    for (size_t j(m._ig[border.edge_points.second]); j < m._ig[border.edge_points.second + 1]; ++j) m._al[j] = 0.0;
+            //    m._di[border.edge_points.second] = 1.0;
+            //    for (size_t i = 0; i < m._ig.size() - 1; ++i)
+            //        for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
+            //            if (m._jg[j] == border.edge_points.second) {
+            //                m._au[j] = 0.0;
+            //                break;
+            //            }
+            //    v._values[border.edge_points.second] = Functions::BoundaryI(points[border.edge_points.second].r,
+            //        points[border.edge_points.second].z,
+            //        time);
+            //    commited_points.insert(border.edge_points.second);
+            //
+            //}
+
+
+            //for (size_t i(0); i < m._ig.size() - 1; ++i)
+            //    for (size_t j(0); j < m._ig[i + 1] - m._ig[i]; ++j) {
+            //        if ((border.edge_points.first == m._jg[m._ig[i] + j] or border.edge_points.second == m._jg[m._ig[i] + j]) and
+            //            m._al[m._ig[i] + j] != 0) {
+            //            auto k = -v(m._jg[m._ig[i] + j]) * m._al[m._ig[i] + j];
+            //            v(i) += k;
+            //            m._al[m._ig[i] + j] = 0;
+            //        }
+            //        if ((border.edge_points.first == i or border.edge_points.second == i) and m._au[m._ig[i] + j] != 0) {
+            //            auto k = -v(i) * m._au[m._ig[i] + j];
+            //            v(m._jg[m._ig[i] + j]) += k;
+            //            m._au[m._ig[i] + j] = 0;
+            //        }
+            //    }
             break;
         case 2:
         case 3:
@@ -382,4 +303,33 @@ vector3D FEM3D::get_B_at(double_t x, double_t y, double_t z, double_t t) {
 
 vector3D FEM3D::get_H_at(double_t x, double_t y, double_t z, double_t t) {
     return vector3D();
+}
+
+double_t FEM3D::get_sigma_at(double_t x, double_t y, double_t z) {
+    FileLogger* fl = new FileLogger();
+    double_t ans(0.0);
+    auto elements = _mesh3D->get_local_elements();
+    try {
+        if (x < _mesh3D->get_points().begin()->x or (_mesh3D->get_points().end() - 1)->x < x or
+            y < _mesh3D->get_points().begin()->y or (_mesh3D->get_points().end() - 1)->y < y or
+            z < _mesh3D->get_points().begin()->z or (_mesh3D->get_points().end() - 1)->z < z)
+            throw new std::runtime_error("Point out of space area.");
+
+        auto indexes_x = get_indexes(&_mesh3D->get_x_coordinates(), x);
+        auto indexes_y = get_indexes(&_mesh3D->get_y_coordinates(), y);
+        auto indexes_z = get_indexes(&_mesh3D->get_z_coordinates(), z);
+        auto nx = _mesh3D->get_x_coordinates().size() - 1;
+        auto nxy = nx * (_mesh3D->get_y_coordinates().size() - 1);
+        auto element_index = indexes_x.first + indexes_y.first * nx + indexes_z.first * nxy;
+        ans = elements[element_index].sigma;
+    }
+    catch (std::runtime_error& rterr) {
+        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+    }
+    catch (std::exception& ex) {
+        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+    }
+    fl->write_pass_message("Returned index at: " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(z));
+    delete fl;
+    return ans;
 }

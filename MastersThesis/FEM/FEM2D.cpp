@@ -4,6 +4,8 @@
 
 const std::string FEM2D::_output_path = "Data\\Output\\AxisymmetricProblem\\";
 
+FEM2D* FEM2D::instance = nullptr_t();
+
 void 
 FEM2D::solve_parabolic(double_t induction_loop_radius, double_t electric_current_density) {
     FileLogger* fl = new FileLogger();
@@ -362,7 +364,8 @@ FEM2D::get_E_at(double_t r, double_t z, double_t t) {
     try {
         if (r < _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r < r or
             z < _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z < z)
-            throw new std::runtime_error("Point out of space area.");
+            return 0.0;
+            //throw new std::runtime_error("Point out of space area.");
         size_t time_index(0);
         if (_time_mesh->get_time_nodes().size() > 1 and
             (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))
@@ -404,4 +407,30 @@ double_t FEM2D::get_B_at(double_t r, double_t z, double_t t) {
 
 double_t FEM2D::get_H_at(double_t r, double_t z, double_t t) {
     return double_t();
+}
+
+double_t FEM2D::get_sigma_at(double_t r, double_t z) {
+    FileLogger* fl = new FileLogger();
+    double_t ans(0.0);
+    auto elements = _mesh2D->get_local_elements();
+    try {
+        if (r < _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r < r or
+            z < _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z < z)
+            throw new std::runtime_error("Point out of space area.");
+        
+        auto indexes_r = get_indexes(&_mesh2D->get_r_coordinates(), r);
+        auto indexes_z = get_indexes(&_mesh2D->get_z_coordinates(), z);
+        auto nr = _mesh2D->get_r_coordinates().size() - 1;
+        auto element_index = indexes_r.first + indexes_z.first * nr;
+        ans = elements[element_index].sigma;
+    }
+    catch (std::runtime_error& rterr) {
+        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+    }
+    catch (std::exception& ex) {
+        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+    }
+    fl->write_pass_message("Returned index at: " + std::to_string(r) + " " + std::to_string(z));
+    delete fl;
+    return ans;
 }

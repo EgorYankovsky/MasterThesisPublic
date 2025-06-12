@@ -43,6 +43,8 @@ public:
     void fillMrr(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
 
     void fillG(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs);
+    void fillG(std::vector<LocalElementVector>* elements, std::vector<Point3D>* points, std::vector<Rib>* ribs);
+    void fillM(std::vector<LocalElementVector>* elements, std::vector<Point3D>* points, std::vector<Rib>* ribs);
     void fillM(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs);
 
     inline void copy_portrait(GlobalMatrix M) {

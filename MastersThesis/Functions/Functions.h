@@ -19,5 +19,8 @@ public:
 																								2.0 * t,
 																								2.0 * t }; }
 
-	inline static vector3D BoundaryI(double_t x, double_t y, double_t z, double_t t) { return A(x, y, z, t); }
+	inline static vector3D BoundaryI(double_t x, double_t y, double_t z, double_t t) { return vector3D{ 0.0,
+																										0.0,
+																										0.0 };
+	}
 };

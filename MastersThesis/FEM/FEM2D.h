@@ -40,6 +40,8 @@ private:
 	void commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time = 0.0);
 
 public:
+	static FEM2D* instance;
+
 	FEM2D() { _mesh2D = nullptr_t(); _time_mesh = nullptr_t(); _equation_type = EquationType::NotStated; };
 	FEM2D(CylindricalMesh* mesh, EquationType equation_type) : _mesh2D(mesh), _equation_type(equation_type) { 
 		_time_mesh = nullptr_t();
@@ -70,6 +72,7 @@ public:
 	double_t get_EMF_at(double_t r, double_t z, double_t t);
 	double_t get_B_at(double_t r, double_t z, double_t t);
 	double_t get_H_at(double_t r, double_t z, double_t t);
+	double_t get_sigma_at(double_t r, double_t z);
 
 	friend std::pair<size_t, size_t> get_indexes(std::vector<double_t>* points, double_t value);
 

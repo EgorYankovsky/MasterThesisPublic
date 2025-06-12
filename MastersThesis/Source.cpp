@@ -19,22 +19,22 @@ int main() {
     ConsoleLogger main_logger;
     main_logger.write_default_message("Program started working.");
 
-    if (FolderManager::is_2D_mesh_exists() and FolderManager::is_2D_solution_exists()) {
-        main_logger.write_warning_message("Detected mesh and solution for 2D problem. Shall I delete them? [y/n]");
-        std::string user_ans;
-        std::cin >> user_ans;
-        if (user_ans == "y") {
-            FolderManager::clear_interim_folder();
-            FolderManager::clear_output_folder();
-        }
-        else {
-            // read that.
-        }
-    }
-    else {
-        FolderManager::clear_interim_folder();
-        FolderManager::clear_output_folder();
-    }
+    //if (FolderManager::is_2D_mesh_exists() and FolderManager::is_2D_solution_exists()) {
+    //    main_logger.write_warning_message("Detected mesh and solution for 2D problem. Shall I delete them? [y/n]");
+    //    std::string user_ans;
+    //    std::cin >> user_ans;
+    //    if (user_ans == "y") {
+    //        FolderManager::clear_interim_folder();
+    //        FolderManager::clear_output_folder();
+    //    }
+    //    else {
+    //        // read that.
+    //    }
+    //}
+    //else {
+    //    FolderManager::clear_interim_folder();
+    //    FolderManager::clear_output_folder();
+    //}
 
     main_logger.write_pass_message("Writable folders cleaned.");
 
@@ -54,17 +54,16 @@ int main() {
     main_logger.write_default_message("2D task solving started.");
     direct_task.calculate_axisymmetric_field(new PardisoSolver());
     main_logger.write_pass_message("2D task solved.");
-    
     direct_task.measure_intensity_of_electromagnetic_field(); // ! Parallel (E)
     direct_task.measure_EMF_of_electromagnetic_field(); // ! Parallel (ÝÄÑ)
     
     // Converting solution to 3D answer.
-    direct_task.build_anomalous_mesh(entire_field_buff, info_buff, NAN);
-    direct_task.convert_2D_task_to_3D_answer();
-    direct_task.MEGA_TEST_METOD(receivers);
-    direct_task.MEGA_OUTPUT();
+    //direct_task.build_anomalous_mesh(entire_field_buff, info_buff, NAN);
+    //direct_task.convert_2D_task_to_3D_answer();
+    //direct_task.MEGA_TEST_METOD(receivers);
+    //direct_task.MEGA_OUTPUT();
 
-    return 0;
+    //return 0;
     for (size_t i(0); i < anomalies.size(); ++i) {
         direct_task.build_anomalous_mesh(anomalies[i], info_buff, i);
         main_logger.write_default_message("3D task " + std::to_string(i) + " solving started.");

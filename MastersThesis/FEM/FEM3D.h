@@ -2,6 +2,7 @@
 
 #include <string>
 #include <set>
+#include <unordered_set>
 
 #include "..\Mesh\Meshes\CylindricalMesh.h"
 #include "..\Mesh\Meshes\TimeMesh.h"
@@ -65,6 +66,7 @@ public:
 	vector3D get_EMF_at(double_t x, double_t y, double_t z, double_t t);
 	vector3D get_B_at(double_t x, double_t y, double_t z, double_t t);
 	vector3D get_H_at(double_t x, double_t y, double_t z, double_t t);
+	double_t get_sigma_at(double_t x, double_t y, double_t z);
 
 	friend std::pair<size_t, size_t> get_indexes(std::vector<double_t>* points, double_t value);
 

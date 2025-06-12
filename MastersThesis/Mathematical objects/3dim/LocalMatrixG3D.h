@@ -30,6 +30,7 @@ private:
                                                    { 1.0, -1.0,  2.0, -2.0}} };
 public:
     LocalMatrixG3D(LocalElementVector local_element, std::vector<Rib>& ribs, const double_t klambda);
+    LocalMatrixG3D(LocalElementVector local_element, std::vector<Rib>& ribs, std::vector<Point3D>& points, const double_t klambda);
     ~LocalMatrixG3D() {}
     double operator() (size_t i, size_t j) const;
     size_t get_size() const { return _size; };

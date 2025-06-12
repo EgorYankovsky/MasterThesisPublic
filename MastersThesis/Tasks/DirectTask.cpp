@@ -5,6 +5,82 @@
 double_t DirectTask::electric_current_density = 0.0;
 double_t DirectTask::induction_loop_radius = 0.0;
 
+FEM2D* DirectTask::fem2d_instance = nullptr_t();
+std::vector<FEM3D>* DirectTask::fems3d_instances = nullptr_t();
+
+std::variant<double_t, vector3D> DirectTask::get_A_at(double_t x, double_t y, double_t z, double_t t, bool return_as_vector) {
+    double_t r = sqrt(x * x + y * y);
+    auto value = FEM2D::instance->get_A_at(r, z, t);
+    double_t Ax = -value * y / r;
+    double_t Ay =  value * x / r;
+    auto fems3D_ptr = DirectTask::fems3d_instances;
+    if (!fems3D_ptr or fems3D_ptr->size() == 0) return value;
+    else for (auto fem3D = fems3D_ptr->begin(); fem3D != fems3D_ptr->end(); fem3D++) {
+        auto vector_i = fem3D->get_A_at(x, y, z, t);
+        Ax += vector_i[0];
+        Ay += vector_i[1];
+        return vector3D{ Ax, Ay, 0.0 };
+    }
+}
+
+std::variant<double_t, vector3D> DirectTask::get_E_at(double_t x, double_t y, double_t z, double_t t, bool return_as_vector) {
+    double_t r = sqrt(x * x + y * y);
+    auto value = DirectTask::fem2d_instance->get_E_at(r, z, t);
+    double_t Ex = -value * y / r; double_t Ey =  value * x / r;
+    auto fems3D_ptr = DirectTask::fems3d_instances;
+    if (!fems3D_ptr or fems3D_ptr->size() == 0) {
+        if (return_as_vector) return vector3D{ Ex, Ey, 0.0 };
+        else return value;
+    }
+    else for (auto fem3D = fems3D_ptr->begin(); fem3D != fems3D_ptr->end(); fem3D++) {
+        auto vector_i = fem3D->get_E_at(x, y, z, t);
+        Ex += vector_i[0];
+        Ey += vector_i[1];
+        return vector3D{ Ex, Ey, 0.0 };
+    }
+}
+
+vector3D DirectTask::get_A_at_vec(double_t x, double_t y, double_t z, double_t t) {
+    double_t r = sqrt(x * x + y * y);
+    auto value = DirectTask::fem2d_instance->get_A_at(r, z, t);
+    double_t Ax = -value * y / r; double_t Ay = value * x / r;
+    auto fems3D_ptr = DirectTask::fems3d_instances;
+    if (fems3D_ptr and fems3D_ptr->size() != 0)
+        for (auto fem3D = fems3D_ptr->begin(); fem3D != fems3D_ptr->end(); fem3D++) {
+            auto vector_i = fem3D->get_A_at(x, y, z, t);
+            Ax += vector_i[0];
+            Ay += vector_i[1];
+        }
+    return vector3D{ Ax, Ay, 0.0 };
+}
+
+vector3D DirectTask::get_E_at_vec(double_t x, double_t y, double_t z, double_t t) {
+    double_t r = sqrt(x * x + y * y);
+    auto value = DirectTask::fem2d_instance->get_E_at(r, z, t);
+    double_t Ex = -value * y / r; double_t Ey = value * x / r;
+    auto fems3D_ptr = DirectTask::fems3d_instances;
+    if (fems3D_ptr and fems3D_ptr->size() != 0)
+        for (auto fem3D = fems3D_ptr->begin(); fem3D != fems3D_ptr->end(); fem3D++) {
+            auto vector_i = fem3D->get_E_at(x, y, z, t);
+            Ex += vector_i[0];
+            Ey += vector_i[1];
+        }
+    return vector3D{ Ex, Ey, 0.0 };
+}
+
+std::pair<double_t, bool> DirectTask::select_previous_sigma_at(double_t x, double_t y, double_t z) {
+    double_t r = sqrt(x * x + y * y);
+    double_t current_sigma(0.0);
+    bool is_anomalous = false;
+    current_sigma = fem2d_instance->get_sigma_at(r, z);
+    if (fems3d_instances and fems3d_instances->size() > 0)
+    for (auto fem3d = fems3d_instances->begin(); fem3d != fems3d_instances->end(); fem3d++) {
+        auto anomalous_sigma = fem3d->get_sigma_at(x, y, z);
+        if (anomalous_sigma != current_sigma) return std::pair<double_t, bool>{current_sigma, true};
+    }
+    return std::pair<double_t, bool> {current_sigma, is_anomalous};
+}
+
 void DirectTask::build_axisymmetric_mesh(AreaBuffer2D& area_buffer, EquationInfoBuffer& info_buffer) {
     CylindricalBuilder mesh_builder_2D(area_buffer, info_buffer);
     _mesh2D = mesh_builder_2D.generate();
@@ -21,6 +97,13 @@ void DirectTask::build_axisymmetric_mesh(AreaBuffer3D& area_buffer, EquationInfo
 void DirectTask::build_anomalous_mesh(AreaBuffer3D& anomaly, EquationInfoBuffer& info_buff, size_t anomaly_num) {
     CartesianBuilder mesh_builder_3D(anomaly, info_buff); auto mesh_3D = mesh_builder_3D.generate();
     _mesh3D.push_back(mesh_3D);
+    auto elems = _mesh3D[0].get_local_elements();
+    //std::vector<double_t> unique_sigmas{};
+    //for (auto& elem : elems) {
+    //    if (std::find(unique_sigmas.begin(), unique_sigmas.end(), elem.sigma) == unique_sigmas.end())
+    //        unique_sigmas.push_back(elem.sigma);
+    //}
+    //for (auto& sigma : unique_sigmas) std::cout << sigma << std::endl;
     //MeshWriter::write_3D_mesh(&mesh_3D, anomaly_num);
 }
 
@@ -39,6 +122,7 @@ void DirectTask::calculate_axisymmetric_field(ISolver* solver) {
         _fem2D->solve(induction_loop_radius, electric_current_density);
         _fem2D->calculate_intensity_of_electromagnetic_field();
         _fem2D->write_answer(); // ! Parallel
+        DirectTask::fem2d_instance = _fem2D;
     }
     catch (std::runtime_error& rt_err) {
         fl->write_alert_message("Runtime error occurred in DirectTask::calculate_axisymmetric_field: " + std::string(rt_err.what()));

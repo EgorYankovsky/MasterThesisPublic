@@ -7,6 +7,13 @@ LocalMatrixG3D::LocalMatrixG3D(LocalElementVector local_element, std::vector<Rib
     _lambda = klambda;
 }
 
+LocalMatrixG3D::LocalMatrixG3D(LocalElementVector local_element, std::vector<Rib>& ribs, std::vector<Point3D>& points, const double_t klambda) {
+    _hx = points[ribs[local_element.area[0]].p2_index].x - points[ribs[local_element.area[0]].p1_index].x;
+    _hy = points[ribs[local_element.area[1]].p2_index].y - points[ribs[local_element.area[1]].p1_index].y;
+    _hz = points[ribs[local_element.area[4]].p2_index].z - points[ribs[local_element.area[4]].p1_index].z;
+    _lambda = klambda;
+}
+
 double LocalMatrixG3D::operator()(size_t i, size_t j) const {
     if (i / 4 == 0 and j / 4 == 0) return _lambda * (_hx * _hy) / (6.0 * _hz) * G1[i % 4][j % 4] + (_hx * _hz) / (6.0 * _hy) * G2[i % 4][j % 4];
     if (i / 4 == 1 and j / 4 == 1) return _lambda * (_hx * _hy) / (6.0 * _hz) * G1[i % 4][j % 4] + (_hy * _hz) / (6.0 * _hx) * G2[i % 4][j % 4];

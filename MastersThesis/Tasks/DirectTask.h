@@ -1,5 +1,7 @@
 #pragma once
 
+#include <variant>
+
 #include "..\FEM\FEM2D.h"
 #include "..\FEM\FEM3D.h"
 #include "..\Mesh\Meshes\GeneralMeshesHeader.h"
@@ -8,6 +10,7 @@
 #include "..\IO\Writer\MeshWriter.h"
 #include "..\IO\Writer\MeasureWriter.h"
 
+class LocalVector3D;
 
 class DirectTask {
 private:
@@ -34,6 +37,17 @@ public:
 
 	static double_t electric_current_density;
 	static double_t induction_loop_radius;
+	
+	static std::variant<double_t, vector3D> get_A_at(double_t x, double_t y, double_t z, double_t t, bool return_as_vector = false);
+	static std::variant<double_t, vector3D> get_E_at(double_t x, double_t y, double_t z, double_t t, bool return_as_vector = false);
+	
+	static vector3D get_A_at_vec(double_t x, double_t y, double_t z, double_t t);
+	static vector3D get_E_at_vec(double_t x, double_t y, double_t z, double_t t);
+
+	static FEM2D* fem2d_instance;
+	static std::vector<FEM3D>* fems3d_instances;
+
+	static std::pair<double_t, bool> select_previous_sigma_at(double_t x, double_t y, double_t z);
 
 	void build_axisymmetric_mesh(AreaBuffer2D& area_buffer, EquationInfoBuffer& info_buffer);
 	void build_axisymmetric_mesh(AreaBuffer3D& area_buffer, EquationInfoBuffer& info_buffer);
@@ -65,4 +79,6 @@ public:
 	void MEGA_TEST_METOD(std::vector<Receiver>& receivers);
 
 	void MEGA_OUTPUT();
+
+	friend class LocalVector3D;
 };

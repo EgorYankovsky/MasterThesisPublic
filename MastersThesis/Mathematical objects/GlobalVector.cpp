@@ -1,4 +1,5 @@
 #include "GlobalVector.h"
+#include "../Tasks/DirectTask.h"
 
 void GlobalVector::add_local_vector_values(LocalElement local_element, const LocalVector2D& local_vector) {
     for (size_t i(0); i < 4; ++i) _values[local_element.area[i]] += local_vector(i);
@@ -10,6 +11,14 @@ void GlobalVector::add_local_vector_values(std::array<size_t, 12> local_element,
     //                                          (*element).area[4], (*element).area[5], (*element).area[6], (*element).area[7] };
 
     for (uint8_t i(0); i < 12; ++i) _values[local_element[i]] += local_vector(i);
+}
+
+void GlobalVector::add_local_vector_values(double_t sigma, std::array<size_t, 12> local_element, const LocalVector3D& local_vector) {
+    //std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
+    //                                          (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
+    //                                          (*element).area[4], (*element).area[5], (*element).area[6], (*element).area[7] };
+
+    for (uint8_t i(0); i < 12; ++i) _values[local_element[i]] += sigma * local_vector(i);
 }
 
 double_t& GlobalVector::operator()(size_t i) {
@@ -54,6 +63,33 @@ void GlobalVector::fill(std::vector<LocalElement>* elements, std::vector<Point2D
             _values[element->area[3]] = (source.r - r0) / (r1 - r0) * (source.z - z0) / (z1 - z0) * electric_current_density;
             return;
         }
+    }
+}
+
+void GlobalVector::fill(std::vector<LocalElementVector>& elements, std::vector<Point3D>& points, std::vector<Rib>& ribs, double_t time) {
+    int i(0);
+    for (auto element = elements.begin(); element != elements.end(); ++element) {
+        if (i % 100 == 0) std::cout << i << std::endl;
+        LocalVector3D local_vector(*element, points, ribs, time);
+        LocalVector3D lv1();
+        double_t current_sigma = element->sigma;
+
+        const auto& p1 = points[ribs[element->area[0]].p1_index];
+        const auto& p2 = points[ribs[element->area[11]].p2_index];
+
+        double_t xm = 0.5 * (p1.x + p2.x);
+        double_t ym = 0.5 * (p1.y + p2.y);
+        double_t zm = 0.5 * (p1.z + p2.z);
+
+        auto prev_sigma = DirectTask::select_previous_sigma_at(xm, ym, zm);
+
+        auto to_run_sigma = prev_sigma.second == true ? 0.0 : current_sigma - prev_sigma.first;
+
+        std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
+                                                  (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
+                                                  (*element).area[4], (*element).area[5], (*element).area[6], (*element).area[7] };
+        add_local_vector_values(current_sigma, _local_element, local_vector);
+        i++;
     }
 }
 

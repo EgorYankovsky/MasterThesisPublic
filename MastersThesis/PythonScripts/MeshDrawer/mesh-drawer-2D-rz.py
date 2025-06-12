@@ -1,11 +1,12 @@
 import numpy as np
 import matplotlib.pyplot as plt
 
-immutable_r = [-25000.0, 0.0, 25000.0]
-immutable_r_k = [(25, 1.0 / 1.15), (25, 1.15)]
-
-immutable_z = [-15000.0, -1500.0, -500.0, -100.0, 0.0, 15000.0]
-immutable_z_k = [(15, 0.9703), (8, 0.894), (8, 0.894), (8, 1.0), (20, 1.24)]
+immutable_r = [-25000.0, -100.0, 0.0, 100.0, 25000.0]
+immutable_r_k = [(20, 1.0 / 1.41), (10, 1.0), (10, 1.0), (20, 1.41)]
+#                                         ||                      ||
+#                                         \/                      \/
+immutable_z = [-15000.0, -1500.0,       -600.0,     -500.0,     -400.0,        -100.0,          0.0,        15000.0]
+immutable_z_k = [(10, 0.7575),   (10, 0.6896),  (10, 1.0),   (10, 1.0),  (10, 1.22),   (2, 1.0),   (10, 1.7)]
 
 r, z = [], []
 
@@ -49,4 +50,10 @@ for i in range(len(immutable_z_k)):
 
 for r_i in r: plt.plot([r_i, r_i], [immutable_z[0], immutable_z[-1]], color='black', linewidth=0.2)
 for z_i in z: plt.plot([immutable_r[0], immutable_r[-1]], [z_i, z_i], color='black', linewidth=0.2)
+
+#plt.plot([[immutable_r[0], immutable_r[-1]], [    0.0,      0.0]], color='black')
+#plt.plot([[immutable_r[0], immutable_r[-1]], [ -100.0,   -100.0]], color='black')
+#plt.plot([[immutable_r[0], immutable_r[-1]], [ -500.0,   -500.0]], color='black')
+#plt.plot([[immutable_r[0], immutable_r[-1]], [-1500.0,  -1500.0]], color='black')
+
 plt.show()
