@@ -19,6 +19,7 @@ private:
                                                   {2.0, 1.0, 4.0, 2.0},
                                                   {1.0, 2.0, 2.0, 4.0}} };    
 public:
+    LocalMatrixM3D(double_t g, double_t hx, double_t hy, double_t hz) : _gamma(g), _hx(hx), _hy(hy), _hz(hz) {}
     LocalMatrixM3D(LocalElementVector local_element, std::vector<Rib>& ribs, const double_t kgamma);
     LocalMatrixM3D(LocalElementVector local_element, std::vector<Rib>& ribs, std::vector<Point3D>& points, const double_t kgamma);
     ~LocalMatrixM3D() {}

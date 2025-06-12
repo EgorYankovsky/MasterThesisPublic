@@ -32,6 +32,7 @@ void FEM3D::solve_parabolic() {
         for (size_t i(1); i < _time_mesh->get_time_nodes().size(); ++i) {
             GlobalMatrix A; A.copy(G);
             GlobalVector b(_mesh3D->get_ribs().size()); b.fill(local_elements, points, ribs, _time_mesh->get_time_nodes()[i]);
+            //GlobalVector b(_mesh3D->get_ribs().size()); b.fill(local_elements, points, ribs, i);
             _time_scheme->apply(A, M, b, _mesh3D, _time_mesh, &_solutions, i);
             commit_boundary_condition(A, b, _time_mesh->get_time_nodes()[i]);
             auto x = _solver->solve(A, b);
@@ -314,6 +315,7 @@ double_t FEM3D::get_sigma_at(double_t x, double_t y, double_t z) {
             y < _mesh3D->get_points().begin()->y or (_mesh3D->get_points().end() - 1)->y < y or
             z < _mesh3D->get_points().begin()->z or (_mesh3D->get_points().end() - 1)->z < z)
             throw new std::runtime_error("Point out of space area.");
+
 
         auto indexes_x = get_indexes(&_mesh3D->get_x_coordinates(), x);
         auto indexes_y = get_indexes(&_mesh3D->get_y_coordinates(), y);

@@ -43,6 +43,7 @@ public:
 	
 	static vector3D get_A_at_vec(double_t x, double_t y, double_t z, double_t t);
 	static vector3D get_E_at_vec(double_t x, double_t y, double_t z, double_t t);
+	static vector3D get_E_at_vec(double_t x, double_t y, double_t z, size_t index_t);
 
 	static FEM2D* fem2d_instance;
 	static std::vector<FEM3D>* fems3d_instances;

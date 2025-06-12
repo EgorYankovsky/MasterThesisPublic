@@ -59,8 +59,8 @@ vector3D DirectTask::get_E_at_vec(double_t x, double_t y, double_t z, double_t t
     auto value = DirectTask::fem2d_instance->get_E_at(r, z, t);
     double_t Ex = -value * y / r; double_t Ey = value * x / r;
     auto fems3D_ptr = DirectTask::fems3d_instances;
-    if (fems3D_ptr and fems3D_ptr->size() != 0)
-        for (auto fem3D = fems3D_ptr->begin(); fem3D != fems3D_ptr->end(); fem3D++) {
+    if (!fems3D_ptr or fems3D_ptr->size() == 0) return vector3D{ Ex, Ey, 0.0 };
+    else for (auto fem3D = fems3D_ptr->begin(); fem3D != fems3D_ptr->end(); fem3D++) {
             auto vector_i = fem3D->get_E_at(x, y, z, t);
             Ex += vector_i[0];
             Ey += vector_i[1];
@@ -68,17 +68,33 @@ vector3D DirectTask::get_E_at_vec(double_t x, double_t y, double_t z, double_t t
     return vector3D{ Ex, Ey, 0.0 };
 }
 
-std::pair<double_t, bool> DirectTask::select_previous_sigma_at(double_t x, double_t y, double_t z) {
+vector3D DirectTask::get_E_at_vec(double_t x, double_t y, double_t z, size_t index_t) {
     double_t r = sqrt(x * x + y * y);
-    double_t current_sigma(0.0);
-    bool is_anomalous = false;
-    current_sigma = fem2d_instance->get_sigma_at(r, z);
-    if (fems3d_instances and fems3d_instances->size() > 0)
-    for (auto fem3d = fems3d_instances->begin(); fem3d != fems3d_instances->end(); fem3d++) {
-        auto anomalous_sigma = fem3d->get_sigma_at(x, y, z);
-        if (anomalous_sigma != current_sigma) return std::pair<double_t, bool>{current_sigma, true};
+    auto value = DirectTask::fem2d_instance->get_E_at(r, z, index_t);
+    double_t Ex = -value * y / r; double_t Ey = value * x / r;
+    auto fems3D_ptr = DirectTask::fems3d_instances;
+    if (!fems3D_ptr or fems3D_ptr->size() == 0) return vector3D{ Ex, Ey, 0.0 };
+    else for (auto fem3D = fems3D_ptr->begin(); fem3D != fems3D_ptr->end(); fem3D++) {
+        auto vector_i = fem3D->get_E_at(x, y, z, index_t); // ACHTUNG!!!!
+        Ex += vector_i[0];
+        Ey += vector_i[1];
     }
-    return std::pair<double_t, bool> {current_sigma, is_anomalous};
+    return vector3D{ Ex, Ey, 0.0 };
+}
+
+std::pair<double_t, bool> DirectTask::select_previous_sigma_at(double_t x, double_t y, double_t z) {
+    const double_t r = sqrt(x * x + y * y);
+    const double_t current_sigma = fem2d_instance->get_sigma_at(r, z);
+    
+    if (!fems3d_instances || fems3d_instances->empty()) return {current_sigma, false};
+    
+    for (auto& fem3d : *fems3d_instances) {
+        if (fem3d.get_sigma_at(x, y, z) != current_sigma) {
+            return {current_sigma, true};
+        }
+    }
+    
+    return {current_sigma, false};
 }
 
 void DirectTask::build_axisymmetric_mesh(AreaBuffer2D& area_buffer, EquationInfoBuffer& info_buffer) {

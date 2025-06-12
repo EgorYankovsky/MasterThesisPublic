@@ -70,8 +70,31 @@ void GlobalVector::fill(std::vector<LocalElementVector>& elements, std::vector<P
     int i(0);
     for (auto element = elements.begin(); element != elements.end(); ++element) {
         if (i % 100 == 0) std::cout << i << std::endl;
+        const auto& p1 = points[ribs[element->area[0]].p1_index];
+        const auto& p2 = points[ribs[element->area[11]].p2_index];
+        double_t xm = 0.5 * (p1.x + p2.x);
+        double_t ym = 0.5 * (p1.y + p2.y);
+        double_t zm = 0.5 * (p1.z + p2.z);
+        double_t current_sigma = element->sigma;
+        auto prev_sigma = DirectTask::select_previous_sigma_at(xm, ym, zm);
+        auto to_run_sigma = prev_sigma.second == true ? 0.0 : current_sigma - prev_sigma.first;
+        if (to_run_sigma != 0.0) {
+            LocalVector3D local_vector(*element, points, ribs, time);
+            std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
+                                                      (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
+                                                      (*element).area[4], (*element).area[5], (*element).area[6], (*element).area[7] };
+            add_local_vector_values(current_sigma, _local_element, local_vector);
+        }
+        i++;
+    }
+}
+
+void GlobalVector::fill(std::vector<LocalElementVector>& elements, std::vector<Point3D>& points, std::vector<Rib>& ribs, size_t time) {
+    int i(0);
+    for (auto element = elements.begin(); element != elements.end(); ++element) {
+        if (i % 100 == 0) std::cout << i << std::endl;
         LocalVector3D local_vector(*element, points, ribs, time);
-        LocalVector3D lv1();
+        //LocalVector3D local_vector;
         double_t current_sigma = element->sigma;
 
         const auto& p1 = points[ribs[element->area[0]].p1_index];

@@ -32,6 +32,8 @@ public:
               double_t induction_loop_radius, double_t electric_current_density);
     void fill(std::vector<LocalElementVector>& elements, std::vector<Point3D>& points, std::vector<Rib>& ribs, 
               double_t time);
+    void fill(std::vector<LocalElementVector>& elements, std::vector<Point3D>& points, std::vector<Rib>& ribs,
+              size_t time);
 
     inline void copy(GlobalVector v) { _values = v._values; }
 

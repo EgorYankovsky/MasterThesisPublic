@@ -69,6 +69,7 @@ public:
 	double_t get_soluton_at(double_t r, double_t z, double_t t);
 	double_t get_A_at(double_t r, double_t z, double_t t);
 	double_t get_E_at(double_t r, double_t z, double_t t);
+	double_t get_E_at(double_t r, double_t z, size_t index_t);
 	double_t get_EMF_at(double_t r, double_t z, double_t t);
 	double_t get_B_at(double_t r, double_t z, double_t t);
 	double_t get_H_at(double_t r, double_t z, double_t t);

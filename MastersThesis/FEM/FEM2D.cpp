@@ -356,29 +356,32 @@ FEM2D::get_A_at(double_t r, double_t z, double_t t) {
     return ans;
 }
 
-double_t 
-FEM2D::get_E_at(double_t r, double_t z, double_t t) {
-    FileLogger* fl = new FileLogger();
+double_t FEM2D::get_E_at(double_t r, double_t z, double_t t) {
+    //FileLogger* fl = new FileLogger();
     double_t ans(0.0);
     auto elements = _mesh2D->get_local_elements();
     try {
-        if (r < _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r < r or
-            z < _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z < z)
-            return 0.0;
-            //throw new std::runtime_error("Point out of space area.");
-        size_t time_index(0);
-        if (_time_mesh->get_time_nodes().size() > 1 and
-            (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))
-            throw new std::runtime_error("Point out of time area.");
-        else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;
+        //if (r < _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r < r or  // ?
+        //    z < _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z < z)    // ?
+        //    return 0.0;
+        if (r == 0.0) return 0.0;
 
-        auto indexes_r = get_indexes(&_mesh2D->get_r_coordinates(), r);
-        auto indexes_z = get_indexes(&_mesh2D->get_z_coordinates(), z);
-        auto nr = _mesh2D->get_r_coordinates().size() - 1;
+        size_t time_index(0);                                                                                       // в аргументе передать не t, а index_t
+        if (_time_mesh->get_time_nodes().size() > 1 and                                                             //
+            (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))           //
+            throw new std::runtime_error("Point out of time area.");                                                //
+        else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;                                    //
+
+        auto arr_r = _mesh2D->get_r_coordinates();
+        auto arr_z = _mesh2D->get_z_coordinates();
+
+        auto indexes_r = get_indexes(&arr_r, r);
+        auto indexes_z = get_indexes(&arr_z, z);
+        auto nr = arr_r.size() - 1;
         auto element_index = indexes_r.first + indexes_z.first * nr;
 
-        double_t r0 = _mesh2D->get_r_coordinates()[indexes_r.first]; double_t r1 = _mesh2D->get_r_coordinates()[indexes_r.second];
-        double_t z0 = _mesh2D->get_z_coordinates()[indexes_z.first]; double_t z1 = _mesh2D->get_z_coordinates()[indexes_z.second];
+        double_t r0 = arr_r[indexes_r.first]; double_t r1 = arr_r[indexes_r.second];
+        double_t z0 = arr_z[indexes_z.first]; double_t z1 = arr_z[indexes_z.second];
 
         double_t eps = (r - r0) / (r1 - r0); double_t khi = (z - z0) / (z1 - z0);
         auto& element = elements[element_index];
@@ -387,13 +390,62 @@ FEM2D::get_E_at(double_t r, double_t z, double_t t) {
         ans = BasisFunction::count_2D(q, eps, khi);
     }
     catch (std::runtime_error& rterr) {
-        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+        //fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+        std::cout << "Error at FEM2D::solve_elliptical. " + std::string(rterr.what());
     }
     catch (std::exception& ex) {
-        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+        //fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+        std::cout << "Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what());
     }
-    fl->write_pass_message("Written solution at: " + std::to_string(r) + " " + std::to_string(z) + " " + std::to_string(t));
-    delete fl;
+    //fl->write_pass_message("Written solution at: " + std::to_string(r) + " " + std::to_string(z) + " " + std::to_string(t));
+    //delete fl;
+    return ans;
+}
+
+double_t 
+FEM2D::get_E_at(double_t r, double_t z, size_t index_t) {
+    //FileLogger* fl = new FileLogger();
+    double_t ans(0.0);
+    auto elements = _mesh2D->get_local_elements();
+    try {
+        //if (r < _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r < r or  // ?
+        //    z < _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z < z)    // ?
+        //    return 0.0;
+        if (r == 0.0) return 0.0;
+        
+        //size_t time_index(0);                                                                                       // в аргументе передать не t, а index_t
+        //if (_time_mesh->get_time_nodes().size() > 1 and                                                             //
+        //    (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))           //
+        //    throw new std::runtime_error("Point out of time area.");                                                //
+        //else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;                                    //
+
+        auto arr_r = _mesh2D->get_r_coordinates();
+        auto arr_z = _mesh2D->get_z_coordinates();
+
+        auto indexes_r = get_indexes(&arr_r, r);
+        auto indexes_z = get_indexes(&arr_z, z);
+        auto nr = arr_r.size() - 1;
+        auto element_index = indexes_r.first + indexes_z.first * nr;
+
+        double_t r0 = arr_r[indexes_r.first]; double_t r1 = arr_r[indexes_r.second];
+        double_t z0 = arr_z[indexes_z.first]; double_t z1 = arr_z[indexes_z.second];
+
+        double_t eps = (r - r0) / (r1 - r0); double_t khi = (z - z0) / (z1 - z0);
+        auto& element = elements[element_index];
+        std::vector<double_t> q{};
+        for (const auto& element_rib : element.area) q.push_back(_E[index_t](element_rib));
+        ans = BasisFunction::count_2D(q, eps, khi);
+    }
+    catch (std::runtime_error& rterr) {
+        //fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+        std::cout << "Error at FEM2D::solve_elliptical. " + std::string(rterr.what());
+    }
+    catch (std::exception& ex) {
+        //fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+        std::cout << "Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what());
+    }
+    //fl->write_pass_message("Written solution at: " + std::to_string(r) + " " + std::to_string(z) + " " + std::to_string(t));
+    //delete fl;
     return ans;
 }
 
@@ -410,27 +462,32 @@ double_t FEM2D::get_H_at(double_t r, double_t z, double_t t) {
 }
 
 double_t FEM2D::get_sigma_at(double_t r, double_t z) {
-    FileLogger* fl = new FileLogger();
+    //FileLogger* fl = new FileLogger();
     double_t ans(0.0);
-    auto elements = _mesh2D->get_local_elements();
+    auto& elements = _mesh2D->get_local_elements_ref();
+    auto arr_r = _mesh2D->get_r_coordinates_ptr();
+    auto arr_z = _mesh2D->get_z_coordinates_ptr();
     try {
-        if (r < _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r < r or
-            z < _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z < z)
+        if (r <= _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r <= r or
+            z <= _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z <= z)
             throw new std::runtime_error("Point out of space area.");
         
-        auto indexes_r = get_indexes(&_mesh2D->get_r_coordinates(), r);
-        auto indexes_z = get_indexes(&_mesh2D->get_z_coordinates(), z);
+        
+        auto indexes_r = get_indexes(arr_r, r);
+        auto indexes_z = get_indexes(arr_z, z);
         auto nr = _mesh2D->get_r_coordinates().size() - 1;
         auto element_index = indexes_r.first + indexes_z.first * nr;
         ans = elements[element_index].sigma;
     }
     catch (std::runtime_error& rterr) {
-        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+        //fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+        std::cout << "Error at FEM2D::solve_elliptical. " + std::string(rterr.what());
     }
     catch (std::exception& ex) {
-        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+        //fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+        std::cout << "Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what());
     }
-    fl->write_pass_message("Returned index at: " + std::to_string(r) + " " + std::to_string(z));
-    delete fl;
+    //fl->write_pass_message("Returned index at: " + std::to_string(r) + " " + std::to_string(z));
+    //delete fl;
     return ans;
 }

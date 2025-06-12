@@ -17,14 +17,16 @@ private:
     double_t _z0; double_t _z1;
     double_t _xm; double_t _ym; double_t _zm;
     double_t _t;
-    LocalMatrixM3D* M = nullptr_t();
+    //LocalMatrixM3D* M = nullptr_t();
     std::array<double_t, 12> v;
     inline double_t scalar_mult(vector3D p1, vector3D p2) { return p1[0] * p2[0] + p1[1] * p2[1] + p1[2] * p2[2]; };
 public:
+    LocalVector3D() { /*M = new LocalMatrixM3D(1.0, 1.0, 1.0, 1.0);*/ }
     LocalVector3D(LocalElementVector local_element, std::vector<Rib>& ribs, double_t time);
     LocalVector3D(LocalElementVector local_element, std::vector<Point3D> &points,  std::vector<Rib>& ribs, double_t time);
+    LocalVector3D(LocalElementVector local_element, std::vector<Point3D> &points,  std::vector<Rib>& ribs, size_t index_t);
     ~LocalVector3D() {};
-    double_t operator() (size_t i) const;
-    double_t& operator() (size_t i);
+    inline double_t operator() (size_t i) const { return v[i]; };
+    inline double_t& operator() (size_t i) { return v[i]; };
     size_t get_size() const { return _size; }
 };
