@@ -93,7 +93,7 @@ void GlobalVector::fill(const std::vector<LocalElementVector>& elements, const s
             std::array<size_t, 12> _local_element = { elem.area[0], elem.area[3], elem.area[8], elem.area[11],
                                                       elem.area[1], elem.area[2], elem.area[9], elem.area[10],
                                                       elem.area[4], elem.area[5], elem.area[6], elem.area[7] };
-            add_local_vector_values(current_sigma, _local_element, local_vector);
+            add_local_vector_values(to_run_sigma, _local_element, local_vector);
         }
         i++;
     }
