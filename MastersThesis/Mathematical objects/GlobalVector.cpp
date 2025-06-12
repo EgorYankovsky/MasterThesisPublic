@@ -38,14 +38,23 @@ void GlobalVector::fill(std::vector<LocalElement>* elements, std::vector<Point2D
     }
 }
 
-void GlobalVector::fill(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs, double_t time) {
+void GlobalVector::fill(const std::vector<LocalElementVector>& elements, const std::vector<Rib>& ribs, double_t time) {
+    for (const auto& elem : elements) {
+        LocalVector3D local_vector(elem, ribs, time);
+        std::array<size_t, 12> _local_element = { elem.area[0], elem.area[3], elem.area[8], elem.area[11],
+                                                  elem.area[1], elem.area[2], elem.area[9], elem.area[10],
+                                                  elem.area[4], elem.area[5], elem.area[6], elem.area[7] };
+        add_local_vector_values(_local_element, local_vector);
+    }
+    
+    /*
     for (auto element = elements->begin(); element != elements->end(); ++element) {
         LocalVector3D local_vector(*element, *ribs, time);
         std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
                                                   (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
                                                   (*element).area[4], (*element).area[5], (*element).area[6], (*element).area[7] };
         add_local_vector_values(_local_element, local_vector);
-    }
+    }*/
 }
 
 void GlobalVector::fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time, 
@@ -65,8 +74,8 @@ void GlobalVector::fill(std::vector<LocalElement>* elements, std::vector<Point2D
         }
     }
 }
-
-void GlobalVector::fill(std::vector<LocalElementVector>& elements, std::vector<Point3D>& points, std::vector<Rib>& ribs, double_t time) {
+ 
+void GlobalVector::fill(const std::vector<LocalElementVector>& elements, const std::vector<Point3D>& points, const std::vector<Rib>& ribs, double_t time) {
     int i(0);
     for (auto element = elements.begin(); element != elements.end(); ++element) {
         //if (i % 100 == 0) std::cout << i << std::endl;
@@ -90,29 +99,25 @@ void GlobalVector::fill(std::vector<LocalElementVector>& elements, std::vector<P
     }
 }
 
-void GlobalVector::fill(std::vector<LocalElementVector>& elements, std::vector<Point3D>& points, std::vector<Rib>& ribs, size_t time) {
+void GlobalVector::fill(const std::vector<LocalElementVector>& elements, const std::vector<Point3D>& points, const std::vector<Rib>& ribs, size_t time) {
     int i(0);
     for (auto element = elements.begin(); element != elements.end(); ++element) {
-        if (i % 100 == 0) std::cout << i << std::endl;
-        LocalVector3D local_vector(*element, points, ribs, time);
-        //LocalVector3D local_vector;
-        double_t current_sigma = element->sigma;
-
         const auto& p1 = points[ribs[element->area[0]].p1_index];
         const auto& p2 = points[ribs[element->area[11]].p2_index];
-
         double_t xm = 0.5 * (p1.x + p2.x);
         double_t ym = 0.5 * (p1.y + p2.y);
         double_t zm = 0.5 * (p1.z + p2.z);
-
+        double_t current_sigma = element->sigma;
         auto prev_sigma = DirectTask::select_previous_sigma_at(xm, ym, zm);
-
         auto to_run_sigma = prev_sigma.second == true ? 0.0 : current_sigma - prev_sigma.first;
-
-        std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
-                                                  (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
-                                                  (*element).area[4], (*element).area[5], (*element).area[6], (*element).area[7] };
-        add_local_vector_values(current_sigma, _local_element, local_vector);
+        if (to_run_sigma != 0.0) {
+            if (i % 100 == 0) std::cout << i << std::endl;
+            LocalVector3D local_vector(*element, points, ribs, time);
+            std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
+                                                      (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
+                                                      (*element).area[4], (*element).area[5], (*element).area[6], (*element).area[7] };
+            add_local_vector_values(current_sigma, _local_element, local_vector);
+        }
         i++;
     }
 }

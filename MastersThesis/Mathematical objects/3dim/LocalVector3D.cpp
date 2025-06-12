@@ -2,7 +2,7 @@
 #include "../../Tasks/DirectTask.h"
 #include <omp.h>
 
-LocalVector3D::LocalVector3D(LocalElementVector local_element, std::vector<Rib>& ribs, double_t time) {
+LocalVector3D::LocalVector3D(const LocalElementVector& local_element, const std::vector<Rib>& ribs, double_t time) {
     _x0 = ribs[local_element.area[0]].p1->x;
     _x1 = ribs[local_element.area[0]].p2->x;
     _y0 = ribs[local_element.area[1]].p1->y;
@@ -44,7 +44,7 @@ LocalVector3D::LocalVector3D(LocalElementVector local_element, std::vector<Rib>&
     };
 }
 
-LocalVector3D::LocalVector3D(LocalElementVector local_element, std::vector<Point3D>& points, std::vector<Rib>& ribs, double_t time) {
+LocalVector3D::LocalVector3D(const LocalElementVector& local_element, const std::vector<Point3D>& points, const std::vector<Rib>& ribs, double_t time) {
     const auto& r1 = ribs[local_element.area[0]];
     const auto& r2 = ribs[local_element.area[1]];
     const auto& r3 = ribs[local_element.area[4]];
@@ -140,7 +140,7 @@ LocalVector3D::LocalVector3D(LocalElementVector local_element, std::vector<Point
     };
 }
 
-LocalVector3D::LocalVector3D(LocalElementVector local_element, std::vector<Point3D>& points, std::vector<Rib>& ribs, size_t index_t) {
+LocalVector3D::LocalVector3D(const LocalElementVector& local_element, const std::vector<Point3D>& points, const std::vector<Rib>& ribs, size_t index_t) {
     const auto& r1 = ribs[local_element.area[0]];
     const auto& r2 = ribs[local_element.area[1]];
     const auto& r3 = ribs[local_element.area[4]];

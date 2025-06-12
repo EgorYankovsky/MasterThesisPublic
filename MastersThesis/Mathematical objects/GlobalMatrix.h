@@ -36,18 +36,22 @@ public:
     inline size_t get_size() const noexcept { return _di.size(); }
 
     void generate_portrait(std::vector<LocalElement>* elements, size_t points_amount) noexcept;
-    void generate_portrait(std::vector<LocalElementVector>* elements, size_t points_amount) noexcept;
+    void generate_portrait(const std::vector<LocalElementVector>& elements, size_t ribs_amount) noexcept;
 
     void fillG(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
     void fillM(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
     void fillMrr(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
 
-    void fillG(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs);
-    void fillG(std::vector<LocalElementVector>* elements, std::vector<Point3D>* points, std::vector<Rib>* ribs);
-    void fillM(std::vector<LocalElementVector>* elements, std::vector<Point3D>* points, std::vector<Rib>* ribs);
-    void fillM(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs);
+    // Fill G and M with pointers in ribs.
+    void fillG(const std::vector<LocalElementVector>& elements, const std::vector<Rib>& ribs);
+    void fillM(const std::vector<LocalElementVector>& elements, const std::vector<Rib>& ribs);
 
-    inline void copy_portrait(GlobalMatrix M) {
+    // Fill G and M with integer indexes in ribs.
+    void fillG(const std::vector<LocalElementVector>& elements, const std::vector<Point3D>& points, const std::vector<Rib>& ribs);
+    void fillM(const std::vector<LocalElementVector>& elements, const std::vector<Point3D>& points, const std::vector<Rib>& ribs);
+
+
+    inline void copy_portrait(const GlobalMatrix& M) {
         this->_ig = M._ig;
         this->_jg = M._jg;
         this->_di.resize(M._di.size());
@@ -63,7 +67,7 @@ public:
     std::vector<size_t> _ig{};
     std::vector<size_t> _jg{};
 
-    void copy(GlobalMatrix m);
+    void copy(const GlobalMatrix& m);
 
     inline double_t al(size_t i) const { return i < _al.size() ? _al[i] : throw "_al argument out of range."; }
     inline double_t au(size_t i) const { return i < _au.size() ? _au[i] : throw "_au argument out of range."; }

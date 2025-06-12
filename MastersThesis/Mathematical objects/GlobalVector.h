@@ -27,15 +27,15 @@ public:
     ~GlobalVector() {}
 
     void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time);
-    void fill(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs, double_t time);
+    void fill(const std::vector<LocalElementVector>& elements, const std::vector<Rib>& ribs, double_t time);
     void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time, 
               double_t induction_loop_radius, double_t electric_current_density);
-    void fill(std::vector<LocalElementVector>& elements, std::vector<Point3D>& points, std::vector<Rib>& ribs, 
+    void fill(const std::vector<LocalElementVector>& elements, const std::vector<Point3D>& points, const std::vector<Rib>& ribs, 
               double_t time);
-    void fill(std::vector<LocalElementVector>& elements, std::vector<Point3D>& points, std::vector<Rib>& ribs,
+    void fill(const std::vector<LocalElementVector>& elements, const std::vector<Point3D>& points, const std::vector<Rib>& ribs,
               size_t time);
 
-    inline void copy(GlobalVector v) { _values = v._values; }
+    inline void copy(const GlobalVector& v) { _values = v._values; }
 
     double_t norma() const;
 

@@ -1,7 +1,7 @@
 #include "ImplicitScheme.h"
 
 
-void ImplicitScheme::basis_1(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, 
+void ImplicitScheme::basis_1(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b, 
                              CylindricalMesh* mesh, TimeMesh* time_mesh, 
                              std::vector<GlobalVector>* solutions, size_t& time_iter) {
     // (1 / delt_t * M + G)q_j = b_j + 1 / delt_t * M * q_j_1
@@ -20,7 +20,7 @@ void ImplicitScheme::basis_1(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
     b = b_i + (1.0 / deltaT) * (M * (*solutions)[time_iter - 1]);
 }
 
-void ImplicitScheme::basis_2(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, 
+void ImplicitScheme::basis_2(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b, 
                              CylindricalMesh* mesh, TimeMesh* time_mesh, 
                              std::vector<GlobalVector>* solutions, size_t& time_iter) {
     while (solutions->size() < 2) {
@@ -44,7 +44,7 @@ void ImplicitScheme::basis_2(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
     b = b_i - deltT0 / (deltT * deltT1) * M * (*solutions)[time_iter - 2] + deltT / (deltT1 * deltT0) * M * (*solutions)[time_iter - 1];
 }
 
-void ImplicitScheme::basis_3(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, 
+void ImplicitScheme::basis_3(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b, 
                              CylindricalMesh* mesh, TimeMesh* time_mesh, 
                              std::vector<GlobalVector>* solutions, size_t& time_iter) {
     while (solutions->size() < 3) {
@@ -72,62 +72,71 @@ void ImplicitScheme::basis_3(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
     b = b_i + deltT02 * deltT01 / (deltT23 * deltT13 * deltT03) * M * (*solutions)[time_iter - 3] - deltT03 * deltT01 / (deltT23 * deltT12 * deltT02) * M * (*solutions)[time_iter - 2] + deltT03 * deltT02 / (deltT13 * deltT12 * deltT01) * M * (*solutions)[time_iter - 1];
 }
 
-void ImplicitScheme::basis_1(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, CartesianMesh* mesh, TimeMesh* time_mesh, std::vector<GlobalVector>* solutions, size_t& time_iter) {
+void ImplicitScheme::basis_1(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b, 
+                             CartesianMesh* mesh, TimeMesh* time_mesh, std::vector<GlobalVector>* solutions, size_t& time_iter) {
     // (1 / delt_t * M + G)q_j = b_j + 1 / delt_t * M * q_j_1
+    auto& local_elements_r = mesh->get_local_elements_ref();
+    auto& points_r = mesh->get_points_ref();
+    auto& ribs_r = mesh->get_ribs_ref();
+    auto& time_r = time_mesh->get_time_nodes_ref();
     if (solutions->size() == 0) {
-        apply_initial_conditions(solutions, mesh, time_mesh->get_time_nodes()[time_iter]);
+        apply_initial_conditions(solutions, mesh, time_r[time_iter]);
         ++time_iter;
     }
-    auto local_elements = mesh->get_local_elements();
-    auto points = mesh->get_points();
-    auto ribs = mesh->get_ribs();
-    double_t t_i = time_mesh->get_time_nodes()[time_iter];
-    double_t t_i_1 = time_mesh->get_time_nodes()[time_iter - 1];
+    auto& q_1 = solutions->back();
+    double_t t_i = time_r[time_iter];
+    double_t t_i_1 = time_r[time_iter - 1];
     double_t deltaT = t_i - t_i_1;
     GlobalMatrix A1; A1.copy(A);
     A = (1.0 / deltaT) * M + A1;
-    GlobalVector b_i(mesh->get_ribs().size()); b_i.fill(&local_elements, &ribs, t_i);
-    b = b_i + (1.0 / deltaT * M) * (*solutions)[time_iter - 1];
+    GlobalVector b_i(ribs_r.size()); b_i.fill(local_elements_r, ribs_r, t_i);
+    b = b_i + (1.0 / deltaT * M) * q_1;
 }
 
-void ImplicitScheme::basis_2(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
+void ImplicitScheme::basis_2(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b,
                              CartesianMesh* mesh, TimeMesh* time_mesh, 
                              std::vector<GlobalVector>* solutions, size_t& time_iter) {
     // ((deltT + deltT0) / (deltT * deltT0) * M + G)q_j = b_j - deltT0 / (deltT * deltT1) * M * q_j_2 + deltT / (deltT1 * deltT0) * M * q_j_1
+    auto& local_elements_r = mesh->get_local_elements_ref();
+    auto& points_r = mesh->get_points_ref();
+    auto& ribs_r = mesh->get_ribs_ref();
+    auto& time_r = time_mesh->get_time_nodes_ref();
     while (solutions->size() < 2) {
-        apply_initial_conditions(solutions, mesh, time_mesh->get_time_nodes()[time_iter]);
+        apply_initial_conditions(solutions, mesh, time_r[time_iter]);
         ++time_iter;
     }
-    auto local_elements = mesh->get_local_elements();
-    auto points = mesh->get_points();
-    auto ribs = mesh->get_ribs();
-    double_t t_i = time_mesh->get_time_nodes()[time_iter];
-    double_t t_i_1 = time_mesh->get_time_nodes()[time_iter - 1];
-    double_t t_i_2 = time_mesh->get_time_nodes()[time_iter - 2];
-
+    auto& q_1 = solutions->back();
+    auto& q_2 = *(solutions->end() - 2);
+    double_t t_i = time_r[time_iter];
+    double_t t_i_1 = time_r[time_iter - 1];
+    double_t t_i_2 = time_r[time_iter - 2];
     double_t deltT = t_i - t_i_2;
     double_t deltT0 = t_i - t_i_1;
     double_t deltT1 = t_i_1 - t_i_2;
-
     GlobalMatrix A1; A1.copy(A);
     A = (deltT + deltT0) / (deltT * deltT0) * M + A1;
-    GlobalVector b_i(mesh->get_ribs().size()); b_i.fill(&local_elements, &ribs, t_i);
-    b = b_i - deltT0 / (deltT * deltT1) * M * (*solutions)[time_iter - 2] + deltT / (deltT1 * deltT0) * M * (*solutions)[time_iter - 1];
+    GlobalVector b_i(ribs_r.size()); b_i.fill(local_elements_r, ribs_r, t_i);
+    b = b_i - deltT0 / (deltT * deltT1) * M * q_2 + deltT / (deltT1 * deltT0) * M * q_1;
 }
 
-void ImplicitScheme::basis_3(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, CartesianMesh* mesh, TimeMesh* time_mesh, std::vector<GlobalVector>* solutions, size_t& time_iter)
-{
+void ImplicitScheme::basis_3(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b, CartesianMesh* mesh, 
+                             TimeMesh* time_mesh, std::vector<GlobalVector>* solutions, size_t& time_iter) {
+
+    auto& local_elements_r = mesh->get_local_elements_ref();
+    auto& points_r = mesh->get_points_ref();
+    auto& ribs_r = mesh->get_ribs_ref();
+    auto& time_r = time_mesh->get_time_nodes_ref();
     while (solutions->size() < 3) {
-        apply_initial_conditions(solutions, mesh, time_mesh->get_time_nodes()[time_iter]);
+        apply_initial_conditions(solutions, mesh, time_r[time_iter]);
         ++time_iter;
     }
-    auto local_elements = mesh->get_local_elements();
-    auto points = mesh->get_points();
-    auto ribs = mesh->get_ribs();
-    double_t t_i = time_mesh->get_time_nodes()[time_iter];
-    double_t t_i_1 = time_mesh->get_time_nodes()[time_iter - 1];
-    double_t t_i_2 = time_mesh->get_time_nodes()[time_iter - 2];
-    double_t t_i_3 = time_mesh->get_time_nodes()[time_iter - 3];
+    auto& q_1 = solutions->back();
+    auto& q_2 = *(solutions->end() - 2);
+    auto& q_3 = *(solutions->end() - 3);
+    double_t t_i = time_r[time_iter];
+    double_t t_i_1 = time_r[time_iter - 1];
+    double_t t_i_2 = time_r[time_iter - 2];
+    double_t t_i_3 = time_r[time_iter - 3];
 
     double_t deltT01 = t_i - t_i_1;
     double_t deltT02 = t_i - t_i_2;
@@ -139,8 +148,8 @@ void ImplicitScheme::basis_3(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, C
 
     GlobalMatrix A1; A1.copy(A);
     A = (1 / deltT03 + 1/ deltT02 + 1 / deltT01) * M + A1;
-    GlobalVector b_i(mesh->get_ribs().size()); b_i.fill(&local_elements, &ribs, t_i);
-    b = b_i + deltT02 * deltT01 / (deltT23 * deltT13 * deltT03) * M * (*solutions)[time_iter - 3] - deltT03 * deltT01 / (deltT23 * deltT12 * deltT02) * M * (*solutions)[time_iter - 2] + deltT03 * deltT02 / (deltT13 * deltT12 * deltT01) * M * (*solutions)[time_iter - 1];
+    GlobalVector b_i(ribs_r.size()); b_i.fill(local_elements_r, ribs_r, t_i);
+    b = b_i + deltT02 * deltT01 / (deltT23 * deltT13 * deltT03) * M * q_3 - deltT03 * deltT01 / (deltT23 * deltT12 * deltT02) * M * q_2 + deltT03 * deltT02 / (deltT13 * deltT12 * deltT01) * M * q_1;
 }
 
 void ImplicitScheme::apply_initial_conditions(std::vector<GlobalVector>* solutions, CylindricalMesh* mesh, double_t current_time) {
@@ -169,7 +178,7 @@ void ImplicitScheme::apply_initial_conditions(std::vector<GlobalVector>* solutio
     solutions->push_back(v);
 }
 
-void ImplicitScheme::apply(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, 
+void ImplicitScheme::apply(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b, 
                            CylindricalMesh* mesh, TimeMesh* time_mesh, 
                            std::vector<GlobalVector>* solutions, size_t& time_iter) {
     switch (_time_basis) {
@@ -180,7 +189,7 @@ void ImplicitScheme::apply(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b,
     }
 }
 
-void ImplicitScheme::apply(GlobalMatrix& A, GlobalMatrix M, GlobalVector& b, 
+void ImplicitScheme::apply(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b, 
                            CartesianMesh* mesh, TimeMesh* time_mesh, 
                            std::vector<GlobalVector>* solutions, size_t& time_iter) {
     switch (_time_basis) {

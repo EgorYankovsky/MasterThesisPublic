@@ -4,12 +4,12 @@
 
 const std::string FEM3D::_output_path = "Data\\Output\\AxisymmetricProblem\\";
 
-std::pair<size_t, size_t> get_indexes(std::vector<double_t>* points, double_t value) {
+std::pair<size_t, size_t> get_indexes(const std::vector<double_t>& points, double_t value) {
     std::pair<size_t, size_t> ans;
-    if (points->empty()) return std::pair<size_t, size_t> {ULLONG_MAX, ULLONG_MAX};
-    if (value == points->front()) return std::pair<size_t, size_t> {0, 1};
-    if (value == points->back()) return std::pair<size_t, size_t> {points->size() - 2, points->size() - 1};
-    auto index = std::lower_bound(points->begin(), points->end(), value) - points->begin();
+    if (points.empty()) return std::pair<size_t, size_t> {ULLONG_MAX, ULLONG_MAX};
+    if (value == points.front()) return std::pair<size_t, size_t> {0, 1};
+    if (value == points.back()) return std::pair<size_t, size_t> {points.size() - 2, points.size() - 1};
+    auto index = std::lower_bound(points.begin(), points.end(), value) - points.begin();
     return std::pair<size_t, size_t> {index - 1, index};
 }
 
@@ -17,22 +17,23 @@ void FEM3D::solve_parabolic() {
     FileLogger* fl = new FileLogger();
     try {
         //solve_elliptical(_time_mesh->get_time_nodes()[0]);
-        auto local_elements = _mesh3D->get_local_elements();
-        auto points = _mesh3D->get_points();
-        auto ribs = _mesh3D->get_ribs();
+        auto& local_elements_r = _mesh3D->get_local_elements_ref();
+        auto& points_r = _mesh3D->get_points_ref();
+        auto& ribs_r = _mesh3D->get_ribs_ref();
+        auto& time_r = _time_mesh->get_time_nodes_ref();
         
         // Solution of elliptical task at the beginning.
-        GlobalVector zeros(_mesh3D->get_ribs().size());
-        //_solutions.push_back(zeros);
+        GlobalVector zeros(ribs_r.size());
+        _solutions.push_back(zeros);
 
-        GlobalMatrix G; G.generate_portrait(&local_elements, _mesh3D->get_ribs().size());
-        G.fillG(&local_elements, &points, &ribs);
-        GlobalMatrix M; M.copy_portrait(G); M.fillM(&local_elements, &points, &ribs);
+        GlobalMatrix G; G.generate_portrait(local_elements_r, ribs_r.size());
+        G.fillG(local_elements_r, points_r, ribs_r);
+        GlobalMatrix M; M.copy_portrait(G); M.fillM(local_elements_r, points_r, ribs_r);
 
         for (size_t i(1); i < _time_mesh->get_time_nodes().size(); ++i) {
             GlobalMatrix A; A.copy(G);
-            GlobalVector b(_mesh3D->get_ribs().size()); b.fill(local_elements, points, ribs, _time_mesh->get_time_nodes()[i]);
-            //GlobalVector b(_mesh3D->get_ribs().size()); b.fill(local_elements, points, ribs, i);
+            GlobalVector b(ribs_r.size()); b.fill(local_elements_r, points_r, ribs_r, time_r[i]);
+            //GlobalVector b(ribs_r.size()); b.fill(local_elements, points, ribs, i);
             _time_scheme->apply(A, M, b, _mesh3D, _time_mesh, &_solutions, i);
             commit_boundary_condition(A, b, _time_mesh->get_time_nodes()[i]);
             auto x = _solver->solve(A, b);
@@ -51,16 +52,17 @@ void FEM3D::solve_parabolic() {
 void FEM3D::solve_elliptical(double_t time) {
     FileLogger* fl = new FileLogger();
     try {
-        auto local_elements = _mesh3D->get_local_elements();
-        auto points = _mesh3D->get_points();
-        auto ribs = _mesh3D->get_ribs();
-        GlobalMatrix G; G.generate_portrait(&local_elements, _mesh3D->get_ribs().size());
+        auto& local_elements_r = _mesh3D->get_local_elements_ref();
+        auto& points_r = _mesh3D->get_points_ref();
+        auto& ribs_r = _mesh3D->get_ribs_ref();
+
+        GlobalMatrix G; G.generate_portrait(local_elements_r, ribs_r.size());
         GlobalMatrix M; M.copy_portrait(G);
-        GlobalVector b(_mesh3D->get_ribs().size());
+        GlobalVector b(ribs_r.size());
         fl->write_default_message("Matrix and vector generated.");
-        G.fillG(&local_elements, &ribs);
-        M.fillM(&local_elements, &ribs);
-        b.fill(&local_elements, &ribs, time);
+        G.fillG(local_elements_r, ribs_r);
+        M.fillM(local_elements_r, ribs_r);
+        b.fill(local_elements_r, ribs_r, time);
         fl->write_default_message("Matrix and vector filled values.");
         //for (size_t i(0); i < A.get_size(); ++i) {
         //    for (size_t j(0); j < A.get_size(); ++j) {
@@ -255,9 +257,9 @@ vector3D FEM3D::get_soluton_at(double_t x, double_t y, double_t z, double_t t) {
             throw new std::runtime_error("Point out of time area.");
         else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;
         
-        auto indexes_x = get_indexes(&_mesh3D->get_x_coordinates(), x);
-        auto indexes_y = get_indexes(&_mesh3D->get_y_coordinates(), y);
-        auto indexes_z = get_indexes(&_mesh3D->get_z_coordinates(), z);
+        auto indexes_x = get_indexes(_mesh3D->get_x_coordinates(), x);
+        auto indexes_y = get_indexes(_mesh3D->get_y_coordinates(), y);
+        auto indexes_z = get_indexes(_mesh3D->get_z_coordinates(), z);
         auto nx = _mesh3D->get_x_coordinates().size() - 1;
         auto nxy = nx * (_mesh3D->get_y_coordinates().size() - 1);
         auto element_index = indexes_x.first + indexes_y.first * nx + indexes_z.first * nxy;
@@ -317,9 +319,9 @@ double_t FEM3D::get_sigma_at(double_t x, double_t y, double_t z) {
             throw new std::runtime_error("Point out of space area.");
 
 
-        auto indexes_x = get_indexes(&_mesh3D->get_x_coordinates(), x);
-        auto indexes_y = get_indexes(&_mesh3D->get_y_coordinates(), y);
-        auto indexes_z = get_indexes(&_mesh3D->get_z_coordinates(), z);
+        auto indexes_x = get_indexes(_mesh3D->get_x_coordinates(), x);
+        auto indexes_y = get_indexes(_mesh3D->get_y_coordinates(), y);
+        auto indexes_z = get_indexes(_mesh3D->get_z_coordinates(), z);
         auto nx = _mesh3D->get_x_coordinates().size() - 1;
         auto nxy = nx * (_mesh3D->get_y_coordinates().size() - 1);
         auto element_index = indexes_x.first + indexes_y.first * nx + indexes_z.first * nxy;

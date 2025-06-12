@@ -75,7 +75,7 @@ public:
 	double_t get_H_at(double_t r, double_t z, double_t t);
 	double_t get_sigma_at(double_t r, double_t z);
 
-	friend std::pair<size_t, size_t> get_indexes(std::vector<double_t>* points, double_t value);
+	friend std::pair<size_t, size_t> get_indexes(const std::vector<double_t>& points, double_t value);
 
 	friend class GlobalVector;
 };

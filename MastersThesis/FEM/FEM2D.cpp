@@ -291,8 +291,8 @@ FEM2D::get_soluton_at(double_t r, double_t z, double_t t) {
             throw new std::runtime_error("Point out of time area.");
         else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;
 
-        auto indexes_r = get_indexes(&_mesh2D->get_r_coordinates(), r);
-        auto indexes_z = get_indexes(&_mesh2D->get_z_coordinates(), z);
+        auto indexes_r = get_indexes(_mesh2D->get_r_coordinates(), r);
+        auto indexes_z = get_indexes(_mesh2D->get_z_coordinates(), z);
         auto nr = _mesh2D->get_r_coordinates().size() - 1;
         auto element_index = indexes_r.first + indexes_z.first * nr;
 
@@ -331,8 +331,8 @@ FEM2D::get_A_at(double_t r, double_t z, double_t t) {
             throw new std::runtime_error("Point out of time area.");
         else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;
 
-        auto indexes_r = get_indexes(&_mesh2D->get_r_coordinates(), r);
-        auto indexes_z = get_indexes(&_mesh2D->get_z_coordinates(), z);
+        auto indexes_r = get_indexes(_mesh2D->get_r_coordinates(), r);
+        auto indexes_z = get_indexes(_mesh2D->get_z_coordinates(), z);
         auto nr = _mesh2D->get_r_coordinates().size() - 1;
         auto element_index = indexes_r.first + indexes_z.first * nr;
 
@@ -359,32 +359,28 @@ FEM2D::get_A_at(double_t r, double_t z, double_t t) {
 double_t FEM2D::get_E_at(double_t r, double_t z, double_t t) {
     //FileLogger* fl = new FileLogger();
     double_t ans(0.0);
-    auto elements = _mesh2D->get_local_elements();
+    auto& elements_r = _mesh2D->get_local_elements_ref();
+    auto& arr_r_r = _mesh2D->get_r_coordinates_ref();
+    auto& arr_z_r = _mesh2D->get_z_coordinates_ref();
+    auto& time_r = _time_mesh->get_time_nodes_ref();
+
     try {
-        //if (r < _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r < r or  // ?
-        //    z < _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z < z)    // ?
-        //    return 0.0;
         if (r == 0.0) return 0.0;
 
-        size_t time_index(0);                                                                                       // в аргументе передать не t, а index_t
-        if (_time_mesh->get_time_nodes().size() > 1 and                                                             //
-            (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))           //
-            throw new std::runtime_error("Point out of time area.");                                                //
-        else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;                                    //
+        size_t time_index(0);
+        if (time_r.size() > 1 and (t < time_r.front() or time_r.back() < t)) throw new std::runtime_error("Point out of time area.");                                                //
+        else while (t != time_r[time_index]) ++time_index;
 
-        auto arr_r = _mesh2D->get_r_coordinates_ref();
-        auto arr_z = _mesh2D->get_z_coordinates_ref();
-
-        auto indexes_r = get_indexes(&arr_r, r);
-        auto indexes_z = get_indexes(&arr_z, z);
-        auto nr = _mesh2D->get_r_coordinates().size() - 1;
+        auto indexes_r = get_indexes(arr_r_r, r);
+        auto indexes_z = get_indexes(arr_z_r, z);
+        auto nr = arr_r_r.size() - 1;
         auto element_index = indexes_r.first + indexes_z.first * nr;
 
-        double_t r0 = arr_r[indexes_r.first]; double_t r1 = arr_r[indexes_r.second];
-        double_t z0 = arr_z[indexes_z.first]; double_t z1 = arr_z[indexes_z.second];
+        double_t r0 = arr_r_r[indexes_r.first]; double_t r1 = arr_r_r[indexes_r.second];
+        double_t z0 = arr_z_r[indexes_z.first]; double_t z1 = arr_z_r[indexes_z.second];
 
         double_t eps = (r - r0) / (r1 - r0); double_t khi = (z - z0) / (z1 - z0);
-        auto& element = elements[element_index];
+        auto& element = elements_r[element_index];
         std::vector<double_t> q{};
         for (const auto& element_rib : element.area) q.push_back(_E[time_index](element_rib));
         ans = BasisFunction::count_2D(q, eps, khi);
@@ -407,23 +403,13 @@ FEM2D::get_E_at(double_t r, double_t z, size_t index_t) {
     //FileLogger* fl = new FileLogger();
     double_t ans(0.0);
     auto elements = _mesh2D->get_local_elements();
+    auto& arr_r = _mesh2D->get_r_coordinates_ref();
+    auto& arr_z = _mesh2D->get_z_coordinates_ref();
     try {
-        //if (r < _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r < r or  // ?
-        //    z < _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z < z)    // ?
-        //    return 0.0;
         if (r == 0.0) return 0.0;
-        
-        //size_t time_index(0);                                                                                       // в аргументе передать не t, а index_t
-        //if (_time_mesh->get_time_nodes().size() > 1 and                                                             //
-        //    (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))           //
-        //    throw new std::runtime_error("Point out of time area.");                                                //
-        //else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;                                    //
 
-        auto arr_r = _mesh2D->get_r_coordinates();
-        auto arr_z = _mesh2D->get_z_coordinates();
-
-        auto indexes_r = get_indexes(&arr_r, r);
-        auto indexes_z = get_indexes(&arr_z, z);
+        auto indexes_r = get_indexes(arr_r, r);
+        auto indexes_z = get_indexes(arr_z, z);
         auto nr = arr_r.size() - 1;
         auto element_index = indexes_r.first + indexes_z.first * nr;
 
@@ -464,20 +450,20 @@ double_t FEM2D::get_H_at(double_t r, double_t z, double_t t) {
 double_t FEM2D::get_sigma_at(double_t r, double_t z) {
     //FileLogger* fl = new FileLogger();
     double_t ans(0.0);
-    auto& elements = _mesh2D->get_local_elements_ref();
-    auto arr_r = _mesh2D->get_r_coordinates_ptr();
-    auto arr_z = _mesh2D->get_z_coordinates_ptr();
+    auto& elements_r = _mesh2D->get_local_elements_ref();
+    auto& arr_r_r = _mesh2D->get_r_coordinates_ref();
+    auto& arr_z_r = _mesh2D->get_z_coordinates_ref();
+    auto& points_r = _mesh2D->get_points_ref();
     try {
-        if (r <= _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r <= r or
-            z <= _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z <= z)
+        if (r <= points_r.begin()->r or (points_r.end() - 1)->r <= r or
+            z <= points_r.begin()->z or (points_r.end() - 1)->z <= z)
             throw new std::runtime_error("Point out of space area.");
-        
-        
-        auto indexes_r = get_indexes(arr_r, r);
-        auto indexes_z = get_indexes(arr_z, z);
+
+        auto indexes_r = get_indexes(arr_r_r, r);
+        auto indexes_z = get_indexes(arr_z_r, z);
         auto nr = _mesh2D->get_r_coordinates().size() - 1;
         auto element_index = indexes_r.first + indexes_z.first * nr;
-        ans = elements[element_index].sigma;
+        ans = elements_r[element_index].sigma;
     }
     catch (std::runtime_error& rterr) {
         //fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));

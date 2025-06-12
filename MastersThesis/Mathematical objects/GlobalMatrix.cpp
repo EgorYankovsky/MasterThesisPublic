@@ -167,10 +167,10 @@ void GlobalMatrix::generate_portrait(std::vector<LocalElement>* elements, size_t
     _is_portrait_generated = true;
 }
 
-void GlobalMatrix::generate_portrait(std::vector <LocalElementVector>* elements, size_t ribs_amount) noexcept {
+void GlobalMatrix::generate_portrait(const std::vector<LocalElementVector>& elements, size_t ribs_amount) noexcept {
     _ig.resize(ribs_amount + 1);
     std::vector<std::vector<size_t>> additional_vector(ribs_amount);
-    for (auto element = elements->begin(); element != elements->end(); element++)
+    for (auto element = elements.begin(); element != elements.end(); element++)
         for (size_t i(0); i < 12; ++i)
             for (size_t j(0); j < 12; ++j)
                 if (element->area[j] < element->area[i] and
@@ -232,8 +232,23 @@ void GlobalMatrix::fillMrr(std::vector<LocalElement>* elements, std::vector<Poin
     }
 }
 
-void GlobalMatrix::fillM(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs) {
+void GlobalMatrix::fillM(const std::vector<LocalElementVector>& elements, const std::vector<Rib>& ribs) {
     if (!is_portrait_generated()) throw std::runtime_error("Matrix portrait wasn't generated.");
+    for (auto& elem : elements) {
+        LocalMatrixM3D local_matrix(elem, ribs, 1.0 / elem.mu);
+
+        std::array<size_t, 12> _local_element = { elem.area[0], elem.area[3], elem.area[8], elem.area[11],
+                                                  elem.area[1], elem.area[2], elem.area[9], elem.area[10],
+                                                  elem.area[4], elem.area[5], elem.area[6], elem.area[7] };
+        //for (size_t i(0); i < local_matrix.get_size(); ++i) {
+        //    for (size_t j(0); j < local_matrix.get_size(); ++j) {
+        //        std::cout << std::fixed << std::setprecision(5) << local_matrix(i, j) << " ";
+        //    }
+        //    std::cout << std::endl;
+        //}
+        add_local_matrixM_values(_local_element, local_matrix);
+    }
+    /*
     for (auto element = elements->begin(); element != elements->end(); element++) {
         LocalMatrixM3D local_matrix(*element, *ribs, (*element).mu);
 
@@ -248,11 +263,28 @@ void GlobalMatrix::fillM(std::vector<LocalElementVector>* elements, std::vector<
         //}
 
         add_local_matrixM_values(_local_element, local_matrix);
-    }
+    }*/
 }
 
-void GlobalMatrix::fillG(std::vector<LocalElementVector>* elements, std::vector<Rib>* ribs) {
+void GlobalMatrix::fillG(const std::vector<LocalElementVector>& elements, const std::vector<Rib>& ribs) {
     if (!is_portrait_generated()) throw std::runtime_error("Matrix portrait wasn't generated.");
+    for (auto& elem : elements) {
+        LocalMatrixG3D local_matrix(elem, ribs, 1.0 / elem.mu);
+
+        std::array<size_t, 12> _local_element = { elem.area[0], elem.area[3], elem.area[8], elem.area[11],
+                                                  elem.area[1], elem.area[2], elem.area[9], elem.area[10],
+                                                  elem.area[4], elem.area[5], elem.area[6], elem.area[7] };
+        //for (size_t i(0); i < local_matrix.get_size(); ++i) {
+        //    for (size_t j(0); j < local_matrix.get_size(); ++j) {
+        //        if (local_matrix(i, j) > 0.0) std::cout << " ";
+        //        std::cout << std::fixed << std::setprecision(5) << 6.0 * local_matrix(i, j) << " ";
+        //    }
+        //    std::cout << std::endl;
+        //}
+        add_local_matrixG_values(_local_element, local_matrix);
+    }
+
+    /*
     for (auto element = elements->begin(); element != elements->end(); element++) {
         LocalMatrixG3D local_matrix(*element, *ribs, 1.0 / (*element).mu);
 
@@ -267,17 +299,19 @@ void GlobalMatrix::fillG(std::vector<LocalElementVector>* elements, std::vector<
         //    std::cout << std::endl;
         //}
         add_local_matrixG_values(_local_element, local_matrix);
-    }
+    }*/
 }
 
-void GlobalMatrix::fillG(std::vector<LocalElementVector>* elements, std::vector<Point3D>* points, std::vector<Rib>* ribs) {
+void 
+GlobalMatrix::fillG(const std::vector<LocalElementVector>& elements, const std::vector<Point3D>& points, const std::vector<Rib>& ribs) {
     if (!is_portrait_generated()) throw std::runtime_error("Matrix portrait wasn't generated.");
-    for (auto element = elements->begin(); element != elements->end(); element++) {
-        LocalMatrixG3D local_matrix(*element, *ribs, *points, 1.0 / (*element).mu);
+    for (auto& elem : elements) {
+        LocalMatrixG3D local_matrix(elem, ribs, points, 1.0 / elem.mu);
 
-        std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
-                                                  (*element).area[1], (*element).area[2], (*element).area[9], (*element).area[10],
-                                                  (*element).area[4], (*element).area[5], (*element).area[6], (*element).area[7] };
+        std::array<size_t, 12> _local_element = { elem.area[0], elem.area[3], elem.area[8],
+                                                  elem.area[11],elem.area[1], elem.area[2],
+                                                  elem.area[9], elem.area[10], elem.area[4],
+                                                  elem.area[5], elem.area[6], elem.area[7] };
         //for (size_t i(0); i < local_matrix.get_size(); ++i) {
         //    for (size_t j(0); j < local_matrix.get_size(); ++j) {
         //        if (local_matrix(i, j) > 0.0) std::cout << " ";
@@ -287,11 +321,48 @@ void GlobalMatrix::fillG(std::vector<LocalElementVector>* elements, std::vector<
         //}
         add_local_matrixG_values(_local_element, local_matrix);
     }
+    //for (auto element = elements.begin(); element != elements.end(); element++) {
+    //    auto& current_elem = *element;
+    //    LocalMatrixG3D local_matrix(current_elem, ribs, points, 1.0 / (*element).mu);
+    //
+    //    std::array<size_t, 12> _local_element = { current_elem.area[0], current_elem.area[3], current_elem.area[8], 
+    //                                              current_elem.area[11],current_elem.area[1], current_elem.area[2], 
+    //                                              current_elem.area[9], current_elem.area[10], current_elem.area[4], 
+    //                                              current_elem.area[5], current_elem.area[6], current_elem.area[7] };
+    //    //for (size_t i(0); i < local_matrix.get_size(); ++i) {
+    //    //    for (size_t j(0); j < local_matrix.get_size(); ++j) {
+    //    //        if (local_matrix(i, j) > 0.0) std::cout << " ";
+    //    //        std::cout << std::fixed << std::setprecision(5) << 6.0 * local_matrix(i, j) << " ";
+    //    //    }
+    //    //    std::cout << std::endl;
+    //    //}
+    //    add_local_matrixG_values(_local_element, local_matrix);
+    //}
 }
 
-void GlobalMatrix::fillM(std::vector<LocalElementVector>* elements, std::vector<Point3D>* points, std::vector<Rib>* ribs) {
+void GlobalMatrix::fillM(const std::vector<LocalElementVector>& elements, const std::vector<Point3D>& points, const std::vector<Rib>& ribs) {
     if (!is_portrait_generated()) throw std::runtime_error("Matrix portrait wasn't generated.");
-    for (auto element = elements->begin(); element != elements->end(); element++) {
+    for (auto& elem : elements) {
+        LocalMatrixM3D local_matrix(elem, ribs, points, 1.0 / elem.mu);
+
+        std::array<size_t, 12> _local_element = { elem.area[0], elem.area[3], elem.area[8],
+                                                  elem.area[11],elem.area[1], elem.area[2],
+                                                  elem.area[9], elem.area[10], elem.area[4],
+                                                  elem.area[5], elem.area[6], elem.area[7] };
+        //for (size_t i(0); i < local_matrix.get_size(); ++i) {
+        //    for (size_t j(0); j < local_matrix.get_size(); ++j) {
+        //        if (local_matrix(i, j) > 0.0) std::cout << " ";
+        //        std::cout << std::fixed << std::setprecision(5) << 6.0 * local_matrix(i, j) << " ";
+        //    }
+        //    std::cout << std::endl;
+        //}
+
+        add_local_matrixM_values(_local_element, local_matrix);
+    }
+    /*
+    for (auto element = elements.begin(); element != elements.end(); element++) {
+        
+        
         LocalMatrixM3D local_matrix(*element, *ribs, *points, 1.0 / (*element).mu);
 
         std::array<size_t, 12> _local_element = { (*element).area[0], (*element).area[3], (*element).area[8], (*element).area[11],
@@ -305,10 +376,11 @@ void GlobalMatrix::fillM(std::vector<LocalElementVector>* elements, std::vector<
         //    std::cout << std::endl;
         //}
         add_local_matrixM_values(_local_element, local_matrix);
-    }
+    }*/
 }
 
-void GlobalMatrix::copy(GlobalMatrix m) {
+// AI promised, that this method will be work.
+void GlobalMatrix::copy(const GlobalMatrix& m) {
     _ig = m._ig;
     _jg = m._jg;
     _di = m._di;
@@ -373,4 +445,3 @@ GlobalMatrix operator-(GlobalMatrix M1, GlobalMatrix M2) {
     }
     return ans;
 }
- 

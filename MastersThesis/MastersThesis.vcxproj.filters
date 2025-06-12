@@ -466,5 +466,8 @@
     <Text Include="Data\Input\InputArea3D.txt">
       <Filter>Файлы ресурсов</Filter>
     </Text>
+    <Text Include="Data\Input\InputArea.txt">
+      <Filter>Файлы ресурсов</Filter>
+    </Text>
   </ItemGroup>
 </Project>
