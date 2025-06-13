@@ -1,7 +1,7 @@
 #include "MeasureWriter.h"
 
-std::string MeasureWriter::_path_to_write_E = "Data\\Output\\Measures\\E.txt";
-std::string MeasureWriter::_path_to_write_EMF = "Data\\Output\\Measures\\EMF.txt";
+std::string MeasureWriter::_path_to_write_E = "Data\\Output\\Measures\\E3D.txt";
+std::string MeasureWriter::_path_to_write_EMF = "Data\\Output\\Measures\\EMF3D.txt";
 std::string MeasureWriter::_path_to_write_B = "Data\\Output\\Measures\\B.txt";
 std::string MeasureWriter::_path_to_write_H = "Data\\Output\\Measures\\H.txt";
 

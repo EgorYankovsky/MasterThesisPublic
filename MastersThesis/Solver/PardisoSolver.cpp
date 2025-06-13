@@ -1,4 +1,6 @@
 #include "PardisoSolver.h"
+#include <iostream>
+#include <omp.h>
 
 void PardisoSolver::FromRSFToCSR_Real_1_Sym(int nb, int* ig, int* sz_ia, int* sz_ja) {
 	*sz_ia = nb + 1;
@@ -46,6 +48,8 @@ void PardisoSolver::FromRSFToCSR_Real_2_Sym(int nb, int* ig, int* jg, double* di
 
 GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
 	int i;
+	mkl_set_num_threads(16);
+	mkl_set_dynamic(false);
 
 	int ig_n_1 = 0;
 	int sz_ia = 0;
@@ -69,9 +73,14 @@ GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
 	MKL_INT* perm = NULL;
 	MKL_INT nrhs = 1;
 	MKL_INT iparm[64];
+	std::fill_n(iparm, 64, 0);
 	iparm[0] = 1;
-	for (i = 1; i < 64; i++) iparm[i] = 0;
-	iparm[0] = 1;
+	iparm[1] = 3;   // METIS
+	iparm[2] = 3;   // Parallel analysis
+	//iparm[4] = 1;   // Adaptive memory allocation
+	//iparm[23] = 10; // Hybrid factorization
+	iparm[24] = 1;  // Parallel solution
+	iparm[28] = 1;  // 64-bit indexes
 	MKL_INT msglvl = 1;
 	double* pr = NULL;
 	double* x = NULL;
@@ -130,6 +139,7 @@ GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
 		x,			// 15
 		&error);	// 16
 
+	std::cout << "Error status " << error << std::endl;
 	GlobalVector ans(x, nb);
 
 	phase = -1;

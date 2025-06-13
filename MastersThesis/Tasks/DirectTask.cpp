@@ -153,6 +153,7 @@ void DirectTask::calculate_axisymmetric_field(ISolver* solver) {
 void DirectTask::calculate_anomalous_field(ISolver* solver, size_t task_number) {
     FileLogger* fl = new FileLogger();
     try {
+        if (!_fem3D) _fem3D = new std::vector <FEM3D>();
         fl->write_default_message("DirectTask: calculating anomaly field begun.");
         FEM3D* fem3D = new FEM3D(&_mesh3D[task_number], &_time_mesh, _equation_type, _time_scheme, _time_basis);
         fem3D->set_solver(solver);
@@ -179,9 +180,10 @@ void DirectTask::measure_intensity_of_electromagnetic_field() {
         for (const auto& time_sec : _time) {
             std::vector<double_t> values{}; values.push_back(time_sec);
             for (size_t i(0); i < _receivers->size(); ++i) {
-                auto r_i = sqrt(_receivers->at(i).x * _receivers->at(i).x + _receivers->at(i).y * _receivers->at(i).y);
-                auto z_i = _receivers->at(i).z;
-                values.push_back(_fem2D->get_E_at(r_i, z_i, time_sec));
+                auto& receiver_i = _receivers->at(i);
+                auto value = get_E_at_vec(receiver_i.x, receiver_i.y, receiver_i.z, time_sec);
+                auto scalar = sqrt(value[0] * value[0] + value[1] * value[1]);
+                values.push_back(scalar);
             }
             _indications_of_intensity_of_electromagnetic_field.push_back(values);
         }

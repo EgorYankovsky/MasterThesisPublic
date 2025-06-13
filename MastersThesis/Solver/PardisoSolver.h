@@ -1,6 +1,8 @@
 #pragma once
 
 #include "stdafx.h"
+#include <mkl.h>
+
 
 #include "ISolver.h"
 

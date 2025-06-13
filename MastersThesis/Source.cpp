@@ -55,7 +55,7 @@ int main() {
     direct_task.calculate_axisymmetric_field(new PardisoSolver());
     main_logger.write_pass_message("2D task solved.");
     direct_task.measure_intensity_of_electromagnetic_field(); // ! Parallel (E)
-    direct_task.measure_EMF_of_electromagnetic_field(); // ! Parallel (ÝÄÑ)
+    direct_task.measure_EMF_of_electromagnetic_field(); // ! Parallel ()
     
     for (size_t i(0); i < anomalies.size(); ++i) {
         direct_task.build_anomalous_mesh(anomalies[i], info_buff, i);
@@ -63,7 +63,7 @@ int main() {
         direct_task.calculate_anomalous_field(new PardisoSolver(), i);
         main_logger.write_pass_message("3D task " + std::to_string(i) + " solved.");
         direct_task.measure_intensity_of_electromagnetic_field(); // ! Parallel (E)
-        direct_task.measure_EMF_of_electromagnetic_field(); // ! Parallel (ÝÄÑ)
+        //direct_task.measure_EMF_of_electromagnetic_field(); // ! Parallel ()
         break;
     }
 
