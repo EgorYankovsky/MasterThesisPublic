@@ -188,7 +188,6 @@
     <ClInclude Include="FEM\FEM3D.h" />
     <ClInclude Include="FolderManager\FolderManager.h" />
     <ClInclude Include="Functions\BasisFunctions.h" />
-    <ClInclude Include="Functions\EMFunctions.h" />
     <ClInclude Include="Functions\Functions.h" />
     <ClInclude Include="IO\InputBuffer\2DAreaBuffer.h" />
     <ClInclude Include="IO\InputBuffer\3DAreaBuffer.h" />

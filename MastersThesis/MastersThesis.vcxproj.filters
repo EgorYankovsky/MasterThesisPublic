@@ -443,9 +443,6 @@
     <ClInclude Include="IO\Writer\SolutionWriter.h">
       <Filter>Файлы заголовков\IO\Writer</Filter>
     </ClInclude>
-    <ClInclude Include="Functions\EMFunctions.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Text Include="Data\Input\TimeMesh.txt">

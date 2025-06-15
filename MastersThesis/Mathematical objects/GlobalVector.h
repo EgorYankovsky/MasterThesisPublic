@@ -10,7 +10,7 @@
 class GlobalVector {
 private:
     std::vector<double> _values{};
-    void add_local_vector_values(LocalElement local_element, const LocalVector2D& local_vector);
+    void add_local_vector_values(const LocalElement& local_element, const LocalVector2D& local_vector);
     void add_local_vector_values(std::array<size_t, 12> local_element, const LocalVector3D& local_vector);
     void add_local_vector_values(double_t sigma, std::array<size_t, 12> local_element, const LocalVector3D& local_vector);
 
@@ -18,7 +18,7 @@ public:
     size_t get_size() const { return _values.size(); }
 
     inline double_t operator() (size_t i) const { return i < get_size() ? _values[i] : throw "Index run out of Vector range."; };
-    double_t& operator() (size_t i);
+    inline double_t& operator() (size_t i) { return _values[i]; };
 
     GlobalVector() {};
     GlobalVector(size_t size) { _values.resize(size); };
@@ -26,9 +26,9 @@ public:
     GlobalVector(double* values, int size);
     ~GlobalVector() {}
 
-    void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time);
+    void fill(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points, double_t time);
     void fill(const std::vector<LocalElementVector>& elements, const std::vector<Rib>& ribs, double_t time);
-    void fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time, 
+    void fill(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points, double_t time, 
               double_t induction_loop_radius, double_t electric_current_density);
     void fill(const std::vector<LocalElementVector>& elements, const std::vector<Point3D>& points, const std::vector<Rib>& ribs, 
               double_t time);

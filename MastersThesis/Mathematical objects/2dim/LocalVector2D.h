@@ -26,7 +26,7 @@ private:
     std::array<std::array<double_t, 2>, 2> _mr;
 
 public:
-    LocalVector2D(LocalElement local_element, std::vector<Point2D>& points, double_t time);
+    LocalVector2D(const LocalElement& local_element, const std::vector<Point2D>& points, double_t time);
     ~LocalVector2D() {};
 
     double_t operator() (size_t i) const;

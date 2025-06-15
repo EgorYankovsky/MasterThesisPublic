@@ -1,7 +1,7 @@
 #include "GlobalVector.h"
 #include "../Tasks/DirectTask.h"
 
-void GlobalVector::add_local_vector_values(LocalElement local_element, const LocalVector2D& local_vector) {
+void GlobalVector::add_local_vector_values(const LocalElement& local_element, const LocalVector2D& local_vector) {
     for (size_t i(0); i < 4; ++i) _values[local_element.area[i]] += local_vector(i);
 }
 
@@ -21,21 +21,21 @@ void GlobalVector::add_local_vector_values(double_t sigma, std::array<size_t, 12
     for (uint8_t i(0); i < 12; ++i) _values[local_element[i]] += sigma * local_vector(i);
 }
 
-double_t& GlobalVector::operator()(size_t i) {
-    //if (i >= get_size()) 
-    return _values[i];
-}
-
 GlobalVector::GlobalVector(double* values, int size) {
     for (int i(0); i < size; ++i)
         _values.push_back(values[i]);
 }
 
-void GlobalVector::fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time) {
-    for (auto element = elements->begin(); element != elements->end(); element++) {
-        LocalVector2D local_vector(*element, *points, time);
-        add_local_vector_values(*element, local_vector);
+void GlobalVector::fill(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points, double_t time) {
+    for (auto& elem : elements) {
+        LocalVector2D local_vector(elem, points, time);
+        add_local_vector_values(elem, local_vector);
     }
+    
+    //for (auto element = elements->begin(); element != elements->end(); element++) {
+    //    LocalVector2D local_vector(*element, *points, time);
+    //    add_local_vector_values(*element, local_vector);
+    //}
 }
 
 void GlobalVector::fill(const std::vector<LocalElementVector>& elements, const std::vector<Rib>& ribs, double_t time) {
@@ -57,22 +57,35 @@ void GlobalVector::fill(const std::vector<LocalElementVector>& elements, const s
     }*/
 }
 
-void GlobalVector::fill(std::vector<LocalElement>* elements, std::vector<Point2D>* points, double_t time, 
+void GlobalVector::fill(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points, double_t time, 
                         double_t induction_loop_radius, double_t electric_current_density) {
     if (time != 0.0) return;
     Point2D source{ induction_loop_radius, 0.0 };
-    for (auto element = elements->begin(); element != elements->end(); element++) {
-        double_t r0 = points->at(element->area[0]).r; double_t r1 = points->at(element->area[3]).r;
-        double_t z0 = points->at(element->area[0]).z; double_t z1 = points->at(element->area[3]).z;
+    for (auto& elem : elements) {
+        double_t r0 = points[(elem.area[0])].r; double_t r1 = points[elem.area[3]].r;
+        double_t z0 = points[(elem.area[0])].z; double_t z1 = points[elem.area[3]].z;
         if (r0 <= source.r and source.r <= r1 and z0 <= source.z and source.z <= z1) {
             // Just for linear basis!
-            _values[element->area[0]] = (r1 - source.r) / (r1 - r0) * (z1 - source.z) / (z1 - z0) * electric_current_density;
-            _values[element->area[1]] = (source.r - r0) / (r1 - r0) * (z1 - source.z) / (z1 - z0) * electric_current_density;
-            _values[element->area[2]] = (r1 - source.r) / (r1 - r0) * (source.z - z0) / (z1 - z0) * electric_current_density;
-            _values[element->area[3]] = (source.r - r0) / (r1 - r0) * (source.z - z0) / (z1 - z0) * electric_current_density;
+            _values[elem.area[0]] = (r1 - source.r) / (r1 - r0) * (z1 - source.z) / (z1 - z0) * electric_current_density;
+            _values[elem.area[1]] = (source.r - r0) / (r1 - r0) * (z1 - source.z) / (z1 - z0) * electric_current_density;
+            _values[elem.area[2]] = (r1 - source.r) / (r1 - r0) * (source.z - z0) / (z1 - z0) * electric_current_density;
+            _values[elem.area[3]] = (source.r - r0) / (r1 - r0) * (source.z - z0) / (z1 - z0) * electric_current_density;
             return;
         }
     }
+
+    //for (auto element = elements->begin(); element != elements->end(); element++) {
+    //    double_t r0 = points->at(element->area[0]).r; double_t r1 = points->at(element->area[3]).r;
+    //    double_t z0 = points->at(element->area[0]).z; double_t z1 = points->at(element->area[3]).z;
+    //    if (r0 <= source.r and source.r <= r1 and z0 <= source.z and source.z <= z1) {
+    //        // Just for linear basis!
+    //        _values[element->area[0]] = (r1 - source.r) / (r1 - r0) * (z1 - source.z) / (z1 - z0) * electric_current_density;
+    //        _values[element->area[1]] = (source.r - r0) / (r1 - r0) * (z1 - source.z) / (z1 - z0) * electric_current_density;
+    //        _values[element->area[2]] = (r1 - source.r) / (r1 - r0) * (source.z - z0) / (z1 - z0) * electric_current_density;
+    //        _values[element->area[3]] = (source.r - r0) / (r1 - r0) * (source.z - z0) / (z1 - z0) * electric_current_density;
+    //        return;
+    //    }
+    //}
 }
  
 void GlobalVector::fill(const std::vector<LocalElementVector>& elements, const std::vector<Point3D>& points, 
