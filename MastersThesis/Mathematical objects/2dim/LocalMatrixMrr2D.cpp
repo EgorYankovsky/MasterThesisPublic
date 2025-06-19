@@ -1,6 +1,6 @@
 #include "LocalMatrixMrr2D.h"
 
-LocalMatrixMrr2D::LocalMatrixMrr2D(LocalElement local_element, std::vector<Point2D>& points, const double_t klambda) {
+LocalMatrixMrr2D::LocalMatrixMrr2D(const LocalElement& local_element, const std::vector<Point2D>& points, const double_t klambda) {
     _lambda = 1.0 / klambda;
     _rk0 = points[local_element.area[0]].r;
     _hr = points[local_element.area[1]].r - points[local_element.area[0]].r;

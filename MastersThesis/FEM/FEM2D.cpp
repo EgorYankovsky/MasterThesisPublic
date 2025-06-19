@@ -17,10 +17,10 @@ FEM2D::solve_parabolic(double_t induction_loop_radius, double_t electric_current
 
         //GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
 
-        GlobalMatrix G; G.generate_portrait(&local_elements, _mesh2D->get_points().size()); G.fillG(&local_elements, &points);
-        GlobalMatrix Mrr; Mrr.copy_portrait(G); Mrr.fillMrr(&local_elements, &points);
+        GlobalMatrix G; G.generate_portrait(local_elements, points.size()); G.fillG(local_elements, points);
+        GlobalMatrix Mrr; Mrr.copy_portrait(G); Mrr.fillMrr(local_elements, points);
         // Matrix of mass for time partition.
-        GlobalMatrix M; M.copy_portrait(G); M.fillM(&local_elements, &points);
+        GlobalMatrix M; M.copy_portrait(G); M.fillM(local_elements, points);
         //A = G + Mrr;
 
         
@@ -46,18 +46,17 @@ void
 FEM2D::solve_elliptical(double_t induction_loop_radius, double_t electric_current_density, double_t time) {
     FileLogger* fl = new FileLogger();
     try {
-        auto local_elements = _mesh2D->get_local_elements();
-        auto points = _mesh2D->get_points();
-        GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
+        auto& local_elements = _mesh2D->get_local_elements_ref();
+        auto& points = _mesh2D->get_points_ref();
+        GlobalMatrix A; A.generate_portrait(local_elements, points.size());
         GlobalVector b(_mesh2D->get_points().size());
         fl->write_default_message("Matrix and vector generated.");
         
-        GlobalMatrix G; G.copy_portrait(A); G.fillG(&local_elements, &points);
-        GlobalMatrix Mrr; Mrr.copy_portrait(A); Mrr.fillMrr(&local_elements, &points);
+        GlobalMatrix G; G.copy_portrait(A); G.fillG(local_elements, points);
+        GlobalMatrix Mrr; Mrr.copy_portrait(A); Mrr.fillMrr(local_elements, points);
         A = G + Mrr;
 
-        b.fill(&local_elements, &points, time, induction_loop_radius, electric_current_density);
-        for (size_t i(0); i < b.get_size(); ++i) if (b(i) != 0.0) std::cout << i << std::endl;
+        b.fill(local_elements, points, time, induction_loop_radius, electric_current_density);
 
         fl->write_default_message("Matrix and vector filled values.");
         commit_boundary_condition(A, b, time);

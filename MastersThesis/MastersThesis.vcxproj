@@ -141,6 +141,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="additional_functions.cpp" />
     <ClCompile Include="FEM\FEM2D.cpp" />
     <ClCompile Include="FEM\FEM3D.cpp" />
     <ClCompile Include="FolderManager\FolderManager.cpp" />
@@ -223,6 +224,8 @@
     <ClInclude Include="Mathematical objects\3dim\LocalVector3D.h" />
     <ClInclude Include="Mathematical objects\GlobalMatrix.h" />
     <ClInclude Include="Mathematical objects\GlobalVector.h" />
+    <ClInclude Include="Mathematical objects\ILocalMatrix.h" />
+    <ClInclude Include="Mathematical objects\ILocalVector.h" />
     <ClInclude Include="Mesh\Builder\CartesianBuilder.h" />
     <ClInclude Include="Mesh\Builder\CylindricalBuilder.h" />
     <ClInclude Include="Mesh\Builder\GeneralBuilderHeader.h" />

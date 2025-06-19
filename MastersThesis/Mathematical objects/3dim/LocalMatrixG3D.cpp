@@ -14,7 +14,7 @@ LocalMatrixG3D::LocalMatrixG3D(const LocalElementVector& local_element, const st
     _lambda = klambda;
 }
 
-double LocalMatrixG3D::operator()(size_t i, size_t j) const {
+double_t LocalMatrixG3D::operator()(size_t i, size_t j) const {
     if (i / 4 == 0 and j / 4 == 0) return _lambda * (_hx * _hy) / (6.0 * _hz) * G1[i % 4][j % 4] + (_hx * _hz) / (6.0 * _hy) * G2[i % 4][j % 4];
     if (i / 4 == 1 and j / 4 == 1) return _lambda * (_hx * _hy) / (6.0 * _hz) * G1[i % 4][j % 4] + (_hy * _hz) / (6.0 * _hx) * G2[i % 4][j % 4];
     if (i / 4 == 2 and j / 4 == 2) return _lambda * (_hx * _hz) / (6.0 * _hy) * G1[i % 4][j % 4] + (_hy * _hz) / (6.0 * _hx) * G2[i % 4][j % 4];

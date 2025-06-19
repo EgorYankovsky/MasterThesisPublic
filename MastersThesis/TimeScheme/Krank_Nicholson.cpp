@@ -5,16 +5,18 @@ void Krank_NicholsonScheme::basis_1(GlobalMatrix& A, const GlobalMatrix& M, Glob
                                     std::vector<GlobalVector>* solutions, size_t& time_iter) {
     // (1 / delt_t * M + 0.5 * (G + Ms3))q_j = 0.5 * (b_j + b_j_1) + (1 / delt_t * M - 0.5 * (G + Ms3)) q_j_1
     throw std::exception("”вы, мы не работаем");
-    auto local_elements = mesh->get_local_elements();
-    auto points = mesh->get_points();
-    double_t t_i = time_mesh->get_time_nodes()[time_iter];
-    double_t t_i_1 = time_mesh->get_time_nodes()[time_iter - 1];
+    auto& local_elements = mesh->get_local_elements_ref();
+    auto& points = mesh->get_points_ref();
+    auto& time = time_mesh->get_time_nodes_ref();
+    auto& q_1 = solutions->back();
+    double_t t_i = time[time_iter];
+    double_t t_i_1 = time[time_iter - 1];
     double_t deltaT = t_i - t_i_1;
     GlobalMatrix A1; A1.copy(A);
     A = (1.0 / deltaT) * M + (0.5 * A);
-    GlobalVector b_i_1(mesh->get_points().size()); b_i_1.fill(&local_elements, &points, t_i_1);
-    GlobalVector b_i(mesh->get_points().size()); b_i.fill(&local_elements, &points, t_i);
-    b = 0.5 * (b_i + b_i_1) + (1.0 / deltaT * M - 0.5 * A1) * (*solutions)[time_iter - 1];
+    GlobalVector b_i_1(points.size()); b_i_1.fill(local_elements, points, t_i_1);
+    GlobalVector b_i(points.size()); b_i.fill(local_elements, points, t_i);
+    b = 0.5 * (b_i + b_i_1) + (1.0 / deltaT * M - 0.5 * A1) * q_1;
 }
 
 void Krank_NicholsonScheme::basis_2(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b,

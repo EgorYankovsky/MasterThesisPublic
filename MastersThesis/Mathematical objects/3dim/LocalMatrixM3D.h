@@ -4,11 +4,12 @@
 #include <cmath>
 
 #include "..\..\ParametersHeader.h"
+#include "..\ILocalMatrix.h"
 
-class LocalMatrixM3D {
+class LocalMatrixM3D final : public ILocalMatrix {
 private:
     double_t _gamma;
-    const size_t _size = 12;
+    const size_t _ksize = 12;
 
     double_t _hx;
     double_t _hy;
@@ -23,6 +24,6 @@ public:
     LocalMatrixM3D(const LocalElementVector& local_element, const std::vector<Rib>& ribs, const double_t kgamma);
     LocalMatrixM3D(const LocalElementVector& local_element, const std::vector<Rib>& ribs, const std::vector<Point3D>& points, const double_t kgamma);
     ~LocalMatrixM3D() {}
-    double operator() (size_t i, size_t j) const;
-    size_t get_size() const { return _size; };
+    double_t operator() (size_t i, size_t j) const override;
+    inline size_t get_size() const override { return _ksize; };
 };

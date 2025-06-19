@@ -15,7 +15,15 @@
 #include "Tasks/DirectTask.h"
 #include "Tasks/InverseTask.h"
 #include "IO/Writer/MeasureWriter.h"
+#include <thread>
 
 const std::string kProblemInfoPath = "\\Data\\Input\\ProblemInfo.txt";
 const std::string kInputAreaPath = "\\Data\\Input\\InputArea.txt";
 const std::string kTimeMeshPath = "\\Data\\Input\\TimeMesh.txt";
+
+void read_buffers(EquationInfoBuffer& eib, TimeBuffer& tb, AreaBuffer2D& ab, 
+                  std::vector<AreaBuffer3D>& anb, std::vector<Receiver>& receivers);
+
+void set_pardiso_iparam(MKL_INT* a);
+void set_pardiso_Artyom_iparam(MKL_INT* a);
+void set_pardiso_100000_iparam(MKL_INT* a);

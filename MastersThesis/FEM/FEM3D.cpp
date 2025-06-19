@@ -419,7 +419,7 @@ double_t FEM3D::get_sigma_at(double_t x, double_t y, double_t z) {
 }
 
 void FEM3D::measure_intensity_of_anomalious_field(const std::vector<Receiver>& receivers, TimeMesh* time_mesh) {
-    std::ofstream fout("Data\\Output\\Measures\\AF1.txt");
+    std::ofstream fout("Data\\Output\\Measures\\EF1.txt");
     auto& times = time_mesh->get_time_nodes_ref();
     for (auto& ti : times) {
         fout << std::scientific << std::setprecision(15) << ti << " ";

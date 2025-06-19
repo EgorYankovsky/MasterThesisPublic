@@ -14,7 +14,7 @@ LocalMatrixM3D::LocalMatrixM3D(const LocalElementVector& local_element, const st
     _gamma = kgamma;
 }
 
-double LocalMatrixM3D::operator()(size_t i, size_t j) const {
+double_t LocalMatrixM3D::operator()(size_t i, size_t j) const {
     if (i / 4 == j / 4) return _gamma * _hx * _hy * _hz / 36.0 * D[i % 4][j % 4];
     return 0.0;
 }

@@ -23,11 +23,15 @@ private:
 
     bool _is_portrait_generated = false;
     inline bool is_portrait_generated() const { return _is_portrait_generated; }
-    void add_local_matrixG_values(const LocalElement& element, const LocalMatrixG2D& M);
-    void add_local_matrixM_values(const LocalElement& element, const LocalMatrixM2D& M);
-    void add_local_matrixMrr_values(const LocalElement& element, const LocalMatrixMrr2D& M);
-    void add_local_matrixG_values(const std::array<size_t, 12>& element, const LocalMatrixG3D& M);
-    void add_local_matrixM_values(const std::array<size_t, 12>& element, const LocalMatrixM3D& M);
+    
+    void add_local_matrix_values(const LocalElement& element, const ILocalMatrix& M);
+    void add_local_matrix_values(const std::array<size_t, 12>& element, const ILocalMatrix& M);
+
+    //void add_local_matrixG_values(const LocalElement& element, const LocalMatrixG2D& M);
+    //void add_local_matrixM_values(const LocalElement& element, const LocalMatrixM2D& M);
+    //void add_local_matrixMrr_values(const LocalElement& element, const LocalMatrixMrr2D& M);
+    //void add_local_matrixG_values(const std::array<size_t, 12>& element, const LocalMatrixG3D& M);
+    //void add_local_matrixM_values(const std::array<size_t, 12>& element, const LocalMatrixM3D& M);
 
     double_t get_al_value(size_t i, size_t j) const;
     double_t get_au_value(size_t i, size_t j) const;
@@ -35,12 +39,16 @@ private:
 public:
     inline size_t get_size() const noexcept { return _di.size(); }
 
-    void generate_portrait(std::vector<LocalElement>* elements, size_t points_amount) noexcept;
+    void generate_portrait(const std::vector<LocalElement>& elements, size_t points_amount) noexcept;
     void generate_portrait(const std::vector<LocalElementVector>& elements, size_t ribs_amount) noexcept;
 
-    void fillG(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
-    void fillM(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
-    void fillMrr(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
+    //void fillG(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
+    //void fillM(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
+    //void fillMrr(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
+    
+    void fillG(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points);
+    void fillM(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points);
+    void fillMrr(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points);
 
     // Fill G and M with pointers in ribs.
     void fillG(const std::vector<LocalElementVector>& elements, const std::vector<Rib>& ribs);

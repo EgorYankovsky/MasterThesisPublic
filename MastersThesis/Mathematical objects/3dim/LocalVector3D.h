@@ -6,12 +6,13 @@
 #include "..\..\Functions\Functions.h"
 //#include "..\..\Functions\EMFunctions.h"
 #include "LocalMatrixM3D.h"
+#include "..\ILocalVector.h"
 
 //class DirectTask;
 
-class LocalVector3D {
+class LocalVector3D final : public ILocalVector {
 private:
-    const size_t _size = 12;
+    const size_t _ksize = 12;
     double_t _x0; double_t _x1;
     double_t _y0; double_t _y1;
     double_t _z0; double_t _z1;
@@ -26,7 +27,7 @@ public:
     LocalVector3D(const LocalElementVector& local_element, const std::vector<Point3D> &points,  const std::vector<Rib>& ribs, double_t time);
     LocalVector3D(const LocalElementVector& local_element, const std::vector<Point3D> &points,  const std::vector<Rib>& ribs, size_t index_t);
     ~LocalVector3D() {};
-    inline double_t operator() (size_t i) const { return v[i]; };
+    inline double_t operator() (size_t i) const override { return v[i]; };
     inline double_t& operator() (size_t i) { return v[i]; };
-    size_t get_size() const { return _size; }
+    inline size_t get_size() const { return _ksize; }
 };

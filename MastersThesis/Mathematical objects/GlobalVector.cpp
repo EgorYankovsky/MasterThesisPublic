@@ -91,6 +91,17 @@ void GlobalVector::fill(const std::vector<LocalElement>& elements, const std::ve
 void GlobalVector::fill(const std::vector<LocalElementVector>& elements, const std::vector<Point3D>& points, 
                         const std::vector<Rib>& ribs, double_t time) {
     int i(0);
+    int amount_of_non_zeros(0);
+
+    double_t x_min(10000000.0);
+    double_t x_max(-10000000.0);
+
+    double_t y_min(10000000.0);
+    double_t y_max(-10000000.0);
+
+    double_t z_min(10000000.0);
+    double_t z_max(-10000000.0);
+
     for (auto& elem : elements) {
         const auto& p1 = points[ribs[elem.area[0]].p1_index];
         const auto& p2 = points[ribs[elem.area[11]].p2_index];
@@ -101,7 +112,15 @@ void GlobalVector::fill(const std::vector<LocalElementVector>& elements, const s
         auto prev_sigma = DirectTask::select_previous_sigma_at(xm, ym, zm);
         auto to_run_sigma = prev_sigma.second == true ? 0.0 : current_sigma - prev_sigma.first;
         if (to_run_sigma != 0.0) {
-            if (i % 100 == 0) std::cout << i << std::endl;
+            amount_of_non_zeros++;
+            if (p1.x <= x_min) x_min = p1.x;
+            if (p2.x >= x_min) x_max = p2.x;
+            
+            if (p1.y <= y_min) y_min = p1.y;
+            if (p2.y >= y_min) y_max = p2.y;
+            
+            if (p1.z <= z_min) z_min = p1.z;
+            if (p2.z >= z_min) z_max = p2.z;
             LocalVector3D local_vector(elem, points, ribs, time);
             std::array<size_t, 12> _local_element = { elem.area[0], elem.area[3], elem.area[8], elem.area[11],
                                                       elem.area[1], elem.area[2], elem.area[9], elem.area[10],
@@ -110,6 +129,11 @@ void GlobalVector::fill(const std::vector<LocalElementVector>& elements, const s
         }
         i++;
     }
+    std::cout << "Amount of non zeros: " << amount_of_non_zeros << std::endl;
+    std::cout << x_min << " " << x_max << std::endl;
+    std::cout << y_min << " " << y_max << std::endl;
+    std::cout << z_min << " " << z_max << std::endl;
+
 
     //for (auto element = elements.begin(); element != elements.end(); ++element) {
     //    //if (i % 100 == 0) std::cout << i << std::endl;

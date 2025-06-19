@@ -2,10 +2,9 @@
 
 #include <filesystem>
 
-//  || || || 
-//  \/ \/ \/
-void GlobalMatrix::add_local_matrixG_values(const LocalElement& element, const LocalMatrixG2D& M) {
+void GlobalMatrix::add_local_matrix_values(const LocalElement& element, const ILocalMatrix& M) {
     size_t ii(0);
+    size_t n = M.get_size();
     for (const auto& i : element.area) {
         size_t jj(0);
         for (const auto& j : element.area) {
@@ -28,60 +27,7 @@ void GlobalMatrix::add_local_matrixG_values(const LocalElement& element, const L
     }
 }
 
-void GlobalMatrix::add_local_matrixM_values(const LocalElement& element, const LocalMatrixM2D& M) {
-    size_t ii(0);
-    for (const auto& i : element.area) {
-        size_t jj(0);
-        for (const auto& j : element.area) {
-            size_t ind(0);
-            double_t value = M(ii, jj);
-            if (i == j) _di[i] += value;
-            else if (i < j) {
-                ind = _ig[j];
-                for (; ind <= _ig[j + 1] - 1; ind++) if (_jg[ind] == i) break;
-                _au[ind] += value;
-            }
-            else if (i > j) {
-                ind = _ig[i];
-                for (; ind <= _ig[i + 1] - 1; ind++) if (_jg[ind] == j) break;
-                _al[ind] += value;
-            }
-            ++jj;
-        }
-        ++ii;
-    }
-}
-
-void GlobalMatrix::add_local_matrixMrr_values(const LocalElement& element, const LocalMatrixMrr2D& M) {
-    size_t ii(0);
-    for (const auto& i : element.area) {
-        size_t jj(0);
-        for (const auto& j : element.area) {
-            size_t ind(0);
-            double_t value = M(ii, jj);
-            if (i == j) _di[i] += value;
-            else if (i < j) {
-                ind = _ig[j];
-                for (; ind <= _ig[j + 1] - 1; ind++) if (_jg[ind] == i) break;
-                _au[ind] += value;
-            }
-            else if (i > j) {
-                ind = _ig[i];
-                for (; ind <= _ig[i + 1] - 1; ind++) if (_jg[ind] == j) break;
-                _al[ind] += value;
-            }
-            ++jj;
-        }
-        ++ii;
-    }
-}
-//  /\ /\ /\
-//  || || || 
-
-
-//  || || || 
-//  \/ \/ \/
-void GlobalMatrix::add_local_matrixG_values(const std::array<size_t, 12>& element, const LocalMatrixG3D& M) {
+void GlobalMatrix::add_local_matrix_values(const std::array<size_t, 12>& element, const ILocalMatrix& M) {
     size_t ii(0);
     for (const auto& i : element) {
         size_t jj(0);
@@ -105,29 +51,132 @@ void GlobalMatrix::add_local_matrixG_values(const std::array<size_t, 12>& elemen
     }
 }
 
-void GlobalMatrix::add_local_matrixM_values(const std::array<size_t, 12>& element, const LocalMatrixM3D& M) {
-    size_t ii(0);
-    for (const auto& i : element) {
-        size_t jj(0);
-        for (const auto& j : element) {
-            size_t ind(0);
-            double_t value = M(ii, jj);
-            if (i == j) _di[i] += value;
-            else if (i < j) {
-                ind = _ig[j];
-                for (; ind <= _ig[j + 1] - 1; ind++) if (_jg[ind] == i) break;
-                _au[ind] += value;
-            }
-            else if (i > j) {
-                ind = _ig[i];
-                for (; ind <= _ig[i + 1] - 1; ind++) if (_jg[ind] == j) break;
-                _al[ind] += value;
-            }
-            ++jj;
-        }
-        ++ii;
-    }
-}
+//  || || || 
+//  \/ \/ \/
+//void GlobalMatrix::add_local_matrixG_values(const LocalElement& element, const LocalMatrixG2D& M) {
+//    size_t ii(0);
+//    for (const auto& i : element.area) {
+//        size_t jj(0);
+//        for (const auto& j : element.area) {
+//            size_t ind(0);
+//            double_t value = M(ii, jj);
+//            if (i == j) _di[i] += value;
+//            else if (i < j) {
+//                ind = _ig[j];
+//                for (; ind <= _ig[j + 1] - 1; ind++) if (_jg[ind] == i) break;
+//                _au[ind] += value;
+//            }
+//            else if (i > j) {
+//                ind = _ig[i];
+//                for (; ind <= _ig[i + 1] - 1; ind++) if (_jg[ind] == j) break;
+//                _al[ind] += value;
+//            }
+//            ++jj;
+//        }
+//        ++ii;
+//    }
+//}
+
+//void GlobalMatrix::add_local_matrixM_values(const LocalElement& element, const LocalMatrixM2D& M) {
+//    size_t ii(0);
+//    for (const auto& i : element.area) {
+//        size_t jj(0);
+//        for (const auto& j : element.area) {
+//            size_t ind(0);
+//            double_t value = M(ii, jj);
+//            if (i == j) _di[i] += value;
+//            else if (i < j) {
+//                ind = _ig[j];
+//                for (; ind <= _ig[j + 1] - 1; ind++) if (_jg[ind] == i) break;
+//                _au[ind] += value;
+//            }
+//            else if (i > j) {
+//                ind = _ig[i];
+//                for (; ind <= _ig[i + 1] - 1; ind++) if (_jg[ind] == j) break;
+//                _al[ind] += value;
+//            }
+//            ++jj;
+//        }
+//        ++ii;
+//    }
+//}
+
+//void GlobalMatrix::add_local_matrixMrr_values(const LocalElement& element, const LocalMatrixMrr2D& M) {
+//    size_t ii(0);
+//    for (const auto& i : element.area) {
+//        size_t jj(0);
+//        for (const auto& j : element.area) {
+//            size_t ind(0);
+//            double_t value = M(ii, jj);
+//            if (i == j) _di[i] += value;
+//            else if (i < j) {
+//                ind = _ig[j];
+//                for (; ind <= _ig[j + 1] - 1; ind++) if (_jg[ind] == i) break;
+//                _au[ind] += value;
+//            }
+//            else if (i > j) {
+//                ind = _ig[i];
+//                for (; ind <= _ig[i + 1] - 1; ind++) if (_jg[ind] == j) break;
+//                _al[ind] += value;
+//            }
+//            ++jj;
+//        }
+//        ++ii;
+//    }
+//}
+////  /\ /\ /\
+//  || || || 
+
+
+//  || || || 
+//  \/ \/ \/
+//void GlobalMatrix::add_local_matrixG_values(const std::array<size_t, 12>& element, const LocalMatrixG3D& M) {
+//    size_t ii(0);
+//    for (const auto& i : element) {
+//        size_t jj(0);
+//        for (const auto& j : element) {
+//            size_t ind(0);
+//            double_t value = M(ii, jj);
+//            if (i == j) _di[i] += value;
+//            else if (i < j) {
+//                ind = _ig[j];
+//                for (; ind <= _ig[j + 1] - 1; ind++) if (_jg[ind] == i) break;
+//                _au[ind] += value;
+//            }
+//            else if (i > j) {
+//                ind = _ig[i];
+//                for (; ind <= _ig[i + 1] - 1; ind++) if (_jg[ind] == j) break;
+//                _al[ind] += value;
+//            }
+//            ++jj;
+//        }
+//        ++ii;
+//    }
+//}
+
+//void GlobalMatrix::add_local_matrixM_values(const std::array<size_t, 12>& element, const LocalMatrixM3D& M) {
+//    size_t ii(0);
+//    for (const auto& i : element) {
+//        size_t jj(0);
+//        for (const auto& j : element) {
+//            size_t ind(0);
+//            double_t value = M(ii, jj);
+//            if (i == j) _di[i] += value;
+//            else if (i < j) {
+//                ind = _ig[j];
+//                for (; ind <= _ig[j + 1] - 1; ind++) if (_jg[ind] == i) break;
+//                _au[ind] += value;
+//            }
+//            else if (i > j) {
+//                ind = _ig[i];
+//                for (; ind <= _ig[i + 1] - 1; ind++) if (_jg[ind] == j) break;
+//                _al[ind] += value;
+//            }
+//            ++jj;
+//        }
+//        ++ii;
+//    }
+//}
 //  /\ /\ /\
 //  || || || 
 
@@ -144,10 +193,10 @@ double_t GlobalMatrix::get_au_value(size_t i, size_t j) const {
     return 0.0;
 }
 
-void GlobalMatrix::generate_portrait(std::vector<LocalElement>* elements, size_t points_amount) noexcept {
+void GlobalMatrix::generate_portrait(const std::vector<LocalElement>& elements, size_t points_amount) noexcept {
     _ig.resize(points_amount + 1);
     std::vector<std::vector<size_t>> additional_vector(points_amount);
-    for (auto element = elements->begin(); element != elements->end(); element++)
+    for (auto element = elements.begin(); element != elements.end(); element++)
         for (size_t i(0); i < 4; ++i)
             for (size_t j(0); j < 4; ++j)
                 if (element->area[j] < element->area[i] and
@@ -190,46 +239,79 @@ void GlobalMatrix::generate_portrait(const std::vector<LocalElementVector>& elem
     _is_portrait_generated = true;
 }
 
-void GlobalMatrix::fillG(std::vector<LocalElement>* elements, std::vector<Point2D>* points) {
+void GlobalMatrix::fillG(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points) {
     if (!_is_portrait_generated) throw std::runtime_error("Matrix portrait wasn't generated.");
-    for (auto element = elements->begin(); element != elements->end(); element++) {
-        LocalMatrixG2D local_matrix(*element, *points, (*element).mu);
+    for (auto& elem : elements) {
+        LocalMatrixG2D local_matrix(elem, points, elem.mu);
         //for (size_t i(0); i < 4; ++i) {
         //    for (size_t j(0); j < 4; ++j) {
         //        std::cout << std::scientific << std::setprecision(15) << local_matrix(i, j) << " ";
         //    }
         //    std::cout << std::endl;
         //}
-        add_local_matrixG_values(*element, local_matrix);
+        add_local_matrix_values(elem, local_matrix);
     }
+    
+    //for (auto element = elements.begin(); element != elements.end(); element++) {
+    //    LocalMatrixG2D local_matrix(*element, points, (*element).mu);
+    //    //for (size_t i(0); i < 4; ++i) {
+    //    //    for (size_t j(0); j < 4; ++j) {
+    //    //        std::cout << std::scientific << std::setprecision(15) << local_matrix(i, j) << " ";
+    //    //    }
+    //    //    std::cout << std::endl;
+    //    //}
+    //    add_local_matrix_values(*element, local_matrix);
+    //}
 }
 
-void GlobalMatrix::fillM(std::vector<LocalElement>* elements, std::vector<Point2D>* points) {
+void GlobalMatrix::fillM(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points) {
     if (!_is_portrait_generated) throw std::runtime_error("Matrix portrait wasn't generated.");
-    for (auto element = elements->begin(); element != elements->end(); element++) {
-        LocalMatrixM2D local_matrix(*element, *points, (*element).sigma);
+    for (auto& elem : elements) {
+        LocalMatrixM2D local_matrix(elem, points, elem.sigma);
         //for (size_t i(0); i < local_matrix.get_size(); ++i) {
         //    for (size_t j(0); j < local_matrix.get_size(); ++j) {
         //        std::cout << std::scientific << std::setprecision(5) << local_matrix(i, j) << " ";
         //    }
         //    std::cout << std::endl;
         //}
-        add_local_matrixM_values(*element, local_matrix);
+        add_local_matrix_values(elem, local_matrix);
     }
+    
+    //for (auto element = elements->begin(); element != elements->end(); element++) {
+    //    LocalMatrixM2D local_matrix(*element, *points, (*element).sigma);
+    //    //for (size_t i(0); i < local_matrix.get_size(); ++i) {
+    //    //    for (size_t j(0); j < local_matrix.get_size(); ++j) {
+    //    //        std::cout << std::scientific << std::setprecision(5) << local_matrix(i, j) << " ";
+    //    //    }
+    //    //    std::cout << std::endl;
+    //    //}
+    //    add_local_matrix_values(*element, local_matrix);
+    //}
 }
 
-void GlobalMatrix::fillMrr(std::vector<LocalElement>* elements, std::vector<Point2D>* points) {
+void GlobalMatrix::fillMrr(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points) {
     if (!_is_portrait_generated) throw std::runtime_error("Matrix portrait wasn't generated.");
-    for (auto element = elements->begin(); element != elements->end(); element++) {
-        LocalMatrixMrr2D local_matrix(*element, *points, (*element).mu);
+    for (auto& elem : elements) {
+        LocalMatrixMrr2D local_matrix(elem, points, elem.mu);
         //for (size_t i(0); i < 4; ++i) {
         //    for (size_t j(0); j < 4; ++j) {
         //        std::cout << std::scientific << std::setprecision(5) << local_matrix(i, j) << " ";
         //    }
         //    std::cout << std::endl;
         //}
-        add_local_matrixMrr_values(*element, local_matrix);
+        add_local_matrix_values(elem, local_matrix);
     }
+    
+    //for (auto element = elements->begin(); element != elements->end(); element++) {
+    //    LocalMatrixMrr2D local_matrix(*element, *points, (*element).mu);
+    //    //for (size_t i(0); i < 4; ++i) {
+    //    //    for (size_t j(0); j < 4; ++j) {
+    //    //        std::cout << std::scientific << std::setprecision(5) << local_matrix(i, j) << " ";
+    //    //    }
+    //    //    std::cout << std::endl;
+    //    //}
+    //    add_local_matrix_values(*element, local_matrix);
+    //}
 }
 
 void GlobalMatrix::fillM(const std::vector<LocalElementVector>& elements, const std::vector<Rib>& ribs) {
@@ -246,7 +328,7 @@ void GlobalMatrix::fillM(const std::vector<LocalElementVector>& elements, const 
         //    }
         //    std::cout << std::endl;
         //}
-        add_local_matrixM_values(_local_element, local_matrix);
+        add_local_matrix_values(_local_element, local_matrix);
     }
     /*
     for (auto element = elements->begin(); element != elements->end(); element++) {
@@ -281,7 +363,7 @@ void GlobalMatrix::fillG(const std::vector<LocalElementVector>& elements, const 
         //    }
         //    std::cout << std::endl;
         //}
-        add_local_matrixG_values(_local_element, local_matrix);
+        add_local_matrix_values(_local_element, local_matrix);
     }
 
     /*
@@ -319,7 +401,7 @@ GlobalMatrix::fillG(const std::vector<LocalElementVector>& elements, const std::
         //    }
         //    std::cout << std::endl;
         //}
-        add_local_matrixG_values(_local_element, local_matrix);
+        add_local_matrix_values(_local_element, local_matrix);
     }
     //for (auto element = elements.begin(); element != elements.end(); element++) {
     //    auto& current_elem = *element;
@@ -357,7 +439,7 @@ void GlobalMatrix::fillM(const std::vector<LocalElementVector>& elements, const 
         //    std::cout << std::endl;
         //}
 
-        add_local_matrixM_values(_local_element, local_matrix);
+        add_local_matrix_values(_local_element, local_matrix);
     }
     /*
     for (auto element = elements.begin(); element != elements.end(); element++) {
