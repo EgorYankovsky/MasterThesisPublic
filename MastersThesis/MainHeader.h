@@ -26,6 +26,8 @@ void read_buffers(DirectTaskInfoBuffer& eib, TimeBuffer& tb, AreaBuffer2D& ab,
 
 void read_buffer(InverseTaskInfoBuffer& iib);
 
+void clean_writable_directories();
+
 void set_pardiso_iparam(MKL_INT* a);
 void set_pardiso_Artyom_iparam(MKL_INT* a);
 void set_pardiso_100000_iparam(MKL_INT* a);

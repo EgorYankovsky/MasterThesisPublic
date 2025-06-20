@@ -50,10 +50,10 @@ public:
 
 	static std::pair<double_t, bool> select_previous_sigma_at(double_t x, double_t y, double_t z);
 
-	void build_axisymmetric_mesh(AreaBuffer2D& area_buffer, DirectTaskInfoBuffer& info_buffer);
-	void build_axisymmetric_mesh(AreaBuffer3D& area_buffer, DirectTaskInfoBuffer& info_buffer);
-	void build_anomalous_mesh(AreaBuffer3D& anomaly, DirectTaskInfoBuffer& info_buffer, size_t anomaly_num);
-	void build_time_mesh(TimeBuffer& time_buff, DirectTaskInfoBuffer& info_buffer);
+	void build_axisymmetric_mesh(const AreaBuffer2D& area_buffer, const DirectTaskInfoBuffer& info_buffer);
+	void build_axisymmetric_mesh(const AreaBuffer3D& area_buffer, const DirectTaskInfoBuffer& info_buffer);
+	void build_anomalous_mesh(const AreaBuffer3D& anomaly, const DirectTaskInfoBuffer& info_buffer, size_t anomaly_num);
+	void build_time_mesh(const TimeBuffer& time_buff, const DirectTaskInfoBuffer& info_buffer);
 	
 	void calculate_axisymmetric_field(ISolver* solver);
 	void calculate_anomalous_field(ISolver* solver, size_t task_number);

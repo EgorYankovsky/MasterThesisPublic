@@ -19,6 +19,11 @@ void read_buffer(InverseTaskInfoBuffer& iib) {
     iib = inverse_reader.get_buffer();
 }
 
+void clean_writable_directories() {
+    FolderManager::clear_interim_folder();
+    FolderManager::clear_output_folder();
+}
+
 void set_pardiso_iparam(MKL_INT* a) {
     //for (MKL_INT i = 0; i < 64; i++) a[i] = 0;
     //a[0] = 1;

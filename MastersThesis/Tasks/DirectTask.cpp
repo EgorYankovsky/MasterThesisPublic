@@ -97,20 +97,21 @@ std::pair<double_t, bool> DirectTask::select_previous_sigma_at(double_t x, doubl
     return {current_sigma, false};
 }
 
-void DirectTask::build_axisymmetric_mesh(AreaBuffer2D& area_buffer, DirectTaskInfoBuffer& info_buffer) {
+void DirectTask::build_axisymmetric_mesh(const AreaBuffer2D& area_buffer, const DirectTaskInfoBuffer& info_buffer) {
     CylindricalBuilder mesh_builder_2D(area_buffer, info_buffer);
     _mesh2D = mesh_builder_2D.generate();
     MeshWriter::write_2D_mesh(&_mesh2D);
 }
 
-void DirectTask::build_axisymmetric_mesh(AreaBuffer3D& area_buffer, DirectTaskInfoBuffer& info_buffer) {
+[[DEPRECATED]]
+void DirectTask::build_axisymmetric_mesh(const AreaBuffer3D& area_buffer, const DirectTaskInfoBuffer& info_buffer) {
     auto a = area_buffer.get_converted_to_2D();
     CylindricalBuilder mesh_builder_2D(a, info_buffer);
     _mesh2D = mesh_builder_2D.generate();
     MeshWriter::write_2D_mesh(&_mesh2D);
 }
 
-void DirectTask::build_anomalous_mesh(AreaBuffer3D& anomaly, DirectTaskInfoBuffer& info_buff, size_t anomaly_num) {
+void DirectTask::build_anomalous_mesh(const AreaBuffer3D& anomaly, const DirectTaskInfoBuffer& info_buff, size_t anomaly_num) {
     CartesianBuilder mesh_builder_3D(anomaly, info_buff); auto mesh_3D = mesh_builder_3D.generate();
     _mesh3D.push_back(mesh_3D);
     auto elems = _mesh3D[0].get_local_elements();
@@ -123,7 +124,7 @@ void DirectTask::build_anomalous_mesh(AreaBuffer3D& anomaly, DirectTaskInfoBuffe
     //MeshWriter::write_3D_mesh(&mesh_3D, anomaly_num);
 }
 
-void DirectTask::build_time_mesh(TimeBuffer& time_buff, DirectTaskInfoBuffer& info_buffer) {
+void DirectTask::build_time_mesh(const TimeBuffer& time_buff, const DirectTaskInfoBuffer& info_buffer) {
     TimeBuilder time_builder; 
     _time_mesh = time_builder.generate(time_buff, info_buffer);
     MeshWriter::write_time_mesh(&_time_mesh);
@@ -288,6 +289,7 @@ void DirectTask::convert_2D_task_to_3D_answer() {
     }
 }
 
+[[DEPRECATED]]
 void DirectTask::MEGA_TEST_METOD(std::vector<Receiver>& receivers) {
     std::ofstream fout("Data\\Output\\Measures\\A3D.txt");
     auto times = _time_mesh.get_time_nodes();
@@ -302,6 +304,7 @@ void DirectTask::MEGA_TEST_METOD(std::vector<Receiver>& receivers) {
     fout.close();
 }
 
+[[DEPRECATED]]
 void DirectTask::MEGA_OUTPUT() {
     std::ofstream fout;
     auto times = _time_mesh.get_time_nodes();
