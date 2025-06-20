@@ -1,8 +1,8 @@
 #include "MainHeader.h"
 
-void read_buffers(EquationInfoBuffer& eib, TimeBuffer& tb, AreaBuffer2D& ab, 
+void read_buffers(DirectTaskInfoBuffer& eib, TimeBuffer& tb, AreaBuffer2D& ab, 
                   std::vector<AreaBuffer3D>& anb, std::vector<Receiver>& receivers) {
-    EquationInfoReader info_reader; info_reader.read();
+    DirectTaskInfoReader info_reader; info_reader.read();
     eib = info_reader.get_buffer();
     TimeReader time_reader; time_reader.read();
     tb = time_reader.get_buffer();
@@ -12,6 +12,11 @@ void read_buffers(EquationInfoBuffer& eib, TimeBuffer& tb, AreaBuffer2D& ab,
     anb = anomaly_field_reader.get_anomalies_buffers();
     ReceiversReader receivers_reader; receivers_reader.read();
     receivers = receivers_reader.get_buffer();
+}
+
+void read_buffer(InverseTaskInfoBuffer& iib) {
+    InverseTaskInfoReader inverse_reader; inverse_reader.read();
+    iib = inverse_reader.get_buffer();
 }
 
 void set_pardiso_iparam(MKL_INT* a) {
@@ -55,6 +60,4 @@ void set_pardiso_Artyom_iparam(MKL_INT* a) {
     a[28] = 1;  // 64-bit indexes
 }
 
-void set_pardiso_100000_iparam(MKL_INT* a) {
-    a[0] = 1; for (MKL_INT i = 1; i < 64; ++i) a[i] = 0;
-}
+void set_pardiso_100000_iparam(MKL_INT* a) { a[0] = 1; for (MKL_INT i = 1; i < 64; ++i) a[i] = 0; }

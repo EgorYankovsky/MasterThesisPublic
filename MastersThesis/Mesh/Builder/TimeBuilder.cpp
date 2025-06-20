@@ -1,6 +1,6 @@
 #include "TimeBuilder.h"
 
-TimeMesh TimeBuilder::generate(const TimeBuffer& tb, const EquationInfoBuffer& eib) {
+TimeMesh TimeBuilder::generate(const TimeBuffer& tb, const DirectTaskInfoBuffer& eib) {
     TimeMesh mesh;
     mesh._time_nodes = *(new std::vector<double_t>());
     std::unique_ptr<FileLogger> logger = std::make_unique<FileLogger>();

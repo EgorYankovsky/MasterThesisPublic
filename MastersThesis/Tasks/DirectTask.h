@@ -50,10 +50,10 @@ public:
 
 	static std::pair<double_t, bool> select_previous_sigma_at(double_t x, double_t y, double_t z);
 
-	void build_axisymmetric_mesh(AreaBuffer2D& area_buffer, EquationInfoBuffer& info_buffer);
-	void build_axisymmetric_mesh(AreaBuffer3D& area_buffer, EquationInfoBuffer& info_buffer);
-	void build_anomalous_mesh(AreaBuffer3D& anomaly, EquationInfoBuffer& info_buffer, size_t anomaly_num);
-	void build_time_mesh(TimeBuffer& time_buff, EquationInfoBuffer& info_buffer);
+	void build_axisymmetric_mesh(AreaBuffer2D& area_buffer, DirectTaskInfoBuffer& info_buffer);
+	void build_axisymmetric_mesh(AreaBuffer3D& area_buffer, DirectTaskInfoBuffer& info_buffer);
+	void build_anomalous_mesh(AreaBuffer3D& anomaly, DirectTaskInfoBuffer& info_buffer, size_t anomaly_num);
+	void build_time_mesh(TimeBuffer& time_buff, DirectTaskInfoBuffer& info_buffer);
 	
 	void calculate_axisymmetric_field(ISolver* solver);
 	void calculate_anomalous_field(ISolver* solver, size_t task_number);
@@ -69,6 +69,8 @@ public:
 	inline std::vector<std::vector<double_t>>
 	get_indications_of_EMF_of_electromagnetic_field() const { return _indications_of_EMF_of_electromagnetic_field; }
 
+
+	DirectTask() {};
 	DirectTask(EquationType equation_type, TimeScheme time_scheme, uint16_t time_basis, std::vector<Receiver>* receivers,
 		double_t electric_current_density, double_t induction_loop_radius) : _equation_type(equation_type), _time_scheme(time_scheme), 
 		_time_basis(time_basis), _receivers(receivers) {

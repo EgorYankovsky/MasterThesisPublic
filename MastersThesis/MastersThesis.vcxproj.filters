@@ -91,12 +91,6 @@
     <Filter Include="Исходные файлы\Mesh\Builders">
       <UniqueIdentifier>{8a0684fa-93dd-4eb9-956b-429b35cc9cbb}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Файлы ресурсов\Anomalies">
-      <UniqueIdentifier>{921cd9d0-6941-49f9-9aa7-f360a51490ee}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Файлы ресурсов\Interim">
-      <UniqueIdentifier>{14f83aa4-e575-4b59-a9b3-39f9cd9e4f29}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Файлы заголовков\FolderManager">
       <UniqueIdentifier>{edec742a-549d-4a5c-9533-9f6ce668d3a6}</UniqueIdentifier>
     </Filter>
@@ -127,13 +121,19 @@
     <Filter Include="Исходные файлы\Mathematical objects\3dim">
       <UniqueIdentifier>{9f974d65-5cef-441a-b441-5db1980eab89}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы ресурсов\DirectTask">
+      <UniqueIdentifier>{0db34c81-5e3b-49ee-8fc0-3ec832549ed9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы ресурсов\InverseTask">
+      <UniqueIdentifier>{671e818d-ad76-4012-8d1e-340f209eb306}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы ресурсов\DirectTask\Anomalies">
+      <UniqueIdentifier>{527a1bc9-c42f-477e-ae18-4af641328a24}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source.cpp">
       <Filter>Исходные файлы</Filter>
-    </ClCompile>
-    <ClCompile Include="IO\Reader\EquationInfoReader.cpp">
-      <Filter>Исходные файлы\IO\Reader</Filter>
     </ClCompile>
     <ClCompile Include="IO\Reader\TimeReader.cpp">
       <Filter>Исходные файлы\IO\Reader</Filter>
@@ -255,13 +255,16 @@
     <ClCompile Include="additional_functions.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="IO\Reader\DirectTaskInfoReader.cpp">
+      <Filter>Исходные файлы\IO\Reader</Filter>
+    </ClCompile>
+    <ClCompile Include="IO\Reader\InverseTaskInfoReader.cpp">
+      <Filter>Исходные файлы\IO\Reader</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
       <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="IO\Reader\EquationInfoReader.h">
-      <Filter>Файлы заголовков\IO\Reader</Filter>
     </ClInclude>
     <ClInclude Include="IO\Reader\TimeReader.h">
       <Filter>Файлы заголовков\IO\Reader</Filter>
@@ -270,9 +273,6 @@
       <Filter>Файлы заголовков\IO\InputBuffer</Filter>
     </ClInclude>
     <ClInclude Include="IO\InputBuffer\GeneralBufferHeader.h">
-      <Filter>Файлы заголовков\IO\InputBuffer</Filter>
-    </ClInclude>
-    <ClInclude Include="IO\InputBuffer\EquationInfoBuffer.h">
       <Filter>Файлы заголовков\IO\InputBuffer</Filter>
     </ClInclude>
     <ClInclude Include="IO\Reader\GeneralReaderHeader.h">
@@ -452,28 +452,40 @@
     <ClInclude Include="Mathematical objects\ILocalVector.h">
       <Filter>Файлы заголовков\Mathematical objects</Filter>
     </ClInclude>
+    <ClInclude Include="IO\InputBuffer\DirectTaskInfoBuffer.h">
+      <Filter>Файлы заголовков\IO\InputBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\InputBuffer\InverseTaskInfoBuffer.h">
+      <Filter>Файлы заголовков\IO\InputBuffer</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\Reader\DirectTaskInfoReader.h">
+      <Filter>Файлы заголовков\IO\Reader</Filter>
+    </ClInclude>
+    <ClInclude Include="IO\Reader\InverseTaskInfoReader.h">
+      <Filter>Файлы заголовков\IO\Reader</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="Data\Input\TimeMesh.txt">
-      <Filter>Файлы ресурсов</Filter>
-    </Text>
-    <Text Include="Data\Input\ProblemInfo.txt">
-      <Filter>Файлы ресурсов</Filter>
-    </Text>
-    <Text Include="Data\Input\Anomalies\Anomaly1.txt">
-      <Filter>Файлы ресурсов\Anomalies</Filter>
-    </Text>
-    <Text Include="Data\Input\Anomalies\Anomaly2.txt">
-      <Filter>Файлы ресурсов\Anomalies</Filter>
-    </Text>
     <Text Include="Data\Input\Receivers.txt">
       <Filter>Файлы ресурсов</Filter>
     </Text>
-    <Text Include="Data\Input\InputArea3D.txt">
-      <Filter>Файлы ресурсов</Filter>
+    <Text Include="Data\Input\InverseTask\ProblemInfo.txt">
+      <Filter>Файлы ресурсов\InverseTask</Filter>
     </Text>
-    <Text Include="Data\Input\InputArea.txt">
-      <Filter>Файлы ресурсов</Filter>
+    <Text Include="Data\Input\DirectTask\InputArea.txt">
+      <Filter>Файлы ресурсов\DirectTask</Filter>
+    </Text>
+    <Text Include="Data\Input\DirectTask\ProblemInfo.txt">
+      <Filter>Файлы ресурсов\DirectTask</Filter>
+    </Text>
+    <Text Include="Data\Input\DirectTask\TimeMesh.txt">
+      <Filter>Файлы ресурсов\DirectTask</Filter>
+    </Text>
+    <Text Include="Data\Input\DirectTask\Anomalies\Anomaly1.txt">
+      <Filter>Файлы ресурсов\DirectTask\Anomalies</Filter>
+    </Text>
+    <Text Include="Data\Input\DirectTask\Anomalies\Anomaly2.txt">
+      <Filter>Файлы ресурсов\DirectTask\Anomalies</Filter>
     </Text>
   </ItemGroup>
 </Project>

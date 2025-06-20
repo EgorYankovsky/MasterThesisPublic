@@ -1,0 +1,1 @@
+[Type of inverse task (physical/geometry)] geometry

@@ -148,7 +148,8 @@
     <ClCompile Include="IO\InputBuffer\3DAreaBuffer.cpp" />
     <ClCompile Include="IO\Reader\AreaReader2D.cpp" />
     <ClCompile Include="IO\Reader\AreaReader3D.cpp" />
-    <ClCompile Include="IO\Reader\EquationInfoReader.cpp" />
+    <ClCompile Include="IO\Reader\DirectTaskInfoReader.cpp" />
+    <ClCompile Include="IO\Reader\InverseTaskInfoReader.cpp" />
     <ClCompile Include="IO\Reader\ReceiversReader.cpp" />
     <ClCompile Include="IO\Reader\TimeReader.cpp" />
     <ClCompile Include="IO\Writer\MeasureWriter.cpp" />
@@ -192,13 +193,15 @@
     <ClInclude Include="Functions\Functions.h" />
     <ClInclude Include="IO\InputBuffer\2DAreaBuffer.h" />
     <ClInclude Include="IO\InputBuffer\3DAreaBuffer.h" />
-    <ClInclude Include="IO\InputBuffer\EquationInfoBuffer.h" />
+    <ClInclude Include="IO\InputBuffer\DirectTaskInfoBuffer.h" />
     <ClInclude Include="IO\InputBuffer\GeneralBufferHeader.h" />
+    <ClInclude Include="IO\InputBuffer\InverseTaskInfoBuffer.h" />
     <ClInclude Include="IO\InputBuffer\TimeBuffer.h" />
     <ClInclude Include="IO\Reader\AreaReader2D.h" />
     <ClInclude Include="IO\Reader\AreaReader3D.h" />
-    <ClInclude Include="IO\Reader\EquationInfoReader.h" />
+    <ClInclude Include="IO\Reader\DirectTaskInfoReader.h" />
     <ClInclude Include="IO\Reader\GeneralReaderHeader.h" />
+    <ClInclude Include="IO\Reader\InverseTaskInfoReader.h" />
     <ClInclude Include="IO\Reader\ReceiversReader.h" />
     <ClInclude Include="IO\Reader\TimeReader.h" />
     <ClInclude Include="IO\Writer\MeasureWriter.h" />
@@ -252,13 +255,13 @@
     <ClInclude Include="TimeScheme\Krank_Nicholson.h" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="Data\Input\Anomalies\Anomaly1.txt" />
-    <Text Include="Data\Input\Anomalies\Anomaly2.txt" />
-    <Text Include="Data\Input\InputArea.txt" />
-    <Text Include="Data\Input\InputArea3D.txt" />
-    <Text Include="Data\Input\ProblemInfo.txt" />
+    <Text Include="Data\Input\DirectTask\Anomalies\Anomaly1.txt" />
+    <Text Include="Data\Input\DirectTask\Anomalies\Anomaly2.txt" />
+    <Text Include="Data\Input\DirectTask\InputArea.txt" />
+    <Text Include="Data\Input\DirectTask\ProblemInfo.txt" />
+    <Text Include="Data\Input\DirectTask\TimeMesh.txt" />
+    <Text Include="Data\Input\InverseTask\ProblemInfo.txt" />
     <Text Include="Data\Input\Receivers.txt" />
-    <Text Include="Data\Input\TimeMesh.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
