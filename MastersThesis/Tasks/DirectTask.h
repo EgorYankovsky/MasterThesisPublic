@@ -51,7 +51,6 @@ public:
 	static std::pair<double_t, bool> select_previous_sigma_at(double_t x, double_t y, double_t z);
 
 	void build_axisymmetric_mesh(const AreaBuffer2D& area_buffer, const DirectTaskInfoBuffer& info_buffer);
-	void build_axisymmetric_mesh(const AreaBuffer3D& area_buffer, const DirectTaskInfoBuffer& info_buffer);
 	void build_anomalous_mesh(const AreaBuffer3D& anomaly, const DirectTaskInfoBuffer& info_buffer, size_t anomaly_num);
 	void build_time_mesh(const TimeBuffer& time_buff, const DirectTaskInfoBuffer& info_buffer);
 	
@@ -60,8 +59,6 @@ public:
 
 	void measure_intensity_of_electromagnetic_field(); // E.
 	void measure_EMF_of_electromagnetic_field(); // ÝÄÑ.
-
-	void convert_2D_task_to_3D_answer();
 
 	inline std::vector<std::vector<double_t>> 
 	get_indications_of_intensity_of_electromagnetic_field() const { return _indications_of_intensity_of_electromagnetic_field; }
@@ -78,10 +75,6 @@ public:
 		this->induction_loop_radius = induction_loop_radius;
 	};
 	~DirectTask() {};
-
-	void MEGA_TEST_METOD(std::vector<Receiver>& receivers);
-
-	void MEGA_OUTPUT();
 
 	friend class LocalVector3D;
 };

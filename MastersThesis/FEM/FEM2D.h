@@ -33,11 +33,15 @@ private:
 
 	ISolver* _solver = nullptr_t();
 
-	void solve_hyperbolic(double_t induction_loop_radius, double_t electric_current_density);
 	void solve_parabolic(double_t induction_loop_radius, double_t electric_current_density);
 	void solve_elliptical(double_t induction_loop_radius, double_t electric_current_density, double_t time = 0.0);
 
 	void commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time = 0.0);
+
+	// Best with implicit time scheme.
+	void calculate_intensity_of_electromagnetic_1();
+	void calculate_intensity_of_electromagnetic_2();
+	void calculate_intensity_of_electromagnetic_3();
 
 public:
 	static FEM2D* instance;
@@ -61,11 +65,12 @@ public:
 	void solve(double_t induction_loop_radius, double_t electric_current_density);
 	
 	void calculate_intensity_of_electromagnetic_field();
+	void calculate_intensity_of_electromagnetic_field(uint16_t time_basis);
 
 	void write_answer() { SolutionWriter::write_2D(&_solutions); }
 	void console_write_answer();
-
 	void write_test_output_at_every_time(double_t r, double_t z);
+
 	double_t get_soluton_at(double_t r, double_t z, double_t t);
 	double_t get_A_at(double_t r, double_t z, double_t t);
 	double_t get_E_at(double_t r, double_t z, double_t t);

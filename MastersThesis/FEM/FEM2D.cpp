@@ -10,25 +10,19 @@ void
 FEM2D::solve_parabolic(double_t induction_loop_radius, double_t electric_current_density) {
     FileLogger* fl = new FileLogger();
     try {
-        auto local_elements = _mesh2D->get_local_elements();
-        auto points = _mesh2D->get_points();
-
+        auto& local_elements = _mesh2D->get_local_elements_ref();
+        auto& points = _mesh2D->get_points_ref();
+        auto& time = _time_mesh->get_time_nodes_ref();
         solve_elliptical(induction_loop_radius, electric_current_density, 0.0);
-
-        //GlobalMatrix A; A.generate_portrait(&local_elements, _mesh2D->get_points().size());
-
         GlobalMatrix G; G.generate_portrait(local_elements, points.size()); G.fillG(local_elements, points);
         GlobalMatrix Mrr; Mrr.copy_portrait(G); Mrr.fillMrr(local_elements, points);
         // Matrix of mass for time partition.
         GlobalMatrix M; M.copy_portrait(G); M.fillM(local_elements, points);
-        //A = G + Mrr;
-
-        
-        for (size_t i(1); i < _time_mesh->get_time_nodes().size(); ++i) {
+        for (size_t i(1); i < time.size(); ++i) {
             GlobalMatrix A; A = G + Mrr;
-            GlobalVector b(_mesh2D->get_points().size());
+            GlobalVector b(points.size());
             _time_scheme->apply(A, M, b, _mesh2D, _time_mesh, &_solutions, i);
-            commit_boundary_condition(A, b, _time_mesh->get_time_nodes()[i]);
+            commit_boundary_condition(A, b, time[i]);
             auto x = _solver->solve(A, b);
             _solutions.push_back(x);
         }
@@ -49,18 +43,12 @@ FEM2D::solve_elliptical(double_t induction_loop_radius, double_t electric_curren
         auto& local_elements = _mesh2D->get_local_elements_ref();
         auto& points = _mesh2D->get_points_ref();
         GlobalMatrix A; A.generate_portrait(local_elements, points.size());
-        GlobalVector b(_mesh2D->get_points().size());
-        fl->write_default_message("Matrix and vector generated.");
-        
+        GlobalVector b(points.size());
         GlobalMatrix G; G.copy_portrait(A); G.fillG(local_elements, points);
         GlobalMatrix Mrr; Mrr.copy_portrait(A); Mrr.fillMrr(local_elements, points);
         A = G + Mrr;
-
         b.fill(local_elements, points, time, induction_loop_radius, electric_current_density);
-
-        fl->write_default_message("Matrix and vector filled values.");
         commit_boundary_condition(A, b, time);
-        fl->write_default_message("Matrix and vector committed boundary conditions.");
         if (_solver == nullptr_t()) throw new std::runtime_error("Solver set as null pointer.");
         auto x = _solver->solve(A, b);
         _solutions.push_back(x);
@@ -76,141 +64,84 @@ FEM2D::solve_elliptical(double_t induction_loop_radius, double_t electric_curren
 }
 
 void 
-FEM2D::solve_hyperbolic(double_t induction_loop_radius, double_t electric_current_density) {}
-/*
-void 
 FEM2D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time) {
-    auto borders = _mesh2D->get_borders();
-    auto points = _mesh2D->get_points();
-    std::unordered_set<size_t> commited_points{};
-    for (const auto& border : borders) {
-        switch (border.border_type) {
-        case 1:
-            if (commited_points.find(border.edge_points.first) == commited_points.end()) {
-                for (size_t j(m._ig[border.edge_points.first]); j < m._ig[border.edge_points.first + 1]; ++j) m._al[j] = 0.0;
-                m._di[border.edge_points.first] = 1.0;
-                for (size_t i = 0; i < m._ig.size() - 1; ++i)
-                    for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
-                        if (m._jg[j] == border.edge_points.first) {
-                            m._au[j] = 0.0;
-                            break;
-                        }
-                v._values[border.edge_points.first] = Functions::BoundaryI(points[border.edge_points.first].r,
+    FileLogger* fl = new FileLogger();
+    try {
+        auto& borders = _mesh2D->get_borders_ref();
+        auto& points = _mesh2D->get_points_ref();
+        for (const auto& border : borders) {
+            switch (border.border_type) {
+            case 1:
+                m._di[border.edge_points.first] *= 10e+20;
+                v._values[border.edge_points.first] += Functions::BoundaryI(points[border.edge_points.first].r,
                     points[border.edge_points.first].z,
-                    time);
-                commited_points.insert(border.edge_points.first);
-            }
-
-            if (commited_points.find(border.edge_points.second) == commited_points.end()) {
-                for (size_t j(m._ig[border.edge_points.second]); j < m._ig[border.edge_points.second + 1]; ++j) m._al[j] = 0.0;
-                m._di[border.edge_points.second] = 1.0;
-                for (size_t i = 0; i < m._ig.size() - 1; ++i)
-                    for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
-                        if (m._jg[j] == border.edge_points.second) {
-                            m._au[j] = 0.0;
-                            break;
-                        }
-                v._values[border.edge_points.second] = Functions::BoundaryI(points[border.edge_points.second].r,
+                    time) * 10e+20;
+                m._di[border.edge_points.second] *= 10e+20;
+                v._values[border.edge_points.second] += Functions::BoundaryI(points[border.edge_points.first].r,
                     points[border.edge_points.second].z,
-                    time);
-                commited_points.insert(border.edge_points.second);
-
+                    time) * 10e+20;
+                break;
+            case 2: case 3: default:
+                throw std::runtime_error("Only I-boundary commit is possible.");
             }
-
-
-            for (size_t i(0); i < m._ig.size() - 1; ++i)
-                for (size_t j(0); j < m._ig[i + 1] - m._ig[i]; ++j) {
-                    if ((border.edge_points.first == m._jg[m._ig[i] + j] or border.edge_points.second == m._jg[m._ig[i] + j]) and
-                        m._al[m._ig[i] + j] != 0) {
-                        auto k = -v(m._jg[m._ig[i] + j]) * m._al[m._ig[i] + j];
-                        v(i) += k;
-                        m._al[m._ig[i] + j] = 0;
-                    }
-                    if ((border.edge_points.first == i or border.edge_points.second == i) and m._au[m._ig[i] + j] != 0) {
-                        auto k = -v(i) * m._au[m._ig[i] + j];
-                        v(m._jg[m._ig[i] + j]) += k;
-                        m._au[m._ig[i] + j] = 0;
-                    }
-                }
-            break;
-        case 2:
-        case 3:
-        default:
-            break;
         }
     }
-}*/
+    catch (std::runtime_error& rt) {
+        fl->write_alert_message("Runtime error at FEM2D::commit_boundary_condition: " + std::string(rt.what()));
+    }
+    catch (std::exception& ex) {
+        fl->write_alert_message("Unexpected exception at FEM2D::commit_boundary_condition: " + std::string(ex.what()));
+    }
+    delete fl;
+}
 
 void 
-FEM2D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time) {
-    auto borders = _mesh2D->get_borders();
-    auto points = _mesh2D->get_points();
-    std::unordered_set<size_t> commited_points{};
-    for (const auto& border : borders) {
-        switch (border.border_type) {
-        case 1:
-            m._di[border.edge_points.first] *= 10e+20;
-            v._values[border.edge_points.first] += Functions::BoundaryI(points[border.edge_points.first].r,
-                                                                        points[border.edge_points.first].z,
-                                                                        time) * 10e+20;
-            m._di[border.edge_points.second] *= 10e+20;
-            v._values[border.edge_points.second] += Functions::BoundaryI(points[border.edge_points.first].r,
-                                                                                points[border.edge_points.second].z,
-                                                                                time) * 10e+20;
+FEM2D::calculate_intensity_of_electromagnetic_1() {
+    auto& _time = _time_mesh->get_time_nodes_ref();
+    GlobalVector zeros(_A[0].get_size());
+    _E.push_back(zeros);
+    for (size_t i(1); i < _time.size(); ++i) {
+        double_t delt_t(_time[i] - _time[i - 1]);
+        _E.push_back(1.0 / delt_t * (_A[i - 1] - _A[i]));
+    }
+}
 
+void 
+FEM2D::calculate_intensity_of_electromagnetic_2() {
+    auto& _time = _time_mesh->get_time_nodes_ref();
+    GlobalVector zeros(_A[0].get_size());
+    _E.push_back(zeros);
+    _E.push_back(zeros);
+    for (size_t i(2); i < _time.size(); ++i) {
+        double_t delt_t(     _time[i] - _time[i - 2]);
+        double_t delt_t0(    _time[i] - _time[i - 1]);
+        double_t delt_t1(_time[i - 1] - _time[i - 2]);
+        double_t k((delt_t0 + delt_t) / (delt_t0 * delt_t));
+        double_t k1(-1.0 * delt_t / (delt_t0 * delt_t1));
+        double_t k2(delt_t0 / (delt_t1 * delt_t));
+        _E.push_back(-1.0 * (k2 * _A[i - 2] + k1 * _A[i - 1] + k * _A[i]));
+    }
+}
 
-            //if (commited_points.find(border.edge_points.first) == commited_points.end()) {
-            //    for (size_t j(m._ig[border.edge_points.first]); j < m._ig[border.edge_points.first + 1]; ++j) m._al[j] = 0.0;
-            //    m._di[border.edge_points.first] = 1.0;
-            //    for (size_t i = 0; i < m._ig.size() - 1; ++i)
-            //        for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
-            //            if (m._jg[j] == border.edge_points.first) {
-            //                m._au[j] = 0.0;
-            //                break;
-            //            }
-            //    v._values[border.edge_points.first] = Functions::BoundaryI(points[border.edge_points.first].r,
-            //        points[border.edge_points.first].z,
-            //        time);
-            //    commited_points.insert(border.edge_points.first);
-            //}
-
-            //if (commited_points.find(border.edge_points.second) == commited_points.end()) {
-            //    for (size_t j(m._ig[border.edge_points.second]); j < m._ig[border.edge_points.second + 1]; ++j) m._al[j] = 0.0;
-            //    m._di[border.edge_points.second] = 1.0;
-            //    for (size_t i = 0; i < m._ig.size() - 1; ++i)
-            //        for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
-            //            if (m._jg[j] == border.edge_points.second) {
-            //                m._au[j] = 0.0;
-            //                break;
-            //            }
-            //    v._values[border.edge_points.second] = Functions::BoundaryI(points[border.edge_points.second].r,
-            //        points[border.edge_points.second].z,
-            //        time);
-            //    commited_points.insert(border.edge_points.second);
-            //
-            //}
-
-
-            //for (size_t i(0); i < m._ig.size() - 1; ++i)
-            //    for (size_t j(0); j < m._ig[i + 1] - m._ig[i]; ++j) {
-            //        if ((border.edge_points.first == m._jg[m._ig[i] + j] or border.edge_points.second == m._jg[m._ig[i] + j]) and
-            //            m._al[m._ig[i] + j] != 0) {
-            //            auto k = -v(m._jg[m._ig[i] + j]) * m._al[m._ig[i] + j];
-            //            v(i) += k;
-            //            m._al[m._ig[i] + j] = 0;
-            //        }
-            //        if ((border.edge_points.first == i or border.edge_points.second == i) and m._au[m._ig[i] + j] != 0) {
-            //            auto k = -v(i) * m._au[m._ig[i] + j];
-            //            v(m._jg[m._ig[i] + j]) += k;
-            //            m._au[m._ig[i] + j] = 0;
-            //        }
-            //    }
-            break;
-        case 2:
-        case 3:
-        default:
-            break;
-        }
+void 
+FEM2D::calculate_intensity_of_electromagnetic_3() {
+    auto& _time = _time_mesh->get_time_nodes_ref();
+    GlobalVector zeros(_A[0].get_size());
+    _E.push_back(zeros);
+    _E.push_back(zeros);
+    _E.push_back(zeros);
+    for (size_t i(3); i < _time.size(); ++i) {
+        double_t delt_t01 = _time[i] - _time[i - 1];
+        double_t delt_t02 = _time[i] - _time[i - 2];
+        double_t delt_t03 = _time[i] - _time[i - 3];
+        double_t delt_t12 = _time[i - 1] - _time[i - 2];
+        double_t delt_t13 = _time[i - 1] - _time[i - 3];
+        double_t delt_t23 = _time[i - 2] - _time[i - 3];
+        double_t k(1.0 / delt_t01 + 1.0 / delt_t02 + 1.0 / delt_t03);
+        double_t k1(-1.0 * (delt_t03 * delt_t02) / (delt_t13 * delt_t12 * delt_t01));
+        double_t k2((delt_t03 * delt_t01) / (delt_t23 * delt_t12 * delt_t02));
+        double_t k3(-1.0 * (delt_t02 * delt_t01) / (delt_t23 * delt_t13 * delt_t03));
+        _E.push_back(-1.0 * (k3 * _A[i - 3] + k2 * _A[i - 2] + k1 * _A[i - 1] + k * _A[i]));
     }
 }
 
@@ -219,17 +150,17 @@ FEM2D::solve(double_t induction_loop_radius, double_t electric_current_density) 
     switch (_equation_type) {
     case EquationType::Elliptical: solve_elliptical(induction_loop_radius, electric_current_density); break;
     case EquationType::Parabolic:  solve_parabolic(induction_loop_radius, electric_current_density);  break;
-    case EquationType::Hyperbolic: solve_hyperbolic(induction_loop_radius, electric_current_density); break;
+    case EquationType::Hyperbolic: throw std::runtime_error("The solution of hyperbolic task is unnecessary.");
     default: break;
     }
+    _A = _solutions;
 }
 
+// Calculate with time scheme.
+[[deprecated]]
 void 
 FEM2D::calculate_intensity_of_electromagnetic_field() {
-    auto _time = _time_mesh->get_time_nodes();
-    _A = _solutions;
-    GlobalVector zeros(_A[0].get_size());
-    _E.push_back(zeros);
+    auto& _time = _time_mesh->get_time_nodes_ref();
     auto current_time_iter = _time.begin();
     for (size_t i(1); i < _solutions.size() - 1; ++i) {
         current_time_iter++;
@@ -247,6 +178,16 @@ FEM2D::calculate_intensity_of_electromagnetic_field() {
     _E.push_back(last_E);
 }
 
+void FEM2D::calculate_intensity_of_electromagnetic_field(uint16_t time_basis) {
+    switch (time_basis) {
+    case 1: calculate_intensity_of_electromagnetic_1(); break;
+    case 2: calculate_intensity_of_electromagnetic_2(); break;
+    case 3: calculate_intensity_of_electromagnetic_3(); break;
+    default: throw std::runtime_error("Unexpected basis: " + std::to_string(time_basis));
+    }
+}
+
+[[maybe_unused]]
 void 
 FEM2D::console_write_answer() {
     std::cout << "Solutions amount: " << _solutions.size() << std::endl;
@@ -257,6 +198,7 @@ FEM2D::console_write_answer() {
     }
 }
 
+[[maybe_unused]]
 void 
 FEM2D::write_test_output_at_every_time(double_t r, double_t z) {
     auto elements = _mesh2D->get_local_elements();
@@ -275,28 +217,33 @@ FEM2D::write_test_output_at_every_time(double_t r, double_t z) {
     std::cout << "Average quadric difference: " << quadric_diff << std::endl;
 }
 
+[[maybe_unused]]
 double_t 
 FEM2D::get_soluton_at(double_t r, double_t z, double_t t) {
+    auto& r_coord = _mesh2D->get_r_coordinates_ref();
+    auto& z_coord = _mesh2D->get_z_coordinates_ref();
+    auto& elements = _mesh2D->get_local_elements_ref();
+    auto& points = _mesh2D->get_points_ref();
+    auto& time = _time_mesh->get_time_nodes_ref();
+
     FileLogger* fl = new FileLogger();
     double_t ans(0.0);
-    auto elements = _mesh2D->get_local_elements();
     try {
-        if (r < _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r < r or
-            z < _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z < z)
+        if (r < points.begin()->r or (points.end() - 1)->r < r or
+            z < points.begin()->z or (points.end() - 1)->z < z)
             throw new std::runtime_error("Point out of space area.");
         size_t time_index(0);
-        if (_time_mesh->get_time_nodes().size() > 1 and
-            (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))
+        if (time.size() > 1 and (t < time.front() or time.back() < t))
             throw new std::runtime_error("Point out of time area.");
-        else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;
+        else while (t != time[time_index]) ++time_index;
 
-        auto indexes_r = get_indexes(_mesh2D->get_r_coordinates(), r);
-        auto indexes_z = get_indexes(_mesh2D->get_z_coordinates(), z);
-        auto nr = _mesh2D->get_r_coordinates().size() - 1;
+        auto indexes_r = get_indexes(r_coord, r);
+        auto indexes_z = get_indexes(z_coord, z);
+        auto nr = r_coord.size() - 1;
         auto element_index = indexes_r.first + indexes_z.first * nr;
 
-        double_t r0 = _mesh2D->get_r_coordinates()[indexes_r.first]; double_t r1 = _mesh2D->get_r_coordinates()[indexes_r.second];
-        double_t z0 = _mesh2D->get_z_coordinates()[indexes_z.first]; double_t z1 = _mesh2D->get_z_coordinates()[indexes_z.second];
+        double_t r0 = r_coord[indexes_r.first]; double_t r1 = r_coord[indexes_r.second];
+        double_t z0 = z_coord[indexes_z.first]; double_t z1 = z_coord[indexes_z.second];
 
         double_t eps = (r - r0) / (r1 - r0); double_t khi = (z - z0) / (z1 - z0);
         auto& element = elements[element_index];
@@ -315,28 +262,32 @@ FEM2D::get_soluton_at(double_t r, double_t z, double_t t) {
     return ans;
 }
 
+[[maybe_unused]]
 double_t 
 FEM2D::get_A_at(double_t r, double_t z, double_t t) {
+    auto& points = _mesh2D->get_points_ref();
+    auto& elements = _mesh2D->get_local_elements_ref();
+    auto& time = _time_mesh->get_time_nodes_ref();
+    auto& r_coord = _mesh2D->get_r_coordinates_ref();
+    auto& z_coord = _mesh2D->get_z_coordinates_ref();
+
     FileLogger* fl = new FileLogger();
     double_t ans(0.0);
-    auto elements = _mesh2D->get_local_elements();
     try {
-        if (r <= _mesh2D->get_points().begin()->r or (_mesh2D->get_points().end() - 1)->r <= r or
-            z <= _mesh2D->get_points().begin()->z or (_mesh2D->get_points().end() - 1)->z <= z)
-            return 0.0;
+        if (r <= points.front().r or points.back().r <= r or
+            z <= points.front().z or points.back().z <= z) return 0.0;
         size_t time_index(0);
-        if (_time_mesh->get_time_nodes().size() > 1 and
-            (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))
+        if (time.size() > 1 and (t < time.front() or time.back() < t))
             throw new std::runtime_error("Point out of time area.");
-        else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;
+        else while (t != time[time_index]) ++time_index;
 
-        auto indexes_r = get_indexes(_mesh2D->get_r_coordinates(), r);
-        auto indexes_z = get_indexes(_mesh2D->get_z_coordinates(), z);
-        auto nr = _mesh2D->get_r_coordinates().size() - 1;
+        auto indexes_r = get_indexes(r_coord, r);
+        auto indexes_z = get_indexes(z_coord, z);
+        auto nr = r_coord.size() - 1;
         auto element_index = indexes_r.first + indexes_z.first * nr;
 
-        double_t r0 = _mesh2D->get_r_coordinates()[indexes_r.first]; double_t r1 = _mesh2D->get_r_coordinates()[indexes_r.second];
-        double_t z0 = _mesh2D->get_z_coordinates()[indexes_z.first]; double_t z1 = _mesh2D->get_z_coordinates()[indexes_z.second];
+        double_t r0 = r_coord[indexes_r.first]; double_t r1 = r_coord[indexes_r.second];
+        double_t z0 = z_coord[indexes_z.first]; double_t z1 = z_coord[indexes_z.second];
 
         double_t eps = (r - r0) / (r1 - r0); double_t khi = (z - z0) / (z1 - z0);
         auto& element = elements[element_index];
@@ -350,13 +301,13 @@ FEM2D::get_A_at(double_t r, double_t z, double_t t) {
     catch (std::exception& ex) {
         fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
     }
-    //fl->write_pass_message("Written solution at: " + std::to_string(r) + " " + std::to_string(z) + " " + std::to_string(t));
     delete fl;
     return ans;
 }
 
-double_t FEM2D::get_E_at(double_t r, double_t z, double_t t) {
-    //FileLogger* fl = new FileLogger();
+double_t 
+FEM2D::get_E_at(double_t r, double_t z, double_t t) {
+    FileLogger* fl = new FileLogger();
     double_t ans(0.0);
     auto& elements_r = _mesh2D->get_local_elements_ref();
     auto& arr_r_r = _mesh2D->get_r_coordinates_ref();
@@ -364,7 +315,8 @@ double_t FEM2D::get_E_at(double_t r, double_t z, double_t t) {
     auto& time_r = _time_mesh->get_time_nodes_ref();
 
     try {
-        if (r == 0.0) return 0.0;
+        if (r == 0.0 or r <= arr_r_r.front() or arr_r_r.back() <= r or
+            z <= arr_z_r.front() or arr_z_r.back() <= z) return 0.0;
 
         size_t time_index(0);
         if (time_r.size() > 1 and (t < time_r.front() or time_r.back() < t)) throw new std::runtime_error("Point out of time area.");                                                //
@@ -385,27 +337,25 @@ double_t FEM2D::get_E_at(double_t r, double_t z, double_t t) {
         ans = BasisFunction::count_2D(q, eps, khi);
     }
     catch (std::runtime_error& rterr) {
-        //fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
-        std::cout << "Error at FEM2D::solve_elliptical. " + std::string(rterr.what());
+        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
     }
     catch (std::exception& ex) {
-        //fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
-        std::cout << "Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what());
+        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
     }
-    //fl->write_pass_message("Written solution at: " + std::to_string(r) + " " + std::to_string(z) + " " + std::to_string(t));
-    //delete fl;
+    delete fl;
     return ans;
 }
 
 double_t 
 FEM2D::get_E_at(double_t r, double_t z, size_t index_t) {
-    //FileLogger* fl = new FileLogger();
+    FileLogger* fl = new FileLogger();
     double_t ans(0.0);
-    auto elements = _mesh2D->get_local_elements();
+    auto& elements = _mesh2D->get_local_elements_ref();
     auto& arr_r = _mesh2D->get_r_coordinates_ref();
     auto& arr_z = _mesh2D->get_z_coordinates_ref();
     try {
-        if (r == 0.0) return 0.0;
+        if (r == 0.0 or r <= arr_r.front() or arr_r.back() <= r
+                     or z <= arr_z.front() or arr_z.back() <= z) return 0.0;
 
         auto indexes_r = get_indexes(arr_r, r);
         auto indexes_z = get_indexes(arr_z, z);
@@ -422,15 +372,12 @@ FEM2D::get_E_at(double_t r, double_t z, size_t index_t) {
         ans = BasisFunction::count_2D(q, eps, khi);
     }
     catch (std::runtime_error& rterr) {
-        //fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
-        std::cout << "Error at FEM2D::solve_elliptical. " + std::string(rterr.what());
+        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
     }
     catch (std::exception& ex) {
-        //fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
-        std::cout << "Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what());
+        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
     }
-    //fl->write_pass_message("Written solution at: " + std::to_string(r) + " " + std::to_string(z) + " " + std::to_string(t));
-    //delete fl;
+    delete fl;
     return ans;
 }
 
@@ -438,41 +385,41 @@ double_t FEM2D::get_EMF_at(double_t r, double_t z, double_t t) {
     return double_t();
 }
 
+[[maybe_unused]]
 double_t FEM2D::get_B_at(double_t r, double_t z, double_t t) {
     return double_t();
 }
 
+[[maybe_unused]]
 double_t FEM2D::get_H_at(double_t r, double_t z, double_t t) {
     return double_t();
 }
 
 double_t FEM2D::get_sigma_at(double_t r, double_t z) {
-    //FileLogger* fl = new FileLogger();
+    FileLogger* fl = new FileLogger();
     double_t ans(0.0);
+    auto& r_coord = _mesh2D->get_r_coordinates_ref();
     auto& elements_r = _mesh2D->get_local_elements_ref();
     auto& arr_r_r = _mesh2D->get_r_coordinates_ref();
     auto& arr_z_r = _mesh2D->get_z_coordinates_ref();
     auto& points_r = _mesh2D->get_points_ref();
     try {
-        if (r <= points_r.begin()->r or (points_r.end() - 1)->r <= r or
-            z <= points_r.begin()->z or (points_r.end() - 1)->z <= z)
+        if (r <= points_r.front().r or points_r.back().r <= r or
+            z <= points_r.front().z or points_r.back().z <= z)
             throw new std::runtime_error("Point out of space area.");
 
         auto indexes_r = get_indexes(arr_r_r, r);
         auto indexes_z = get_indexes(arr_z_r, z);
-        auto nr = _mesh2D->get_r_coordinates().size() - 1;
+        auto nr = r_coord.size() - 1;
         auto element_index = indexes_r.first + indexes_z.first * nr;
         ans = elements_r[element_index].sigma;
     }
     catch (std::runtime_error& rterr) {
-        //fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
-        std::cout << "Error at FEM2D::solve_elliptical. " + std::string(rterr.what());
+        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
     }
     catch (std::exception& ex) {
-        //fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
-        std::cout << "Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what());
+        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
     }
-    //fl->write_pass_message("Returned index at: " + std::to_string(r) + " " + std::to_string(z));
-    //delete fl;
+    delete fl;
     return ans;
 }

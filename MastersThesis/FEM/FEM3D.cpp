@@ -50,6 +50,7 @@ void FEM3D::solve_parabolic() {
     delete fl;
 }
 
+[[deprecated]]
 void FEM3D::solve_elliptical(double_t time) {
     FileLogger* fl = new FileLogger();
     try {
@@ -65,14 +66,7 @@ void FEM3D::solve_elliptical(double_t time) {
         M.fillM(local_elements_r, ribs_r);
         b.fill(local_elements_r, ribs_r, time);
         fl->write_default_message("Matrix and vector filled values.");
-        //for (size_t i(0); i < A.get_size(); ++i) {
-        //    for (size_t j(0); j < A.get_size(); ++j) {
-        //        if (A(i, j) == 0.0) std::cout << "     ";
-        //        else std::cout << std::fixed << std::setprecision(2) << abs(A(i, j)) << " ";
-        //    }
-        //    std::cout << "\t\t\t" << b(i) << std::endl;
-        //}
-        GlobalMatrix A = G;// +M;
+        GlobalMatrix A = G;
         commit_boundary_condition(A, b, time);
         fl->write_default_message("Matrix and vector committed boundary conditions.");
         if (_solver == nullptr_t()) throw new std::runtime_error("Solver set as null pointer.");
@@ -89,105 +83,97 @@ void FEM3D::solve_elliptical(double_t time) {
     delete fl;
 }
 
-void FEM3D::solve_hyperbolic() {}
-
 void FEM3D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time) {
-    auto borders = _mesh3D->get_borders();
-    auto points = _mesh3D->get_points();
-    auto ribs = _mesh3D->get_ribs();
+    auto& borders = _mesh3D->get_borders_ref();
+    auto& points = _mesh3D->get_points_ref();
+    auto& ribs = _mesh3D->get_ribs_ref();
     std::unordered_set<size_t> commited_ribs{};
     for (const auto& border : borders) {
         switch (border.border_type) {
         case 1:
-            
-            for (auto& edge : border.edges) {
+            for (auto& edge : border.edges)
                 if (commited_ribs.find(edge) == commited_ribs.end()) {
                     m._di[edge] *= 10e+20;
                     v(edge) = 0.0;
-                    commited_ribs.insert(edge);
-                }
-            }
-
-
-            //m._di[border.edge_points.first] *= 10e+20;
-            //v._values[border.edge_points.first] += Functions::BoundaryI(points[border.edge_points.first].r,
-            //    points[border.edge_points.first].z,
-            //    time) * 10e+20;
-            //m._di[border.edge_points.second] *= 10e+20;
-            //v._values[border.edge_points.second] += Functions::BoundaryI(points[border.edge_points.first].r,
-            //    points[border.edge_points.second].z,
-            //    time) * 10e+20;
-
-
-            //if (commited_points.find(border.edge_points.first) == commited_points.end()) {
-            //    for (size_t j(m._ig[border.edge_points.first]); j < m._ig[border.edge_points.first + 1]; ++j) m._al[j] = 0.0;
-            //    m._di[border.edge_points.first] = 1.0;
-            //    for (size_t i = 0; i < m._ig.size() - 1; ++i)
-            //        for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
-            //            if (m._jg[j] == border.edge_points.first) {
-            //                m._au[j] = 0.0;
-            //                break;
-            //            }
-            //    v._values[border.edge_points.first] = Functions::BoundaryI(points[border.edge_points.first].r,
-            //        points[border.edge_points.first].z,
-            //        time);
-            //    commited_points.insert(border.edge_points.first);
-            //}
-
-            //if (commited_points.find(border.edge_points.second) == commited_points.end()) {
-            //    for (size_t j(m._ig[border.edge_points.second]); j < m._ig[border.edge_points.second + 1]; ++j) m._al[j] = 0.0;
-            //    m._di[border.edge_points.second] = 1.0;
-            //    for (size_t i = 0; i < m._ig.size() - 1; ++i)
-            //        for (size_t j = m._ig[i]; j < m._ig[i + 1]; ++j)
-            //            if (m._jg[j] == border.edge_points.second) {
-            //                m._au[j] = 0.0;
-            //                break;
-            //            }
-            //    v._values[border.edge_points.second] = Functions::BoundaryI(points[border.edge_points.second].r,
-            //        points[border.edge_points.second].z,
-            //        time);
-            //    commited_points.insert(border.edge_points.second);
-            //
-            //}
-
-
-            //for (size_t i(0); i < m._ig.size() - 1; ++i)
-            //    for (size_t j(0); j < m._ig[i + 1] - m._ig[i]; ++j) {
-            //        if ((border.edge_points.first == m._jg[m._ig[i] + j] or border.edge_points.second == m._jg[m._ig[i] + j]) and
-            //            m._al[m._ig[i] + j] != 0) {
-            //            auto k = -v(m._jg[m._ig[i] + j]) * m._al[m._ig[i] + j];
-            //            v(i) += k;
-            //            m._al[m._ig[i] + j] = 0;
-            //        }
-            //        if ((border.edge_points.first == i or border.edge_points.second == i) and m._au[m._ig[i] + j] != 0) {
-            //            auto k = -v(i) * m._au[m._ig[i] + j];
-            //            v(m._jg[m._ig[i] + j]) += k;
-            //            m._au[m._ig[i] + j] = 0;
-            //        }
-            //    }
+                    commited_ribs.insert(edge); }
             break;
-        case 2:
-        case 3:
-        default:
-            break;
+        case 2: case 3: default:
+            throw std::runtime_error("Only I-boundary commit is possible.");
         }
     }
 }
 
-void FEM3D::solve() {
-    switch (_equation_type) {
-    case EquationType::Elliptical: solve_elliptical(); break;
-    case EquationType::Parabolic:  solve_parabolic();  break;
-    case EquationType::Hyperbolic: solve_hyperbolic(); break;
-    default: break;
+void
+FEM3D::calculate_intensity_of_electromagnetic_1() {
+    auto& _time = _time_mesh->get_time_nodes_ref();
+    GlobalVector zeros(_A[0].get_size());
+    _E.push_back(zeros);
+    for (size_t i(1); i < _time.size(); ++i) {
+        double_t delt_t(_time[i] - _time[i - 1]);
+        _E.push_back(delt_t * (_A[i - 1] - _A[i]));
     }
 }
 
-void FEM3D::write_answer() {
+void
+FEM3D::calculate_intensity_of_electromagnetic_2() {
+    auto& _time = _time_mesh->get_time_nodes_ref();
+    GlobalVector zeros(_A[0].get_size());
+    _E.push_back(zeros);
+    _E.push_back(zeros);
+    for (size_t i(2); i < _time.size(); ++i) {
+        double_t delt_t(_time[i] - _time[i - 2]);
+        double_t delt_t0(_time[i] - _time[i - 1]);
+        double_t delt_t1(_time[i - 1] - _time[i - 2]);
+        double_t k((delt_t0 + delt_t) / (delt_t0 * delt_t));
+        double_t k1(-1.0 * delt_t / (delt_t0 * delt_t1));
+        double_t k2(delt_t0 / (delt_t1 * delt_t));
+        _E.push_back(-1.0 * (k2 * _A[i - 2] + k1 * _A[i - 1] + k * _A[i]));
+    }
+}
+
+void
+FEM3D::calculate_intensity_of_electromagnetic_3() {
+    auto& _time = _time_mesh->get_time_nodes_ref();
+    GlobalVector zeros(_A[0].get_size());
+    _E.push_back(zeros);
+    _E.push_back(zeros);
+    _E.push_back(zeros);
+    for (size_t i(3); i < _time.size(); ++i) {
+        double_t delt_t01 = _time[i] - _time[i - 1];
+        double_t delt_t02 = _time[i] - _time[i - 2];
+        double_t delt_t03 = _time[i] - _time[i - 3];
+        double_t delt_t12 = _time[i - 1] - _time[i - 2];
+        double_t delt_t13 = _time[i - 1] - _time[i - 3];
+        double_t delt_t23 = _time[i - 2] - _time[i - 3];
+        double_t k(1.0 / delt_t01 + 1.0 / delt_t02 + 1.0 / delt_t03);
+        double_t k1(-1.0 * (delt_t03 * delt_t02) / (delt_t13 * delt_t12 * delt_t01));
+        double_t k2((delt_t03 * delt_t01) / (delt_t23 * delt_t12 * delt_t02));
+        double_t k3(-1.0 * (delt_t02 * delt_t01) / (delt_t23 * delt_t13 * delt_t03));
+        _E.push_back(-1.0 * (k3 * _A[i - 3] + k2 * _A[i - 2] + k1 * _A[i - 1] + k * _A[i]));
+    }
+}
+
+
+
+void FEM3D::solve() {
+    switch (_equation_type) {
+    case EquationType::Parabolic:  solve_parabolic();  break;
+    case EquationType::Elliptical:
+    case EquationType::Hyperbolic: throw std::runtime_error("The solution of hyperbolic task is unnecessary.");
+    default: break;
+    }
+    _A = _solutions;
+}
+
+[[maybe_unused]]
+void 
+FEM3D::write_answer() {
     std::cout << "3D ans too big. We don't need to write it." << std::endl;
 }
 
-void FEM3D::write_test_output_at_every_time(double_t x, double_t y, double_t z) {
+[[deprecated]]
+void 
+FEM3D::write_test_output_at_every_time(double_t x, double_t y, double_t z) {
     auto elements = _mesh3D->get_local_elements();
     auto ribs = _mesh3D->get_ribs();
     auto times = _time_mesh->get_time_nodes();
@@ -211,10 +197,17 @@ void FEM3D::write_test_output_at_every_time(double_t x, double_t y, double_t z) 
                                                 << quadric_diff[2] << std::endl;
 }
 
-void FEM3D::add_solution(GlobalVector& q){
-    _solutions.push_back(q);
+void
+FEM3D::calculate_intensity_of_electromagnetic_field(uint16_t time_basis) {
+    switch (time_basis) {
+    case 1: calculate_intensity_of_electromagnetic_1(); break;
+    case 2: calculate_intensity_of_electromagnetic_2(); break;
+    case 3: calculate_intensity_of_electromagnetic_3(); break;
+    default: throw std::runtime_error("Unexpected basis: " + std::to_string(time_basis));
+    }
 }
 
+[[deprecated]]
 void
 FEM3D::calculate_intensity_of_electromagnetic_field() {
     auto _time = _time_mesh->get_time_nodes();
@@ -238,7 +231,9 @@ FEM3D::calculate_intensity_of_electromagnetic_field() {
     _E.push_back(last_E);
 }
 
-vector3D FEM3D::get_soluton_at(double_t x, double_t y, double_t z, double_t t) {
+[[deprecated]]
+vector3D 
+FEM3D::get_soluton_at(double_t x, double_t y, double_t z, double_t t) {
     FileLogger* fl = new FileLogger();
     vector3D ans{ 0.0, 0.0, 0.0 };
     auto elements = _mesh3D->get_local_elements();
@@ -284,31 +279,37 @@ vector3D FEM3D::get_soluton_at(double_t x, double_t y, double_t z, double_t t) {
     return ans;
 }
 
-vector3D FEM3D::get_A_at(double_t x, double_t y, double_t z, double_t t) {
+[[maybe_unused]]
+vector3D 
+FEM3D::get_A_at(double_t x, double_t y, double_t z, double_t t) {
     FileLogger* fl = new FileLogger();
+    auto& time = _time_mesh->get_time_nodes_ref();
+    auto& x_coord = _mesh3D->get_x_coordinates_ref();
+    auto& y_coord = _mesh3D->get_y_coordinates_ref();
+    auto& z_coord = _mesh3D->get_z_coordinates_ref();
+
     vector3D ans{ 0.0, 0.0, 0.0 };
     auto elements = _mesh3D->get_local_elements();
     try {
-        if (x < _mesh3D->get_points().begin()->x or (_mesh3D->get_points().end() - 1)->x < x or
-            y < _mesh3D->get_points().begin()->y or (_mesh3D->get_points().end() - 1)->y < y or
-            z < _mesh3D->get_points().begin()->z or (_mesh3D->get_points().end() - 1)->z < z)
+        if (x < x_coord.front() or x_coord.back() < x or
+            y < y_coord.front() or y_coord.back() < y or
+            z < z_coord.front() or z_coord.back() < z)
             throw new std::runtime_error("Point out of space area.");
         size_t time_index(0);
-        if (_time_mesh->get_time_nodes().size() > 1 and
-            (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))
+        if (time.size() > 1 and (t < time.front() or time.back() < t))
             throw new std::runtime_error("Point out of time area.");
-        else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;
+        else while (t != time[time_index]) ++time_index;
 
-        auto indexes_x = get_indexes(_mesh3D->get_x_coordinates(), x);
-        auto indexes_y = get_indexes(_mesh3D->get_y_coordinates(), y);
-        auto indexes_z = get_indexes(_mesh3D->get_z_coordinates(), z);
-        auto nx = _mesh3D->get_x_coordinates().size() - 1;
-        auto nxy = nx * (_mesh3D->get_y_coordinates().size() - 1);
+        auto indexes_x = get_indexes(x_coord, x);
+        auto indexes_y = get_indexes(y_coord, y);
+        auto indexes_z = get_indexes(z_coord, z);
+        auto nx = x_coord.size() - 1;
+        auto nxy = nx * (y_coord.size() - 1);
         auto element_index = indexes_x.first + indexes_y.first * nx + indexes_z.first * nxy;
 
-        double_t x0 = _mesh3D->get_x_coordinates()[indexes_x.first]; double_t x1 = _mesh3D->get_x_coordinates()[indexes_x.second];
-        double_t y0 = _mesh3D->get_y_coordinates()[indexes_y.first]; double_t y1 = _mesh3D->get_y_coordinates()[indexes_y.second];
-        double_t z0 = _mesh3D->get_z_coordinates()[indexes_z.first]; double_t z1 = _mesh3D->get_z_coordinates()[indexes_z.second];
+        double_t x0 = x_coord[indexes_x.first]; double_t x1 = x_coord[indexes_x.second];
+        double_t y0 = y_coord[indexes_y.first]; double_t y1 = y_coord[indexes_y.second];
+        double_t z0 = z_coord[indexes_z.first]; double_t z1 = z_coord[indexes_z.second];
 
         double_t eps = (x - x0) / (x1 - x0); double_t nu = (y - y0) / (y1 - y0); double_t khi = (z - z0) / (z1 - z0);
         auto& element = elements[element_index];
@@ -325,36 +326,40 @@ vector3D FEM3D::get_A_at(double_t x, double_t y, double_t z, double_t t) {
     catch (std::exception& ex) {
         fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
     }
-    fl->write_pass_message("Written solution at: " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(z) + " " + std::to_string(t));
     delete fl;
     return ans;
 }
 
-vector3D FEM3D::get_E_at(double_t x, double_t y, double_t z, double_t t) {
+vector3D 
+FEM3D::get_E_at(double_t x, double_t y, double_t z, double_t t) {
     FileLogger* fl = new FileLogger();
+    auto& time = _time_mesh->get_time_nodes_ref();
+    auto& x_coord = _mesh3D->get_x_coordinates_ref();
+    auto& y_coord = _mesh3D->get_y_coordinates_ref();
+    auto& z_coord = _mesh3D->get_z_coordinates_ref();
+
     vector3D ans{ 0.0, 0.0, 0.0 };
     auto elements = _mesh3D->get_local_elements();
     try {
-        if (x < _mesh3D->get_points().begin()->x or (_mesh3D->get_points().end() - 1)->x < x or
-            y < _mesh3D->get_points().begin()->y or (_mesh3D->get_points().end() - 1)->y < y or
-            z < _mesh3D->get_points().begin()->z or (_mesh3D->get_points().end() - 1)->z < z)
+        if (x < x_coord.front() or x_coord.back() < x or
+            y < y_coord.front() or y_coord.back() < y or
+            z < z_coord.front() or z_coord.back() < z)
             throw new std::runtime_error("Point out of space area.");
         size_t time_index(0);
-        if (_time_mesh->get_time_nodes().size() > 1 and
-            (t < *_time_mesh->get_time_nodes().begin() or *(_time_mesh->get_time_nodes().end() - 1) < t))
+        if (time.size() > 1 and (t < time.front() or time.back() < t))
             throw new std::runtime_error("Point out of time area.");
-        else while (t != _time_mesh->get_time_nodes()[time_index]) ++time_index;
+        else while (t != time[time_index]) ++time_index;
 
-        auto indexes_x = get_indexes(_mesh3D->get_x_coordinates(), x);
-        auto indexes_y = get_indexes(_mesh3D->get_y_coordinates(), y);
-        auto indexes_z = get_indexes(_mesh3D->get_z_coordinates(), z);
-        auto nx = _mesh3D->get_x_coordinates().size() - 1;
-        auto nxy = nx * (_mesh3D->get_y_coordinates().size() - 1);
+        auto indexes_x = get_indexes(x_coord, x);
+        auto indexes_y = get_indexes(y_coord, y);
+        auto indexes_z = get_indexes(z_coord, z);
+        auto nx = x_coord.size() - 1;
+        auto nxy = nx * (y_coord.size() - 1);
         auto element_index = indexes_x.first + indexes_y.first * nx + indexes_z.first * nxy;
 
-        double_t x0 = _mesh3D->get_x_coordinates()[indexes_x.first]; double_t x1 = _mesh3D->get_x_coordinates()[indexes_x.second];
-        double_t y0 = _mesh3D->get_y_coordinates()[indexes_y.first]; double_t y1 = _mesh3D->get_y_coordinates()[indexes_y.second];
-        double_t z0 = _mesh3D->get_z_coordinates()[indexes_z.first]; double_t z1 = _mesh3D->get_z_coordinates()[indexes_z.second];
+        double_t x0 = x_coord[indexes_x.first]; double_t x1 = x_coord[indexes_x.second];
+        double_t y0 = y_coord[indexes_y.first]; double_t y1 = y_coord[indexes_y.second];
+        double_t z0 = z_coord[indexes_z.first]; double_t z1 = z_coord[indexes_z.second];
 
         double_t eps = (x - x0) / (x1 - x0); double_t nu = (y - y0) / (y1 - y0); double_t khi = (z - z0) / (z1 - z0);
         auto& element = elements[element_index];
@@ -371,7 +376,6 @@ vector3D FEM3D::get_E_at(double_t x, double_t y, double_t z, double_t t) {
     catch (std::exception& ex) {
         fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
     }
-    fl->write_pass_message("Written solution at: " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(z) + " " + std::to_string(t));
     delete fl;
     return ans;
 }
@@ -380,30 +384,36 @@ vector3D FEM3D::get_EMF_at(double_t x, double_t y, double_t z, double_t t) {
     return vector3D();
 }
 
+[[maybe_unused]]
 vector3D FEM3D::get_B_at(double_t x, double_t y, double_t z, double_t t) {
     return vector3D();
 }
 
+[[maybe_unused]]
 vector3D FEM3D::get_H_at(double_t x, double_t y, double_t z, double_t t) {
     return vector3D();
 }
 
-double_t FEM3D::get_sigma_at(double_t x, double_t y, double_t z) {
+double_t 
+FEM3D::get_sigma_at(double_t x, double_t y, double_t z) {
     FileLogger* fl = new FileLogger();
     double_t ans(0.0);
-    auto elements = _mesh3D->get_local_elements();
+    auto& elements = _mesh3D->get_local_elements_ref();
+    auto& x_coord = _mesh3D->get_x_coordinates_ref();
+    auto& y_coord = _mesh3D->get_y_coordinates_ref();
+    auto& z_coord = _mesh3D->get_z_coordinates_ref();
+
     try {
-        if (x < _mesh3D->get_points().begin()->x or (_mesh3D->get_points().end() - 1)->x < x or
-            y < _mesh3D->get_points().begin()->y or (_mesh3D->get_points().end() - 1)->y < y or
-            z < _mesh3D->get_points().begin()->z or (_mesh3D->get_points().end() - 1)->z < z)
+        if (x < x_coord.front() or x_coord.back() < x or
+            y < y_coord.front() or y_coord.back() < y or
+            z < z_coord.front() or z_coord.back() < z)
             throw new std::runtime_error("Point out of space area.");
 
-
-        auto indexes_x = get_indexes(_mesh3D->get_x_coordinates(), x);
-        auto indexes_y = get_indexes(_mesh3D->get_y_coordinates(), y);
-        auto indexes_z = get_indexes(_mesh3D->get_z_coordinates(), z);
-        auto nx = _mesh3D->get_x_coordinates().size() - 1;
-        auto nxy = nx * (_mesh3D->get_y_coordinates().size() - 1);
+        auto indexes_x = get_indexes(x_coord, x);
+        auto indexes_y = get_indexes(y_coord, y);
+        auto indexes_z = get_indexes(z_coord, z);
+        auto nx = x_coord.size() - 1;
+        auto nxy = nx * (y_coord.size() - 1);
         auto element_index = indexes_x.first + indexes_y.first * nx + indexes_z.first * nxy;
         ans = elements[element_index].sigma;
     }
@@ -413,7 +423,6 @@ double_t FEM3D::get_sigma_at(double_t x, double_t y, double_t z) {
     catch (std::exception& ex) {
         fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
     }
-    fl->write_pass_message("Returned index at: " + std::to_string(x) + " " + std::to_string(y) + " " + std::to_string(z));
     delete fl;
     return ans;
 }
