@@ -16,15 +16,15 @@ LocalVector3D::LocalVector3D(const LocalElementVector& local_element, const std:
     //M = new LocalMatrixM3D(local_element, ribs, 1.0);
 
     std::array<double_t, 12> mults = { 
-        DirectTask::get_E_at_vec(_xm, _y0, _z0, _t)[0],
-        DirectTask::get_E_at_vec(_xm, _y1, _z0, _t)[0],
-        DirectTask::get_E_at_vec(_xm, _y0, _z1, _t)[0],
-        DirectTask::get_E_at_vec(_xm, _y1, _z1, _t)[0],
+        DirectTask::static_get_E(_xm, _y0, _z0, _t)[0],
+        DirectTask::static_get_E(_xm, _y1, _z0, _t)[0],
+        DirectTask::static_get_E(_xm, _y0, _z1, _t)[0],
+        DirectTask::static_get_E(_xm, _y1, _z1, _t)[0],
 
-        DirectTask::get_E_at_vec(_x0, _ym, _z0, _t)[1],
-        DirectTask::get_E_at_vec(_x1, _ym, _z0, _t)[1],
-        DirectTask::get_E_at_vec(_x0, _ym, _z1, _t)[1],
-        DirectTask::get_E_at_vec(_x1, _ym, _z1, _t)[1],
+        DirectTask::static_get_E(_x0, _ym, _z0, _t)[1],
+        DirectTask::static_get_E(_x1, _ym, _z0, _t)[1],
+        DirectTask::static_get_E(_x0, _ym, _z1, _t)[1],
+        DirectTask::static_get_E(_x1, _ym, _z1, _t)[1],
 
         0.0, 0.0, 0.0, 0.0
     };
@@ -67,28 +67,28 @@ LocalVector3D::LocalVector3D(const LocalElementVector& local_element, const std:
     #pragma omp parallel sections num_threads(8)
         {
     #pragma omp section
-            mults[0] = DirectTask::get_E_at_vec(_xm, _y0, _z0, _t)[0];
+            mults[0] = DirectTask::static_get_E(_xm, _y0, _z0, _t)[0];
 
     #pragma omp section
-            mults[1] = DirectTask::get_E_at_vec(_xm, _y1, _z0, _t)[0];
+            mults[1] = DirectTask::static_get_E(_xm, _y1, _z0, _t)[0];
 
     #pragma omp section
-            mults[2] = DirectTask::get_E_at_vec(_xm, _y0, _z1, _t)[0];
+            mults[2] = DirectTask::static_get_E(_xm, _y0, _z1, _t)[0];
 
     #pragma omp section
-            mults[3] = DirectTask::get_E_at_vec(_xm, _y1, _z1, _t)[0];
+            mults[3] = DirectTask::static_get_E(_xm, _y1, _z1, _t)[0];
 
     #pragma omp section
-            mults[4] = DirectTask::get_E_at_vec(_x0, _ym, _z0, _t)[1];
+            mults[4] = DirectTask::static_get_E(_x0, _ym, _z0, _t)[1];
 
     #pragma omp section
-            mults[5] = DirectTask::get_E_at_vec(_x1, _ym, _z0, _t)[1];
+            mults[5] = DirectTask::static_get_E(_x1, _ym, _z0, _t)[1];
 
     #pragma omp section
-            mults[6] = DirectTask::get_E_at_vec(_x0, _ym, _z1, _t)[1];
+            mults[6] = DirectTask::static_get_E(_x0, _ym, _z1, _t)[1];
 
     #pragma omp section
-            mults[7] = DirectTask::get_E_at_vec(_x1, _ym, _z1, _t)[1];
+            mults[7] = DirectTask::static_get_E(_x1, _ym, _z1, _t)[1];
 
             // Остальные элементы (8-11) уже инициализированы нулями
         }
@@ -127,15 +127,15 @@ LocalVector3D::LocalVector3D(const LocalElementVector& local_element, const std:
     // not value, but vector q
 
     std::array<double_t, 12> mults = {
-        DirectTask::get_E_at_vec(_xm, _y0, _z0, _t)[0],
-        DirectTask::get_E_at_vec(_xm, _y1, _z0, _t)[0],
-        DirectTask::get_E_at_vec(_xm, _y0, _z1, _t)[0],
-        DirectTask::get_E_at_vec(_xm, _y1, _z1, _t)[0],
+        DirectTask::static_get_E(_xm, _y0, _z0, _t)[0],
+        DirectTask::static_get_E(_xm, _y1, _z0, _t)[0],
+        DirectTask::static_get_E(_xm, _y0, _z1, _t)[0],
+        DirectTask::static_get_E(_xm, _y1, _z1, _t)[0],
 
-        DirectTask::get_E_at_vec(_x0, _ym, _z0, _t)[1],
-        DirectTask::get_E_at_vec(_x1, _ym, _z0, _t)[1],
-        DirectTask::get_E_at_vec(_x0, _ym, _z1, _t)[1],
-        DirectTask::get_E_at_vec(_x1, _ym, _z1, _t)[1],
+        DirectTask::static_get_E(_x0, _ym, _z0, _t)[1],
+        DirectTask::static_get_E(_x1, _ym, _z0, _t)[1],
+        DirectTask::static_get_E(_x0, _ym, _z1, _t)[1],
+        DirectTask::static_get_E(_x1, _ym, _z1, _t)[1],
 
         0.0, 0.0, 0.0, 0.0
     };

@@ -173,6 +173,8 @@
     <ClCompile Include="Mesh\Builder\CartesianBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\CylindricalBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\TimeBuilder.cpp" />
+    <ClCompile Include="Mesh\Meshes\CartesianMesh.cpp" />
+    <ClCompile Include="Mesh\Meshes\CylindricalMesh.cpp" />
     <ClCompile Include="Solver\CholeskyLOS.cpp" />
     <ClCompile Include="Solver\LOS.cpp" />
     <ClCompile Include="Solver\LULOS.cpp" />

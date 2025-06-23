@@ -1,10 +1,6 @@
 #include "FEM2D.h"
 
-#include <filesystem>
-
 const std::string FEM2D::_output_path = "Data\\Output\\AxisymmetricProblem\\";
-
-FEM2D* FEM2D::instance = nullptr_t();
 
 void 
 FEM2D::solve_parabolic(double_t induction_loop_radius, double_t electric_current_density) {
@@ -23,6 +19,7 @@ FEM2D::solve_parabolic(double_t induction_loop_radius, double_t electric_current
             GlobalVector b(points.size());
             _time_scheme->apply(A, M, b, _mesh2D, _time_mesh, &_solutions, i);
             commit_boundary_condition(A, b, time[i]);
+            std::cout << double(i + 1) / time.size() * 100.0 << "% ";
             auto x = _solver->solve(A, b);
             _solutions.push_back(x);
         }
@@ -59,7 +56,6 @@ FEM2D::solve_elliptical(double_t induction_loop_radius, double_t electric_curren
     catch (std::exception& ex) {
         fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
     }
-    fl->write_pass_message("Solve elliptical finished.");
     delete fl;
 }
 
@@ -95,6 +91,7 @@ FEM2D::commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time
     delete fl;
 }
 
+[[deprecated]]
 void 
 FEM2D::calculate_intensity_of_electromagnetic_1() {
     auto& _time = _time_mesh->get_time_nodes_ref();
@@ -106,6 +103,7 @@ FEM2D::calculate_intensity_of_electromagnetic_1() {
     }
 }
 
+[[deprecated]]
 void 
 FEM2D::calculate_intensity_of_electromagnetic_2() {
     auto& _time = _time_mesh->get_time_nodes_ref();
@@ -123,6 +121,7 @@ FEM2D::calculate_intensity_of_electromagnetic_2() {
     }
 }
 
+[[deprecated]]
 void 
 FEM2D::calculate_intensity_of_electromagnetic_3() {
     auto& _time = _time_mesh->get_time_nodes_ref();
@@ -178,11 +177,13 @@ FEM2D::calculate_intensity_of_electromagnetic_field() {
     _E.push_back(last_E);
 }
 
-void FEM2D::calculate_intensity_of_electromagnetic_field(uint16_t time_basis) {
+[[deprecated]]
+void 
+FEM2D::calculate_intensity_of_electromagnetic_field(uint16_t time_basis) {
     switch (time_basis) {
-    case 1: calculate_intensity_of_electromagnetic_1(); break;
-    case 2: calculate_intensity_of_electromagnetic_2(); break;
-    case 3: calculate_intensity_of_electromagnetic_3(); break;
+    //case 1: calculate_intensity_of_electromagnetic_1(); break;
+    //case 2: calculate_intensity_of_electromagnetic_2(); break;
+    //case 3: calculate_intensity_of_electromagnetic_3(); break;
     default: throw std::runtime_error("Unexpected basis: " + std::to_string(time_basis));
     }
 }
@@ -257,7 +258,6 @@ FEM2D::get_soluton_at(double_t r, double_t z, double_t t) {
     catch (std::exception& ex) {
         fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
     }
-    fl->write_pass_message("Written solution at: " + std::to_string(r) + " " + std::to_string(z) + " " + std::to_string(t));
     delete fl;
     return ans;
 }
@@ -305,6 +305,7 @@ FEM2D::get_A_at(double_t r, double_t z, double_t t) {
     return ans;
 }
 
+[[deprecated]]
 double_t 
 FEM2D::get_E_at(double_t r, double_t z, double_t t) {
     FileLogger* fl = new FileLogger();
@@ -346,6 +347,7 @@ FEM2D::get_E_at(double_t r, double_t z, double_t t) {
     return ans;
 }
 
+[[deprecated]]
 double_t 
 FEM2D::get_E_at(double_t r, double_t z, size_t index_t) {
     FileLogger* fl = new FileLogger();
@@ -381,7 +383,9 @@ FEM2D::get_E_at(double_t r, double_t z, size_t index_t) {
     return ans;
 }
 
-double_t FEM2D::get_EMF_at(double_t r, double_t z, double_t t) {
+[[deprecated]]
+double_t 
+FEM2D::get_EMF_at(double_t r, double_t z, double_t t) {
     return double_t();
 }
 
@@ -395,6 +399,8 @@ double_t FEM2D::get_H_at(double_t r, double_t z, double_t t) {
     return double_t();
 }
 
+[[deprecated]]
+// Shall I use it at DirecSolver or Mesh2(3)D?
 double_t FEM2D::get_sigma_at(double_t r, double_t z) {
     FileLogger* fl = new FileLogger();
     double_t ans(0.0);

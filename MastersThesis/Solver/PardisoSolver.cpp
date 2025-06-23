@@ -119,9 +119,11 @@ GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
 	//_iparm[24] = 1;  // Parallel solution
 	//_iparm[28] = 1;  // 64-bit indexes
 
+	MKL_INT msglvl = 0;
+#ifdef _DEBUG
+	msglvl = 1;
+#endif
 
-
-	MKL_INT msglvl = 1;
 	double* pr = NULL;
 	double* x = NULL;
 	MKL_INT error = 0;
@@ -179,7 +181,7 @@ GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
 		x,			// 15
 		&error);	// 16
 
-	std::cout << "Error status " << error << std::endl;
+	std::cout << "PARDISO error status: " << error << std::endl;
 	GlobalVector ans(x, nb);
 
 	phase = -1;

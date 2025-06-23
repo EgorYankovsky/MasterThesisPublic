@@ -44,7 +44,6 @@ private:
 	void calculate_intensity_of_electromagnetic_3();
 
 public:
-	static FEM2D* instance;
 
 	FEM2D() { _mesh2D = nullptr_t(); _time_mesh = nullptr_t(); _equation_type = EquationType::NotStated; };
 	FEM2D(CylindricalMesh* mesh, EquationType equation_type) : _mesh2D(mesh), _equation_type(equation_type) { 
@@ -71,14 +70,16 @@ public:
 	void console_write_answer();
 	void write_test_output_at_every_time(double_t r, double_t z);
 
+	inline std::vector<GlobalVector> get_solution() const { return _solutions; }
+
 	double_t get_soluton_at(double_t r, double_t z, double_t t);
-	double_t get_A_at(double_t r, double_t z, double_t t);
-	double_t get_E_at(double_t r, double_t z, double_t t);
-	double_t get_E_at(double_t r, double_t z, size_t index_t);
-	double_t get_EMF_at(double_t r, double_t z, double_t t);
-	double_t get_B_at(double_t r, double_t z, double_t t);
-	double_t get_H_at(double_t r, double_t z, double_t t);
-	double_t get_sigma_at(double_t r, double_t z);
+	[[deprecated]]double_t get_A_at(double_t r, double_t z, double_t t);
+	[[deprecated]]double_t get_E_at(double_t r, double_t z, double_t t);
+	[[deprecated]]double_t get_E_at(double_t r, double_t z, size_t index_t);
+	[[deprecated]]double_t get_EMF_at(double_t r, double_t z, double_t t);
+	[[deprecated]]double_t get_B_at(double_t r, double_t z, double_t t);
+	[[deprecated]]double_t get_H_at(double_t r, double_t z, double_t t);
+	[[deprecated]]double_t get_sigma_at(double_t r, double_t z);
 
 	friend std::pair<size_t, size_t> get_indexes(const std::vector<double_t>& points, double_t value);
 

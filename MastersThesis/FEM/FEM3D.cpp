@@ -197,12 +197,13 @@ FEM3D::write_test_output_at_every_time(double_t x, double_t y, double_t z) {
                                                 << quadric_diff[2] << std::endl;
 }
 
+[[deprecated]]
 void
 FEM3D::calculate_intensity_of_electromagnetic_field(uint16_t time_basis) {
     switch (time_basis) {
-    case 1: calculate_intensity_of_electromagnetic_1(); break;
-    case 2: calculate_intensity_of_electromagnetic_2(); break;
-    case 3: calculate_intensity_of_electromagnetic_3(); break;
+    //case 1: calculate_intensity_of_electromagnetic_1(); break;
+    //case 2: calculate_intensity_of_electromagnetic_2(); break;
+    //case 3: calculate_intensity_of_electromagnetic_3(); break;
     default: throw std::runtime_error("Unexpected basis: " + std::to_string(time_basis));
     }
 }
@@ -330,56 +331,58 @@ FEM3D::get_A_at(double_t x, double_t y, double_t z, double_t t) {
     return ans;
 }
 
-vector3D 
-FEM3D::get_E_at(double_t x, double_t y, double_t z, double_t t) {
-    FileLogger* fl = new FileLogger();
-    auto& time = _time_mesh->get_time_nodes_ref();
-    auto& x_coord = _mesh3D->get_x_coordinates_ref();
-    auto& y_coord = _mesh3D->get_y_coordinates_ref();
-    auto& z_coord = _mesh3D->get_z_coordinates_ref();
+//[[deprecated]]
+//vector3D 
+//FEM3D::get_E_at(double_t x, double_t y, double_t z, double_t t) {
+//    FileLogger* fl = new FileLogger();
+//    auto& time = _time_mesh->get_time_nodes_ref();
+//    auto& x_coord = _mesh3D->get_x_coordinates_ref();
+//    auto& y_coord = _mesh3D->get_y_coordinates_ref();
+//    auto& z_coord = _mesh3D->get_z_coordinates_ref();
+//
+//    vector3D ans{ 0.0, 0.0, 0.0 };
+//    auto elements = _mesh3D->get_local_elements();
+//    try {
+//        if (x < x_coord.front() or x_coord.back() < x or
+//            y < y_coord.front() or y_coord.back() < y or
+//            z < z_coord.front() or z_coord.back() < z)
+//            throw new std::runtime_error("Point out of space area.");
+//        size_t time_index(0);
+//        if (time.size() > 1 and (t < time.front() or time.back() < t))
+//            throw new std::runtime_error("Point out of time area.");
+//        else while (t != time[time_index]) ++time_index;
+//
+//        auto indexes_x = get_indexes(x_coord, x);
+//        auto indexes_y = get_indexes(y_coord, y);
+//        auto indexes_z = get_indexes(z_coord, z);
+//        auto nx = x_coord.size() - 1;
+//        auto nxy = nx * (y_coord.size() - 1);
+//        auto element_index = indexes_x.first + indexes_y.first * nx + indexes_z.first * nxy;
+//
+//        double_t x0 = x_coord[indexes_x.first]; double_t x1 = x_coord[indexes_x.second];
+//        double_t y0 = y_coord[indexes_y.first]; double_t y1 = y_coord[indexes_y.second];
+//        double_t z0 = z_coord[indexes_z.first]; double_t z1 = z_coord[indexes_z.second];
+//
+//        double_t eps = (x - x0) / (x1 - x0); double_t nu = (y - y0) / (y1 - y0); double_t khi = (z - z0) / (z1 - z0);
+//        auto& element = elements[element_index];
+//        std::vector<double_t> q{};
+//        for (const auto& element_rib : element.area) q.push_back(_E[time_index](element_rib));
+//        q = { q[0], q[3], q[8], q[11],
+//              q[1], q[2], q[9], q[10],
+//              q[4], q[5], q[6], q[7] };
+//        ans = BasisFunction::count_3D(q, eps, nu, khi);
+//    }
+//    catch (std::runtime_error& rterr) {
+//        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+//    }
+//    catch (std::exception& ex) {
+//        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+//    }
+//    delete fl;
+//    return ans;
+//}
 
-    vector3D ans{ 0.0, 0.0, 0.0 };
-    auto elements = _mesh3D->get_local_elements();
-    try {
-        if (x < x_coord.front() or x_coord.back() < x or
-            y < y_coord.front() or y_coord.back() < y or
-            z < z_coord.front() or z_coord.back() < z)
-            throw new std::runtime_error("Point out of space area.");
-        size_t time_index(0);
-        if (time.size() > 1 and (t < time.front() or time.back() < t))
-            throw new std::runtime_error("Point out of time area.");
-        else while (t != time[time_index]) ++time_index;
-
-        auto indexes_x = get_indexes(x_coord, x);
-        auto indexes_y = get_indexes(y_coord, y);
-        auto indexes_z = get_indexes(z_coord, z);
-        auto nx = x_coord.size() - 1;
-        auto nxy = nx * (y_coord.size() - 1);
-        auto element_index = indexes_x.first + indexes_y.first * nx + indexes_z.first * nxy;
-
-        double_t x0 = x_coord[indexes_x.first]; double_t x1 = x_coord[indexes_x.second];
-        double_t y0 = y_coord[indexes_y.first]; double_t y1 = y_coord[indexes_y.second];
-        double_t z0 = z_coord[indexes_z.first]; double_t z1 = z_coord[indexes_z.second];
-
-        double_t eps = (x - x0) / (x1 - x0); double_t nu = (y - y0) / (y1 - y0); double_t khi = (z - z0) / (z1 - z0);
-        auto& element = elements[element_index];
-        std::vector<double_t> q{};
-        for (const auto& element_rib : element.area) q.push_back(_E[time_index](element_rib));
-        q = { q[0], q[3], q[8], q[11],
-              q[1], q[2], q[9], q[10],
-              q[4], q[5], q[6], q[7] };
-        ans = BasisFunction::count_3D(q, eps, nu, khi);
-    }
-    catch (std::runtime_error& rterr) {
-        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
-    }
-    catch (std::exception& ex) {
-        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
-    }
-    delete fl;
-    return ans;
-}
-
+[[deprecated]]
 vector3D FEM3D::get_EMF_at(double_t x, double_t y, double_t z, double_t t) {
     return vector3D();
 }
@@ -394,6 +397,8 @@ vector3D FEM3D::get_H_at(double_t x, double_t y, double_t z, double_t t) {
     return vector3D();
 }
 
+[[deprecated]]
+// Shall I use it at DirecSolver or Mesh2(3)D?
 double_t 
 FEM3D::get_sigma_at(double_t x, double_t y, double_t z) {
     FileLogger* fl = new FileLogger();
@@ -427,13 +432,15 @@ FEM3D::get_sigma_at(double_t x, double_t y, double_t z) {
     return ans;
 }
 
-void FEM3D::measure_intensity_of_anomalious_field(const std::vector<Receiver>& receivers, TimeMesh* time_mesh) {
+[[deprecated]]
+void 
+FEM3D::measure_intensity_of_anomalious_field(const std::vector<Receiver>& receivers, TimeMesh* time_mesh) {
     std::ofstream fout("Data\\Output\\Measures\\EF1.txt");
     auto& times = time_mesh->get_time_nodes_ref();
     for (auto& ti : times) {
         fout << std::scientific << std::setprecision(15) << ti << " ";
         for (auto& receiver : receivers) {
-            auto v = get_E_at(receiver.x, receiver.y, receiver.z, ti);
+            auto v = vector3D{ 0.0, 0.0, 0.0 }; // get_E_at(receiver.x, receiver.y, receiver.z, ti);
             auto to_write = sqrt(v[0] * v[0] + v[1] * v[1]);
                 fout << std::scientific << std::setprecision(15) << to_write << " ";
         }

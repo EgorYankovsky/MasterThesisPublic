@@ -39,9 +39,9 @@ private:
 	void commit_boundary_condition(GlobalMatrix& m, GlobalVector& v, double_t time = 0.0);
 
 	// Best with implicit time scheme.
-	void calculate_intensity_of_electromagnetic_1();
-	void calculate_intensity_of_electromagnetic_2();
-	void calculate_intensity_of_electromagnetic_3();
+	[[deprecated]]void calculate_intensity_of_electromagnetic_1();
+	[[deprecated]]void calculate_intensity_of_electromagnetic_2();
+	[[deprecated]]void calculate_intensity_of_electromagnetic_3();
 
 public:
 	FEM3D() { _mesh3D = nullptr_t(); _time_mesh = nullptr_t(); _equation_type = EquationType::NotStated; };
@@ -71,9 +71,11 @@ public:
 	void calculate_intensity_of_electromagnetic_field();
 	void calculate_intensity_of_electromagnetic_field(uint16_t time_basis);
 
+	inline std::vector<GlobalVector> get_solution() const { return _solutions; }
+
 	vector3D get_soluton_at(double_t x, double_t y, double_t z, double_t t);
 	vector3D get_A_at(double_t x, double_t y, double_t z, double_t t);
-	vector3D get_E_at(double_t x, double_t y, double_t z, double_t t);
+	//vector3D get_E_at(double_t x, double_t y, double_t z, double_t t);
 	vector3D get_EMF_at(double_t x, double_t y, double_t z, double_t t);
 	[[maybe_unused]] vector3D get_B_at(double_t x, double_t y, double_t z, double_t t);
 	[[maybe_unused]] vector3D get_H_at(double_t x, double_t y, double_t z, double_t t);

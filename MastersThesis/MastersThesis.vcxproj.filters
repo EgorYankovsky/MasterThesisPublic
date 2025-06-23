@@ -261,6 +261,12 @@
     <ClCompile Include="IO\Reader\InverseTaskInfoReader.cpp">
       <Filter>Исходные файлы\IO\Reader</Filter>
     </ClCompile>
+    <ClCompile Include="Mesh\Meshes\CartesianMesh.cpp">
+      <Filter>Исходные файлы\Mesh\Meshes</Filter>
+    </ClCompile>
+    <ClCompile Include="Mesh\Meshes\CylindricalMesh.cpp">
+      <Filter>Исходные файлы\Mesh\Meshes</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
