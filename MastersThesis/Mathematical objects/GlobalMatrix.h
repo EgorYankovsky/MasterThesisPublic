@@ -3,9 +3,10 @@
 #include <vector>
 #include <array>
 #include <algorithm>
+#include <filesystem>
+
 
 #include "..\Logger\FileLogger.h"
-//#include "LocalMatrix.h"
 #include "GlobalVector.h"
 
 #include "3dim/LocalMatrixG3D.h"
@@ -27,12 +28,6 @@ private:
     void add_local_matrix_values(const LocalElement& element, const ILocalMatrix& M);
     void add_local_matrix_values(const std::array<size_t, 12>& element, const ILocalMatrix& M);
 
-    //void add_local_matrixG_values(const LocalElement& element, const LocalMatrixG2D& M);
-    //void add_local_matrixM_values(const LocalElement& element, const LocalMatrixM2D& M);
-    //void add_local_matrixMrr_values(const LocalElement& element, const LocalMatrixMrr2D& M);
-    //void add_local_matrixG_values(const std::array<size_t, 12>& element, const LocalMatrixG3D& M);
-    //void add_local_matrixM_values(const std::array<size_t, 12>& element, const LocalMatrixM3D& M);
-
     double_t get_al_value(size_t i, size_t j) const;
     double_t get_au_value(size_t i, size_t j) const;
     
@@ -41,10 +36,6 @@ public:
 
     void generate_portrait(const std::vector<LocalElement>& elements, size_t points_amount) noexcept;
     void generate_portrait(const std::vector<LocalElementVector>& elements, size_t ribs_amount) noexcept;
-
-    //void fillG(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
-    //void fillM(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
-    //void fillMrr(std::vector<LocalElement>* elements, std::vector<Point2D>* points);
     
     void fillG(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points);
     void fillM(const std::vector<LocalElement>& elements, const std::vector<Point2D>& points);
@@ -94,8 +85,8 @@ public:
         std::vector<size_t> ig, std::vector<size_t> jg) : _al(al), _au(au), _di(di), _ig(ig), _jg(jg) {};
     ~GlobalMatrix() {};
 
-    friend GlobalVector operator*(const GlobalMatrix A, const GlobalVector b);
-    friend GlobalMatrix operator*(double_t c, const GlobalMatrix A);
-    friend GlobalMatrix operator+(GlobalMatrix M1, GlobalMatrix M2);
-    friend GlobalMatrix operator-(GlobalMatrix M1, GlobalMatrix M2);
+    friend GlobalVector operator*(const GlobalMatrix& A, const GlobalVector& b);
+    friend GlobalMatrix operator*(double_t c, const GlobalMatrix& A);
+    friend GlobalMatrix operator+(const GlobalMatrix& M1, const GlobalMatrix& M2);
+    friend GlobalMatrix operator-(const GlobalMatrix& M1, const GlobalMatrix& M2);
 };

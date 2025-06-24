@@ -1,7 +1,6 @@
 #pragma once
 
 #include "DirectTask.h"
-//#include "..\Logger\LoggersHeader.h"
 #include "..\MainHeader.h"
 
 class InverseTask {

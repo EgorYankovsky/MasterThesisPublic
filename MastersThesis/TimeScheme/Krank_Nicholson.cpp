@@ -14,8 +14,8 @@ void Krank_NicholsonScheme::basis_1(GlobalMatrix& A, const GlobalMatrix& M, Glob
     double_t deltaT = t_i - t_i_1;
     GlobalMatrix A1; A1.copy(A);
     A = (1.0 / deltaT) * M + (0.5 * A);
-    GlobalVector b_i_1(points.size()); b_i_1.fill(local_elements, points, t_i_1);
-    GlobalVector b_i(points.size()); b_i.fill(local_elements, points, t_i);
+    GlobalVector b_i_1(points.size()); //b_i_1.fill(local_elements, points, t_i_1);
+    GlobalVector b_i(points.size()); //b_i.fill(local_elements, points, t_i);
     b = 0.5 * (b_i + b_i_1) + (1.0 / deltaT * M - 0.5 * A1) * q_1;
 }
 
@@ -62,8 +62,8 @@ void Krank_NicholsonScheme::basis_1(GlobalMatrix& A, const GlobalMatrix& M, Glob
     double_t deltT = t_i - t_i_1;
     GlobalMatrix A1; A1.copy(A);
     A = (1 / deltT) * M + 0.5 * A1;
-    GlobalVector b_i(ribs_r.size()); b_i.fill(local_elements_r, ribs_r, t_i);
-    GlobalVector b_i_1(ribs_r.size()); b_i_1.fill(local_elements_r, ribs_r, t_i_1);
+    GlobalVector b_i(ribs_r.size()); //b_i.fill(local_elements_r, ribs_r, t_i);
+    GlobalVector b_i_1(ribs_r.size()); //b_i_1.fill(local_elements_r, ribs_r, t_i_1);
     b = 0.5 * (b_i + b_i_1) + 1.0 / deltT * M * q_1 - 0.5 * A1 * q_1;
 }
 
@@ -88,8 +88,8 @@ void Krank_NicholsonScheme::basis_2(GlobalMatrix& A, const GlobalMatrix& M, Glob
 
     GlobalMatrix A1; A1.copy(A);
     A = (1 / (deltT * deltT) + 1 / (2 * deltT)) * M + 0.5 * A1;
-    GlobalVector b_i(ribs_r.size()); b_i.fill(local_elements_r, ribs_r, t_i);
-    GlobalVector b_i_1(ribs_r.size()); b_i_1.fill(local_elements_r, ribs_r, t_i_2);
+    GlobalVector b_i(ribs_r.size()); //b_i.fill(local_elements_r, ribs_r, t_i);
+    GlobalVector b_i_1(ribs_r.size()); //b_i_1.fill(local_elements_r, ribs_r, t_i_2);
 
     b = 0.5 * (b_i + b_i_1) + (1.0 / (2 * deltT) - 1 / (deltT * deltT)) * M * q_2 - 0.5 * A1 * q_2 + 2 / (deltT * deltT) * M * q_1;
 }

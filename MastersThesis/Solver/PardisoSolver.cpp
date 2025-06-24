@@ -1,11 +1,14 @@
 #include "PardisoSolver.h"
 
-void PardisoSolver::FromRSFToCSR_Real_1_Sym(int nb, int* ig, int* sz_ia, int* sz_ja) {
+#pragma region PARDISOConvertation
+void
+PardisoSolver::FromRSFToCSR_Real_1_Sym(int nb, int* ig, int* sz_ia, int* sz_ja) {
 	*sz_ia = nb + 1;
 	*sz_ja = ig[nb] + nb;
 }
 
-void PardisoSolver::FromRSFToCSR_Real_2_Sym(int nb, int* ig, int* jg, double* di, double* gg, MKL_INT* ia, MKL_INT* ja, double* a) {
+void
+PardisoSolver::FromRSFToCSR_Real_2_Sym(int nb, int* ig, int* jg, double* di, double* gg, MKL_INT* ia, MKL_INT* ja, double* a) {
 	int i, j, k;
 	std::vector<MKL_INT> adr;
 	adr.resize(nb, 0);
@@ -40,13 +43,15 @@ void PardisoSolver::FromRSFToCSR_Real_2_Sym(int nb, int* ig, int* jg, double* di
 	}
 }
 
-void PardisoSolver::FromRSFToCSR_Real_1_Sym(long long int nb, long long int* ig, long long int* sz_ia, long long int* sz_ja) {
+void
+PardisoSolver::FromRSFToCSR_Real_1_Sym(long long int nb, long long int* ig, long long int* sz_ia, long long int* sz_ja) {
 	*sz_ia = nb + 1;
 	*sz_ja = ig[nb] + nb;
 }
 
-void PardisoSolver::FromRSFToCSR_Real_2_Sym(long long int nb, long long int* ig, long long int* jg, double* di, 
-											double* gg, long long int* ia, long long int* ja, double* a) {
+void
+PardisoSolver::FromRSFToCSR_Real_2_Sym(long long int nb, long long int* ig, long long int* jg, double* di,
+	double* gg, long long int* ia, long long int* ja, double* a) {
 	int i, j, k;
 	std::vector<long long int> adr;
 	adr.resize(nb, 0);
@@ -80,8 +85,11 @@ void PardisoSolver::FromRSFToCSR_Real_2_Sym(long long int nb, long long int* ig,
 		}
 	}
 }
+#pragma endregion
 
-GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
+#pragma region PARDISOSOlvers
+GlobalVector
+PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
 	int i;
 	auto max_threads = omp_get_max_threads();
 	mkl_set_num_threads(max_threads);
@@ -108,16 +116,6 @@ GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
 	MKL_INT* ja = NULL;
 	MKL_INT* perm = NULL;
 	MKL_INT nrhs = 1;
-	//MKL_INT iparm[64];
-	//std::fill_n(_iparm, 64, 0);
-	
-	//_iparm[0] = 1;
-	//_iparm[1] = 3;   // METIS
-	//_iparm[2] = 3;   // Parallel analysis
-	////iparm[4] = 1;   // Adaptive memory allocation
-	////iparm[23] = 10; // Hybrid factorization
-	//_iparm[24] = 1;  // Parallel solution
-	//_iparm[28] = 1;  // 64-bit indexes
 
 	MKL_INT msglvl = 0;
 #ifdef _DEBUG
@@ -210,10 +208,11 @@ GlobalVector PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
 	if (ia) { delete[] ia; ia = NULL; }
 	if (ja) { delete[] ja; ja = NULL; }
 	if (perm) { delete[] perm; perm = NULL; }
-    return ans;
+	return ans;
 }
 
-GlobalVector PardisoSolver::solve_64(GlobalMatrix A, GlobalVector b) {
+GlobalVector 
+PardisoSolver::solve_64(GlobalMatrix A, GlobalVector b) {
 	long long int iparm64[64]{};
 	for (long long int i = 0; i < 64; ++i) iparm64[i] = static_cast<long long int>(_iparm[i]);
 	int i;
@@ -252,9 +251,10 @@ GlobalVector PardisoSolver::solve_64(GlobalMatrix A, GlobalVector b) {
 	_iparm[24] = 1;  // Parallel solution
 	_iparm[28] = 1;  // 64-bit indexes
 
-
-
-	long long int msglvl = 1;
+	long long int msglvl = 0;
+	#ifdef _DEBUG
+		msglvl = 1;
+	#endif
 	double* pr = NULL;
 	double* x = NULL;
 	long long int error = 0;
@@ -343,3 +343,4 @@ GlobalVector PardisoSolver::solve_64(GlobalMatrix A, GlobalVector b) {
 	if (perm) { delete[] perm; perm = NULL; }
 	return ans;
 }
+#pragma endregion

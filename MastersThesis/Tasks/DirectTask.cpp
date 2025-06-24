@@ -1,16 +1,11 @@
 #include "DirectTask.h"
 
-#include <math.h>
-
 double_t DirectTask::electric_current_density = 0.0;
 double_t DirectTask::induction_loop_radius = 0.0;
-
 DirectTask* DirectTask::self_instance = nullptr_t();
 
-//FEM2D* DirectTask::fem2d_instance = nullptr_t();
-//std::vector<FEM3D>* DirectTask::fems3d_instances = nullptr_t();
-
-void 
+#pragma region IntensityDerivativesCalculation
+void
 DirectTask::calculate_intensity_of_electromagnetic(const std::vector<GlobalVector>& A, std::vector<GlobalVector>& E) {
     switch (_time_basis) {
     case 1: calculate_intensity_of_electromagnetic_1(A, E); break;
@@ -20,7 +15,7 @@ DirectTask::calculate_intensity_of_electromagnetic(const std::vector<GlobalVecto
     }
 }
 
-void 
+void
 DirectTask::calculate_intensity_of_electromagnetic_1(const std::vector<GlobalVector>& A, std::vector<GlobalVector>& E) {
     auto& _time = _time_mesh.get_time_nodes_ref();
     GlobalVector zeros(A[0].get_size());
@@ -31,7 +26,7 @@ DirectTask::calculate_intensity_of_electromagnetic_1(const std::vector<GlobalVec
     }
 }
 
-void 
+void
 DirectTask::calculate_intensity_of_electromagnetic_2(const std::vector<GlobalVector>& A, std::vector<GlobalVector>& E) {
     auto& _time = _time_mesh.get_time_nodes_ref();
     GlobalVector zeros(A[0].get_size());
@@ -48,7 +43,7 @@ DirectTask::calculate_intensity_of_electromagnetic_2(const std::vector<GlobalVec
     }
 }
 
-void 
+void
 DirectTask::calculate_intensity_of_electromagnetic_3(const std::vector<GlobalVector>& A, std::vector<GlobalVector>& E) {
     auto& _time = _time_mesh.get_time_nodes_ref();
     GlobalVector zeros(A[0].get_size());
@@ -69,7 +64,9 @@ DirectTask::calculate_intensity_of_electromagnetic_3(const std::vector<GlobalVec
         E.push_back(-1.0 * (k3 * A[i - 3] + k2 * A[i - 2] + k1 * A[i - 1] + k * A[i]));
     }
 }
+#pragma endregion
 
+#pragma region EMFieldValueGetters
 vector3D
 DirectTask::get_A_at_axisymmetric(double_t x, double_t y, double_t z, double_t t) {
     FileLogger* fl = new FileLogger();
@@ -103,16 +100,16 @@ DirectTask::get_A_at_axisymmetric(double_t x, double_t y, double_t z, double_t t
         ans[0] = -ans2D * y / r; ans[1] = ans2D * x / r;
     }
     catch (std::runtime_error& rterr) {
-        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+        fl->write_alert_message("Error at DirectTask::get_A_at_axisymmetric. " + std::string(rterr.what()));
     }
     catch (std::exception& ex) {
-        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+        fl->write_alert_message("Unexpected exception at DirectTask::get_A_at_axisymmetric. " + std::string(ex.what()));
     }
     delete fl;
     return ans;
 }
 
-vector3D 
+vector3D
 DirectTask::get_E_at_axisymmetric(double_t x, double_t y, double_t z, double_t t) {
     if (_E_2D.size() == 0) calculate_intensity_of_electromagnetic(_A_2D, _E_2D);
     FileLogger* fl = new FileLogger();
@@ -124,7 +121,7 @@ DirectTask::get_E_at_axisymmetric(double_t x, double_t y, double_t z, double_t t
     auto& time_r = _time_mesh.get_time_nodes_ref();
     try {
         if (r == 0.0 or r <= arr_r_r.front() or arr_r_r.back() <= r or
-                        z <= arr_z_r.front() or arr_z_r.back() <= z) return ans;
+            z <= arr_z_r.front() or arr_z_r.back() <= z) return ans;
 
         size_t time_index(0);
         if (time_r.size() > 1 and (t < time_r.front() or time_r.back() < t)) throw new std::runtime_error("Point out of time area.");                                                //
@@ -146,16 +143,16 @@ DirectTask::get_E_at_axisymmetric(double_t x, double_t y, double_t z, double_t t
         ans[0] = -ans2D * y / r; ans[1] = ans2D * x / r;
     }
     catch (std::runtime_error& rterr) {
-        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+        fl->write_alert_message("Error at DirectTask::get_E_at_axisymmetric. " + std::string(rterr.what()));
     }
     catch (std::exception& ex) {
-        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+        fl->write_alert_message("Unexpected exception at DirectTask::get_E_at_axisymmetric. " + std::string(ex.what()));
     }
     delete fl;
     return ans;
 }
 
-vector3D 
+vector3D
 DirectTask::get_EMF_at_axisymmetric(double_t x, double_t y, double_t z, double_t t) {
     if (_E_2D.size() == 0) calculate_intensity_of_electromagnetic(_A_2D, _E_2D);
     auto ans = get_E_at_axisymmetric(x, y, z, t);
@@ -165,7 +162,7 @@ DirectTask::get_EMF_at_axisymmetric(double_t x, double_t y, double_t z, double_t
     return ans;
 }
 
-vector3D 
+vector3D
 DirectTask::get_A_at_anomalous_with_index(double_t x, double_t y, double_t z, double_t t, size_t i) {
     if (i > _mesh3D.size()) throw new std::runtime_error("Index out of 3D solutions amount.");
     FileLogger* fl = new FileLogger();
@@ -207,16 +204,16 @@ DirectTask::get_A_at_anomalous_with_index(double_t x, double_t y, double_t z, do
         ans = BasisFunction::count_3D(q, eps, nu, khi);
     }
     catch (std::runtime_error& rterr) {
-        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+        fl->write_alert_message("Error at DirectTask::get_A_at_anomalous_with_index. " + std::string(rterr.what()));
     }
     catch (std::exception& ex) {
-        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+        fl->write_alert_message("Unexpected exception at DirectTask::get_A_at_anomalous_with_index. " + std::string(ex.what()));
     }
     delete fl;
     return ans;
 }
 
-vector3D 
+vector3D
 DirectTask::get_E_at_anomalous_with_index(double_t x, double_t y, double_t z, double_t t, size_t i) {
     if (i > _mesh3D.size()) throw new std::runtime_error("Index out of 3D solutions amount.");
     if (_E_3D.size() == 0) _E_3D.push_back(std::vector<GlobalVector>());
@@ -260,16 +257,16 @@ DirectTask::get_E_at_anomalous_with_index(double_t x, double_t y, double_t z, do
         ans = BasisFunction::count_3D(q, eps, nu, khi);
     }
     catch (std::runtime_error& rterr) {
-        fl->write_alert_message("Error at FEM2D::solve_elliptical. " + std::string(rterr.what()));
+        fl->write_alert_message("Error at DirectTask::get_E_at_anomalous_with_index. " + std::string(rterr.what()));
     }
     catch (std::exception& ex) {
-        fl->write_alert_message("Unexpected exception at FEM2D::solve_elliptical. " + std::string(ex.what()));
+        fl->write_alert_message("Unexpected exception at DirectTask::get_E_at_anomalous_with_index. " + std::string(ex.what()));
     }
     delete fl;
     return ans;
 }
 
-vector3D 
+vector3D
 DirectTask::get_EMF_at_anomalous_with_index(double_t x, double_t y, double_t z, double_t t, size_t i) {
     if (i > _mesh3D.size()) throw new std::runtime_error("Index out of 3D solutions amount.");
     if (_E_3D.size() == 0) _E_3D.push_back(std::vector<GlobalVector>());
@@ -282,45 +279,7 @@ DirectTask::get_EMF_at_anomalous_with_index(double_t x, double_t y, double_t z, 
 }
 
 [[maybe_unused]]
-std::variant<double_t, vector3D> 
-DirectTask::get_A_at(double_t x, double_t y, double_t z, double_t t, bool return_as_vector) {
-    //double_t r = sqrt(x * x + y * y);
-    //auto value = 0.0; // FEM2D::instance->get_A_at(r, z, t);
-    //double_t Ax = -value * y / r;
-    //double_t Ay =  value * x / r;
-    //auto fems3D_ptr = DirectTask::fems3d_instances;
-    //if (!fems3D_ptr or fems3D_ptr->size() == 0) return value;
-    //else for (auto fem3D = fems3D_ptr->begin(); fem3D != fems3D_ptr->end(); fem3D++) {
-    //    auto vector_i = fem3D->get_A_at(x, y, z, t);
-    //    Ax += vector_i[0];
-    //    Ay += vector_i[1];
-    //    return vector3D{ Ax, Ay, 0.0 };
-    //}
-    return vector3D{ 0.0, 0.0, 0.0 };
-}
-
-[[maybe_unused]]
-std::variant<double_t, vector3D> 
-DirectTask::get_E_at(double_t x, double_t y, double_t z, double_t t, bool return_as_vector) {
-    //double_t r = sqrt(x * x + y * y);
-    //auto value = DirectTask::fem2d_instance->get_E_at(r, z, t);
-    //double_t Ex = -value * y / r; double_t Ey =  value * x / r;
-    //auto fems3D_ptr = DirectTask::fems3d_instances;
-    //if (!fems3D_ptr or fems3D_ptr->size() == 0) {
-    //    if (return_as_vector) return vector3D{ Ex, Ey, 0.0 };
-    //    else return value;
-    //}
-    //else for (auto fem3D = fems3D_ptr->begin(); fem3D != fems3D_ptr->end(); fem3D++) {
-    //    auto vector_i = fem3D->get_E_at(x, y, z, t);
-    //    Ex += vector_i[0];
-    //    Ey += vector_i[1];
-    //    return vector3D{ Ex, Ey, 0.0 };
-    //}
-    return vector3D{ 0.0, 0.0, 0.0 };
-}
-
-[[maybe_unused]]
-vector3D 
+vector3D
 DirectTask::get_A(double_t x, double_t y, double_t z, double_t t) {
     // Get A from axisymmetric solution.
     vector3D ans = get_A_at_axisymmetric(x, y, z, t);
@@ -334,7 +293,7 @@ DirectTask::get_A(double_t x, double_t y, double_t z, double_t t) {
     return ans;
 }
 
-vector3D 
+vector3D
 DirectTask::get_E(double_t x, double_t y, double_t z, double_t t) {
     // Get E from axisymmetric solution.
     vector3D ans = get_E_at_axisymmetric(x, y, z, t);
@@ -348,7 +307,7 @@ DirectTask::get_E(double_t x, double_t y, double_t z, double_t t) {
     return ans;
 }
 
-vector3D 
+vector3D
 DirectTask::get_EMF(double_t x, double_t y, double_t z, double_t t) {
     // Get EMF from axisymmetric solution.
     vector3D ans = get_EMF_at_axisymmetric(x, y, z, t);
@@ -363,7 +322,7 @@ DirectTask::get_EMF(double_t x, double_t y, double_t z, double_t t) {
 }
 
 [[maybe_unused]]
-vector3D 
+vector3D
 DirectTask::get_E(double_t x, double_t y, double_t z, size_t index_t) {
     //double_t r = sqrt(x * x + y * y);
     //auto value = DirectTask::fem2d_instance->get_E_at(r, z, index_t);
@@ -381,55 +340,47 @@ DirectTask::get_E(double_t x, double_t y, double_t z, size_t index_t) {
 }
 
 [[maybe_unused]]
-vector3D 
-DirectTask::get_EMF(double_t x, double_t y, double_t z, size_t index_t)
-{
-    return vector3D();
-}
+vector3D
+DirectTask::get_EMF(double_t x, double_t y, double_t z, size_t index_t) { return vector3D(); }
+#pragma endregion
 
 // Questionable algorithm.
 std::pair<double_t, bool> 
 DirectTask::select_previous_sigma_at(double_t x, double_t y, double_t z) {
     double_t current_sigma = self_instance->_mesh2D.get_sigma_at(x, y, z);
-    
     if (!self_instance->_mesh3D.empty()) for (size_t i(0); i < self_instance->_mesh3D.size() - 1; ++i) {
         auto sigma_an = self_instance->_mesh3D[i].get_sigma_at(x, y, z);
         if (sigma_an != current_sigma)
             return { current_sigma, true };
     }
-
-
-    //if (!self_instance->_mesh3D.empty()) for (auto& mesh3d : self_instance->_mesh3D) {
-    //    auto sigma_an = mesh3d.get_sigma_at(x, y, z);
-    //    if (sigma_an != current_sigma)
-    //        return { current_sigma, true };
-    //}
-    
     return {current_sigma, false};
 }
 
-void 
+#pragma region MeshBuilders
+void
 DirectTask::build_axisymmetric_mesh(const AreaBuffer2D& area_buffer, const DirectTaskInfoBuffer& info_buffer) {
     CylindricalBuilder mesh_builder_2D(area_buffer, info_buffer);
     _mesh2D = mesh_builder_2D.generate();
     MeshWriter::write_2D_mesh(&_mesh2D);
 }
 
-void 
+void
 DirectTask::build_anomalous_mesh(const AreaBuffer3D& anomaly, const DirectTaskInfoBuffer& info_buff, size_t anomaly_num) {
     CartesianBuilder mesh_builder_3D(anomaly, info_buff); auto mesh_3D = mesh_builder_3D.generate();
     _mesh3D.push_back(mesh_3D);
     //MeshWriter::write_3D_mesh(&mesh_3D, anomaly_num);
 }
 
-void 
+void
 DirectTask::build_time_mesh(const TimeBuffer& time_buff, const DirectTaskInfoBuffer& info_buffer) {
-    TimeBuilder time_builder; 
+    TimeBuilder time_builder;
     _time_mesh = time_builder.generate(time_buff, info_buffer);
     MeshWriter::write_time_mesh(&_time_mesh);
 }
+#pragma endregion
 
-void 
+#pragma region FieldsCalculation
+void
 DirectTask::calculate_axisymmetric_field(ISolver* solver) {
     FileLogger* fl = new FileLogger();
     try {
@@ -437,9 +388,7 @@ DirectTask::calculate_axisymmetric_field(ISolver* solver) {
         _fem2D = new FEM2D(&_mesh2D, &_time_mesh, _equation_type, _time_scheme, _time_basis);
         _fem2D->set_solver(solver);
         _fem2D->solve(induction_loop_radius, electric_current_density);
-        //_fem2D->calculate_intensity_of_electromagnetic_field(_time_basis);
-        _fem2D->write_answer(); // ! Parallel
-        //DirectTask::fem2d_instance = _fem2D;
+        _fem2D->write_answer(); // ! Parallel ?
     }
     catch (std::runtime_error& rt_err) {
         fl->write_alert_message("Runtime error occurred in DirectTask::calculate_axisymmetric_field: " + std::string(rt_err.what()));
@@ -447,11 +396,10 @@ DirectTask::calculate_axisymmetric_field(ISolver* solver) {
     catch (std::exception& ex) {
         fl->write_alert_message("Exception occurred in DirectTask::calculate_axisymmetric_field: " + std::string(ex.what()));
     }
-    fl->write_pass_message("Axisymmetric field calculated");
     delete fl;
 }
 
-void 
+void
 DirectTask::calculate_anomalous_field(ISolver* solver, size_t task_number) {
     FileLogger* fl = new FileLogger();
     try {
@@ -460,9 +408,7 @@ DirectTask::calculate_anomalous_field(ISolver* solver, size_t task_number) {
         FEM3D* fem3D = new FEM3D(&_mesh3D[task_number], &_time_mesh, _equation_type, _time_scheme, _time_basis);
         fem3D->set_solver(solver);
         fem3D->solve();
-        //fem3D->calculate_intensity_of_electromagnetic_field(_time_basis);
         fem3D->write_answer();
-        //fem3D->measure_intensity_of_anomalious_field(*_receivers, &_time_mesh);
         _fem3D->push_back(*fem3D);
     }
     catch (std::runtime_error& rt_err) {
@@ -474,12 +420,12 @@ DirectTask::calculate_anomalous_field(ISolver* solver, size_t task_number) {
     fl->write_pass_message("Axisymmetric field calculated");
     delete fl;
 }
+#pragma endregion
 
+#pragma region Measuring
 [[maybe_unused]]
-void 
-DirectTask::measure_potential_of_electromagnetic_field() {
-}
-
+void
+DirectTask::measure_potential_of_electromagnetic_field() {}
 
 void
 DirectTask::measure_intensity_of_electromagnetic_field() {
@@ -499,16 +445,15 @@ DirectTask::measure_intensity_of_electromagnetic_field() {
         MeasureWriter::write_E(&_indications_of_intensity_of_electromagnetic_field);
     }
     catch (std::runtime_error& rt_err) {
-        fl->write_alert_message("Runtime error occurred in DirectTask::measure_electromagnetic_field: " + std::string(rt_err.what()));
+        fl->write_alert_message("Runtime error occurred in DirectTask::measure_intensity_of_electromagnetic_field: " + std::string(rt_err.what()));
     }
     catch (std::exception& ex) {
-        fl->write_alert_message("Exception occurred in DirectTask::measure_electromagnetic_field: " + std::string(ex.what()));
+        fl->write_alert_message("Exception occurred in DirectTask::measure_intensity_of_electromagnetic_field: " + std::string(ex.what()));
     }
-    fl->write_pass_message("Electromagnetic field measured.");
     delete fl;
 }
 
-void 
+void
 DirectTask::measure_EMF_of_electromagnetic_field() {
     FileLogger* fl = new FileLogger();
     try {
@@ -526,16 +471,16 @@ DirectTask::measure_EMF_of_electromagnetic_field() {
         MeasureWriter::write_EMF(&_indications_of_EMF_of_electromagnetic_field);
     }
     catch (std::runtime_error& rt_err) {
-        fl->write_alert_message("Runtime error occurred in DirectTask::measure_electromagnetic_field: " + std::string(rt_err.what()));
+        fl->write_alert_message("Runtime error occurred in DirectTask::measure_EMF_of_electromagnetic_field: " + std::string(rt_err.what()));
     }
     catch (std::exception& ex) {
-        fl->write_alert_message("Exception occurred in DirectTask::measure_electromagnetic_field: " + std::string(ex.what()));
+        fl->write_alert_message("Exception occurred in DirectTask::measure_EMF_of_electromagnetic_field: " + std::string(ex.what()));
     }
-    fl->write_pass_message("Electromagnetic field measured.");
     delete fl;
 }
 
-void DirectTask::write_last_anomaly_measures() {
+void 
+DirectTask::write_last_anomaly_measures() {
     std::ofstream fout("Data\\Output\\Measures\\EF1.txt");
     auto& times = _time_mesh.get_time_nodes_ref();
     auto last_anomaly_index = _fem3D->size() - 1;
@@ -550,3 +495,4 @@ void DirectTask::write_last_anomaly_measures() {
     }
     fout.close();
 }
+#pragma endregion

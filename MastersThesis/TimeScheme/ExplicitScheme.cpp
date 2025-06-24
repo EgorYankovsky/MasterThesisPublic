@@ -3,21 +3,25 @@
 void ExplicitScheme::basis_1(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b, 
                              CylindricalMesh* mesh, TimeMesh* time_mesh, 
                              std::vector<GlobalVector>* solutions, size_t& time_iter) {
+    throw std::runtime_error("Can't use this not fixed scheme.");
 }
 
 void ExplicitScheme::basis_2(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b, 
                              CylindricalMesh* mesh, TimeMesh* time_mesh, 
                              std::vector<GlobalVector>* solutions, size_t& time_iter) {
+    throw std::runtime_error("Can't use this not fixed scheme.");
 }
 
 void ExplicitScheme::basis_3(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b, 
                              CylindricalMesh* mesh, TimeMesh* time_mesh, 
                              std::vector<GlobalVector>* solutions, size_t& time_iter) {
+    throw std::runtime_error("Can't use this not fixed scheme.");
 }
 
 void ExplicitScheme::basis_1(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b,
                              CartesianMesh* mesh, TimeMesh* time_mesh,
                              std::vector<GlobalVector>* solutions, size_t& time_iter) {
+    throw std::runtime_error("Can't use this not fixed scheme.");
     auto& local_elements_r = mesh->get_local_elements_ref();
     auto& points_r = mesh->get_points_ref();
     auto& ribs_r = mesh->get_ribs_ref();
@@ -33,7 +37,7 @@ void ExplicitScheme::basis_1(GlobalMatrix& A, const GlobalMatrix& M, GlobalVecto
     double_t deltaT = t_i - t_i_1;
     GlobalMatrix A1; A1.copy(A);
     A = (1.0 / deltaT) * M;
-    GlobalVector b_i_1(ribs_r.size()); b_i_1.fill(local_elements_r, ribs_r, t_i_1);
+    GlobalVector b_i_1(ribs_r.size()); //b_i_1.fill(local_elements_r, ribs_r, t_i_1);
     b = b_i_1 + (1.0 / deltaT * M + A1) * q_1;
 }
 
@@ -41,6 +45,7 @@ void ExplicitScheme::basis_2(GlobalMatrix& A, const GlobalMatrix& M, GlobalVecto
                              TimeMesh* time_mesh, std::vector<GlobalVector>* solutions, size_t& time_iter) {
     // (deltT1 / (deltT * deltT0) * M)q_j = 
     // = b_j_1 - (deltT0 - deltT1) / (deltT0 * deltT1) * M * q_j_1 + deltT0 / (deltT * deltT1) * M * q_j_2 + G * q_j_1
+    throw std::runtime_error("Can't use this not fixed scheme.");
     auto& local_elements_r = mesh->get_local_elements_ref();
     auto& points_r = mesh->get_points_ref();
     auto& ribs_r = mesh->get_ribs_ref();
@@ -59,12 +64,13 @@ void ExplicitScheme::basis_2(GlobalMatrix& A, const GlobalMatrix& M, GlobalVecto
     double_t deltT1 = t_i_1 - t_i_2;
     GlobalMatrix A1; A1.copy(A);
     A = (deltT1 / (deltT0 * deltT)) * M;
-    GlobalVector b_i_1(ribs_r.size()); b_i_1.fill(local_elements_r, ribs_r, t_i_1);
+    GlobalVector b_i_1(ribs_r.size()); //b_i_1.fill(local_elements_r, ribs_r, t_i_1);
     b = b_i_1 - ((deltT0 - deltT1) / (deltT0 * deltT1)) * M * q_1 + deltT0 / (deltT1 * deltT) * M * q_2 + A1 * q_1;
 }
 
 void ExplicitScheme::basis_3(GlobalMatrix& A, const GlobalMatrix& M, GlobalVector& b, CartesianMesh* mesh, 
                              TimeMesh* time_mesh, std::vector<GlobalVector>* solutions, size_t& time_iter) {
+    throw std::runtime_error("Can't use this not fixed scheme.");
     auto& local_elements_r = mesh->get_local_elements_ref();
     auto& points_r = mesh->get_points_ref();
     auto& ribs_r = mesh->get_ribs_ref();
@@ -88,7 +94,7 @@ void ExplicitScheme::basis_3(GlobalMatrix& A, const GlobalMatrix& M, GlobalVecto
     double_t deltT23 = t_i_2 - t_i_3;
     GlobalMatrix A1; A1.copy(A);
     A = (deltT12 * deltT13 / (deltT03 * deltT02 * deltT01)) * M;
-    GlobalVector b_i_1(ribs_r.size()); b_i_1.fill(local_elements_r, ribs_r, t_i_1);
+    GlobalVector b_i_1(ribs_r.size()); //b_i_1.fill(local_elements_r, ribs_r, t_i_1);
     b = b_i_1 - deltT01 * deltT12 / (deltT23 * deltT13 * deltT03) * M * q_3 + deltT01 * deltT13 / (deltT23 * deltT12 * deltT02) * M * q_2  - (deltT01 * (deltT13 + deltT12) - deltT13 * deltT12) / (deltT13 * deltT12 * deltT01) * M * q_1 - A1 * q_1;
 }
 

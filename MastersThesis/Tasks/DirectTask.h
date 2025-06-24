@@ -1,7 +1,5 @@
 #pragma once
 
-#include <variant>
-
 #include "..\FEM\FEM2D.h"
 #include "..\FEM\FEM3D.h"
 #include "..\Mesh\Meshes\GeneralMeshesHeader.h"
@@ -61,9 +59,6 @@ public:
 	static double_t electric_current_density;
 	static double_t induction_loop_radius;
 	
-	[[deprecated]] static std::variant<double_t, vector3D> get_A_at(double_t x, double_t y, double_t z, double_t t, bool return_as_vector = false);
-	[[deprecated]] static std::variant<double_t, vector3D> get_E_at(double_t x, double_t y, double_t z, double_t t, bool return_as_vector = false);
-	
 	vector3D get_A(double_t x, double_t y, double_t z, double_t t);
 	vector3D get_E(double_t x, double_t y, double_t z, double_t t);
 	vector3D get_EMF(double_t x, double_t y, double_t z, double_t t);
@@ -74,9 +69,7 @@ public:
 	static DirectTask* self_instance;
 	inline static vector3D static_get_E(double_t x, double_t y, double_t z, double_t t) { return self_instance->get_E(x, y, z, t); };
 	inline void update_instance() { self_instance = this; }; // OMG, will it work?
-	//static FEM2D* fem2d_instance;
-	//static std::vector<FEM3D>* fems3d_instances;
-
+	
 	static std::pair<double_t, bool> select_previous_sigma_at(double_t x, double_t y, double_t z);
 
 	void build_axisymmetric_mesh(const AreaBuffer2D& area_buffer, const DirectTaskInfoBuffer& info_buffer);
