@@ -19,25 +19,24 @@ try:
     field9 = data[:, 9]  # Fifth column - field intensity at receiver 4
     
     # Create the plot
-    plt.figure(figsize=(12, 6))
-    plt.plot(time, field1, label='Receiver 1', linewidth=1)
-    plt.plot(time, field2, label='Receiver 2', linewidth=1)
-    plt.plot(time, field3, label='Receiver 3', linewidth=1)
-    plt.plot(time, field4, label='Receiver 4', linewidth=1)
-    plt.plot(time, field5, label='Receiver 5', linewidth=1)
-    plt.plot(time, field6, label='Receiver 6', linewidth=1)
-    plt.plot(time, field7, label='Receiver 7', linewidth=1)
-    plt.plot(time, field8, label='Receiver 8', linewidth=1)
-    plt.plot(time, field9, label='Receiver 9', linewidth=1)
+    plt.figure(figsize=(8, 6))
+    plt.plot(time, field1, linewidth=1)
+    plt.plot(time, field2, linewidth=1)
+    plt.plot(time, field3, linewidth=1)
+    plt.plot(time, field4, linewidth=1)
+    plt.plot(time, field5, linewidth=1)
+    plt.plot(time, field6, linewidth=1)
+    plt.plot(time, field7, linewidth=1)
+    plt.plot(time, field8, linewidth=1)
+    plt.plot(time, field9, linewidth=1)
     
     # Set logarithmic scale for both axes
     plt.xscale('log')
     plt.yscale('log')
     
     # Customize the plot
-    plt.title('Electromagnetic Field Intensity Over Time (Log Scale)')
-    plt.xlabel('Time (seconds)')
-    plt.ylabel('Field Intensity')
+    plt.xlabel('Время (сек)')
+    plt.ylabel('ЭДС (В)')
     plt.legend()
     
     # Save the plot

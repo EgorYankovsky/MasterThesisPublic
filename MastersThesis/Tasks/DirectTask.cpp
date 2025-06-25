@@ -156,9 +156,9 @@ vector3D
 DirectTask::get_EMF_at_axisymmetric(double_t x, double_t y, double_t z, double_t t) {
     if (_E_2D.size() == 0) calculate_intensity_of_electromagnetic(_A_2D, _E_2D);
     auto ans = get_E_at_axisymmetric(x, y, z, t);
-    ans[0] *= 2.0 * _pi * induction_loop_radius;
-    ans[1] *= 2.0 * _pi * induction_loop_radius;
-    ans[2] *= 2.0 * _pi * induction_loop_radius;
+    ans[0] *= 2.0 * _pi * sqrt(x * x + y * y);
+    ans[1] *= 2.0 * _pi * sqrt(x * x + y * y);
+    ans[2] *= 2.0 * _pi * sqrt(x * x + y * y);
     return ans;
 }
 
@@ -271,10 +271,10 @@ DirectTask::get_EMF_at_anomalous_with_index(double_t x, double_t y, double_t z, 
     if (i > _mesh3D.size()) throw new std::runtime_error("Index out of 3D solutions amount.");
     if (_E_3D.size() == 0) _E_3D.push_back(std::vector<GlobalVector>());
     if (_E_3D[i].size() == 0) calculate_intensity_of_electromagnetic(_A_3D[i], _E_3D[i]);
-    auto ans = get_E_at_axisymmetric(x, y, z, t);
-    ans[0] *= 2.0 * _pi * induction_loop_radius;
-    ans[1] *= 2.0 * _pi * induction_loop_radius;
-    ans[2] *= 2.0 * _pi * induction_loop_radius;
+    auto ans = get_E_at_anomalous_with_index(x, y, z, t, i);
+    ans[0] *= 2.0 * _pi * sqrt(x * x + y * y);
+    ans[1] *= 2.0 * _pi * sqrt(x * x + y * y);
+    ans[2] *= 2.0 * _pi * sqrt(x * x + y * y);
     return ans;
 }
 
@@ -481,14 +481,14 @@ DirectTask::measure_EMF_of_electromagnetic_field() {
 
 void 
 DirectTask::write_last_anomaly_measures() {
-    std::ofstream fout("Data\\Output\\Measures\\EF1.txt");
+    std::ofstream fout("Data\\Output\\Measures\\EMF_F1.txt");
     auto& times = _time_mesh.get_time_nodes_ref();
     auto last_anomaly_index = _fem3D->size() - 1;
     for (auto& ti : times) {
         fout << std::scientific << std::setprecision(15) << ti << " ";
         for (auto receiver = _receivers->begin(); receiver != _receivers->end(); receiver++) {
-            auto v = get_E_at_anomalous_with_index(receiver->x, receiver->y, receiver->z, ti, last_anomaly_index);
-            auto to_write = sqrt(v[0] * v[0] + v[1] * v[1]);
+            auto v = get_EMF_at_anomalous_with_index(receiver->x, receiver->y, receiver->z, ti, last_anomaly_index);
+            auto to_write = sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
             fout << std::scientific << std::setprecision(15) << to_write << " ";
         }
         fout << std::endl;

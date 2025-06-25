@@ -10,8 +10,8 @@ immutable_x_k = [(15, 0.625), (10, 1.0), (15, 1.6)]
 immutable_y = [-40000.0, -100.0, 100.0, 40000.0]
 immutable_y_k = [(15, 0.625), (10, 1.0), (15, 1.6)]
 
-immutable_z = [-25000.0, -1500.0, -500.0, -400.0, -200.0, -100.0, 0.0, 25000.0]
-immutable_z_k = [(7, 0.554), (8, 0.7246), (4, 0.8696), (10, 1.0), (4, 1.15), (3, 1.075), (10, 1.9)]
+immutable_z = [-25000.0, -1500.0, -500.0, -150.0, -100.0, -50.0, 0.0, 25000.0]
+immutable_z_k = [(9, 0.5917), (8, 0.9661), (7, 0.7272), (5, 1.0), (5, 1.0), (4, 1.15), (15, 1.575)]
 
 x, y, z = [], [], []
 
@@ -89,4 +89,9 @@ for z_i in z_layers:
     if z_i != z_layers[0] and z_i != z_layers[-1]:
         plt.plot([immutable_x[0], immutable_x[-1]], [z_i, z_i], color='black')
         
+plt.show()
+
+for x_i in x: plt.plot([x_i, x_i], [immutable_y[0], immutable_y[-1]], color='black', linewidth=0.2)
+for y_i in y: plt.plot([immutable_x[0], immutable_x[-1]], [y_i, y_i], color='black', linewidth=0.2)
+    
 plt.show()
