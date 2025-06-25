@@ -270,6 +270,15 @@
     <ClCompile Include="Tasks\PhysicsInverseTask.cpp">
       <Filter>Исходные файлы\Tasks</Filter>
     </ClCompile>
+    <ClCompile Include="Mathematical objects\Matrix.cpp">
+      <Filter>Исходные файлы\Mathematical objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Mathematical objects\Vector.cpp">
+      <Filter>Исходные файлы\Mathematical objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Solver\Gauss.cpp">
+      <Filter>Исходные файлы\Solver</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainHeader.h">
@@ -475,6 +484,15 @@
     </ClInclude>
     <ClInclude Include="Tasks\PhysicsInverseTask.h">
       <Filter>Файлы заголовков\Tasks</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\Matrix.h">
+      <Filter>Файлы заголовков\Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Mathematical objects\Vector.h">
+      <Filter>Файлы заголовков\Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Solver\Gauss.h">
+      <Filter>Файлы заголовков\Solver</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

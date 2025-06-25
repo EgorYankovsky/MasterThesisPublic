@@ -9,6 +9,7 @@
 #include "..\IO\Writer\MeasureWriter.h"
 
 class LocalVector3D;
+class GeometryInverseTask;
 
 class DirectTask {
 private:
@@ -94,6 +95,9 @@ public:
 
 	void write_last_anomaly_measures();
 
+	const std::vector<double_t>& get_times() { return _time_mesh.get_time_nodes_ref(); };
+	std::vector<Receiver> get_receivers() { return *_receivers; }
+
 	DirectTask() {};
 	DirectTask(EquationType equation_type, TimeScheme time_scheme, uint16_t time_basis, std::vector<Receiver>* receivers,
 		double_t electric_current_density, double_t induction_loop_radius) : _equation_type(equation_type), _time_scheme(time_scheme), 
@@ -104,4 +108,5 @@ public:
 	~DirectTask() {};
 
 	friend class LocalVector3D;
+	friend class GeometryInverseTask;
 };

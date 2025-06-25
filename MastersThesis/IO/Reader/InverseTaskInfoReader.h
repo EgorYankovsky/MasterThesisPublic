@@ -14,6 +14,7 @@ class InverseTaskInfoReader {
 private:
     const static std::string default_path;
     InverseTaskInfoBuffer buffer;
+    void set_parameters(std::vector<double_t>& params, const std::string& info);
 public:
     void read(const std::string& file_path);
     inline void read() { read(default_path); }

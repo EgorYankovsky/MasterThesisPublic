@@ -37,3 +37,66 @@ void GeometryInverseTask::generate_synthetic_data(const DirectTaskInfoBuffer& di
         fl->write_alert_message("Unexpected exception at InverseTask::generate_synthetic_data: " + std::string(ex.what()));
     }
 }
+
+void GeometryInverseTask::prepare_direct_data(AreaBuffer3D& anomaly) {
+    anomaly._areas[0].sigma = _physical_parameters[0];
+    double_t anom_middle_x = 0.5 * (anomaly._nodes_x[1] + anomaly._nodes_x[2]);
+    double_t anom_middle_y = 0.5 * (anomaly._nodes_y[1] + anomaly._nodes_y[2]);
+    double_t anom_middle_z = 0.5 * (anomaly._nodes_z[3] + anomaly._nodes_z[4]);
+    anomaly._nodes_x[1] = anom_middle_x - _geometric_parameters[0];
+    anomaly._nodes_x[2] = anom_middle_x + _geometric_parameters[3];
+    anomaly._nodes_y[1] = anom_middle_y - _geometric_parameters[1];
+    anomaly._nodes_y[2] = anom_middle_y + _geometric_parameters[4];
+    anomaly._nodes_z[3] = anom_middle_z - _geometric_parameters[2];
+    anomaly._nodes_z[4] = anom_middle_z + _geometric_parameters[5];
+}
+
+void 
+GeometryInverseTask::solve(AreaBuffer3D& anomaly, const DirectTaskInfoBuffer& dtib, const double_t accuracy) {
+    // Count functional.
+    double_t eps(0.0);
+
+    auto equation_type = _direct_task_solver_synthetic->_equation_type;
+    auto time_scheme = _direct_task_solver_synthetic->_time_scheme;
+    auto time_basis = _direct_task_solver_synthetic->_time_basis;
+    auto receivers = _direct_task_solver_synthetic->_receivers;
+    auto electric = _direct_task_solver_synthetic->electric_current_density;
+    auto induction_loop_radius = _direct_task_solver_synthetic->induction_loop_radius;
+
+    auto& elements = _direct_task_solver_synthetic->_mesh3D[0].get_local_elements_ref(); // Dirty moment.
+
+    // Process of solution.
+    while (accuracy <= eps) {
+        _direct_task_solver_current = std::make_unique<DirectTask>(equation_type, time_scheme,
+                                                                   time_basis, receivers, electric,
+                                                                   induction_loop_radius);
+        // Copy 2D solution.
+        _direct_task_solver_current->_mesh2D = _direct_task_solver_synthetic->_mesh2D;
+        _direct_task_solver_current->_A_2D = _direct_task_solver_synthetic->_A_2D;
+        _direct_task_solver_current->_E_2D = _direct_task_solver_synthetic->_E_2D;
+
+        // Copy time mesh.
+        _direct_task_solver_current->_time_mesh = _direct_task_solver_synthetic->_time_mesh;
+        prepare_direct_data(anomaly);
+
+        // Mesh building.
+        _direct_task_solver_current->build_anomalous_mesh(anomaly, dtib, 0);
+        
+        // Direct task solving prep.
+        MKL_INT iparm_anomalous[64]; set_pardiso_Artyom_iparam(iparm_anomalous);
+        _direct_task_solver_current->calculate_anomalous_field(new PardisoSolver(iparm_anomalous), 0);
+        _direct_task_solver_current->add_anomalous_A(0);
+        _direct_task_solver_current->update_instance();
+
+
+
+    }
+}
+
+void GeometryInverseTask::generate_SLAE(const std::vector<Receiver>& receivers, const Vector& deltB) {
+    matrix = new Matrix(deltB.get_size()); matrix->fill(_direct_task_solver_synthetic, _direct_task_solver_current, deltB);
+    vector = new Vector(deltB.get_size()); vector->fill(_direct_task_solver_synthetic, _direct_task_solver_first, 
+                                                        _direct_task_solver_current, deltB);
+    /*solver->solve(matrix, vector);*/
+
+}

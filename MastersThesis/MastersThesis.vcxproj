@@ -170,12 +170,15 @@
     <ClCompile Include="Mathematical objects\3dim\LocalVector3D.cpp" />
     <ClCompile Include="Mathematical objects\GlobalMatrix.cpp" />
     <ClCompile Include="Mathematical objects\GlobalVector.cpp" />
+    <ClCompile Include="Mathematical objects\Matrix.cpp" />
+    <ClCompile Include="Mathematical objects\Vector.cpp" />
     <ClCompile Include="Mesh\Builder\CartesianBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\CylindricalBuilder.cpp" />
     <ClCompile Include="Mesh\Builder\TimeBuilder.cpp" />
     <ClCompile Include="Mesh\Meshes\CartesianMesh.cpp" />
     <ClCompile Include="Mesh\Meshes\CylindricalMesh.cpp" />
     <ClCompile Include="Solver\CholeskyLOS.cpp" />
+    <ClCompile Include="Solver\Gauss.cpp" />
     <ClCompile Include="Solver\LOS.cpp" />
     <ClCompile Include="Solver\LULOS.cpp" />
     <ClCompile Include="Solver\MCG.cpp" />
@@ -232,6 +235,8 @@
     <ClInclude Include="Mathematical objects\GlobalVector.h" />
     <ClInclude Include="Mathematical objects\ILocalMatrix.h" />
     <ClInclude Include="Mathematical objects\ILocalVector.h" />
+    <ClInclude Include="Mathematical objects\Matrix.h" />
+    <ClInclude Include="Mathematical objects\Vector.h" />
     <ClInclude Include="Mesh\Builder\CartesianBuilder.h" />
     <ClInclude Include="Mesh\Builder\CylindricalBuilder.h" />
     <ClInclude Include="Mesh\Builder\GeneralBuilderHeader.h" />
@@ -242,6 +247,7 @@
     <ClInclude Include="Mesh\Meshes\TimeMesh.h" />
     <ClInclude Include="ParametersHeader.h" />
     <ClInclude Include="Solver\CholeskyLOS.h" />
+    <ClInclude Include="Solver\Gauss.h" />
     <ClInclude Include="Solver\ISolver.h" />
     <ClInclude Include="Solver\LOS.h" />
     <ClInclude Include="Solver\LULOS.h" />

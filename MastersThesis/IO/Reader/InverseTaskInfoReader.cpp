@@ -2,6 +2,14 @@
 
 const std::string InverseTaskInfoReader::default_path = "Data\\Input\\InverseTask\\ProblemInfo.txt";
 
+void InverseTaskInfoReader::set_parameters(std::vector<double_t>& params, const std::string& info) {
+    std::regex line_regex(R"([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)");
+    std::smatch match;
+    auto words_begin = std::sregex_iterator(info.begin(), info.end(), line_regex);
+    auto words_end = std::sregex_iterator();
+    for (auto& it = words_begin; it != words_end; ++it) params.push_back(std::stod(it->str()));
+}
+
 void InverseTaskInfoReader::read(const std::string& file_path) {
     std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
     read_logger->write_default_message("Started reading equation info file.");
@@ -22,7 +30,9 @@ void InverseTaskInfoReader::read(const std::string& file_path) {
         if (content_lines[0] == "geometry") tt = InverseTaskType::Geometry;
         else if (content_lines[0] == "physical") tt = InverseTaskType::Physical;
         else throw std::runtime_error("Unexpected equation type: " + content_lines[0]);
-        buffer = InverseTaskInfoBuffer(tt);
+        std::vector<double_t> pp{}; set_parameters(pp, content_lines[1]);
+        std::vector<double_t> gp{}; set_parameters(gp, content_lines[2]);
+        buffer = InverseTaskInfoBuffer(tt, pp, gp);
         fin.close();
     }
     catch (const std::invalid_argument& iaerr) {
