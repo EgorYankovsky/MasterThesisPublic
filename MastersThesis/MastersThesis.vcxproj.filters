@@ -213,9 +213,6 @@
     <ClCompile Include="Tasks\DirectTask.cpp">
       <Filter>Исходные файлы\Tasks</Filter>
     </ClCompile>
-    <ClCompile Include="Tasks\InverseTask.cpp">
-      <Filter>Исходные файлы\Tasks</Filter>
-    </ClCompile>
     <ClCompile Include="IO\Reader\ReceiversReader.cpp">
       <Filter>Исходные файлы\IO\Reader</Filter>
     </ClCompile>
@@ -266,6 +263,12 @@
     </ClCompile>
     <ClCompile Include="Mesh\Meshes\CylindricalMesh.cpp">
       <Filter>Исходные файлы\Mesh\Meshes</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\GeometryInverseTask.cpp">
+      <Filter>Исходные файлы\Tasks</Filter>
+    </ClCompile>
+    <ClCompile Include="Tasks\PhysicsInverseTask.cpp">
+      <Filter>Исходные файлы\Tasks</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -410,9 +413,6 @@
     <ClInclude Include="Tasks\DirectTask.h">
       <Filter>Файлы заголовков\Tasks</Filter>
     </ClInclude>
-    <ClInclude Include="Tasks\InverseTask.h">
-      <Filter>Файлы заголовков\Tasks</Filter>
-    </ClInclude>
     <ClInclude Include="IO\Reader\ReceiversReader.h">
       <Filter>Файлы заголовков\IO\Reader</Filter>
     </ClInclude>
@@ -469,6 +469,12 @@
     </ClInclude>
     <ClInclude Include="IO\Reader\InverseTaskInfoReader.h">
       <Filter>Файлы заголовков\IO\Reader</Filter>
+    </ClInclude>
+    <ClInclude Include="Tasks\GeometryInverseTask.h">
+      <Filter>Файлы заголовков\Tasks</Filter>
+    </ClInclude>
+    <ClInclude Include="Tasks\PhysicsInverseTask.h">
+      <Filter>Файлы заголовков\Tasks</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

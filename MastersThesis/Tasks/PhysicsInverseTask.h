@@ -3,7 +3,7 @@
 #include "DirectTask.h"
 #include "..\MainHeader.h"
 
-class InverseTask {
+class PhysicsInverseTask {
 private:
 	InverseTaskType _task_type = InverseTaskType::NotDeclared;
 	std::unique_ptr<DirectTask> _direct_task_solver_synthetic = nullptr_t();
@@ -16,7 +16,7 @@ public:
 	void generate_synthetic_data(const DirectTaskInfoBuffer& direct_info, const TimeBuffer& time_info, const AreaBuffer2D& area_info,
 								 const std::vector<AreaBuffer3D> anomalies_info, const std::vector<Receiver> receivers);
 
-	InverseTask() { };
-	InverseTask(const InverseTaskType& task_type) : _task_type(task_type) {};
-	~InverseTask() {};
+	PhysicsInverseTask() { };
+	PhysicsInverseTask(const InverseTaskType& task_type) : _task_type(task_type) {};
+	~PhysicsInverseTask() {};
 };

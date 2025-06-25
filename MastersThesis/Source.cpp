@@ -17,7 +17,7 @@ int main() {
                                                                            time_buff.get_time_basis(), &receivers, direct_info_buff.get_electric_current_density(),
                                                                            direct_info_buff.get_induction_loop_radius());
 
-    std::unique_ptr<InverseTask> inverse_task = std::make_unique<InverseTask>(inverse_info_buff.get_task_type());
+    std::unique_ptr<GeometryInverseTask> inverse_task = std::make_unique<GeometryInverseTask>(inverse_info_buff.get_task_type());
     inverse_task->set_direct_solver(std::move(direct_task));
     inverse_task->generate_synthetic_data(direct_info_buff, time_buff, entire_field_buff, anomalies, receivers);
     main_logger.write_pass_message("Program finished working successfully.");

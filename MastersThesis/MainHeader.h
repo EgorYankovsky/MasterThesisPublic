@@ -14,7 +14,8 @@
 #include "Solver/Solvers.h"
 #include "FolderManager/FolderManager.h"
 #include "Tasks/DirectTask.h"
-#include "Tasks/InverseTask.h"
+#include "Tasks/GeometryInverseTask.h"
+#include "Tasks/PhysicsInverseTask.h"
 #include "IO/Writer/MeasureWriter.h"
 
 const std::string kProblemInfoPath = "\\Data\\Input\\ProblemInfo.txt";

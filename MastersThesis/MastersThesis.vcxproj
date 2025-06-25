@@ -182,7 +182,8 @@
     <ClCompile Include="Solver\PardisoSolver.cpp" />
     <ClCompile Include="Source.cpp" />
     <ClCompile Include="Tasks\DirectTask.cpp" />
-    <ClCompile Include="Tasks\InverseTask.cpp" />
+    <ClCompile Include="Tasks\GeometryInverseTask.cpp" />
+    <ClCompile Include="Tasks\PhysicsInverseTask.cpp" />
     <ClCompile Include="TimeScheme\ExplicitScheme.cpp" />
     <ClCompile Include="TimeScheme\ImplicitScheme.cpp" />
     <ClCompile Include="TimeScheme\Krank_Nicholson.cpp" />
@@ -249,7 +250,8 @@
     <ClInclude Include="Solver\Solvers.h" />
     <ClInclude Include="Solver\stdafx.h" />
     <ClInclude Include="Tasks\DirectTask.h" />
-    <ClInclude Include="Tasks\InverseTask.h" />
+    <ClInclude Include="Tasks\GeometryInverseTask.h" />
+    <ClInclude Include="Tasks\PhysicsInverseTask.h" />
     <ClInclude Include="TimeScheme\ExplicitScheme.h" />
     <ClInclude Include="TimeScheme\GeneralTimeSchemeHeader.h" />
     <ClInclude Include="TimeScheme\ImplicitScheme.h" />

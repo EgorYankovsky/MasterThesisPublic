@@ -1,11 +1,11 @@
-#include "InverseTask.h"
+#include "PhysicsInverseTask.h"
 
-void InverseTask::prepare_default_direct_task_solver() {
+void PhysicsInverseTask::prepare_default_direct_task_solver() {
 
 }
 
-void InverseTask::generate_synthetic_data(const DirectTaskInfoBuffer& direct_info, const TimeBuffer& time_info, const AreaBuffer2D& area_info,
-                                          const std::vector<AreaBuffer3D> anomalies_info, const std::vector<Receiver> receivers) {
+void PhysicsInverseTask::generate_synthetic_data(const DirectTaskInfoBuffer& direct_info, const TimeBuffer& time_info, const AreaBuffer2D& area_info,
+                                                 const std::vector<AreaBuffer3D> anomalies_info, const std::vector<Receiver> receivers) {
     std::unique_ptr<FileLogger> fl = std::make_unique<FileLogger>();
     try {
         if (_direct_task_solver_synthetic == nullptr_t())
