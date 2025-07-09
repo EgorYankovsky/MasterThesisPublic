@@ -13,6 +13,15 @@ Vector Gauss::solve(const Matrix& A, const Vector& b) {
     }
 
     for (size_t k = 0; k < n; ++k) {
+        for (size_t ii(0); ii < 7; ++ii) {
+            for (size_t jj(0); jj < 7; ++jj) {
+                std::cout << A_copy(ii, jj) << " ";
+            }
+            std::cout << b_copy(ii) << std::endl;
+        }
+
+
+
         size_t max_row = k;
         double_t max_val = std::abs(A_copy(k, k));
         for (size_t i = k + 1; i < n; ++i) {
@@ -26,7 +35,7 @@ Vector Gauss::solve(const Matrix& A, const Vector& b) {
             std::swap(b_copy(k), b_copy(max_row));
         }
 
-        if (std::abs(A_copy(k, k)) < 1e-12) throw std::runtime_error("Matrix is singular or nearly singular");
+        //if (std::abs(A_copy(k, k)) < 1e-12) throw std::runtime_error("Matrix is singular or nearly singular");
 
         double_t pivot = A_copy(k, k);
         for (size_t j = k; j < n; ++j) A_copy(k, j) /= pivot;
@@ -44,6 +53,6 @@ Vector Gauss::solve(const Matrix& A, const Vector& b) {
         x(k) = b_copy(k);
         for (size_t j = k + 1; j < n; ++j) x(k) -= A_copy(k, j) * x(j);
     }
-
+    
     return x;
 }

@@ -18,5 +18,11 @@ public:
     inline double_t& operator()(size_t i, size_t j) { return _values[i][j]; }
     inline size_t get_size() const { return _values.size(); }
 
-    void fill(std::shared_ptr<DirectTask> synthetic, std::shared_ptr<DirectTask> current, const Vector& deltB);
+    double_t get_at(size_t i, size_t j) const { return _values[i][j]; }
+    void set_at(size_t i, size_t j, double_t value) { _values[i][j] = value; }
+
+
+    [[deprecated]] void fill(std::shared_ptr<DirectTask> synthetic, std::shared_ptr<DirectTask> current, const Vector& deltB);
+    void fill(std::shared_ptr<DirectTask> synthetic, std::shared_ptr<DirectTask> current,
+              const Vector& solution, const Vector& prev_solution);
 };

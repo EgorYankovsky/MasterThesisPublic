@@ -24,6 +24,7 @@ int main() {
                                                                                               inverse_info_buff.get_geometric_parameters());
     inverse_task->set_direct_solver(std::move(direct_task));
     inverse_task->generate_synthetic_data(direct_info_buff, time_buff, entire_field_buff, anomalies, receivers);
+    inverse_task->solve(anomalies[0], direct_info_buff);
     main_logger.write_pass_message("Program finished working successfully.");
     return 0;
 }
