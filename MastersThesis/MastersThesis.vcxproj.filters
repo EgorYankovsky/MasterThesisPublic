@@ -130,6 +130,30 @@
     <Filter Include="Файлы ресурсов\DirectTask\Anomalies">
       <UniqueIdentifier>{527a1bc9-c42f-477e-ae18-4af641328a24}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Исходные файлы\Elements">
+      <UniqueIdentifier>{ef11c418-d7a8-4e90-8ed1-7411f3908bbe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Elements">
+      <UniqueIdentifier>{40892b97-7465-4b3d-af2d-38e89d476341}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\New Mathematicsl objects">
+      <UniqueIdentifier>{a68006f5-24f2-4ca7-8559-205aa003695d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\New Mathematical objects">
+      <UniqueIdentifier>{28cacdf2-1766-4f95-951a-06f2884a894f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\New Mesh">
+      <UniqueIdentifier>{9eaae9f3-2259-4e9e-a2c9-06fdb322d29f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\New Mesh">
+      <UniqueIdentifier>{040d3b88-8e21-4377-84fd-84593ce668bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\New Mesh\MeshGenerators">
+      <UniqueIdentifier>{46975fc3-e9f4-4124-bfa3-d5b2826a0550}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\New Mesh\MeshGenerators">
+      <UniqueIdentifier>{1cc54a5f-dd1d-4536-883d-e867848d0744}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source.cpp">
@@ -246,9 +270,6 @@
     <ClCompile Include="IO\Writer\SolutionWriter.cpp">
       <Filter>Исходные файлы\IO\Writer</Filter>
     </ClCompile>
-    <ClCompile Include="IO\InputBuffer\3DAreaBuffer.cpp">
-      <Filter>Исходные файлы\IO\InputBuffer</Filter>
-    </ClCompile>
     <ClCompile Include="additional_functions.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
@@ -278,6 +299,27 @@
     </ClCompile>
     <ClCompile Include="Solver\Gauss.cpp">
       <Filter>Исходные файлы\Solver</Filter>
+    </ClCompile>
+    <ClCompile Include="Elements\Hexahedron.cpp">
+      <Filter>Исходные файлы\Elements</Filter>
+    </ClCompile>
+    <ClCompile Include="Elements\Parallelepiped.cpp">
+      <Filter>Исходные файлы\Elements</Filter>
+    </ClCompile>
+    <ClCompile Include="New Mathematical objects\DenseMatrix.cpp">
+      <Filter>Исходные файлы\New Mathematicsl objects</Filter>
+    </ClCompile>
+    <ClCompile Include="New Mathematical objects\SparseMatrix.cpp">
+      <Filter>Исходные файлы\New Mathematicsl objects</Filter>
+    </ClCompile>
+    <ClCompile Include="Elements\Rectangle.cpp">
+      <Filter>Исходные файлы\Elements</Filter>
+    </ClCompile>
+    <ClCompile Include="New Mesh\MeshGenerators\CartesianMeshGenerator.cpp">
+      <Filter>Исходные файлы\New Mesh\MeshGenerators</Filter>
+    </ClCompile>
+    <ClCompile Include="New Mesh\MeshGenerators\CylindricalMeshGenerator.cpp">
+      <Filter>Исходные файлы\New Mesh\MeshGenerators</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -493,6 +535,42 @@
     </ClInclude>
     <ClInclude Include="Solver\Gauss.h">
       <Filter>Файлы заголовков\Solver</Filter>
+    </ClInclude>
+    <ClInclude Include="Elements\Hexahedron.h">
+      <Filter>Файлы заголовков\Elements</Filter>
+    </ClInclude>
+    <ClInclude Include="Elements\IElement.h">
+      <Filter>Файлы заголовков\Elements</Filter>
+    </ClInclude>
+    <ClInclude Include="Elements\Parallelepiped.h">
+      <Filter>Файлы заголовков\Elements</Filter>
+    </ClInclude>
+    <ClInclude Include="New Mathematical objects\DenseMatrix.h">
+      <Filter>Файлы заголовков\New Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="New Mathematical objects\SparseMatrix.h">
+      <Filter>Файлы заголовков\New Mathematical objects</Filter>
+    </ClInclude>
+    <ClInclude Include="Elements\Rectangle.h">
+      <Filter>Файлы заголовков\Elements</Filter>
+    </ClInclude>
+    <ClInclude Include="SpatialPrimitives.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="New Mesh\Mesh.h">
+      <Filter>Файлы заголовков\New Mesh</Filter>
+    </ClInclude>
+    <ClInclude Include="New Mesh\MeshGenerators\CartesianMeshGenerator.h">
+      <Filter>Файлы заголовков\New Mesh\MeshGenerators</Filter>
+    </ClInclude>
+    <ClInclude Include="New Mesh\MeshGenerators\CylindricalMeshGenerator.h">
+      <Filter>Файлы заголовков\New Mesh\MeshGenerators</Filter>
+    </ClInclude>
+    <ClInclude Include="New Mesh\MeshGenerators\Generators.h">
+      <Filter>Файлы заголовков\New Mesh\MeshGenerators</Filter>
+    </ClInclude>
+    <ClInclude Include="New Mesh\MeshGenerators\IMeshGenerator.h">
+      <Filter>Файлы заголовков\New Mesh\MeshGenerators</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

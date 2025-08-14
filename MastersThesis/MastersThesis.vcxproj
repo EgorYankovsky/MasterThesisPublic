@@ -142,10 +142,12 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="additional_functions.cpp" />
+    <ClCompile Include="Elements\Hexahedron.cpp" />
+    <ClCompile Include="Elements\Parallelepiped.cpp" />
+    <ClCompile Include="Elements\Rectangle.cpp" />
     <ClCompile Include="FEM\FEM2D.cpp" />
     <ClCompile Include="FEM\FEM3D.cpp" />
     <ClCompile Include="FolderManager\FolderManager.cpp" />
-    <ClCompile Include="IO\InputBuffer\3DAreaBuffer.cpp" />
     <ClCompile Include="IO\Reader\AreaReader2D.cpp" />
     <ClCompile Include="IO\Reader\AreaReader3D.cpp" />
     <ClCompile Include="IO\Reader\DirectTaskInfoReader.cpp" />
@@ -177,6 +179,10 @@
     <ClCompile Include="Mesh\Builder\TimeBuilder.cpp" />
     <ClCompile Include="Mesh\Meshes\CartesianMesh.cpp" />
     <ClCompile Include="Mesh\Meshes\CylindricalMesh.cpp" />
+    <ClCompile Include="New Mathematical objects\DenseMatrix.cpp" />
+    <ClCompile Include="New Mathematical objects\SparseMatrix.cpp" />
+    <ClCompile Include="New Mesh\MeshGenerators\CartesianMeshGenerator.cpp" />
+    <ClCompile Include="New Mesh\MeshGenerators\CylindricalMeshGenerator.cpp" />
     <ClCompile Include="Solver\CholeskyLOS.cpp" />
     <ClCompile Include="Solver\Gauss.cpp" />
     <ClCompile Include="Solver\LOS.cpp" />
@@ -192,6 +198,10 @@
     <ClCompile Include="TimeScheme\Krank_Nicholson.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Elements\Hexahedron.h" />
+    <ClInclude Include="Elements\IElement.h" />
+    <ClInclude Include="Elements\Parallelepiped.h" />
+    <ClInclude Include="Elements\Rectangle.h" />
     <ClInclude Include="FEM\FEM2D.h" />
     <ClInclude Include="FEM\FEM3D.h" />
     <ClInclude Include="FolderManager\FolderManager.h" />
@@ -245,6 +255,13 @@
     <ClInclude Include="Mesh\Meshes\CylindricalMesh.h" />
     <ClInclude Include="Mesh\Meshes\GeneralMeshesHeader.h" />
     <ClInclude Include="Mesh\Meshes\TimeMesh.h" />
+    <ClInclude Include="New Mathematical objects\DenseMatrix.h" />
+    <ClInclude Include="New Mathematical objects\SparseMatrix.h" />
+    <ClInclude Include="New Mesh\Mesh.h" />
+    <ClInclude Include="New Mesh\MeshGenerators\CartesianMeshGenerator.h" />
+    <ClInclude Include="New Mesh\MeshGenerators\CylindricalMeshGenerator.h" />
+    <ClInclude Include="New Mesh\MeshGenerators\Generators.h" />
+    <ClInclude Include="New Mesh\MeshGenerators\IMeshGenerator.h" />
     <ClInclude Include="ParametersHeader.h" />
     <ClInclude Include="Solver\CholeskyLOS.h" />
     <ClInclude Include="Solver\Gauss.h" />
@@ -255,6 +272,7 @@
     <ClInclude Include="Solver\PardisoSolver.h" />
     <ClInclude Include="Solver\Solvers.h" />
     <ClInclude Include="Solver\stdafx.h" />
+    <ClInclude Include="SpatialPrimitives.h" />
     <ClInclude Include="Tasks\DirectTask.h" />
     <ClInclude Include="Tasks\GeometryInverseTask.h" />
     <ClInclude Include="Tasks\PhysicsInverseTask.h" />
