@@ -1,8 +1,9 @@
 #include "MainHeader.h"
 #include "Solver/Gauss.h"
 
-
 int main() {
+
+    return 0;
     ConsoleLogger main_logger; main_logger.write_default_message("Program started working.");
     
     clean_writable_directories();

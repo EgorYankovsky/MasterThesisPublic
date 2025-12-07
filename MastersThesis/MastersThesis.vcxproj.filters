@@ -67,18 +67,6 @@
     <Filter Include="Исходные файлы\IO\InputBuffer">
       <UniqueIdentifier>{83b6a28a-7a4d-4f2a-ba33-16108a716787}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Файлы заголовков\Logging">
-      <UniqueIdentifier>{6818160b-bf97-40d2-b5de-ce2a962ec73a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Файлы заголовков\Logging\Loggers">
-      <UniqueIdentifier>{8adf3941-0bad-4315-85b1-01c692370812}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Файлы заголовков\Logging\Messages">
-      <UniqueIdentifier>{c6bf343a-9887-4842-9b46-0cb251cae43b}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Исходные файлы\Logger">
-      <UniqueIdentifier>{1f879ec9-518a-43b6-b375-23229f6247f8}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Файлы заголовков\Mesh\Meshes">
       <UniqueIdentifier>{a083385a-4e7f-4781-a015-47bf29c7b0e5}</UniqueIdentifier>
     </Filter>
@@ -154,6 +142,9 @@
     <Filter Include="Исходные файлы\New Mesh\MeshGenerators">
       <UniqueIdentifier>{1cc54a5f-dd1d-4536-883d-e867848d0744}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы ресурсов\Libs">
+      <UniqueIdentifier>{99f9fbb5-8c02-4172-ae31-df7d7ad2ca6d}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source.cpp">
@@ -161,24 +152,6 @@
     </ClCompile>
     <ClCompile Include="IO\Reader\TimeReader.cpp">
       <Filter>Исходные файлы\IO\Reader</Filter>
-    </ClCompile>
-    <ClCompile Include="Logger\AlertMessage.cpp">
-      <Filter>Исходные файлы\Logger</Filter>
-    </ClCompile>
-    <ClCompile Include="Logger\ConsoleLogger.cpp">
-      <Filter>Исходные файлы\Logger</Filter>
-    </ClCompile>
-    <ClCompile Include="Logger\DefaultMessage.cpp">
-      <Filter>Исходные файлы\Logger</Filter>
-    </ClCompile>
-    <ClCompile Include="Logger\FileLogger.cpp">
-      <Filter>Исходные файлы\Logger</Filter>
-    </ClCompile>
-    <ClCompile Include="Logger\PassMessage.cpp">
-      <Filter>Исходные файлы\Logger</Filter>
-    </ClCompile>
-    <ClCompile Include="Logger\WarningMessage.cpp">
-      <Filter>Исходные файлы\Logger</Filter>
     </ClCompile>
     <ClCompile Include="Mesh\Builder\TimeBuilder.cpp">
       <Filter>Исходные файлы\Mesh\Builders</Filter>
@@ -337,36 +310,6 @@
     </ClInclude>
     <ClInclude Include="IO\Reader\GeneralReaderHeader.h">
       <Filter>Файлы заголовков\IO\Reader</Filter>
-    </ClInclude>
-    <ClInclude Include="Logger\ConsoleLogger.h">
-      <Filter>Файлы заголовков\Logging\Loggers</Filter>
-    </ClInclude>
-    <ClInclude Include="Logger\FileLogger.h">
-      <Filter>Файлы заголовков\Logging\Loggers</Filter>
-    </ClInclude>
-    <ClInclude Include="Logger\ILogger.h">
-      <Filter>Файлы заголовков\Logging\Loggers</Filter>
-    </ClInclude>
-    <ClInclude Include="Logger\AlertMessage.h">
-      <Filter>Файлы заголовков\Logging\Messages</Filter>
-    </ClInclude>
-    <ClInclude Include="Logger\DefaultMessage.h">
-      <Filter>Файлы заголовков\Logging\Messages</Filter>
-    </ClInclude>
-    <ClInclude Include="Logger\PassMessage.h">
-      <Filter>Файлы заголовков\Logging\Messages</Filter>
-    </ClInclude>
-    <ClInclude Include="Logger\WarningMessage.h">
-      <Filter>Файлы заголовков\Logging\Messages</Filter>
-    </ClInclude>
-    <ClInclude Include="Logger\IMessage.h">
-      <Filter>Файлы заголовков\Logging\Messages</Filter>
-    </ClInclude>
-    <ClInclude Include="Logger\LoggersHeader.h">
-      <Filter>Файлы заголовков\Logging\Loggers</Filter>
-    </ClInclude>
-    <ClInclude Include="Logger\MessagesHeader.h">
-      <Filter>Файлы заголовков\Logging\Messages</Filter>
     </ClInclude>
     <ClInclude Include="Mesh\Meshes\CartesianMesh.h">
       <Filter>Файлы заголовков\Mesh\Meshes</Filter>

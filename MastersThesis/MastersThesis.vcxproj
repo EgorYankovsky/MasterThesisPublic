@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -76,6 +76,12 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <IncludePath>$(SolutionDir)LoggerLib;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <IncludePath>$(SolutionDir)LoggerLib;$(IncludePath)</IncludePath>
+  </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
@@ -110,14 +116,16 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <Optimization>Disabled</Optimization>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <WholeProgramOptimization>false</WholeProgramOptimization>
+      <CompileAs>Default</CompileAs>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>..\debug\LoggerLib.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -128,16 +136,18 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <LanguageStandard>stdcpp17</LanguageStandard>
+      <LanguageStandard>stdcpp20</LanguageStandard>
       <Optimization>Full</Optimization>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <WholeProgramOptimization>true</WholeProgramOptimization>
+      <CompileAs>Default</CompileAs>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>..\debug\LoggerLib.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
@@ -157,12 +167,6 @@
     <ClCompile Include="IO\Writer\MeasureWriter.cpp" />
     <ClCompile Include="IO\Writer\MeshWriter.cpp" />
     <ClCompile Include="IO\Writer\SolutionWriter.cpp" />
-    <ClCompile Include="Logger\AlertMessage.cpp" />
-    <ClCompile Include="Logger\ConsoleLogger.cpp" />
-    <ClCompile Include="Logger\DefaultMessage.cpp" />
-    <ClCompile Include="Logger\FileLogger.cpp" />
-    <ClCompile Include="Logger\PassMessage.cpp" />
-    <ClCompile Include="Logger\WarningMessage.cpp" />
     <ClCompile Include="Mathematical objects\2dim\LocalMatrixG2D.cpp" />
     <ClCompile Include="Mathematical objects\2dim\LocalMatrixM2D.cpp" />
     <ClCompile Include="Mathematical objects\2dim\LocalMatrixMrr2D.cpp" />
@@ -223,16 +227,6 @@
     <ClInclude Include="IO\Writer\MeasureWriter.h" />
     <ClInclude Include="IO\Writer\MeshWriter.h" />
     <ClInclude Include="IO\Writer\SolutionWriter.h" />
-    <ClInclude Include="Logger\AlertMessage.h" />
-    <ClInclude Include="Logger\ConsoleLogger.h" />
-    <ClInclude Include="Logger\DefaultMessage.h" />
-    <ClInclude Include="Logger\FileLogger.h" />
-    <ClInclude Include="Logger\ILogger.h" />
-    <ClInclude Include="Logger\IMessage.h" />
-    <ClInclude Include="Logger\LoggersHeader.h" />
-    <ClInclude Include="Logger\MessagesHeader.h" />
-    <ClInclude Include="Logger\PassMessage.h" />
-    <ClInclude Include="Logger\WarningMessage.h" />
     <ClInclude Include="MainHeader.h" />
     <ClInclude Include="Mathematical objects\2dim\LocalMatrixG2D.h" />
     <ClInclude Include="Mathematical objects\2dim\LocalMatrixM2D.h" />
@@ -290,6 +284,11 @@
     <Text Include="Data\Input\DirectTask\TimeMesh.txt" />
     <Text Include="Data\Input\InverseTask\ProblemInfo.txt" />
     <Text Include="Data\Input\Receivers.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LoggerLib\LoggerLib.vcxproj">
+      <Project>{0a10ed5b-4fe7-4201-a3a4-fec8ed98e389}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -14,9 +14,12 @@ Log.txt
 **/MeshTime/**
 **/Measures/**
 **/Entire-field/**
+**/LegacyCode/**
 # Precompiled Headers
 *.gch
 *.pch
+
+**/TextDiplo/**
 
 # Compiled Dynamic libraries
 *.so
