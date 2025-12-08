@@ -291,6 +291,9 @@
     <ProjectReference Include="..\LoggerLib\LoggerLib.vcxproj">
       <Project>{0a10ed5b-4fe7-4201-a3a4-fec8ed98e389}</Project>
     </ProjectReference>
+    <ProjectReference Include="..\SolverLib\SolverLib.vcxproj">
+      <Project>{594ae52e-ce38-466f-801e-cac52aac82cf}</Project>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
