@@ -1,11 +1,14 @@
 #pragma once
 
-#include "..\InputBuffer\InverseTaskInfoBuffer.h"
-#include "..\..\Logger\FileLogger.h"
 #include <filesystem>
 #include <sstream>
 #include <regex>
 #include <fstream>
+
+#include <LoggersHeader.h>
+//#include "..\..\Logger\FileLogger.h"
+
+#include "..\InputBuffer\InverseTaskInfoBuffer.h"
 
 namespace fs = std::filesystem;
 

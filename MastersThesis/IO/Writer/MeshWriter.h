@@ -4,8 +4,10 @@
 #include <filesystem>
 #include <sstream>
 
+#include <LoggersHeader.h>
+
 #include "..\..\Mesh\Meshes\GeneralMeshesHeader.h"
-#include "..\..\Logger\FileLogger.h"
+//#include "..\..\Logger\FileLogger.h"
 
 class MeshWriter {
 private:

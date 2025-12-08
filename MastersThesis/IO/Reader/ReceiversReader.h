@@ -1,11 +1,14 @@
 #pragma once
 
-#include "..\..\ParametersHeader.h"
-#include "..\..\Logger\FileLogger.h"
 #include <filesystem>
 #include <sstream>
 #include <regex>
 #include <fstream>
+
+#include <LoggersHeader.h>
+//#include "..\..\Logger\FileLogger.h"
+
+#include "..\..\ParametersHeader.h"
 
 class ReceiversReader {
 private:

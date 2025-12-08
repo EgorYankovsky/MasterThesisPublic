@@ -1,3 +1,4 @@
+#include "pch.h"
 #include "../../Include/Loggers/FileLogger.h"
 
 bool FileLogger::_header_was_written = false;

@@ -3,8 +3,10 @@
 #include <filesystem>
 #include <vector>
 
+#include <LoggersHeader.h>
+
 #include "../../Mathematical objects/GlobalVector.h"
-#include "../../Logger/FileLogger.h"
+//#include "../../Logger/FileLogger.h"
 
 class SolutionWriter {
 private:

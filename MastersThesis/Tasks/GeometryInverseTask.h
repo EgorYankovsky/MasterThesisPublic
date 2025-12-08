@@ -1,11 +1,13 @@
 #pragma once
 
+#include <LoggersHeader.h>
+
 #include "DirectTask.h"
 #include "..\MainHeader.h"
 #include "..\Mathematical objects\Matrix.h"
 #include "..\Mathematical objects\Vector.h"
 #include "..\Solver\Gauss.h"
-#include "..\Logger\LoggersHeader.h"
+//#include "..\Logger\LoggersHeader.h"
 
 class GeometryInverseTask {
 private:

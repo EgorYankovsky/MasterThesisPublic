@@ -5,7 +5,8 @@
 #include <fstream>
 #include <iomanip>
 
-#include "..\..\Logger\FileLogger.h"
+#include <LoggersHeader.h>
+//#include "..\..\Logger\FileLogger.h"
 
 class MeasureWriter {
 private:

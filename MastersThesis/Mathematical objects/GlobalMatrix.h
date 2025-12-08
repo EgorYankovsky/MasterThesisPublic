@@ -5,8 +5,8 @@
 #include <algorithm>
 #include <filesystem>
 
-
-#include "..\Logger\FileLogger.h"
+#include <LoggersHeader.h>
+//#include "..\Logger\FileLogger.h"
 #include "GlobalVector.h"
 
 #include "3dim/LocalMatrixG3D.h"
