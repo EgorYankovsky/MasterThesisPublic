@@ -7,6 +7,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MastersThesis", "MastersThe
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LoggerLib", "LoggerLib\LoggerLib.vcxproj", "{0A10ED5B-4FE7-4201-A3A4-FEC8ED98E389}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SolverLib", "SolverLib\SolverLib.vcxproj", "{594AE52E-CE38-466F-801E-CAC52AAC82CF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -31,6 +33,14 @@ Global
 		{0A10ED5B-4FE7-4201-A3A4-FEC8ED98E389}.Release|x64.Build.0 = Release|x64
 		{0A10ED5B-4FE7-4201-A3A4-FEC8ED98E389}.Release|x86.ActiveCfg = Release|Win32
 		{0A10ED5B-4FE7-4201-A3A4-FEC8ED98E389}.Release|x86.Build.0 = Release|Win32
+		{594AE52E-CE38-466F-801E-CAC52AAC82CF}.Debug|x64.ActiveCfg = Debug|x64
+		{594AE52E-CE38-466F-801E-CAC52AAC82CF}.Debug|x64.Build.0 = Debug|x64
+		{594AE52E-CE38-466F-801E-CAC52AAC82CF}.Debug|x86.ActiveCfg = Debug|Win32
+		{594AE52E-CE38-466F-801E-CAC52AAC82CF}.Debug|x86.Build.0 = Debug|Win32
+		{594AE52E-CE38-466F-801E-CAC52AAC82CF}.Release|x64.ActiveCfg = Release|x64
+		{594AE52E-CE38-466F-801E-CAC52AAC82CF}.Release|x64.Build.0 = Release|x64
+		{594AE52E-CE38-466F-801E-CAC52AAC82CF}.Release|x86.ActiveCfg = Release|Win32
+		{594AE52E-CE38-466F-801E-CAC52AAC82CF}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

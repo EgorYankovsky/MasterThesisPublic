@@ -5,6 +5,7 @@
 #include <thread>
 
 #include <LoggersHeader.h>      /// ??
+#include <Solvers.h>
 
 //#include "Logger/FileLogger.h"
 

@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Исходные файлы">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Файлы заголовков">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Файлы ресурсов">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Исходные файлы\AdditionalSolvers">
+      <UniqueIdentifier>{87dca1ea-65d5-42ff-8f5d-ecf85115f6f7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\DirectSolvers">
+      <UniqueIdentifier>{52a7c41b-8198-49af-990d-9c9e318c7e74}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\IterativeSolvers">
+      <UniqueIdentifier>{5438e147-af34-4fe8-bbb3-1b9a0d102a86}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\AdditionalSolvers">
+      <UniqueIdentifier>{c70667b9-100d-40ce-ac8b-9f12938c7ff6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\DirectSolvers">
+      <UniqueIdentifier>{83a51ce8-d19b-4d28-8263-45f82c3a416c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\IterativeSolvers">
+      <UniqueIdentifier>{b053f512-a4e5-4903-a551-34d56f793376}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\AdditionalSolvers\PardisoSolver.h">
+      <Filter>Файлы заголовков\AdditionalSolvers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\AdditionalSolvers\stdafx.h">
+      <Filter>Файлы заголовков\AdditionalSolvers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\DirectSolvers\Gauss.h">
+      <Filter>Файлы заголовков\DirectSolvers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\IterativeSolvers\CholeskyLOS.h">
+      <Filter>Файлы заголовков\IterativeSolvers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\IterativeSolvers\LOS.h">
+      <Filter>Файлы заголовков\IterativeSolvers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\IterativeSolvers\LULOS.h">
+      <Filter>Файлы заголовков\IterativeSolvers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\IterativeSolvers\MCG.h">
+      <Filter>Файлы заголовков\IterativeSolvers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ISolver.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Solvers.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\AdditionalSolvers\PardisoSolver.cpp">
+      <Filter>Исходные файлы\AdditionalSolvers</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\DirectSolvers\Gauss.cpp">
+      <Filter>Исходные файлы\DirectSolvers</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\IterativeSolvers\CholeskyLOS.cpp">
+      <Filter>Исходные файлы\IterativeSolvers</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\IterativeSolvers\LOS.cpp">
+      <Filter>Исходные файлы\IterativeSolvers</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\IterativeSolvers\LULOS.cpp">
+      <Filter>Исходные файлы\IterativeSolvers</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\IterativeSolvers\MCG.cpp">
+      <Filter>Исходные файлы\IterativeSolvers</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
