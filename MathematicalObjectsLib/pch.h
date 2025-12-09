@@ -5,5 +5,6 @@
 #include <stdexcept>
 #include <cmath>
 #include <memory>
+#include <algorithm>
 
 #endif

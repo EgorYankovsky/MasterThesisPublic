@@ -1,7 +1,5 @@
 #pragma once
 
-//#include "pch.h"
-
 #include "Vector.h"
 
 class DenseMatrix final {
@@ -19,11 +17,11 @@ public:
 
     inline auto get_size() const noexcept -> size_t { return _size; }
 
-    auto get_value(size_t i, size_t j) const -> double_t;
-    double_t& set_value(size_t i, size_t j);
+    auto get_value(size_t, size_t) const -> double_t;
+    void set_value(size_t, size_t, double_t);
 
-    auto operator()(size_t i, size_t j) const -> double_t;
-    double_t& operator()(size_t i, size_t j);
+    auto operator()(size_t, size_t) const -> double_t;
+    double_t& operator()(size_t, size_t);
 
     friend auto operator+(const DenseMatrix&, const DenseMatrix&) -> DenseMatrix;
     friend auto operator*(const DenseMatrix&, const Vector&) -> Vector;
