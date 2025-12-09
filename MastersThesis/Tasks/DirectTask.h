@@ -1,5 +1,7 @@
 #pragma once
 
+#include <Solvers.h>
+
 #include "..\FEM\FEM2D.h"
 #include "..\FEM\FEM3D.h"
 #include "..\Mesh\Meshes\GeneralMeshesHeader.h"

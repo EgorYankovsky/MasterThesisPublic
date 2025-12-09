@@ -68,7 +68,7 @@ GlobalMatrix::get_au_value(size_t i, size_t j) const {
     return 0.0;
 }
 
-double_t 
+double_t
 GlobalMatrix::get_value(size_t i, size_t j) {
     if (i == j) return _di[i];
     else if (i - j < 0) get_au_value(i, j);

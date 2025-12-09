@@ -1,7 +1,9 @@
 #include "pch.h"
 #include "../../Include/IterativeSolvers/CholeskyLOS.h"
 
-void CholeskyCGM::cholesky(GlobalMatrix& A) {
+void 
+CholeskyCGM::cholesky(SparseMatrix& A) {
+    throw new std::exception("Cholesky preconditioner isn't implemented.");
     /*double_t suml = 0.0;
     double_t sumdi = 0.0;
     for (size_t i = 0; i < A.get_size(); i++) {
@@ -33,7 +35,9 @@ void CholeskyCGM::cholesky(GlobalMatrix& A) {
     }*/
 }
 
-GlobalVector CholeskyCGM::move_for_cholesky(GlobalMatrix& A, const GlobalVector& vector) {
+auto 
+CholeskyCGM::move_for_cholesky(SparseMatrix& A, const Vector& vector) -> Vector {
+    throw new std::exception("Cholesky preconditioner isn't implemented.");
     /*GlobalVector y(vector.get_size());
     GlobalVector x(vector.get_size()); y.copy(vector);
     double_t sum = 0.0;
@@ -54,21 +58,23 @@ GlobalVector CholeskyCGM::move_for_cholesky(GlobalMatrix& A, const GlobalVector&
             y(A._jg[k]) -= A._al[k] * x(i);
     }
     return x;*/
-    return GlobalVector();
-
+    return Vector();
 }
 
-GlobalVector CholeskyCGM::solve(GlobalMatrix A, GlobalVector b) {
-    /*GlobalVector x(b.get_size());
+auto
+CholeskyCGM::solve(SparseMatrix A, Vector b) -> Vector {
+    auto clog = std::make_shared<ConsoleLogger>();
+    clog->write_warning_message("Jacobi preconditing isn't implemented.");
+    Vector x(b.get_size());
     
     size_t index;
     double_t alpha, beta;
     double_t tmp;
-    GlobalVector fstTemp(b.get_size());
-    GlobalVector sndTemp(b.get_size());
+    Vector fstTemp(b.get_size());
+    Vector sndTemp(b.get_size());
     cholesky(A);
-    GlobalVector r = b - A * x;
-    GlobalVector z = move_for_cholesky(A, r);
+    Vector r = b - A * x;
+    Vector z = move_for_cholesky(A, r);
     for (index = 0; index < _max_iter && r.norma() / b.norma() >= _eps; index++) {
         tmp = move_for_cholesky(A, r) * r;
         sndTemp = A * z;
@@ -79,8 +85,9 @@ GlobalVector CholeskyCGM::solve(GlobalMatrix A, GlobalVector b) {
         beta = (fstTemp * r) / tmp;
         z = fstTemp + beta * z;
     }
-    std::cout << "CholeskyLOS computation finished.\nTotal iterations: " << index << ".\nResidual: " << r.norma() / b.norma() << std::endl;
-    return x;*/
-    return GlobalVector();
-
+    decltype(auto) res = r.norma() / b.norma();
+    clog->write_pass_message("CholeskyLOS computation finished.");
+    clog->write_default_message("Total iterations : " + index);
+    clog->write_default_message("Residual : " + std::to_string(res));
+    return x;
 }

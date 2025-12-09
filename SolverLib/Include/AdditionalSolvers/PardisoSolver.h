@@ -5,7 +5,6 @@
 #include <omp.h>
 #include <iostream>
 
-
 #include "../ISolver.h"
 
 class PardisoSolver final : public ISolver {
@@ -31,7 +30,7 @@ public:
     PardisoSolver(MKL_INT* iparam, double_t eps, uint32_t max_iter) { this->_eps = eps; this->_max_iter = max_iter; set_param(iparam); }
     ~PardisoSolver() {};
 
-    GlobalVector solve(GlobalMatrix A, GlobalVector b) override;
-    GlobalVector solve_64(GlobalMatrix A, GlobalVector b);
+    auto solve(SparseMatrix A, Vector b) -> Vector override;
+    auto solve_64(SparseMatrix A, Vector b) -> Vector;
     inline void set_param(MKL_INT* iparam) { for (MKL_INT i = 0; i < 64; ++i) { _iparm[i] = *iparam; iparam++; } };
 };

@@ -2,7 +2,8 @@
 #include "../../Include/IterativeSolvers/LOS.h"
 
 void
-LOS::jacobi_preconditioning(GlobalMatrix& A, GlobalVector& b, const std::vector<double_t>& D) {
+LOS::jacobi_preconditioning(SparseMatrix& A, Vector& b, const std::vector<double_t>& D) {
+    throw std::exception("Can't handle with jacobi preconiting.");
     //for (size_t i(0); i < A.get_size(); ++i) {
     //    A._di[i] = 1.0;
     //    //A._di[i] *= (D[i] * D[i]);
@@ -14,19 +15,20 @@ LOS::jacobi_preconditioning(GlobalMatrix& A, GlobalVector& b, const std::vector<
     //}
 }
 
-GlobalVector 
-LOS::solve(GlobalMatrix A, GlobalVector b) {
-
+auto 
+LOS::solve(SparseMatrix A, Vector b) -> Vector {
+    auto clog = std::make_shared<ConsoleLogger>();
+    clog->write_warning_message("Jacobi preconditing isn't implemented.");
     // D = diag(A) ^ (-0.5)
-    /*std::vector<double_t> D{};
-    for (auto matrix_diag_iter = A._di.begin(); matrix_diag_iter != A._di.end(); matrix_diag_iter++)
-        D.push_back(1.0 / sqrt(*matrix_diag_iter));
-    jacobi_preconditioning(A, b, D);
+    //std::vector<double_t> D{};
+    //for (auto matrix_diag_iter = A._di.begin(); matrix_diag_iter != A._di.end(); matrix_diag_iter++)
+    //    D.push_back(1.0 / sqrt(*matrix_diag_iter));
+    //jacobi_preconditioning(A, b, D);
 
-    GlobalVector x(b.get_size()); GlobalVector x_(b.get_size());
-    GlobalVector r(b.get_size()); GlobalVector r_(b.get_size());
-    GlobalVector z(b.get_size()); GlobalVector z_(b.get_size());
-    GlobalVector p(b.get_size()); GlobalVector p_(b.get_size());
+    Vector x(b.get_size()); Vector x_(b.get_size());
+    Vector r(b.get_size()); Vector r_(b.get_size());
+    Vector z(b.get_size()); Vector z_(b.get_size());
+    Vector p(b.get_size()); Vector p_(b.get_size());
 
     double_t alph = 0.0; double_t beta = 0.0;
 
@@ -56,8 +58,12 @@ LOS::solve(GlobalMatrix A, GlobalVector b) {
     std::cout << "LOS computation finished.\nTotal iterations: " << iter << ".\nResidual: " << r.norma() / b.norma() << std::endl;
     std::cout << "Time spent (s): " << std::chrono::duration_cast<std::chrono::seconds>(end_time - start_time).count() << std::endl;
     
-    for (size_t i(0); i < D.size(); ++i) x(i) = x(i) * D[i];
-    return x;*/
-    return GlobalVector();
-
+    decltype(auto) res = r.norma() / b.norma();
+    clog->write_pass_message("LOS computation finished.");
+    clog->write_default_message("Total iterations : " + iter);
+    clog->write_default_message("Residual : " + std::to_string(res));
+    auto time_s = std::to_string(std::chrono::duration_cast<std::chrono::seconds>(end_time - start_time).count());
+    clog->write_default_message("Time spent (s): " + time_s);
+    //for (size_t i(0); i < D.size(); ++i) x(i) = x(i) * D[i];
+    return x;
 }

@@ -89,8 +89,8 @@ PardisoSolver::FromRSFToCSR_Real_2_Sym(long long int nb, long long int* ig, long
 #pragma endregion
 
 #pragma region PARDISOSOlvers
-GlobalVector
-PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
+auto
+PardisoSolver::solve(SparseMatrix A, Vector b) -> Vector {
 	int i;
 	auto max_threads = omp_get_max_threads();
 	mkl_set_num_threads(max_threads);
@@ -127,94 +127,94 @@ PardisoSolver::solve(GlobalMatrix A, GlobalVector b) {
 	double* x = NULL;
 	MKL_INT error = 0;
 
-	throw std::exception("Not implemented Pardiso Solver");
-	//nb = static_cast<int>(b.get_size());
-	//ig = new int[nb + 1];
-	//for (size_t ii(0); ii < nb + 1; ++ii) ig[ii] = static_cast<int>(A._ig[ii]);
-	//ig_n_1 = ig[nb];
-	//jg = new int[ig_n_1];
-	//for (size_t ii(0); ii < ig_n_1; ++ii) jg[ii] = static_cast<int>(A._jg[ii]);
-	//di = new double[nb];
-	//for (size_t ii(0); ii < nb; ++ii) di[ii] = static_cast<double>(A._di[ii]);
-	//ggl = new double[ig_n_1];
-	//for (size_t ii(0); ii < ig_n_1; ++ii) ggl[ii] = static_cast<double>(A._al[ii]);
-	//pr = new double[nb];
-	//for (size_t ii(0); ii < nb; ++ii) pr[ii] = static_cast<double>(b(ii));
+	//throw std::exception("Not implemented Pardiso Solver");
+	nb = static_cast<int>(b.get_size());
+	ig = new int[nb + 1];
+	for (size_t ii(0); ii < nb + 1; ++ii) ig[ii] = static_cast<int>(A.ig(ii));
+	ig_n_1 = ig[nb];
+	jg = new int[ig_n_1];
+	for (size_t ii(0); ii < ig_n_1; ++ii) jg[ii] = static_cast<int>(A.jg(ii));
+	di = new double[nb];
+	for (size_t ii(0); ii < nb; ++ii) di[ii] = static_cast<double>(A.di(ii));
+	ggl = new double[ig_n_1];
+	for (size_t ii(0); ii < ig_n_1; ++ii) ggl[ii] = static_cast<double>(A.al(ii));
+	pr = new double[nb];
+	for (size_t ii(0); ii < nb; ++ii) pr[ii] = static_cast<double>(b(ii));
 
-	//FromRSFToCSR_Real_1_Sym(nb, ig, &sz_ia, &sz_ja);
+	FromRSFToCSR_Real_1_Sym(nb, ig, &sz_ia, &sz_ja);
 
-	//ia = new MKL_INT[sz_ia];
-	//ja = new MKL_INT[sz_ja];
-	//a = new double[sz_ja];
+	ia = new MKL_INT[sz_ia];
+	ja = new MKL_INT[sz_ja];
+	a = new double[sz_ja];
 
-	//FromRSFToCSR_Real_2_Sym(nb, ig, jg, di, ggl, ia, ja, a);
+	FromRSFToCSR_Real_2_Sym(nb, ig, jg, di, ggl, ia, ja, a);
 
-	//for (i = 0; i < sz_ia; i++) ia[i]++;
-	//for (i = 0; i < sz_ja; i++) ja[i]++;
+	for (i = 0; i < sz_ia; i++) ia[i]++;
+	for (i = 0; i < sz_ja; i++) ja[i]++;
 
-	//if (ig) { delete[] ig; ig = NULL; }
-	//if (jg) { delete[] jg; jg = NULL; }
-	//if (di) { delete[] di; di = NULL; }
-	//if (ggl) { delete[] ggl; ggl = NULL; }
+	if (ig) { delete[] ig; ig = NULL; }
+	if (jg) { delete[] jg; jg = NULL; }
+	if (di) { delete[] di; di = NULL; }
+	if (ggl) { delete[] ggl; ggl = NULL; }
 
 
 	//// PARDISO
-	//n = nb;
-	//x = new double[nb];
-	//perm = new MKL_INT[nb];
+	n = nb;
+	x = new double[nb];
+	perm = new MKL_INT[nb];
 
-	//PARDISO(
-	//	pt,			// 1
-	//	&maxfct,	// 2
-	//	&mnum,		// 3
-	//	&mtype,		// 4
-	//	&phase,		// 5
-	//	&n,			// 6
-	//	a,			// 7
-	//	ia,			// 8
-	//	ja,			// 9
-	//	perm,		// 10
-	//	&nrhs,		// 11
-	//	_iparm,		// 12
-	//	&msglvl,	// 13
-	//	pr,			// 14
-	//	x,			// 15
-	//	&error);	// 16
+	PARDISO(
+		pt,			// 1
+		&maxfct,	// 2
+		&mnum,		// 3
+		&mtype,		// 4
+		&phase,		// 5
+		&n,			// 6
+		a,			// 7
+		ia,			// 8
+		ja,			// 9
+		perm,		// 10
+		&nrhs,		// 11
+		_iparm,		// 12
+		&msglvl,	// 13
+		pr,			// 14
+		x,			// 15
+		&error);	// 16
 
-	//std::cout << "PARDISO error status: " << error << std::endl;
-	//GlobalVector ans(x, nb);
+	std::cout << "PARDISO error status: " << error << std::endl;
+	Vector ans(x, nb);
 
-	//phase = -1;
+	phase = -1;
 
-	//PARDISO(
-	//	pt,
-	//	&maxfct,
-	//	&mnum,
-	//	&mtype,
-	//	&phase,
-	//	&n,
-	//	a,
-	//	ia,
-	//	ja,
-	//	perm,
-	//	&nrhs,
-	//	_iparm,
-	//	&msglvl,
-	//	pr,
-	//	x,
-	//	&error);
+	PARDISO(
+		pt,
+		&maxfct,
+		&mnum,
+		&mtype,
+		&phase,
+		&n,
+		a,
+		ia,
+		ja,
+		perm,
+		&nrhs,
+		_iparm,
+		&msglvl,
+		pr,
+		x,
+		&error);
 
-	//if (a) { delete[] a;  a = NULL; }
-	//if (x) { delete[] x;  x = NULL; }
-	//if (pr) { delete[] pr; pr = NULL; }
-	//if (ia) { delete[] ia; ia = NULL; }
-	//if (ja) { delete[] ja; ja = NULL; }
-	//if (perm) { delete[] perm; perm = NULL; }
-	//return ans;
+	if (a) { delete[] a;  a = NULL; }
+	if (x) { delete[] x;  x = NULL; }
+	if (pr) { delete[] pr; pr = NULL; }
+	if (ia) { delete[] ia; ia = NULL; }
+	if (ja) { delete[] ja; ja = NULL; }
+	if (perm) { delete[] perm; perm = NULL; }
+	return ans;
 }
 
-GlobalVector 
-PardisoSolver::solve_64(GlobalMatrix A, GlobalVector b) {
+auto 
+PardisoSolver::solve_64(SparseMatrix A, Vector b) -> Vector {
 	long long int iparm64[64]{};
 	for (long long int i = 0; i < 64; ++i) iparm64[i] = static_cast<long long int>(_iparm[i]);
 	int i;
@@ -262,89 +262,88 @@ PardisoSolver::solve_64(GlobalMatrix A, GlobalVector b) {
 	long long int error = 0;
 
 	throw std::exception("Not implemented Pardiso Solver");
-	//nb = static_cast<long long int>(b.get_size());
-	//ig = new long long int[nb + 1];
-	//for (size_t ii(0); ii < nb + 1; ++ii) ig[ii] = static_cast<long long int>(A._ig[ii]);
-	//ig_n_1 = ig[nb];
-	//jg = new long long int[ig_n_1];
-	//for (size_t ii(0); ii < ig_n_1; ++ii) jg[ii] = static_cast<long long int>(A._jg[ii]);
-	//di = new double[nb];
-	//for (size_t ii(0); ii < nb; ++ii) di[ii] = static_cast<double>(A._di[ii]);
-	//ggl = new double[ig_n_1];
-	//for (size_t ii(0); ii < ig_n_1; ++ii) ggl[ii] = static_cast<double>(A._al[ii]);
-	//pr = new double[nb];
-	//for (size_t ii(0); ii < nb; ++ii) pr[ii] = static_cast<double>(b(ii));
+	nb = static_cast<long long int>(b.get_size());
+	ig = new long long int[nb + 1];
+	for (size_t ii(0); ii < nb + 1; ++ii) ig[ii] = static_cast<long long int>(A.ig(ii));
+	ig_n_1 = ig[nb];
+	jg = new long long int[ig_n_1];
+	for (size_t ii(0); ii < ig_n_1; ++ii) jg[ii] = static_cast<long long int>(A.jg(ii));
+	di = new double[nb];
+	for (size_t ii(0); ii < nb; ++ii) di[ii] = static_cast<double>(A.di(ii));
+	ggl = new double[ig_n_1];
+	for (size_t ii(0); ii < ig_n_1; ++ii) ggl[ii] = static_cast<double>(A.al(ii));
+	pr = new double[nb];
+	for (size_t ii(0); ii < nb; ++ii) pr[ii] = static_cast<double>(b(ii));
 
-	//FromRSFToCSR_Real_1_Sym(nb, ig, &sz_ia, &sz_ja);
+	FromRSFToCSR_Real_1_Sym(nb, ig, &sz_ia, &sz_ja);
 
-	//ia = new long long int[sz_ia];
-	//ja = new long long int[sz_ja];
-	//a = new double[sz_ja];
+	ia = new long long int[sz_ia];
+	ja = new long long int[sz_ja];
+	a = new double[sz_ja];
 
-	//FromRSFToCSR_Real_2_Sym(nb, ig, jg, di, ggl, ia, ja, a);
+	FromRSFToCSR_Real_2_Sym(nb, ig, jg, di, ggl, ia, ja, a);
 
-	//for (i = 0; i < sz_ia; i++) ia[i]++;
-	//for (i = 0; i < sz_ja; i++) ja[i]++;
+	for (i = 0; i < sz_ia; i++) ia[i]++;
+	for (i = 0; i < sz_ja; i++) ja[i]++;
 
-	//if (ig) { delete[] ig; ig = NULL; }
-	//if (jg) { delete[] jg; jg = NULL; }
-	//if (di) { delete[] di; di = NULL; }
-	//if (ggl) { delete[] ggl; ggl = NULL; }
+	if (ig) { delete[] ig; ig = NULL; }
+	if (jg) { delete[] jg; jg = NULL; }
+	if (di) { delete[] di; di = NULL; }
+	if (ggl) { delete[] ggl; ggl = NULL; }
 
 
-	//// PARDISO
-	//n = nb;
-	//x = new double[nb];
-	//perm = new long long int[nb];
+	// PARDISO
+	n = nb;
+	x = new double[nb];
+	perm = new long long int[nb];
 
-	//PARDISO_64(
-	//	pt,			// 1
-	//	&maxfct,	// 2
-	//	&mnum,		// 3
-	//	&mtype,		// 4
-	//	&phase,		// 5
-	//	&n,			// 6
-	//	a,			// 7
-	//	ia,			// 8
-	//	ja,			// 9
-	//	perm,		// 10
-	//	&nrhs,		// 11
-	//	iparm64,	// 12
-	//	&msglvl,	// 13
-	//	pr,			// 14
-	//	x,			// 15
-	//	&error);	// 16
+	PARDISO_64(
+		pt,			// 1
+		&maxfct,	// 2
+		&mnum,		// 3
+		&mtype,		// 4
+		&phase,		// 5
+		&n,			// 6
+		a,			// 7
+		ia,			// 8
+		ja,			// 9
+		perm,		// 10
+		&nrhs,		// 11
+		iparm64,	// 12
+		&msglvl,	// 13
+		pr,			// 14
+		x,			// 15
+		&error);	// 16
 
-	//std::cout << "Error status " << error << std::endl;
-	//GlobalVector ans(x, nb);
+	std::cout << "Error status " << error << std::endl;
+	Vector ans(x, nb);
 
-	//phase = -1;
+	phase = -1;
 
-	//PARDISO_64(
-	//	pt,
-	//	&maxfct,
-	//	&mnum,
-	//	&mtype,
-	//	&phase,
-	//	&n,
-	//	a,
-	//	ia,
-	//	ja,
-	//	perm,
-	//	&nrhs,
-	//	iparm64,
-	//	&msglvl,
-	//	pr,
-	//	x,
-	//	&error);
+	PARDISO_64(
+		pt,
+		&maxfct,
+		&mnum,
+		&mtype,
+		&phase,
+		&n,
+		a,
+		ia,
+		ja,
+		perm,
+		&nrhs,
+		iparm64,
+		&msglvl,
+		pr,
+		x,
+		&error);
 
-	//if (a) { delete[] a;  a = NULL; }
-	//if (x) { delete[] x;  x = NULL; }
-	//if (pr) { delete[] pr; pr = NULL; }
-	//if (ia) { delete[] ia; ia = NULL; }
-	//if (ja) { delete[] ja; ja = NULL; }
-	//if (perm) { delete[] perm; perm = NULL; }
-	//return ans;
-	return GlobalVector();
+	if (a) { delete[] a;  a = NULL; }
+	if (x) { delete[] x;  x = NULL; }
+	if (pr) { delete[] pr; pr = NULL; }
+	if (ia) { delete[] ia; ia = NULL; }
+	if (ja) { delete[] ja; ja = NULL; }
+	if (perm) { delete[] perm; perm = NULL; }
+	return ans;
 }
 #pragma endregion

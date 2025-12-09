@@ -1,5 +1,5 @@
 #include "MainHeader.h"
-#include "Solver/Gauss.h"
+//#include "Solver/Gauss.h"
 
 int main() {
     return 0;

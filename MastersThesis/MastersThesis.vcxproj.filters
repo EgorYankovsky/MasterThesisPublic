@@ -22,9 +22,6 @@
     <Filter Include="Файлы заголовков\Functions">
       <UniqueIdentifier>{1eaf1405-cb5b-4dd9-9176-a228465689aa}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Файлы заголовков\Solver">
-      <UniqueIdentifier>{ec7ab038-98f1-40d7-a6aa-953dde0dccbc}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Файлы заголовков\Mathematical objects">
       <UniqueIdentifier>{f59ce16a-c8ba-4211-ae26-47c5450d3239}</UniqueIdentifier>
     </Filter>
@@ -39,9 +36,6 @@
     </Filter>
     <Filter Include="Исходные файлы\Mathematical objects">
       <UniqueIdentifier>{7be09bae-383c-44ef-801b-91781062a3e3}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Исходные файлы\Solver">
-      <UniqueIdentifier>{763175aa-b6cf-4a51-b01e-b9f6c8a442c3}</UniqueIdentifier>
     </Filter>
     <Filter Include="Файлы заголовков\IO">
       <UniqueIdentifier>{b40df55f-d567-48a9-b242-357095a71002}</UniqueIdentifier>
@@ -180,18 +174,6 @@
     <ClCompile Include="Mathematical objects\GlobalVector.cpp">
       <Filter>Исходные файлы\Mathematical objects</Filter>
     </ClCompile>
-    <ClCompile Include="Solver\LOS.cpp">
-      <Filter>Исходные файлы\Solver</Filter>
-    </ClCompile>
-    <ClCompile Include="Solver\LULOS.cpp">
-      <Filter>Исходные файлы\Solver</Filter>
-    </ClCompile>
-    <ClCompile Include="Solver\PardisoSolver.cpp">
-      <Filter>Исходные файлы\Solver</Filter>
-    </ClCompile>
-    <ClCompile Include="Solver\MCG.cpp">
-      <Filter>Исходные файлы\Solver</Filter>
-    </ClCompile>
     <ClCompile Include="FolderManager\FolderManager.cpp">
       <Filter>Исходные файлы\FolderManager</Filter>
     </ClCompile>
@@ -234,9 +216,6 @@
     <ClCompile Include="Mathematical objects\2dim\LocalVector2D.cpp">
       <Filter>Исходные файлы\Mathematical objects\2dim</Filter>
     </ClCompile>
-    <ClCompile Include="Solver\CholeskyLOS.cpp">
-      <Filter>Исходные файлы\Solver</Filter>
-    </ClCompile>
     <ClCompile Include="IO\Writer\MeasureWriter.cpp">
       <Filter>Исходные файлы\IO\Writer</Filter>
     </ClCompile>
@@ -269,9 +248,6 @@
     </ClCompile>
     <ClCompile Include="Mathematical objects\Vector.cpp">
       <Filter>Исходные файлы\Mathematical objects</Filter>
-    </ClCompile>
-    <ClCompile Include="Solver\Gauss.cpp">
-      <Filter>Исходные файлы\Solver</Filter>
     </ClCompile>
     <ClCompile Include="Elements\Hexahedron.cpp">
       <Filter>Исходные файлы\Elements</Filter>
@@ -359,27 +335,6 @@
     <ClInclude Include="Functions\Functions.h">
       <Filter>Файлы заголовков\Functions</Filter>
     </ClInclude>
-    <ClInclude Include="Solver\ISolver.h">
-      <Filter>Файлы заголовков\Solver</Filter>
-    </ClInclude>
-    <ClInclude Include="Solver\LOS.h">
-      <Filter>Файлы заголовков\Solver</Filter>
-    </ClInclude>
-    <ClInclude Include="Solver\LULOS.h">
-      <Filter>Файлы заголовков\Solver</Filter>
-    </ClInclude>
-    <ClInclude Include="Solver\PardisoSolver.h">
-      <Filter>Файлы заголовков\Solver</Filter>
-    </ClInclude>
-    <ClInclude Include="Solver\Solvers.h">
-      <Filter>Файлы заголовков\Solver</Filter>
-    </ClInclude>
-    <ClInclude Include="Solver\stdafx.h">
-      <Filter>Файлы заголовков\Solver</Filter>
-    </ClInclude>
-    <ClInclude Include="Solver\MCG.h">
-      <Filter>Файлы заголовков\Solver</Filter>
-    </ClInclude>
     <ClInclude Include="FolderManager\FolderManager.h">
       <Filter>Файлы заголовков\FolderManager</Filter>
     </ClInclude>
@@ -437,9 +392,6 @@
     <ClInclude Include="Mathematical objects\3dim\LocalVector3D.h">
       <Filter>Файлы заголовков\Mathematical objects\3dim</Filter>
     </ClInclude>
-    <ClInclude Include="Solver\CholeskyLOS.h">
-      <Filter>Файлы заголовков\Solver</Filter>
-    </ClInclude>
     <ClInclude Include="IO\Writer\MeasureWriter.h">
       <Filter>Файлы заголовков\IO\Writer</Filter>
     </ClInclude>
@@ -475,9 +427,6 @@
     </ClInclude>
     <ClInclude Include="Mathematical objects\Vector.h">
       <Filter>Файлы заголовков\Mathematical objects</Filter>
-    </ClInclude>
-    <ClInclude Include="Solver\Gauss.h">
-      <Filter>Файлы заголовков\Solver</Filter>
     </ClInclude>
     <ClInclude Include="Elements\Hexahedron.h">
       <Filter>Файлы заголовков\Elements</Filter>

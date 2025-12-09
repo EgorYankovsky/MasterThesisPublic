@@ -1,16 +1,11 @@
 #pragma once
 
-//#include "..\Mathematical objects\Matrix.h"
-//#include "..\Mathematical objects\Vector.h"
-
-class Matrix {};
-class Vector {};
+#include "pch.h"
 
 class Gauss {
 private:
 public:
 	Gauss() {};
 	~Gauss() {};
-
-	Vector solve(const Matrix& A, const Vector& b);
+	auto solve(const DenseMatrix& A, const Vector& b) -> Vector;
 };
