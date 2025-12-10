@@ -94,7 +94,7 @@ namespace SolverLibTestNew
     private:
         double_t difference_accuracy;
         double_t eps;
-        size_t max_iter = 100'000;
+        size_t max_iter;
 
         std::vector<size_t> ig;
         std::vector<size_t> jg;
@@ -147,6 +147,7 @@ namespace SolverLibTestNew
             B = Vector::create(_b);
             eps = 1e-20;
             difference_accuracy = 1e-9;
+            max_iter = 100'000;
         }
 
         TEST_METHOD_CLEANUP(ComponentsCleanup) {}

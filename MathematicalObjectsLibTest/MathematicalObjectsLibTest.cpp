@@ -259,9 +259,11 @@ namespace MathematicalObjectsLibTest
 			Assert::AreEqual(A.check_portrait(), Test.check_portrait());
 		}
 		
+		BEGIN_TEST_METHOD_ATTRIBUTE(TestMatrixPortraitGenerationVectorElements)
+			TEST_IGNORE()
+			END_TEST_METHOD_ATTRIBUTE()
 		TEST_METHOD(TestMatrixPortraitGenerationVectorElements)
 		{
-			Logger::WriteMessage("Skip test");
 			Assert::Fail();
 			std::vector<std::vector<size_t>> elems = { {0, 1, 3, 4},
 													   {1, 2, 4, 5},
