@@ -17,6 +17,9 @@ private:
     auto get_al_value(size_t i, size_t j) const noexcept -> double_t;
     auto get_au_value(size_t i, size_t j) const noexcept -> double_t;
 
+    void set_al_value(size_t i, size_t j, double_t v);
+    void set_au_value(size_t i, size_t j, double_t v);
+
 public:
 
     static auto create(const std::vector<double_t>& al,
@@ -88,10 +91,10 @@ public:
     inline auto jg(size_t i) const -> size_t { return i < _jg.size() ? _jg[i] : throw std::exception("_jg argument out of range."); }
 
     auto get_value(size_t i, size_t j) const -> double_t;
-    double_t& set_value(size_t i, size_t j, double_t value);
+    void set_value(size_t i, size_t j, double_t value);
 
     auto operator() (size_t i, size_t j) const -> double_t { return get_value(i, j); };          // getter.
-    double_t& operator() (size_t i, size_t j, double_t value) { return set_value(i, j, value); } // setter.
+    //double_t& operator() (size_t i, size_t j); // setter.
 
     friend Vector operator*(const SparseMatrix& A, const Vector& b);
     friend SparseMatrix operator*(double_t c, const SparseMatrix& A);

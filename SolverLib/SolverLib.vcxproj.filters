@@ -31,6 +31,12 @@
     <Filter Include="Файлы заголовков\IterativeSolvers">
       <UniqueIdentifier>{b053f512-a4e5-4903-a551-34d56f793376}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\IterativeSolvers\Preconditioners">
+      <UniqueIdentifier>{e4e25f23-e1ff-4e31-b915-46aba775eaf1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\IterativeSolvers\Preconditioners">
+      <UniqueIdentifier>{0fab0666-af53-45dc-b6ed-fc3124d8eb55}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -63,6 +69,18 @@
     <ClInclude Include="Solvers.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="Include\IterativeSolvers\Preconditioners\Cholesky.h">
+      <Filter>Файлы заголовков\IterativeSolvers\Preconditioners</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\IterativeSolvers\Preconditioners\Jacobi.h">
+      <Filter>Файлы заголовков\IterativeSolvers\Preconditioners</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\IterativeSolvers\Preconditioners\LU.h">
+      <Filter>Файлы заголовков\IterativeSolvers\Preconditioners</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\IterativeSolvers\Preconditioners\IPreconditioner.h">
+      <Filter>Файлы заголовков\IterativeSolvers\Preconditioners</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -85,6 +103,15 @@
     </ClCompile>
     <ClCompile Include="Source\IterativeSolvers\MCG.cpp">
       <Filter>Исходные файлы\IterativeSolvers</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\IterativeSolvers\Preconditioners\Cholesky.cpp">
+      <Filter>Исходные файлы\IterativeSolvers\Preconditioners</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\IterativeSolvers\Preconditioners\Jacobi.cpp">
+      <Filter>Исходные файлы\IterativeSolvers\Preconditioners</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\IterativeSolvers\Preconditioners\LU.cpp">
+      <Filter>Исходные файлы\IterativeSolvers\Preconditioners</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

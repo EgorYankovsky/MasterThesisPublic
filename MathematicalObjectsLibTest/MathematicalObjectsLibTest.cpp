@@ -514,6 +514,4 @@ namespace MathematicalObjectsLibTest
 		}
 
 	};
-
-
 }

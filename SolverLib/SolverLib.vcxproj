@@ -159,6 +159,10 @@
     <ClInclude Include="Include\IterativeSolvers\LOS.h" />
     <ClInclude Include="Include\IterativeSolvers\LULOS.h" />
     <ClInclude Include="Include\IterativeSolvers\MCG.h" />
+    <ClInclude Include="Include\IterativeSolvers\Preconditioners\Cholesky.h" />
+    <ClInclude Include="Include\IterativeSolvers\Preconditioners\IPreconditioner.h" />
+    <ClInclude Include="Include\IterativeSolvers\Preconditioners\Jacobi.h" />
+    <ClInclude Include="Include\IterativeSolvers\Preconditioners\LU.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Solvers.h" />
   </ItemGroup>
@@ -175,6 +179,9 @@
     <ClCompile Include="Source\IterativeSolvers\LOS.cpp" />
     <ClCompile Include="Source\IterativeSolvers\LULOS.cpp" />
     <ClCompile Include="Source\IterativeSolvers\MCG.cpp" />
+    <ClCompile Include="Source\IterativeSolvers\Preconditioners\Cholesky.cpp" />
+    <ClCompile Include="Source\IterativeSolvers\Preconditioners\Jacobi.cpp" />
+    <ClCompile Include="Source\IterativeSolvers\Preconditioners\LU.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\LoggerLib\LoggerLib.vcxproj">

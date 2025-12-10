@@ -27,64 +27,14 @@ SparseMatrix::generate_portrait(const std::vector<std::vector<size_t>>& elements
 	_al.resize(_jg.size());
 	_au.resize(_jg.size());
 	_is_portrait_generated = true;
-
-
-
-	//_ig.resize(points_amount + 1);
-	//std::vector<std::vector<size_t>> additional_vector(points_amount);
-	//for (auto element = elements.begin(); element != elements.end(); element++)
-	//	for (size_t i(0); i < 4; ++i)
-	//		for (size_t j(0); j < 4; ++j)
-	//			if (element->area[j] < element->area[i] and
-	//				std::find(additional_vector[element->area[i]].begin(),
-	//					additional_vector[element->area[i]].end(), element->area[j]) == additional_vector[element->area[i]].end()) {
-	//				additional_vector[element->area[i]].push_back(element->area[j]);
-	//				std::sort(additional_vector[element->area[i]].begin(), additional_vector[element->area[i]].end());
-	//			}
-	//_ig[0] = 0;
-	//for (size_t i(0); i < points_amount; i++) {
-	//	_ig[i + 1] = _ig[i] + additional_vector[i].size();
-	//	_jg.insert(_jg.end(), additional_vector[i].begin(), additional_vector[i].end());
-	//}
-	//_di.resize(points_amount);
-	//_al.resize(_jg.size());
-	//_au.resize(_jg.size());
-	//_is_portrait_generated = true;
-	
-	/*
-	
-	_ig.resize(ribs_amount + 1);
-	std::vector<std::vector<size_t>> additional_vector(ribs_amount);
-	for (auto element = elements.begin(); element != elements.end(); element++)
-		for (size_t i(0); i < 12; ++i)
-			for (size_t j(0); j < 12; ++j)
-				if (element->area[j] < element->area[i] and
-					std::find(additional_vector[element->area[i]].begin(),
-						additional_vector[element->area[i]].end(), element->area[j]) == additional_vector[element->area[i]].end()) {
-					additional_vector[element->area[i]].push_back(element->area[j]);
-					std::sort(additional_vector[element->area[i]].begin(), additional_vector[element->area[i]].end());
-				}
-	_ig[0] = 0;
-	for (size_t i(0); i < ribs_amount; i++) {
-		_ig[i + 1] = _ig[i] + additional_vector[i].size();
-		_jg.insert(_jg.end(), additional_vector[i].begin(), additional_vector[i].end());
-	}
-	_di.resize(ribs_amount);
-	_al.resize(_jg.size());
-	_au.resize(_jg.size());
-	_is_portrait_generated = true;
-	*/
-	
-	
-	//throw std::exception("Partrait generation must be declated as 1 function");
 }
 
 auto 
 SparseMatrix::get_value(size_t i, size_t j) const -> double_t {
-	if (i >= _size or j >= _size) throw std::exception("Index out of matrix size.");
+	if (i >= _size or j >= _size)  throw std::exception("Index out of matrix size.");
 	if (i == j) return _di[i];
-	else if (i < j) get_au_value(j, i);
-	else if (i > j) get_al_value(i, j);
+	else if (i < j) return get_au_value(j, i);
+	else if (i > j) return get_al_value(i, j);
 }
 
 auto 
@@ -101,6 +51,16 @@ SparseMatrix::get_au_value(size_t i, size_t j) const noexcept -> double_t {
 	return 0.0;
 }
 
+void SparseMatrix::set_al_value(size_t i, size_t j, double_t v) {
+	for (size_t ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
+		if (_jg[_ig[i] + ii] == j) _al[_ig[i] + ii] = v;
+}
+
+void SparseMatrix::set_au_value(size_t i, size_t j, double_t v) {
+	for (size_t ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
+		if (_jg[_ig[i] + ii] == j) _au[_ig[i] + ii] = v;
+}
+
 auto SparseMatrix::create(const std::vector<double_t>& al, 
 						  const std::vector<double_t>& au, 
 						  const std::vector<double_t>& di, 
@@ -111,9 +71,12 @@ auto SparseMatrix::create(const std::vector<double_t>& al,
 	return m;
 }
 
-double_t& 
+void 
 SparseMatrix::set_value(size_t i, size_t j, double_t value) {
-	throw std::exception("Not implemented.");
+	if (i >= _size or j >= _size) throw std::exception("Index out of matrix size.");
+	if (i == j) _di[i] = value;
+	else if (i < j) set_au_value(j, i, value);
+	else if (i > j) set_al_value(i, j, value);
 }
 
 Vector 

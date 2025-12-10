@@ -3,45 +3,48 @@
 
 void 
 LULOS::jacobi_preconditioning(SparseMatrix& A, Vector& b, const std::vector<double_t>& D) {
-    throw std::exception("Can't handle with jacobi preconiting.");
-    //for (size_t i(0); i < A.get_size(); ++i) {
-    //    //A._di[i] = 1.0;
-    //    A._di[i] *= (D[i] * D[i]);
-    //    b(i) *= D[i];
-    //    for (size_t j(A._ig[i]); j < A._ig[i + 1]; ++j) {
-    //        A._al[j] *= D[i] * D[A._jg[j]];
-    //        A._au[j] *= D[i] * D[A._jg[j]];
-    //    }
-    //}
+    for (size_t i(0); i < A.get_size(); ++i) {
+        A.set_value(i, i, 1.0);
+        b(i) = b(i) * D[i];
+        for (size_t j(A.ig(i)); j < A.ig(i + 1); ++j) {
+            A.set_value(i, A.jg(j), A(i, A.jg(j)) * (D[i] * D[A.jg(j)]));
+            A.set_value(A.jg(j), i, A(A.jg(j), i) * (D[i] * D[A.jg(j)]));
+        }
+    }
 }
 
 void 
 LULOS::partitial_lu(SparseMatrix& A) {
-    throw std::exception("Not implemented");
-    //for (size_t i(0); i < A.get_size(); ++i) {
-    //    for (size_t j(A._ig[i]); j < A._ig[i + 1]; ++j) {
-    //        auto jCol = A._jg[j];
-    //        auto jk = A._ig[jCol];
-    //        auto k = A._ig[i];
-    //        auto sdvig = A._jg[A._ig[i]] - A._jg[A._ig[jCol]];
-    //        if (sdvig > 0) jk += sdvig;
-    //        else k -= sdvig;
-    //        double_t sumL = 0.0;
-    //        double_t sumU = 0.0;
-    //        for (; k < j && jk < A._ig[jCol + 1]; k++, jk++) {
-    //            sumL += A._al[k] * A._au[jk];
-    //            sumU += A._au[k] * A._al[jk];
-    //        }
+    //throw std::exception("Not implemented");
+    for (size_t i(0); i < A.get_size(); ++i) {
+        for (size_t j(A.ig(i)); j < A.ig(i + 1); ++j) {
+            auto jCol = A.jg(j);
+            auto jk = A.ig(jCol);
+            auto k = A.ig(i);
+            auto sdvig = A.jg(A.ig(i)) - A.jg(A.ig(jCol));
+            if (sdvig > 0) jk += sdvig;
+            else k -= sdvig;
+            double_t sumL = 0.0;
+            double_t sumU = 0.0;
+            for (; k < j && jk < A.ig(jCol + 1); k++, jk++) {
+                sumL += A.al(k) * A.au(jk);
+                sumU += A.au(k) * A.al(jk);
+            }
     //        A._al[j] -= sumL;
+            A.set_value(i, A.jg(j), A(i, A.jg(j)) - sumL);
     //        //A._al[j] /= A._di[jCol];
+            A.set_value(i, A.jg(j), A(i, A.jg(j)) / A.di(jCol));
     //        A._au[j] -= sumU;
+            A.set_value(A.jg(j), i, A(A.jg(j), i) - sumU);
     //        A._au[j] /= A._di[jCol];
-    //    }
-    //    double_t sumD = 0.0;
-    //    for (size_t j(A._ig[i]); j < A._ig[i + 1]; ++j)
-    //        sumD += A._al[j] * A._au[j];
-    //    A._di[i] -= sumD;
-    //}
+            A.set_value(A.jg(j), i, A(A.jg(j), i) / A.di(jCol));
+        }
+        double_t sumD = 0.0;
+        for (size_t j(A.ig(i)); j < A.ig(i + 1); ++j)
+            sumD += A.al(j) * A.au(j);
+        //A._di[i] -= sumD;
+        A.set_value(i, i, A(i, i) - sumD);
+    }
 }
 
 Vector 
@@ -66,16 +69,14 @@ LULOS::backward(SparseMatrix A, Vector b) {
 Vector 
 LULOS::solve(SparseMatrix A, Vector b) {
     auto clog = std::make_shared<ConsoleLogger>();
-    clog->write_warning_message("Jacobi preconditing isn't implemented.");
-    clog->write_warning_message("LU preconditing isn't implemented.");
     Vector x(b.get_size()); Vector x_(b.get_size());
-    //
-    //// D = diag(A) ^ (-0.5)
-    //std::vector<double_t> D{};
-    //for (auto matrix_diag_iter = A._di.begin(); matrix_diag_iter != A._di.end(); matrix_diag_iter++)
-    //    D.push_back(1.0 / sqrt(*matrix_diag_iter));
+    
+    std::vector<double_t> D{};
+    for (size_t i(0); i < A.get_size(); ++i) D.push_back(1.0 / sqrt(A(i, i)));
 
-    //jacobi_preconditioning(A, b, D);
+
+    bool jacobi_precondited = true;
+    if (jacobi_precondited) jacobi_preconditioning(A, b, D);
 
     SparseMatrix LU; LU.copy(A); partitial_lu(LU);
     
@@ -122,7 +123,6 @@ LULOS::solve(SparseMatrix A, Vector b) {
     clog->write_pass_message("LULOS computation finished.");
     clog->write_default_message("Total iterations : " + iter);
     clog->write_default_message("Residual : " + std::to_string(res));
-    
-    //for (size_t i(0); i < D.size(); ++i) x(i) = x(i) * D[i];
+    if (jacobi_precondited) for (size_t i(0); i < A.get_size(); ++i) x(i) = x(i) * D[i];
     return x;
 }

@@ -5,7 +5,10 @@
 class Vector final {
 private:
     std::vector<double_t> _values{};
-public: 
+public:
+
+    static auto create(const std::vector<double_t>&) -> Vector;
+
     Vector() : _values({}) { }
     Vector(size_t size) { _values.resize(size); };
     Vector(const std::vector<double_t>& p, const std::vector<double_t>& g); // ???
@@ -38,4 +41,5 @@ public:
     friend auto operator+(const Vector&, const Vector&) -> Vector;
     friend auto operator-(const Vector&, const Vector&) -> Vector;
     friend auto operator*(const Vector&, const Vector&) -> double_t;
+    friend auto operator*(const double_t, const Vector&) -> Vector;
 };

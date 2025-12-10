@@ -4,7 +4,7 @@
 
 class LULOS final : public ISolver {
 private:
-    void jacobi_preconditioning(SparseMatrix& A, Vector& b, const std::vector<double_t>& D);
+    void jacobi_preconditioning(SparseMatrix&, Vector&, const std::vector<double_t>&);
     void partitial_lu(SparseMatrix &A);
     Vector forward(SparseMatrix A, Vector b);
     Vector backward(SparseMatrix A, Vector b);
