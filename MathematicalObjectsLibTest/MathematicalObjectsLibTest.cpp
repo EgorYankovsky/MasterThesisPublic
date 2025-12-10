@@ -1,4 +1,5 @@
 #include <MathematicalObjects.h>
+#include <iomanip>
 #include "CppUnitTest.h"
 
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
@@ -310,6 +311,39 @@ namespace MathematicalObjectsLibTest
 					}
 				}
 			Assert::IsTrue(true);
+		}
+
+		TEST_METHOD(TestMatrixSetter)
+		{
+			try {
+				decltype(auto) M = SparseMatrix::create(al, au, di, ig, jg);
+
+				decltype(auto) matrix_template_copy = matrix_template;
+				for (size_t i(0); i < matrix_template_copy.size(); ++i)
+					for (size_t j(i); j < matrix_template_copy[i].size(); ++j)
+						matrix_template_copy[i][j] *= 10.0;
+				
+				for (size_t i(0); i < M.get_size(); ++i)
+					for (size_t j(i); j < M.get_size(); ++j)
+						M.set_value(i, j, M(i, j) * 10.0);
+
+				for (size_t i(0); i < 9; ++i)
+					for (size_t j(0); j < 9; ++j) {
+						if (abs(M(i, j) - matrix_template_copy[i][j]) >= accuracy * 10.0)
+						{
+							std::ostringstream oss;
+							oss << "Matrix at " << i << " " << j << " has too large difference." << std::endl;
+							oss << std::scientific << std::setprecision(9) << abs(M(i, j) - matrix_template_copy[i][j]) << std::endl;
+							Logger::WriteMessage(oss.str().c_str());
+							Assert::Fail();
+						}
+					}
+				Assert::IsTrue(true);
+			}
+			catch (const std::exception& ex) {
+				Logger::WriteMessage(ex.what());
+				Assert::Fail();
+			}
 		}
 
 		TEST_METHOD(TestMatrixAndVectorMultiplication)
