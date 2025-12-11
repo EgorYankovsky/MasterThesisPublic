@@ -166,6 +166,7 @@
     <ClInclude Include="Include\MeshPrimitives\Borders.h" />
     <ClInclude Include="Include\MeshPrimitives\Edge.h" />
     <ClInclude Include="Include\MeshPrimitives\Points.h" />
+    <ClInclude Include="MeshHeader.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>

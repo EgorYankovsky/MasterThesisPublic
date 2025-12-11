@@ -1,5 +1,7 @@
 #pragma once
 #include "pch.h"
+#include "../IMeshBuffer.h"
+
 
 struct DescriptionArea3D {
 	std::array<size_t, 6> points_indexes;

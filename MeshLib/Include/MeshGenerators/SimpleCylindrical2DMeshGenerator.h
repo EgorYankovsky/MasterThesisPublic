@@ -1,5 +1,6 @@
 #pragma once
 //#include "pch.h"
+#include <algorithm>
 #include "../IMeshGenerator.h"
 #include "../MeshBuffers.h"
 
@@ -28,9 +29,10 @@ private:
 					r.push_back(r0_i + deltR * sum);
 					sum += pow(k, ii);
 				}
-
+				_mesh->_immutable_r_indexes[i + 1] = r.size();
 			}
 			r.push_back(_buffer.points_r().back());
+			return r;
 			
 			//for (size_t i(0); i < _ab->_nodes_r.size() - 1; ++i) {
 			//	auto n = _ab->_nodes_r_partition_information[i].delimiters_amount;
@@ -68,8 +70,10 @@ private:
 					z.push_back(z0_i + deltZ * sum);
 					sum += pow(k, ii);
 				}
+				_mesh->_immutable_z_indexes[i + 1] = z.size();
 			}
 			z.push_back(_buffer.points_z().back());
+			return z;
 			};
 	
 		decltype(auto) r = nodes_r_generator();
@@ -105,16 +109,16 @@ private:
 		auto select_element_parameters = [this](const double_t r_min, const double_t r_max,
 												const double_t z_min, const double_t z_max) -> std::array<double_t, 3> {
 				for (const auto& area : _buffer.areas())
-					if (_buffer.points_r()[area.points_indexes[0]] <= r_min and r_max <= _buffer.points_r()[area.points_indexes[1]] &&
-						_buffer.points_z()[area.points_indexes[2]] <= z_min and z_max <= _buffer.points_z()[area.points_indexes[3]])
+					if (_buffer.points_r()[area.points_indexes[0]] <= r_min && r_max <= _buffer.points_r()[area.points_indexes[1]] &&
+						_buffer.points_z()[area.points_indexes[2]] <= z_min && z_max <= _buffer.points_z()[area.points_indexes[3]])
 						return std::array<double_t, 3> {area.mu, area.sigma, area.gamma};
 			};
 
-		auto sr = _mesh->_immutable_r.size();
-		for (size_t j(0); j < _mesh->_immutable_z.size() - 1; ++j)
-			for (size_t i(0); i < _mesh->_immutable_r.size() - 1; ++i) {
-				auto coefs = select_element_parameters(_mesh->_immutable_r[i], _mesh->_immutable_r[i + 1],
-													   _mesh->_immutable_z[j], _mesh->_immutable_z[j + 1]);
+		auto sr = _mesh->_r.size();
+		for (size_t j(0); j < _mesh->_z.size() - 1; ++j)
+			for (size_t i(0); i < _mesh->_r.size() - 1; ++i) {
+				auto coefs = select_element_parameters(_mesh->_r[i], _mesh->_r[i + 1],
+													   _mesh->_z[j], _mesh->_z[j + 1]);
 
 				_mesh->_elements_indexes.emplace_back(std::vector<size_t>{ j * sr + i,       j * sr + i + 1,
 																		  (j + 1) * sr + i, (j + 1) * sr + i + 1 });
@@ -162,10 +166,10 @@ private:
 
 	void generate_borders() override {
 		for (auto& border :  _mesh->_immutable_borders_indexes) {
-			border[2] = _mesh->_immutable_r[border[2]];
-			border[3] = _mesh->_immutable_r[border[3]];
-			border[4] = _mesh->_immutable_z[border[4]];
-			border[5] = _mesh->_immutable_z[border[5]];
+			border[2] = _mesh->_immutable_r_indexes[border[2]];
+			border[3] = _mesh->_immutable_r_indexes[border[3]];
+			border[4] = _mesh->_immutable_z_indexes[border[4]];
+			border[5] = _mesh->_immutable_z_indexes[border[5]];
 		}
 
 		auto sr = _mesh->_r.size();
@@ -197,6 +201,7 @@ private:
 	}
 
 public:
+	SimpleCylindrical2DMeshGenerator() {}
 	SimpleCylindrical2DMeshGenerator(const SimpleCylindrical2DBuffer& buffer) : _buffer(buffer) {
 		_mesh = std::make_shared<CylindricalMesh>();
 		_mesh->_mesh_info = std::make_shared<SimpleCylindrical2DBuffer>(buffer);
@@ -231,7 +236,11 @@ public:
 			}
 			_mesh->_immutable_borders_indexes = _buffer.borders_indexes();
 			_mesh->_immutable_r.resize(_buffer.points_r().size());
+			_mesh->_immutable_r_indexes.resize(_buffer.points_r().size());
+			std::iota(_mesh->_immutable_r_indexes.begin(), _mesh->_immutable_r_indexes.end(), 0);
 			_mesh->_immutable_z.resize(_buffer.points_z().size());
+			_mesh->_immutable_z_indexes.resize(_buffer.points_z().size());
+			std::iota(_mesh->_immutable_z_indexes.begin(), _mesh->_immutable_z_indexes.end(), 0); 
 			generate_points();
 			generate_elements();
 			generate_borders();

@@ -15,7 +15,7 @@ struct PointRZ : public IPoint {
 	auto distance_to(std::shared_ptr<IPoint> point) const -> double_t override {
 		try {
 			auto p = std::dynamic_pointer_cast<PointRZ>(point);
-			if (not p) throw std::exception("Failed to convert IPoint to PointRZ");
+			if (!p) throw std::exception("Failed to convert IPoint to PointRZ");
 			double_t ans = 0.0;
 			ans += (p->r - r) * (p->r - r);
 			ans += (p->z - z) * (p->z - z);
@@ -37,7 +37,7 @@ struct PointXYZ : public IPoint {
 	auto distance_to(std::shared_ptr<IPoint> point) const -> double_t override {
 		try {
 			auto p = std::dynamic_pointer_cast<PointXYZ>(point);
-			if (not p) throw std::exception("Failed to convert IPoint to PointRZ");
+			if (!p) throw std::exception("Failed to convert IPoint to PointRZ");
 			double_t ans = 0.0;
 			ans += (p->x - x) * (p->x - x);
 			ans += (p->y - y) * (p->y - y);
