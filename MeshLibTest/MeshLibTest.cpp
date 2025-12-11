@@ -40,7 +40,7 @@ namespace MeshLibTest
 																	  areas_amount, areas, 
 																	  borders_amount, borders);
 			decltype(auto) buf = *std::dynamic_pointer_cast<SimpleCylindrical2DBuffer>(mesh_buffer).get();
-			mesh_generator = std::make_shared<SimpleCylindrical2DMeshGenerator>(buf);
+			mesh_generator = std::make_shared<SimpleCylindrical2DMeshGenerator<Rectangle>>(buf);
 			mesh = mesh_generator->generate();
 		}
 
@@ -142,7 +142,7 @@ namespace MeshLibTest
 
 			try {
 				decltype(auto) actual_areas_indexes = mesh->elements_indexes();
-				decltype(auto) actual_areas = std::dynamic_pointer_cast<CylindricalMesh>(mesh)->elements();
+				decltype(auto) actual_areas = std::dynamic_pointer_cast<CylindricalMesh<Rectangle>>(mesh)->elements();
 				if (actual_areas_indexes.size() != expected_areas.size() ||
 					actual_areas_indexes.size() != actual_areas.size()) {
 					Logger::WriteMessage("Actual and expected areas have different size.");

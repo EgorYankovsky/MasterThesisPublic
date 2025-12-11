@@ -2,13 +2,13 @@
 #include "IMesh.h"
 
 class IMeshGenerator;
+template <typename T>
 class SimpleCylindrical2DMeshGenerator;
 
+template<typename T>
 class CylindricalMesh final : public IMesh {
 private:
-	//T type_of_element;
-	Rectangle _type_of_element;
-	//std::shared_ptr<IMeshBuffer> _mesh_info;
+	T type_of_element;
 	std::shared_ptr<SimpleCylindrical2DBuffer> _mesh_info;
 	std::vector<std::shared_ptr<IPoint>> _points;
 	std::vector<std::vector<size_t>> _elements_indexes;
@@ -29,8 +29,7 @@ public:
 	CylindricalMesh() {}
 	~CylindricalMesh() {}
 
-	//inline auto element_type() const -> T { return _element_type; };
-	inline auto element_type() const -> Rectangle override { return _type_of_element; }
+	inline auto element_type() const -> std::shared_ptr<IMeshElement> { return std::make_shared<T>(type_of_element); };
 
 	inline auto points() -> const std::vector<std::shared_ptr<IPoint>> & override { return _points; }
 	inline auto point(size_t index) -> std::shared_ptr<const IPoint> override {
@@ -58,6 +57,6 @@ public:
 		return _edges[index];
 	}
 
-	friend class IMeshGenerator;// <T>;
-	friend class SimpleCylindrical2DMeshGenerator;// <T>;
+	friend class IMeshGenerator;
+	friend class SimpleCylindrical2DMeshGenerator<T>;
 };

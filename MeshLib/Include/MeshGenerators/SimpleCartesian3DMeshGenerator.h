@@ -2,8 +2,7 @@
 #include "pch.h"
 #include "../IMeshGenerator.h"
 
-//template <typename T>
-//class SimpleCartesian3DMeshGenerator final : public IMeshGenerator<T> {
+template <typename T>
 class SimpleCartesian3DMeshGenerator final : public IMeshGenerator {
 private:
 	void generate_points() override;
