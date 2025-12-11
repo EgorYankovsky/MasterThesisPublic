@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Исходные файлы">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Файлы заголовков">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Файлы ресурсов">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Исходные файлы\MeshElements">
+      <UniqueIdentifier>{22bbd72c-3609-46a7-ad6c-ee628804f9fb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\MeshGenerators">
+      <UniqueIdentifier>{5c48bff2-2fdc-4725-aa36-217b5e80518d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\MeshElements">
+      <UniqueIdentifier>{f6d93d8a-2e91-4afc-9bc8-4b1aca2cf748}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\MeshGenerators">
+      <UniqueIdentifier>{249ff801-1b7c-4593-8ad0-91466b7c7c34}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\MeshPrimitives">
+      <UniqueIdentifier>{e13277d5-1dfa-419c-b8bf-29bcbc8c4fad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\MeshBuffers">
+      <UniqueIdentifier>{976788c8-1e8f-45d5-ac1e-4702a9c88901}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Meshes">
+      <UniqueIdentifier>{08f2e220-0045-469f-9817-391f445d7f29}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\IMeshElement.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\IMeshGenerator.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshGenerators\CurvedCartesian3DMeshGenerator.h">
+      <Filter>Файлы заголовков\MeshGenerators</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshGenerators\SimpleCartesian3DMeshGenerator.h">
+      <Filter>Файлы заголовков\MeshGenerators</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshGenerators\SimpleCylindrical2DMeshGenerator.h">
+      <Filter>Файлы заголовков\MeshGenerators</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshElements\Hexahedron.h">
+      <Filter>Файлы заголовков\MeshElements</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshElements\Parallelepiped.h">
+      <Filter>Файлы заголовков\MeshElements</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshElements\Rectangle.h">
+      <Filter>Файлы заголовков\MeshElements</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshPrimitives\Borders.h">
+      <Filter>Файлы заголовков\MeshPrimitives</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshPrimitives\Points.h">
+      <Filter>Файлы заголовков\MeshPrimitives</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshPrimitives.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshPrimitives\Edge.h">
+      <Filter>Файлы заголовков\MeshPrimitives</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshBuffers\CurvedCartesian3DBuffer.h">
+      <Filter>Файлы заголовков\MeshBuffers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshBuffers\SimpleCartesian3DBuffer.h">
+      <Filter>Файлы заголовков\MeshBuffers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshBuffers\SimpleCylindrical2DBuffer.h">
+      <Filter>Файлы заголовков\MeshBuffers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshBuffers.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\IMeshBuffer.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Meshes\CartesianMesh.h">
+      <Filter>Файлы заголовков\Meshes</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Meshes\CylindricalMesh.h">
+      <Filter>Файлы заголовков\Meshes</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Meshes\IMesh.h">
+      <Filter>Файлы заголовков\Meshes</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Meshes.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\MeshGenerators\CurvedCartesian3DMeshGenerator.cpp">
+      <Filter>Исходные файлы\MeshGenerators</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\MeshGenerators\SimpleCartesian3DMeshGenerator.cpp">
+      <Filter>Исходные файлы\MeshGenerators</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\MeshGenerators\SimpleCylindrical2DMeshGenerator.cpp">
+      <Filter>Исходные файлы\MeshGenerators</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
