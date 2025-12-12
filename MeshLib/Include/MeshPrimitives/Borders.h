@@ -22,10 +22,10 @@ struct Border2D : public IBorder {
 struct Border3D : public IBorder {
 	size_t border_type;
 	size_t formula_num;
-	std::vector<size_t> surface_indexes;
+	std::array<size_t, 4> surface_indexes;
 	Border3D() : surface_indexes({}), border_type(0), formula_num(0) {}
 	Border3D(size_t border_type, size_t formula_num, 
-			 const std::vector<size_t>& indexes) : surface_indexes(indexes) {
+			 const std::array<size_t, 4>& indexes) : surface_indexes(indexes) {
 		this->border_type = border_type;
 		this->formula_num = formula_num;
 	}

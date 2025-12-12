@@ -36,6 +36,7 @@ namespace MeshLibTest
 				{3, 1, 0, 0, 0, 3},
 				{1, 2, 3, 3, 0, 3},
 			};
+			
 			mesh_buffer = std::make_shared<SimpleCylindrical2DBuffer>(r, r_delims, z, z_delims,
 																	  areas_amount, areas, 
 																	  borders_amount, borders);
@@ -300,6 +301,351 @@ namespace MeshLibTest
 				Assert::Fail();
 			}
 
+		}
+	};
+
+	TEST_CLASS(SimpleCartesianMeshLibTest)
+	{
+	private:
+		double_t accuracy = 1e-8;
+		std::shared_ptr<IMeshBuffer> mesh_buffer;
+		std::shared_ptr<IMeshGenerator> mesh_generator;
+		std::shared_ptr<IMesh> mesh;
+	public:
+
+		TEST_METHOD_INITIALIZE(TestFixUp)
+		{
+			std::vector<double_t> x{ 0.0, 2.0, 5.0 };
+			std::vector<double_t> y{ 0.0, 2.0, 5.0 };
+			std::vector<double_t> z{ 0.0, 2.0, 5.0 };
+			std::vector<std::pair<size_t, double_t>> x_delims{ {1, 1.0}, {1, 1.0} };
+			std::vector<std::pair<size_t, double_t>> y_delims{ {1, 1.0}, {1, 1.0} };
+			std::vector<std::pair<size_t, double_t>> z_delims{ {1, 1.0}, {1, 1.0} };
+			size_t areas_amount = 1;
+			std::vector<DescriptionArea3D> areas{
+				DescriptionArea3D({0, 2, 0, 2, 0, 2}, 0.1, 0.2, 0.3),
+			};
+			size_t borders_amount = 6;
+			std::vector<std::array<size_t, 8>> borders{
+				{1, 1, 0, 2, 0, 2, 0, 0},
+				{1, 1, 0, 2, 0, 2, 2, 2},
+				{1, 1, 0, 2, 0, 0, 0, 2},
+				{1, 1, 0, 2, 2, 2, 0, 2},
+				{1, 1, 0, 0, 0, 2, 0, 2},
+				{1, 1, 2, 2, 0, 2, 0, 2},
+			};
+
+			mesh_buffer = std::make_shared<SimpleCartesian3DBuffer>(x, x_delims, y, y_delims, z, z_delims,
+																	areas_amount, areas,
+																	borders_amount, borders);
+			decltype(auto) buf = *std::dynamic_pointer_cast<SimpleCartesian3DBuffer>(mesh_buffer).get();
+			mesh_generator = std::make_shared<SimpleCartesian3DMeshGenerator<Parallelepiped>>(buf);
+			mesh = mesh_generator->generate();
+		}
+
+
+		TEST_METHOD(TestPoints)
+		{
+			std::vector<std::array<double_t, 3>> expected_points{
+				{ 0.0, 0.0, 0.0 }, { 2.0, 0.0, 0.0 }, { 5.0, 0.0, 0.0 },
+				{ 0.0, 2.0, 0.0 }, { 2.0, 2.0, 0.0 }, { 5.0, 2.0, 0.0 },
+				{ 0.0, 5.0, 0.0 }, { 2.0, 5.0, 0.0 }, { 5.0, 5.0, 0.0 },
+
+				{ 0.0, 0.0, 2.0 }, { 2.0, 0.0, 2.0 }, { 5.0, 0.0, 2.0 },
+				{ 0.0, 2.0, 2.0 }, { 2.0, 2.0, 2.0 }, { 5.0, 2.0, 2.0 },
+				{ 0.0, 5.0, 2.0 }, { 2.0, 5.0, 2.0 }, { 5.0, 5.0, 2.0 },
+				
+				{ 0.0, 0.0, 5.0 }, { 2.0, 0.0, 5.0 }, { 5.0, 0.0, 5.0 },
+				{ 0.0, 2.0, 5.0 }, { 2.0, 2.0, 5.0 }, { 5.0, 2.0, 5.0 },
+				{ 0.0, 5.0, 5.0 }, { 2.0, 5.0, 5.0 }, { 5.0, 5.0, 5.0 }
+			};
+
+			try {
+				decltype(auto) points = mesh->points();
+				std::vector<std::shared_ptr<PointXYZ>> actual_points{};
+				for (auto point_iter = points.begin(); point_iter != points.end(); point_iter++) {
+					decltype(auto) p = std::dynamic_pointer_cast<PointXYZ>(*point_iter);
+					if (!p) {
+						Logger::WriteMessage("Failed to convert IPoint to PointRZ");
+						Assert::Fail();
+					}
+					actual_points.push_back(p);
+				}
+
+				if (actual_points.size() != expected_points.size()) {
+					Logger::WriteMessage("Actual and expected points have different size.");
+					Assert::Fail();
+				}
+				for (size_t i(0); i < actual_points.size(); ++i) {
+					if (abs(actual_points[i]->x - expected_points[i][0]) >= accuracy) {
+						std::ostringstream oss;
+						oss << "Failed x coordinates at index " << i << std::endl;
+						oss << "Expected: " << expected_points[i][0] << std::endl;
+						oss << "Actual: " << actual_points[i]->x << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+					if (abs(actual_points[i]->y - expected_points[i][1]) >= accuracy) {
+						std::ostringstream oss;
+						oss << "Failed y coordinates at index " << i << std::endl;
+						oss << "Expected: " << expected_points[i][1] << std::endl;
+						oss << "Actual: " << actual_points[i]->y << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+					if (abs(actual_points[i]->z - expected_points[i][2]) >= accuracy) {
+						std::ostringstream oss;
+						oss << "Failed z coordinates at index " << i << std::endl;
+						oss << "Expected: " << expected_points[i][2] << std::endl;
+						oss << "Actual: " << actual_points[i]->z << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+				}
+				Assert::IsTrue(true);
+			}
+			catch (const std::exception& ex) {
+				Logger::WriteMessage(ex.what());
+				Assert::Fail();
+			}
+		}
+		
+		TEST_METHOD(TestElements)
+		{
+			struct TestElement {
+				std::vector<size_t> indexes{};
+				double_t mu;
+				double_t sigma;
+				double_t gamma;
+				TestElement(const std::vector<size_t>& ind,
+					double_t mu, double_t sigma, double_t gamma) {
+					indexes = ind;
+					this->mu = mu;
+					this->sigma = sigma;
+					this->gamma = gamma;
+				}
+				~TestElement() {}
+			};
+
+			std::vector<TestElement> expected_areas{
+				TestElement({0, 2, 3, 5, 12, 13, 15, 16, 21, 23, 24, 26}, 0.1, 0.2, 0.3),  
+				TestElement({1, 3, 4, 6, 13, 14, 16, 17, 22, 24, 25, 27}, 0.1, 0.2, 0.3),
+				TestElement({5, 7, 8, 10, 15, 16, 18, 19, 26, 28, 29, 31}, 0.1, 0.2, 0.3),
+				TestElement({6, 8, 9, 11, 16, 17, 19, 20, 27, 29, 30, 32}, 0.1, 0.2, 0.3),
+
+				TestElement({21, 23, 24, 26, 33, 34, 36, 37, 42, 44, 45, 47}, 0.1, 0.2, 0.3),
+				TestElement({22, 24, 25, 27, 34, 35, 37, 38, 43, 45, 46, 48}, 0.1, 0.2, 0.3),
+				TestElement({26, 28, 29, 31, 36, 37, 39, 40, 47, 49, 50, 52}, 0.1, 0.2, 0.3),
+				TestElement({27, 29, 30, 32, 37, 38, 40, 41, 48, 50, 51, 53}, 0.1, 0.2, 0.3),
+			};
+
+			try {
+				decltype(auto) actual_areas_indexes = mesh->elements_indexes();
+				decltype(auto) actual_areas = std::dynamic_pointer_cast<CartesianMesh<Parallelepiped>>(mesh)->elements();
+				if (actual_areas_indexes.size() != expected_areas.size() ||
+					actual_areas_indexes.size() != actual_areas.size()) {
+					Logger::WriteMessage("Actual and expected areas have different size.");
+					Assert::Fail();
+				}
+
+				for (size_t i(0); i < actual_areas.size(); ++i) {
+					if (actual_areas_indexes[i].size() != expected_areas[i].indexes.size()) {
+						std::ostringstream oss;
+						oss << "Actual and expected area with index " << i << " have different size." << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+					for (size_t j(0); j < actual_areas_indexes[i].size(); ++j) {
+						if (actual_areas_indexes[i][j] != expected_areas[i].indexes[j]) {
+							std::ostringstream oss;
+							oss << "Failed area with index " << i << std::endl;
+							oss << "Expected: ";
+							for (const auto& elem : expected_areas[i].indexes) oss << elem << " "; oss << std::endl;
+							oss << "Actual: ";
+							for (const auto& elem : actual_areas_indexes[i]) oss << elem << " "; oss << std::endl;
+							Logger::WriteMessage(oss.str().c_str());
+							Assert::Fail();
+						}
+					}
+					if (actual_areas[i].mu() != expected_areas[i].mu) {
+						std::ostringstream oss;
+						oss << "Failed area with index " << i << std::endl;
+						oss << "Expected: " << expected_areas[i].mu << std::endl;
+						oss << "Actual: " << actual_areas[i].mu() << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+					if (actual_areas[i].sigma() != expected_areas[i].sigma) {
+						std::ostringstream oss;
+						oss << "Failed area with index " << i << std::endl;
+						oss << "Expected: " << expected_areas[i].sigma << std::endl;
+						oss << "Actual: " << actual_areas[i].sigma() << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+					if (actual_areas[i].gamma() != expected_areas[i].gamma) {
+						std::ostringstream oss;
+						oss << "Failed area with index " << i << std::endl;
+						oss << "Expected: " << expected_areas[i].gamma << std::endl;
+						oss << "Actual: " << actual_areas[i].gamma() << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+				}
+				Assert::IsTrue(true);
+			}
+			catch (const std::exception& ex) {
+				Logger::WriteMessage(ex.what());
+				Assert::Fail();
+			}
+
+		}
+		
+		TEST_METHOD(TestEdges)
+		{
+			std::vector<std::pair<size_t, size_t>> expected_edges{
+			{ 0, 1}, { 1, 2},
+			{ 0, 3}, { 1, 4}, { 2, 5},
+			{ 3, 4}, { 4, 5},
+			{ 3, 6}, { 4, 7}, { 5, 8},
+			{ 6, 7}, { 7, 8},
+			{ 0, 9}, { 1, 10}, { 2, 11},
+			{ 3, 12}, { 4, 13},
+			{ 5, 14}, { 6, 15},	{ 7, 16},
+			{ 8, 17}, { 9, 10},
+			{ 10, 11}, { 9, 12}, { 10, 13},
+			{ 11, 14}, { 12, 13},
+			{ 13, 14}, { 12, 15}, { 13, 16},
+			{ 14, 17}, { 15, 16},
+			{ 16, 17 }, { 9, 18}, { 10, 19},
+			{ 11, 20}, { 12, 21},
+			{ 13, 22}, { 14, 23}, { 15, 24},
+			{ 16, 25}, { 17, 26},
+			{ 18, 19}, { 19, 20}, { 18, 21},
+			{ 19, 22}, { 20, 23},
+			{ 21, 22}, { 22, 23}, { 21, 24},
+			{ 22, 25}, { 23, 26},
+			{ 24, 25}, { 25, 26},
+			};
+			try {
+				decltype(auto) actual_edges = mesh->edges();
+				if (actual_edges.size() != expected_edges.size()) {
+					Logger::WriteMessage("Actual and expected edges have different size.");
+					Assert::Fail();
+				}
+
+				for (size_t i(0); i < actual_edges.size(); ++i) {
+					if (expected_edges[i].first != actual_edges[i].p1_index ||
+						expected_edges[i].second != actual_edges[i].p2_index) {
+						std::ostringstream oss;
+						oss << "Wrong edges with index " << i << std::endl;
+						oss << "Expected: " << expected_edges[i].first << " " << expected_edges[i].second << std::endl;
+						oss << "Actual: " << actual_edges[i].p1_index << " " << actual_edges[i].p2_index << std::endl;
+					}
+				}
+			}
+			catch (const std::exception& ex) {
+				Logger::WriteMessage(ex.what());
+				Assert::Fail();
+			}
+		}
+		
+		TEST_METHOD(TestBorders)
+		{
+			std::vector<std::vector<size_t>> expected_borders = {
+				{ 1, 1,  0,  2,  3,  5},
+				{ 1, 1,  1,  3,  4,  6},
+				{ 1, 1,  5,  7,  8, 10},
+				{ 1, 1,  6,  8,  9, 11},
+				
+				{ 1, 1,  0, 12, 13, 21},
+				{ 1, 1,  1, 13, 14, 22},
+				{ 1, 1, 21, 33, 34, 42},
+				{ 1, 1, 22, 34, 35, 43},
+
+				{ 1, 1,  2, 12, 15, 23},
+				{ 1, 1,  7, 15, 18, 28},
+				{ 1, 1, 23, 33, 36, 44},
+				{ 1, 1, 28, 36, 39, 49},
+				
+				{ 1, 1, 42, 44, 45, 47},
+				{ 1, 1, 43, 45, 46, 48},
+				{ 1, 1, 47, 49, 50, 52},
+				{ 1, 1, 48, 50, 51, 53},
+				
+				{ 1, 1,  4, 14, 17, 25},
+				{ 1, 1,  9, 17, 20, 30},
+				{ 1, 1, 25, 35, 38, 46},
+				{ 1, 1, 30, 38, 41, 51},
+				
+				{ 1, 1, 10, 18, 19, 31},
+				{ 1, 1, 11, 19, 20, 32},
+				{ 1, 1, 31, 39, 40, 52},
+				{ 1, 1, 32, 40, 41, 53},
+			};
+
+			try {
+				decltype(auto) borders = mesh->borders();
+
+				std::vector<std::shared_ptr<Border3D>> actual_borders{};
+				for (auto border_iter = borders.begin(); border_iter != borders.end(); border_iter++) {
+					decltype(auto) b = std::dynamic_pointer_cast<Border3D>(*border_iter);
+					if (!b) {
+						Logger::WriteMessage("Failed to convert IBorder to Border3D");
+						Assert::Fail();
+					}
+					actual_borders.push_back(b);
+				}
+
+				if (actual_borders.size() != expected_borders.size()) {
+					Logger::WriteMessage("Actual and expected borders have different size.");
+					Assert::Fail();
+				}
+
+				for (size_t i(0); i < actual_borders.size(); ++i) {
+					if (expected_borders[i].size() != actual_borders[i]->surface_indexes.size() + 2) {
+						std::ostringstream oss;
+						oss << "Actual and expected borders with index " << i << " have different size." << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+					if (expected_borders[i][0] != actual_borders[i]->border_type) {
+						std::ostringstream oss;
+						oss << "Failed border type with index " << i << std::endl;
+						oss << "Expected: " << expected_borders[i][0] << std::endl;
+						oss << "Actual: " << actual_borders[i]->border_type << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+					if (expected_borders[i][1] != actual_borders[i]->formula_num) {
+						std::ostringstream oss;
+						oss << "Failed border formula num with index " << i << std::endl;
+						oss << "Expected: " << expected_borders[i][1] << std::endl;
+						oss << "Actual: " << actual_borders[i]->formula_num << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+
+					for (size_t k(0); k < actual_borders[i]->surface_indexes.size(); ++k) {
+						if (expected_borders[i][2 + k] != actual_borders[i]->surface_indexes[k]) {
+							std::ostringstream oss;
+							oss << "Failed boundary surface index with index " << i << std::endl;
+							oss << "Expected: ";
+							for (size_t kk(0); kk < expected_borders[i].size() - 2; ++kk)
+								oss << expected_borders[i][2 + kk] << " "; oss << std::endl;
+							oss << "Actual: ";
+							for (size_t kk(0); kk < actual_borders[i]->surface_indexes.size(); ++kk)
+								oss << actual_borders[i]->surface_indexes[kk] << " "; oss << std::endl;
+							Logger::WriteMessage(oss.str().c_str());
+							Assert::Fail();
+						}
+					}
+				}
+			}
+			catch (const std::exception& ex) {
+				Logger::WriteMessage(ex.what());
+				Assert::Fail();
+			}
 		}
 	};
 }

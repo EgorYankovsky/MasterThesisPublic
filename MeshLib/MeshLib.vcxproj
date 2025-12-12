@@ -159,6 +159,7 @@
     <ClInclude Include="Include\Meshes\CartesianMesh.h" />
     <ClInclude Include="Include\Meshes\CylindricalMesh.h" />
     <ClInclude Include="Include\Meshes\IMesh.h" />
+    <ClInclude Include="Include\MeshGenerators.h" />
     <ClInclude Include="Include\MeshGenerators\CurvedCartesian3DMeshGenerator.h" />
     <ClInclude Include="Include\MeshGenerators\SimpleCartesian3DMeshGenerator.h" />
     <ClInclude Include="Include\MeshGenerators\SimpleCylindrical2DMeshGenerator.h" />
