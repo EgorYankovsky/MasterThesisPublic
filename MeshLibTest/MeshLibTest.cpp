@@ -323,7 +323,9 @@ namespace MeshLibTest
 			std::vector<std::pair<size_t, double_t>> z_delims{ {1, 1.0}, {1, 1.0} };
 			size_t areas_amount = 1;
 			std::vector<DescriptionArea3D> areas{
-				DescriptionArea3D({0, 2, 0, 2, 0, 2}, 0.1, 0.2, 0.3),
+				DescriptionArea3D({0, 2, 0, 2, 0, 1}, 0.1, 0.2, 0.3),
+				DescriptionArea3D({0, 1, 0, 2, 1, 2}, 1.1, 2.2, 3.3),
+				DescriptionArea3D({1, 2, 0, 2, 1, 2}, 3.1, 2.2, 1.3),
 			};
 			size_t borders_amount = 6;
 			std::vector<std::array<size_t, 8>> borders{
@@ -342,7 +344,6 @@ namespace MeshLibTest
 			mesh_generator = std::make_shared<SimpleCartesian3DMeshGenerator<Parallelepiped>>(buf);
 			mesh = mesh_generator->generate();
 		}
-
 
 		TEST_METHOD(TestPoints)
 		{
@@ -433,10 +434,10 @@ namespace MeshLibTest
 				TestElement({5, 7, 8, 10, 15, 16, 18, 19, 26, 28, 29, 31}, 0.1, 0.2, 0.3),
 				TestElement({6, 8, 9, 11, 16, 17, 19, 20, 27, 29, 30, 32}, 0.1, 0.2, 0.3),
 
-				TestElement({21, 23, 24, 26, 33, 34, 36, 37, 42, 44, 45, 47}, 0.1, 0.2, 0.3),
-				TestElement({22, 24, 25, 27, 34, 35, 37, 38, 43, 45, 46, 48}, 0.1, 0.2, 0.3),
-				TestElement({26, 28, 29, 31, 36, 37, 39, 40, 47, 49, 50, 52}, 0.1, 0.2, 0.3),
-				TestElement({27, 29, 30, 32, 37, 38, 40, 41, 48, 50, 51, 53}, 0.1, 0.2, 0.3),
+				TestElement({21, 23, 24, 26, 33, 34, 36, 37, 42, 44, 45, 47}, 1.1, 2.2, 3.3),
+				TestElement({22, 24, 25, 27, 34, 35, 37, 38, 43, 45, 46, 48}, 3.1, 2.2, 1.3),
+				TestElement({26, 28, 29, 31, 36, 37, 39, 40, 47, 49, 50, 52}, 1.1, 2.2, 3.3),
+				TestElement({27, 29, 30, 32, 37, 38, 40, 41, 48, 50, 51, 53}, 3.1, 2.2, 1.3),
 			};
 
 			try {

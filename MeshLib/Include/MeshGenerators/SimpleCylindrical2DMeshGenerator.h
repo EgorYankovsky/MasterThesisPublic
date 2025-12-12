@@ -7,7 +7,7 @@
 template <typename T>
 class SimpleCylindrical2DMeshGenerator final : public IMeshGenerator {
 private:
-	SimpleCylindrical2DBuffer _buffer;	// IBuffer?
+	SimpleCylindrical2DBuffer _buffer;
 	std::shared_ptr<CylindricalMesh<T>> _mesh;
 	
 	void generate_points() override {
@@ -69,7 +69,6 @@ private:
 	}
 
 	void generate_elements() override {
-		throw std::exception("Check SimpleCylindrical2DMeshGenerator::generate_elements");
 		auto select_element_parameters = [this](const double_t r_min, const double_t r_max,
 												const double_t z_min, const double_t z_max) -> std::array<double_t, 3> {
 				for (const auto& area : _buffer.areas())
@@ -86,7 +85,7 @@ private:
 
 				_mesh->_elements_indexes.emplace_back(std::vector<size_t>{ j * sr + i,       j * sr + i + 1,
 																		  (j + 1) * sr + i, (j + 1) * sr + i + 1 });
-				Rectangle fig(coefs[0], coefs[2], coefs[1]);
+				T fig(coefs[0], coefs[2], coefs[1]);
 				_mesh->_elements.push_back(fig);
 			}
 	}
@@ -135,7 +134,6 @@ public:
 	auto generate() -> std::shared_ptr<IMesh> override {
 		auto lgr = std::make_unique<FileLogger>();
 		try {
-			throw std::exception("Check SimpleCylindrical2DMeshGenerator::generate");
 			decltype(auto) areas = _buffer.areas();
 			for (size_t i(0); i < areas.size(); ++i) {
 				_mesh->_immutable_elements_indexes.push_back({});
