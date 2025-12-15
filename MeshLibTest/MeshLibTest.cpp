@@ -1,6 +1,7 @@
 #include "CppUnitTest.h"
 #include <MeshHeader.h>
 #include <MathematicalObjects.h>
+#include "Include/Splines/CurveSpline.h"
 #include <vector>
 #include <memory>
 
@@ -8,6 +9,144 @@ using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
 namespace MeshLibTest
 {
+	TEST_CLASS(CurveSplineTest) {
+	private:
+		double_t _accuracy;
+		std::vector<std::shared_ptr<IPoint>> _points;
+		std::vector<std::array<double_t, 3>> _expected_deriv;
+		std::vector<double_t> _expected_t;
+	public:
+		TEST_METHOD_INITIALIZE(TextFixUp) {
+			_accuracy = 1e-8;
+			_points = {
+				std::make_shared<PointXYZ>( 1.0,      0.0,     0.8),
+				std::make_shared<PointXYZ>( 0.61872,  0.61872, 0.7),
+				std::make_shared<PointXYZ>( 0.0,      0.75,    0.6),
+				std::make_shared<PointXYZ>(-0.44194,  0.44194, 0.5),
+				std::make_shared<PointXYZ>(-0.5,      0.0,     0.4),
+				std::make_shared<PointXYZ>(-0.26517, -0.26517, 0.3),
+				std::make_shared<PointXYZ>( 0.0,     -0.25,    0.2),
+				std::make_shared<PointXYZ>( 0.08839, -0.08839, 0.1),
+				std::make_shared<PointXYZ>( 0.0,      0.0,     0.0)
+			};
+			_expected_t = {
+				0.0,
+				0.2157542482344633,
+				0.4040800436108921,
+				0.565221011623062,
+				0.699570004884208,
+				0.8078125376843254,
+				0.8912789958506288,
+				0.9529208205874184,
+				1.0
+			};
+			_expected_deriv = {
+				{ 0.0,				   0.0,					0.0},
+				{-2.577809020768629,   1.7087290911901563, -0.49953355706684976},
+				{-2.9928568568008362, -0.7087960192308993, -0.5792688650269229},
+				{-1.4826208093340765, -2.6630774353247206, -0.6880628095398618},
+				{ 1.0086484166923904, -2.8244514411126724, -0.8437502547323521},
+				{ 2.7383249913293115, -0.9639668627695784, -1.0786894286970838},
+				{ 2.1743685208762424,  1.5852458715803408, -1.4420801283184836},
+				{-0.4435463761966628,  2.199770554798087,  -1.9067854026126283},
+				{ 0.0,				   0.0,					0.0}
+			};
+		}
+
+		TEST_METHOD(TestCurveSplinegenerationT) {
+			decltype(auto) actual_t = generate_t(_points);
+			if (actual_t.size() != _expected_t.size()) {
+				Logger::WriteMessage("Actual and expected sizes of t aren't equal.");
+				Assert::Fail();
+			}
+			for (size_t i(0); i < actual_t.size(); ++i) {
+				if (abs(actual_t[i] - _expected_t[i]) >= _accuracy) {
+					std::ostringstream oss;
+					oss << "Actual and expected parameters t with index " <<
+						i << " are too different" << std::endl;
+					oss << "Actual: " << actual_t[i] << std::endl;
+					oss << "Expected: " << _expected_t[i] << std::endl;
+					Logger::WriteMessage(oss.str().c_str());
+					Assert::Fail();
+				}
+			}
+			Assert::IsTrue(true);
+		}
+		
+		//BEGIN_TEST_METHOD_ATTRIBUTE(TestCurveSplinegenerationDerivatives)
+		//	TEST_IGNORE()
+		//END_TEST_METHOD_ATTRIBUTE()
+		TEST_METHOD(TestCurveSplinegenerationDerivatives) {
+			try {
+				decltype(auto) t = generate_t(_points);
+				decltype(auto) actual_der = generate_deriv(_points, t);
+				if (actual_der.size() != _expected_deriv.size()) {
+					std::ostringstream oss;
+					oss << "Actual and expected sizes of t aren't equal." << std::endl;
+					oss << "Expected: " << _expected_deriv.size() << std::endl;
+					oss << "Actual: " << actual_der.size() << std::endl;
+					Logger::WriteMessage(oss.str().c_str());
+					Assert::Fail();
+				}
+				for (size_t i(0); i < _expected_deriv.size(); ++i) {
+					if (abs(actual_der[i][0] - _expected_deriv[i][0]) >= _accuracy ||
+						abs(actual_der[i][1] - _expected_deriv[i][1]) >= _accuracy ||
+						abs(actual_der[i][2] - _expected_deriv[i][2]) >= _accuracy) {
+						std::ostringstream oss;
+						oss << "Actual and expected parameters derivatives with index " <<
+							i << " are too different" << std::endl;
+						oss << "Actual: " << actual_der[i][0]
+							<< actual_der[i][1]
+							<< actual_der[i][2] << std::endl;
+						oss << "Expected: " << _expected_deriv[i][0]
+							<< _expected_deriv[i][1]
+							<< _expected_deriv[i][2] << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+				}
+				Assert::IsTrue(true);
+			}
+			catch (const std::exception& ex) {
+				Logger::WriteMessage(ex.what());
+				Assert::Fail();
+			}
+		}
+
+		TEST_METHOD(TestCurveSplineLineFunction) {
+			try {
+				decltype(auto) t = generate_t(_points);
+				decltype(auto) deriv = generate_deriv(_points, t);
+				decltype(auto) spline = CurveSpline::create(_points, deriv, t);
+				for (size_t i(0); i < t.size(); ++i) {
+					decltype(auto) actual_pnt = std::dynamic_pointer_cast<PointXYZ>(_points[i]);
+					decltype(auto) expected_pnt = spline.count(t[i]);
+					if (abs(expected_pnt->x - actual_pnt->x) >= _accuracy ||
+						abs(expected_pnt->y - actual_pnt->y) >= _accuracy ||
+						abs(expected_pnt->z - actual_pnt->z) >= _accuracy) {
+						std::ostringstream oss;
+						oss << "Actual and expected points with index " <<
+						  i << " are too different" << std::endl;
+						oss << "Actual: " << actual_pnt->x << " "
+										  << actual_pnt->y << " "
+										  << actual_pnt->z << std::endl;
+						oss << "Expected: " << expected_pnt->x << " "
+											<< expected_pnt->y << " "
+											<< expected_pnt->z << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+
+					}
+				}
+			}
+			catch (const std::exception& ex) {
+				Logger::WriteMessage(ex.what());
+				Assert::Fail();
+			}
+		}
+	};
+
+
 	TEST_CLASS(CylindricalMeshLibTest)
 	{
 	private:

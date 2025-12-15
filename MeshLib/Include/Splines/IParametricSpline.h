@@ -2,8 +2,8 @@
 #include "pch.h"
 #include "../MeshPrimitives.h"
 
-class ICurveSpline {
+class IParametricSpline {
 public:
-	virtual ~ICurveSpline() = default;
+	virtual ~IParametricSpline() = default;
 	virtual auto count(double_t t) const -> std::shared_ptr<PointXYZ> = 0;
 };
