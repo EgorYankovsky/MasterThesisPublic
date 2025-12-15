@@ -33,6 +33,7 @@ CurveSpline::count(double_t t) const -> std::shared_ptr<PointXYZ> {
 	}
 }
 
+/*
 auto 
 generate_deriv(const std::vector<std::shared_ptr<IPoint>>& points, const std::vector<double_t>& t) -> std::vector<std::array<double_t, 3>> {
 	try {
@@ -50,9 +51,10 @@ generate_deriv(const std::vector<std::shared_ptr<IPoint>>& points, const std::ve
 				decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
 				decltype(auto) pnt2 = std::dynamic_pointer_cast<PointXYZ>(points[1]);
 				decltype(auto) pnt3 = std::dynamic_pointer_cast<PointXYZ>(points[2]);
-				double_t x_0(pnt1->x * li + pnt2->x * ci + pnt3->x * ri),
-				         y_0(pnt1->y * li + pnt2->y * ci + pnt3->y * ri),
-				         z_0(pnt1->z * li + pnt2->z * ci + pnt3->z * ri);
+				//double_t x_0(pnt1->x * li + pnt2->x * ci + pnt3->x * ri),
+				//         y_0(pnt1->y * li + pnt2->y * ci + pnt3->y * ri),
+				//         z_0(pnt1->z * li + pnt2->z * ci + pnt3->z * ri);
+				double_t x_0(0.0), y_0(0.0), z_0(0.0);
 				ans.push_back({ x_0, y_0, z_0 });
 			}
 			else if (i == points.size() - 1) {
@@ -64,9 +66,10 @@ generate_deriv(const std::vector<std::shared_ptr<IPoint>>& points, const std::ve
 				decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(*points.rbegin());
 				decltype(auto) pnt2 = std::dynamic_pointer_cast<PointXYZ>(*(points.rbegin() - 1));
 				decltype(auto) pnt3 = std::dynamic_pointer_cast<PointXYZ>(*(points.rbegin() - 2));
-				double_t x_0(pnt1->x * li + pnt2->x * ci + pnt3->x * ri),
-						 y_0(pnt1->y * li + pnt2->y * ci + pnt3->y * ri),
-						 z_0(pnt1->z * li + pnt2->z * ci + pnt3->z * ri);
+				//double_t x_0(pnt1->x * li + pnt2->x * ci + pnt3->x * ri),
+				//		 y_0(pnt1->y * li + pnt2->y * ci + pnt3->y * ri),
+				//		 z_0(pnt1->z * li + pnt2->z * ci + pnt3->z * ri);
+				double_t x_0(0.0), y_0(0.0), z_0(0.0);
 				ans.push_back({ x_0, y_0, z_0 });
 			}
 			else {
@@ -89,27 +92,4 @@ generate_deriv(const std::vector<std::shared_ptr<IPoint>>& points, const std::ve
 	catch (const std::exception&) {
 		return std::vector<std::array<double_t, 3>>();
 	}
-}
-
-auto 
-generate_t(const std::vector<std::shared_ptr<IPoint>>& points) -> std::vector<double_t> {
-	try {
-		std::vector<double_t> lens{};
-		double_t len_sum(0.0);
-		for (size_t i(0); i < points.size() - 1; ++i) {
-			decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(points[i]);
-			decltype(auto) pnt2 = std::dynamic_pointer_cast<PointXYZ>(points[i + 1]);
-			double_t len_i = sqrt(pow(pnt2->x - pnt1->x, 2) +
-				pow(pnt2->y - pnt1->y, 2) +
-				pow(pnt2->z - pnt1->z, 2));
-			lens.push_back(len_i);
-			len_sum += len_i;
-		}
-		std::vector<double_t> t{};
-		for (const auto& li : lens) t.push_back(li / len_sum);
-		return t;
-	}
-	catch (const std::exception&) {
-		return std::vector<double_t>();
-	}
-}
+}*/
