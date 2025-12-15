@@ -167,6 +167,8 @@
     <ClInclude Include="Include\MeshPrimitives\Borders.h" />
     <ClInclude Include="Include\MeshPrimitives\Edge.h" />
     <ClInclude Include="Include\MeshPrimitives\Points.h" />
+    <ClInclude Include="Include\Splines\CurveSpline.h" />
+    <ClInclude Include="Include\Splines\IParametricSpline.h" />
     <ClInclude Include="MeshHeader.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
@@ -180,6 +182,7 @@
     <ClCompile Include="Source\MeshGenerators\CurvedCartesian3DMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshGenerators\SimpleCartesian3DMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshGenerators\SimpleCylindrical2DMeshGenerator.cpp" />
+    <ClCompile Include="Source\Splines\CurveSpline.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\LoggerLib\LoggerLib.vcxproj">

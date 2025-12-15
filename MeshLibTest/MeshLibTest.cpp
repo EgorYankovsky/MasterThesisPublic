@@ -30,14 +30,10 @@ namespace MeshLibTest
 				std::make_shared<PointXYZ>( 0.0,      0.0,     0.0)
 			};
 			_expected_t = {
-				0.0,
-				0.2157542482344633,
-				0.4040800436108921,
-				0.565221011623062,
-				0.699570004884208,
-				0.8078125376843254,
-				0.8912789958506288,
-				0.9529208205874184,
+				0.0, 0.2157542482344633,
+				0.4040800436108921, 0.565221011623062,
+				0.699570004884208, 0.8078125376843254,
+				0.8912789958506288, 0.9529208205874184,
 				1.0
 			};
 			_expected_deriv = {
@@ -73,9 +69,6 @@ namespace MeshLibTest
 			Assert::IsTrue(true);
 		}
 		
-		//BEGIN_TEST_METHOD_ATTRIBUTE(TestCurveSplinegenerationDerivatives)
-		//	TEST_IGNORE()
-		//END_TEST_METHOD_ATTRIBUTE()
 		TEST_METHOD(TestCurveSplinegenerationDerivatives) {
 			try {
 				decltype(auto) t = generate_t(_points);
@@ -135,7 +128,6 @@ namespace MeshLibTest
 											<< expected_pnt->z << std::endl;
 						Logger::WriteMessage(oss.str().c_str());
 						Assert::Fail();
-
 					}
 				}
 			}
@@ -145,7 +137,6 @@ namespace MeshLibTest
 			}
 		}
 	};
-
 
 	TEST_CLASS(CylindricalMeshLibTest)
 	{
@@ -786,6 +777,77 @@ namespace MeshLibTest
 				Logger::WriteMessage(ex.what());
 				Assert::Fail();
 			}
+		}
+	};
+
+	TEST_CLASS(CurvedCartesianMeshLibTest) {
+	private:
+		double_t accuracy = 1e-8;
+		std::shared_ptr<IMeshBuffer> mesh_buffer;
+		std::shared_ptr<IMeshGenerator> mesh_generator;
+		std::shared_ptr<IMesh> mesh;
+	public:
+		TEST_METHOD_INITIALIZE(TestFixUp) {
+			size_t additional_x = 3;
+			size_t additional_y = 3;
+			size_t additional_z = 3;
+
+			std::vector<std::array<double_t, 3>> points{
+				{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {2.0, 0.0, 0.0},
+				{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0}, {2.0, 1.0, 0.0},
+				{0.0, 2.0, 0.0}, {1.0, 2.0, 0.0}, {2.0, 2.0, 0.0},
+
+				{0.0, 0.0, 1.0}, {1.0, 0.0, 1.0}, {2.0, 0.0, 1.0},
+				{0.0, 1.0, 1.0}, {1.0, 1.0, 1.0}, {2.0, 1.0, 1.0},
+				{0.0, 2.0, 1.0}, {1.0, 2.0, 1.0}, {2.0, 2.0, 1.0},
+
+				{0.0, 0.0, 2.0}, {1.0, 0.0, 2.0}, {2.0, 0.0, 2.0},
+				{0.0, 1.0, 2.0}, {1.0, 1.0, 2.0}, {2.0, 1.0, 2.0},
+				{0.0, 2.0, 2.0}, {1.0, 2.0, 2.0}, {2.0, 2.0, 2.0},
+
+			};
+			size_t areas_amount(1);
+			std::vector<NewDescriptionArea3D> areas{
+				NewDescriptionArea3D({0, 2, 0, 2, 0, 2}, 1.0, 1.0, 1.0)
+			};
+			
+			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+				{2, 1.0},
+				{2, 1.0},
+			}; 
+			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+				{2, 1.0},
+				{2, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+				{2, 1.0},
+				{2, 1.0},
+			};
+
+			size_t borders_amount(6);
+			std::vector<std::array<size_t, 8>> borders_indexes{
+				{1, 1, 0, 2, 0, 2, 0, 0},
+				{1, 1, 0, 2, 0, 2, 2, 2},
+				{1, 1, 0, 2, 0, 0, 0, 2},
+				{1, 1, 0, 2, 2, 2, 0, 2},
+				{1, 1, 0, 0, 0, 2, 0, 2},
+				{1, 1, 2, 2, 0, 2, 0, 2},
+			};
+
+			mesh_buffer = std::make_shared<CurvedCartesian3DBuffer>(additional_x, additional_y, additional_z,
+																	points, 
+																	areas_amount, areas, 
+																	points_x_delimeters, points_y_delimeters, points_z_delimeters,
+																	borders_amount, borders_indexes);
+			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
+			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh = mesh_generator->generate();
+		}
+
+
+		TEST_METHOD(TestPoints) {
+
 		}
 	};
 }

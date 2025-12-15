@@ -4,6 +4,9 @@
 class IMeshGenerator;
 template <typename T>
 class SimpleCartesian3DMeshGenerator;
+//template <typename T>
+class CurvedCartesian3DMeshGenerator;
+
 
 template<typename T>
 class CartesianMesh final : public IMesh {
@@ -23,6 +26,8 @@ private:
 	std::vector<double_t> _immutable_x;
 	std::vector<double_t> _immutable_y;
 	std::vector<double_t> _immutable_z;
+
+	std::vector<std::shared_ptr<IPoint>> _immutable_points;
 
 	std::vector<size_t> _immutable_x_indexes;
 	std::vector<size_t> _immutable_y_indexes;
@@ -66,4 +71,5 @@ public:
 
 	friend class IMeshGenerator;
 	friend class SimpleCartesian3DMeshGenerator<T>;
+	friend class CurvedCartesian3DMeshGenerator;// <T>;
 };

@@ -2,13 +2,13 @@
 #include "pch.h"
 #include <algorithm>
 #include "../IMeshGenerator.h"
-#include "../IMeshBuffer.h"
 
 template <typename T>
 class SimpleCartesian3DMeshGenerator final : public IMeshGenerator {
 private:
 	SimpleCartesian3DBuffer _buffer;			// IBuffer?
 	std::shared_ptr<CartesianMesh<T>> _mesh;
+	
 	void generate_points() override {
 		auto nodes_x_generator = [this]() mutable -> std::vector<double_t> {
 			std::vector<double_t> x{};
@@ -94,21 +94,6 @@ private:
 					_mesh->_points.push_back(std::make_shared<PointXYZ>(x[i], y[j], z[k]));
 
 	}
-	
-
-	/*
-	* std::array<double_t, 3> CartesianBuilder::select_element_parameters(const CartesianMesh& mesh,
-                                                                    const double_t x_min, const double_t x_max,
-                                                                    const double_t y_min, const double_t y_max,
-                                                                    const double_t z_min, const double_t z_max) {
-    for (const auto& area : _ab->_areas)
-        if (_ab->_nodes_x[area.area[0]] <= x_min && x_max <= _ab->_nodes_x[area.area[1]] &&
-            _ab->_nodes_y[area.area[2]] <= y_min && y_max <= _ab->_nodes_y[area.area[3]] &&
-            _ab->_nodes_z[area.area[4]] <= z_min && z_max <= _ab->_nodes_z[area.area[5]])
-            return std::array<double_t, 3>  {area.mu, area.gamma, area.sigma};
-}
-	*/
-
 
 	void generate_elements() override {
 
@@ -122,28 +107,19 @@ private:
 						return std::array<double_t, 3> {area.mu, area.sigma, area.gamma};
 			};
 
-		auto rx = _mesh->_x.size() - 1;
-		auto ry = _mesh->_y.size() - 1;
-		auto nx = _mesh->_x.size();
-		auto ny = _mesh->_y.size();
-		auto nz = _mesh->_z.size();
-		auto rxy = rx * ny + ry * nx;
-		auto nxy = nx * ny;
+		decltype(auto) rx = _mesh->_x.size() - 1; decltype(auto) ry = _mesh->_y.size() - 1;
+		decltype(auto) nx = _mesh->_x.size();	  decltype(auto) ny = _mesh->_y.size();
+		decltype(auto) nz = _mesh->_z.size();
+		decltype(auto) rxy = rx * ny + ry * nx;
+		decltype(auto) nxy = nx * ny;
 
 		for (size_t k(0); k < _mesh->_z.size() - 1; ++k)
 			for (size_t j(0); j < _mesh->_y.size() - 1; ++j)
 				for (size_t i(0); i < _mesh->_x.size() - 1; ++i) {
 					decltype(auto) curr = i + j * (nx + rx) + k * (rxy + nxy);
-
-
-					//auto parameters = select_element_parameters(
-					//	_mesh->_points[_mesh->_edges[curr].p1_index].x, mesh._points[mesh._ribs[curr].p1_index].x,
-					//	_mesh->_points[_mesh->_edges[curr + rx].p1_index].y, mesh._points[mesh._ribs[curr + rx].p2_index].y,
-					//	_mesh->_points[_mesh->_edges[curr + rxy - j * rx].p1_index].z, mesh._points[mesh._ribs[curr + rxy - j * rx].p2_index].z);
-
-					auto coefs = select_element_parameters(_mesh->_x[i], _mesh->_x[i + 1],
-														   _mesh->_y[j], _mesh->_y[j + 1],
-														   _mesh->_z[k], _mesh->_z[k + 1]);
+					decltype(auto) coefs = select_element_parameters(_mesh->_x[i], _mesh->_x[i + 1],
+																	_mesh->_y[j], _mesh->_y[j + 1],
+																	_mesh->_z[k], _mesh->_z[k + 1]);
 
 					std::vector<size_t> arr_i = { 
 						curr, curr + rx, curr + rx + 1, curr + rx + nx,
@@ -153,9 +129,6 @@ private:
 					_mesh->_elements_indexes.push_back(arr_i);
 					T fig(coefs[0], coefs[2], coefs[1]);
 					_mesh->_elements.push_back(fig);
-					// Change to vector elements
-					//mesh._points_elements.emplace_back(std::array<size_t, 8> {},
-					//                                        coefs[0], coefs[1], coefs[2]);
 				}
 	}
 
@@ -205,10 +178,6 @@ private:
 										   i * (2 * nx - 1) + j + nx + nx - 1});
 				_mesh->_borders.push_back(brdr);
 			}
-				//mesh._borders.emplace_back(1, 1, std::array<size_t, 4> {i* (2 * nx - 1) + j,
-				//	i* (2 * nx - 1) + j + nx - 1,
-				//	i* (2 * nx - 1) + j + nx,
-				//	i* (2 * nx - 1) + j + nx + nx - 1});
 
 		// X0Z
 		for (size_t i(0); i < nz - 1; ++i)
@@ -220,10 +189,6 @@ private:
 					i* (rxy + nxny) + j + rxy + nxny});
 				_mesh->_borders.push_back(brdr);
 			}
-				//mesh._borders.emplace_back(1, 1, std::array<size_t, 4> {i* (rxy + nxny) + j,
-				//	i* (rxy + nxny) + j + rxy,
-				//	i* (rxy + nxny) + j + rxy + 1,
-				//	i* (rxy + nxny) + j + rxy + nxny});
 
 		// 0YZ
 		for (size_t i(0); i < nz - 1; ++i)
@@ -235,10 +200,6 @@ private:
 					rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1)});
 				_mesh->_borders.push_back(brdr);
 			}
-				//mesh._borders.emplace_back(1, 1, std::array<size_t, 4> {nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1),
-				//	rxy + i * (rxy + nxny) + j * nx,
-				//	rxy + nx + i * (rxy + nxny) + j * nx,
-				//	rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1)});
 
 		// XY1
 		for (size_t i(0); i < ny - 1; ++i)
@@ -251,10 +212,6 @@ private:
 				_mesh->_borders.push_back(brdr);
 
 			}
-				//mesh._borders.emplace_back(1, 1, std::array<size_t, 4> {(nz - 1)* (rxy + nxny) + j + i * (2 * nx - 1),
-				//	(nz - 1)* (rxy + nxny) + nx - 1 + j + i * (2 * nx - 1),
-				//	(nz - 1)* (rxy + nxny) + nx + j + i * (2 * nx - 1),
-				//	(nz - 1)* (rxy + nxny) + nx + nx - 1 + j + i * (2 * nx - 1)});
 
 		// X1Z
 		for (size_t i(0); i < nz - 1; ++i)
@@ -266,11 +223,7 @@ private:
 					rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1});
 				_mesh->_borders.push_back(brdr);
 			}
-				//mesh._borders.emplace_back(1, 1, std::array<size_t, 4> {(ny - 1)* nx + (ny - 1) * (nx - 1) + j + i * (rxy + nxny),
-				//	(ny - 1)* nx + (ny - 1) * (nx - 1) + nxny - 1 + j + i * (rxy + nxny),
-				//	(ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + i * (rxy + nxny),
-				//	(ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + rxy + i * (rxy + nxny)});
-
+		
 		// 1YZ
 		for (size_t i(0); i < nz - 1; ++i)
 			for (size_t j(0); j < ny - 1; ++j) {
@@ -281,12 +234,6 @@ private:
 					(ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + rxy + i * (rxy + nxny)});
 				_mesh->_borders.push_back(brdr);
 			}
-				//mesh._borders.emplace_back(1, 1, std::array<size_t, 4> {nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1,
-				//	rxy + i * (rxy + nxny) + j * nx + nx - 1,
-				//	rxy + nx + i * (rxy + nxny) + j * nx + nx - 1,
-				//	rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1});
-
-
 	}
 public:
 	SimpleCartesian3DMeshGenerator() {};
