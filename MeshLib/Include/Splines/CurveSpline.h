@@ -28,9 +28,9 @@ static auto generate_deriv(const std::vector<std::shared_ptr<IPoint>>& points, c
 				li = -1.0 * (hi / (hi_1 * (hi_1 + hi)));
 				ci = -1.0 * ((hi_1 - hi) / (hi_1 * hi));
 				ri = (hi_1 / (hi * (hi_1 + hi)));
-				decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(*(points.rbegin()));
+				decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(*(points.rbegin() + 2));
 				decltype(auto) pnt2 = std::dynamic_pointer_cast<PointXYZ>(*(points.rbegin() + 1));
-				decltype(auto) pnt3 = std::dynamic_pointer_cast<PointXYZ>(*(points.rbegin() + 2));
+				decltype(auto) pnt3 = std::dynamic_pointer_cast<PointXYZ>(*(points.rbegin()));
 				double_t x_0(pnt1->x * li + pnt2->x * ci + pnt3->x * ri),
 						 y_0(pnt1->y * li + pnt2->y * ci + pnt3->y * ri),
 						 z_0(pnt1->z * li + pnt2->z * ci + pnt3->z * ri);

@@ -37,6 +37,12 @@ private:
 	std::vector<T> _immutable_elements;
 	std::vector<std::array<size_t, 8>> _immutable_borders_indexes;
 
+
+	// For curved mesh.
+	size_t _surfaces_x = 0;
+	size_t _surfaces_y = 0;
+	size_t _surfaces_z = 0;
+
 public:
 	CartesianMesh() {}
 	~CartesianMesh() {}
@@ -68,6 +74,10 @@ public:
 		if (index >= _edges.size()) throw std::exception("Index out of range in CylindricalMesh::edge");
 		return _edges[index];
 	}
+
+	inline auto surfaces_x() const noexcept -> size_t { return _surfaces_x;}
+	inline auto surfaces_y() const noexcept -> size_t { return _surfaces_y;}
+	inline auto surfaces_z() const noexcept -> size_t { return _surfaces_z;}
 
 	friend class IMeshGenerator;
 	friend class SimpleCartesian3DMeshGenerator<T>;
