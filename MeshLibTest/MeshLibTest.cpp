@@ -2,13 +2,96 @@
 #include <MeshHeader.h>
 #include <MathematicalObjects.h>
 #include "Include/Splines/CurveSpline.h"
+#include <Include/JacobiConverter/Jacobi.h>
 #include <vector>
 #include <memory>
+
+// Testable
+#include "../IO/Include/Writers/MeshWriter.h"
 
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
 namespace MeshLibTest
 {
+	TEST_CLASS(TestJacobi) {
+private:
+	double_t accuracy = 1e-8;
+	std::array<double_t, 8> x{0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0};
+	std::array<double_t, 8> y{1.0, 0.0, 5.0, 6.0, 1.0, 0.0, 5.0, 6.0};
+	std::array<double_t, 8> z{1.0, 0.0, 1.0, 0.0, 5.0, 6.0, 5.0, 6.0};
+public:
+
+	TEST_METHOD(GaussSolverTest) {
+		matrix3x3 A = { {{1.0, 2.0, 3.0},
+						 {4.0, 5.0, 4.0},
+						 {3.0, 2.0, 1.0},} };
+		vector3 b = { 17.0, 49.0, 31.0 };
+		vector3 expected_x = {9.0, 1.0, 2.0};
+		vector3 actual_x;
+		try {
+			solve_gauss(A, b, actual_x);
+			for (size_t i(0); i < actual_x.size(); ++i)
+				if (abs(expected_x[i] - actual_x[i]) > accuracy) {
+					std::ostringstream oss;
+					oss << "Too large difference between actual and expected solutions with index " << i << std::endl;
+					oss << "Exected: " << expected_x[i] << std::endl;
+					oss << "Actual: " << actual_x[i] << std::endl;
+					Logger::WriteMessage(oss.str().c_str());
+					Assert::Fail();
+				}
+			Assert::IsTrue(true);
+		}
+		catch (const std::exception& ex) {
+			Logger::WriteMessage(ex.what());
+			Assert::Fail();
+		}
+	}
+
+	TEST_METHOD(PointInsideTest) {
+		try {
+			double_t px = 3.0;
+			double_t py = 2.0;
+			double_t pz = 1.0;
+			decltype(auto) local_vars = find_eps_nu_khi(x, y, z, pz, py, pz);
+			for (const auto& var : local_vars)
+				if (abs(var) >= 1.0) {
+					std::ostringstream oss;
+					oss << "Point is out of area, but must stay inside." << std::endl;
+					for (const auto& var : local_vars) oss << var << " "; oss << std::endl;
+					Logger::WriteMessage(oss.str().c_str());
+					Assert::Fail();
+				}
+		}
+		catch (const std::exception& ex) {
+			Logger::WriteMessage(ex.what());
+			Assert::Fail();
+		}
+	}
+
+	TEST_METHOD(PointOutsideTest) {
+		try {
+			uint8_t out_amount(0);
+			double_t px = 6.0;
+			double_t py = 2.0;
+			double_t pz = 6.0;
+			decltype(auto) local_vars = find_eps_nu_khi(x, y, z, pz, py, pz);
+			for (const auto& var : local_vars) if (abs(var) > 1.0) out_amount++;
+			if (out_amount == 0) {
+				std::ostringstream oss;
+				oss << "Point is inside of area, but must stay outside." << std::endl;
+				for (const auto& var : local_vars) oss << var << " "; oss << std::endl;
+				Logger::WriteMessage(oss.str().c_str());
+				Assert::Fail();
+			}
+		}
+		catch (const std::exception& ex) {
+			Logger::WriteMessage(ex.what());
+			Assert::Fail();
+		}
+	}
+
+	};
+
 	TEST_CLASS(CurveSplineTest) {
 	private:
 		double_t _accuracy;
@@ -788,50 +871,59 @@ namespace MeshLibTest
 		std::shared_ptr<IMesh> mesh;
 	public:
 		TEST_METHOD_INITIALIZE(TestFixUp) {
-			size_t additional_x = 3;
-			size_t additional_y = 3;
-			size_t additional_z = 3;
+			size_t additional_x = 6;
+			size_t additional_y = 2;
+			size_t additional_z = 2;
 
+			//std::vector<std::array<double_t, 3>> points{
+			//	{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {2.0, 0.0, 0.0},
+			//	{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0}, {2.0, 1.0, 0.0},
+			//	{0.0, 2.0, 0.0}, {1.0, 2.0, 0.0}, {2.0, 2.0, 0.0},
+			//
+			//	{0.0, 0.0, 1.0}, {1.0, 0.0, 1.0}, {2.0, 0.0, 1.0},
+			//	{0.0, 1.0, 1.0}, {1.0, 1.0, 1.0}, {2.0, 1.0, 1.0},
+			//	{0.0, 2.0, 1.0}, {1.0, 2.0, 1.0}, {2.0, 2.0, 1.0},
+			//
+			//	{0.0, 0.0, 2.0}, {1.0, 0.0, 2.0}, {2.0, 0.0, 2.0},
+			//	{0.0, 1.0, 2.0}, {1.0, 1.0, 2.0}, {2.0, 1.0, 2.0},
+			//	{0.0, 2.0, 2.0}, {1.0, 2.0, 2.0}, {2.0, 2.0, 2.0},
+			//
+			//};
 			std::vector<std::array<double_t, 3>> points{
-				{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {2.0, 0.0, 0.0},
-				{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0}, {2.0, 1.0, 0.0},
-				{0.0, 2.0, 0.0}, {1.0, 2.0, 0.0}, {2.0, 2.0, 0.0},
-
-				{0.0, 0.0, 1.0}, {1.0, 0.0, 1.0}, {2.0, 0.0, 1.0},
-				{0.0, 1.0, 1.0}, {1.0, 1.0, 1.0}, {2.0, 1.0, 1.0},
-				{0.0, 2.0, 1.0}, {1.0, 2.0, 1.0}, {2.0, 2.0, 1.0},
-
-				{0.0, 0.0, 2.0}, {1.0, 0.0, 2.0}, {2.0, 0.0, 2.0},
-				{0.0, 1.0, 2.0}, {1.0, 1.0, 2.0}, {2.0, 1.0, 2.0},
-				{0.0, 2.0, 2.0}, {1.0, 2.0, 2.0}, {2.0, 2.0, 2.0},
-
+				{4.0, -1.0, 0.0}, {4.0, 0.0, 0.0}, {3.4641, 2.0, 0.0}, {2.0, 3.4641, 0.0}, {0.0, 4.0, 0.0}, {-1.0, 4.0, 0.0},
+				{6.0, -1.0, 0.0}, {6.0, 0.0, 0.0}, {5.1962, 3.0, 0.0}, {3.0, 5.1962, 0.0}, {0.0, 6.0, 0.0}, {-1.0, 6.0, 0.0},
+				
+				{4.0, -1.0, 1.0}, {4.0, 0.0, 1.0}, {3.4641, 2.0, 1.0}, {2.0, 3.4641, 1.0}, {0.0, 4.0, 1.0}, {-1.0, 4.0, 1.0},
+				{6.0, -1.0, 1.0}, {6.0, 0.0, 1.0}, {5.1962, 3.0, 1.0}, {3.0, 5.1962, 1.0}, {0.0, 6.0, 1.0}, {-1.0, 6.0, 1.0},
+				
 			};
 			size_t areas_amount(1);
 			std::vector<NewDescriptionArea3D> areas{
-				NewDescriptionArea3D({0, 2, 0, 2, 0, 2}, 1.0, 1.0, 1.0)
+				NewDescriptionArea3D({0, 5, 0, 1, 0, 1}, 1.0, 1.0, 1.0)
 			};
 			
 			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
-				{2, 1.0},
-				{2, 1.0},
+				{1, 1.0},
+				{4, 1.0},
+				{4, 1.0},
+				{4, 1.0},
+				{1, 1.0},
 			}; 
 			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
-				{2, 1.0},
-				{2, 1.0},
+				{1, 1.0},
 			};
 			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
-				{2, 1.0},
-				{2, 1.0},
+				{1, 1.0},
 			};
 
 			size_t borders_amount(6);
 			std::vector<std::array<size_t, 8>> borders_indexes{
-				{1, 1, 0, 2, 0, 2, 0, 0},
-				{1, 1, 0, 2, 0, 2, 2, 2},
-				{1, 1, 0, 2, 0, 0, 0, 2},
-				{1, 1, 0, 2, 2, 2, 0, 2},
-				{1, 1, 0, 0, 0, 2, 0, 2},
-				{1, 1, 2, 2, 0, 2, 0, 2},
+				{1, 1, 0, 5, 0, 1, 0, 0},
+				{1, 1, 0, 5, 0, 1, 1, 1},
+				{1, 1, 0, 5, 0, 0, 0, 1},
+				{1, 1, 0, 5, 1, 1, 0, 1},
+				{1, 1, 0, 0, 0, 1, 0, 1},
+				{1, 1, 5, 5, 0, 1, 0, 1},
 			};
 
 			mesh_buffer = std::make_shared<CurvedCartesian3DBuffer>(additional_x, additional_y, additional_z,
@@ -843,11 +935,12 @@ namespace MeshLibTest
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
 			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
+			decltype(auto) m_writer = MeshWriter::create(mesh);
+			m_writer->write();
 		}
 
-
 		TEST_METHOD(TestPoints) {
-
+			Assert::Fail();
 		}
 	};
 }

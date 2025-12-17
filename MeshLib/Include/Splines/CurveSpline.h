@@ -5,6 +5,18 @@ static auto generate_deriv(const std::vector<std::shared_ptr<IPoint>>& points, c
 	try {
 		if (points.size() != t.size()) throw std::exception("Different sizes array of points and array of t.");
 		std::vector<std::array<double_t, 3>> ans{};
+		if (points.size() == 2) {
+			decltype(auto) der1 = -1.0 / (t[1] - t[0]);
+			decltype(auto) der2 = 1.0 / (t[1] - t[0]);
+			decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
+			decltype(auto) pnt2 = std::dynamic_pointer_cast<PointXYZ>(points[1]);
+			double_t x_0(pnt1->x * der1 + pnt2->x * der2),
+					 y_0(pnt1->y * der1 + pnt2->y * der2),
+					 z_0(pnt1->z * der1 + pnt2->z * der2);
+			ans.push_back({ 0.0, 0.0, 0.0 });
+			ans.push_back({ 0.0, 0.0, 0.0 });
+			return ans;
+		}
 		for (size_t i(0); i < points.size(); ++i) {
 			double_t li(0.0), ci(0.0), ri(0.0);
 			double_t hi_1(0.0), hi(0.0);

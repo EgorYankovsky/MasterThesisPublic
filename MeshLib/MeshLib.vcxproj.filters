@@ -40,6 +40,9 @@
     <Filter Include="Исходные файлы\Splines">
       <UniqueIdentifier>{6fbd6160-79bd-4ec6-9451-0e000653a35b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\JacobiConverter">
+      <UniqueIdentifier>{333ef37b-fd8f-492a-80cf-7923d4c1b83b}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -119,6 +122,9 @@
     </ClInclude>
     <ClInclude Include="Include\Splines\IParametricSpline.h">
       <Filter>Файлы заголовков\Splines</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\JacobiConverter\Jacobi.h">
+      <Filter>Файлы заголовков\JacobiConverter</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

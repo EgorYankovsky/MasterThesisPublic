@@ -148,6 +148,7 @@
     <ClInclude Include="Include\IMeshBuffer.h" />
     <ClInclude Include="Include\IMeshElement.h" />
     <ClInclude Include="Include\IMeshGenerator.h" />
+    <ClInclude Include="Include\JacobiConverter\Jacobi.h" />
     <ClInclude Include="Include\MeshBuffers.h" />
     <ClInclude Include="Include\MeshBuffers\CurvedCartesian3DBuffer.h" />
     <ClInclude Include="Include\MeshBuffers\SimpleCartesian3DBuffer.h" />

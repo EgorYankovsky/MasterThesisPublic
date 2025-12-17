@@ -77,7 +77,7 @@
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <LinkIncremental>true</LinkIncremental>
-    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)MeshLib;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)MeshLib;$(SolutionDir)IO;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <LinkIncremental>true</LinkIncremental>
@@ -87,7 +87,7 @@
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <LinkIncremental>false</LinkIncremental>
-    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)MeshLib;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)MeshLib;$(SolutionDir)IO;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
     <ClCompile>
@@ -163,6 +163,9 @@
     <ClCompile Include="MeshLibTest.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\IO\IO.vcxproj">
+      <Project>{e6c8719c-4549-4560-ac96-3515c689e483}</Project>
+    </ProjectReference>
     <ProjectReference Include="..\LoggerLib\LoggerLib.vcxproj">
       <Project>{0a10ed5b-4fe7-4201-a3a4-fec8ed98e389}</Project>
     </ProjectReference>

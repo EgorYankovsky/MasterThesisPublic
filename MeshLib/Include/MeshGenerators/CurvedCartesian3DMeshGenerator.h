@@ -1,6 +1,7 @@
 #pragma once
 #include "pch.h"
 #include "../IMeshGenerator.h"
+#include "../JacobiConverter/Jacobi.h"
 #include "../Splines/CurveSpline.h"
 
 
@@ -185,13 +186,176 @@ private:
 
     void generate_elements() override {
 
+        auto select_element_parameters = [this](const std::array<std::shared_ptr<PointXYZ>, 8>& points) -> std::array<double_t, 3> {
+            decltype(auto) amount_x = _mesh->surfaces_x();
+            decltype(auto) amount_xy = _mesh->surfaces_x() * _mesh->surfaces_y();
+            for (const auto& area : _buffer.areas()) {
+
+                decltype(auto) index_x0 = _mesh->_immutable_x_indexes[area.points_indexes[0]];
+                decltype(auto) index_x1 = _mesh->_immutable_x_indexes[area.points_indexes[1]];
+                decltype(auto) index_y0 = _mesh->_immutable_y_indexes[area.points_indexes[2]];
+                decltype(auto) index_y1 = _mesh->_immutable_y_indexes[area.points_indexes[3]];
+                decltype(auto) index_z0 = _mesh->_immutable_z_indexes[area.points_indexes[4]];
+                decltype(auto) index_z1 = _mesh->_immutable_z_indexes[area.points_indexes[5]];
+
+                decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x0 + amount_x * index_y0 + amount_xy * index_z0));
+                decltype(auto) pnt2 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x1 + amount_x * index_y0 + amount_xy * index_z0));
+                
+                decltype(auto) pnt3 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x0 + amount_x * index_y1 + amount_xy * index_z0));
+                decltype(auto) pnt4 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x1 + amount_x * index_y1 + amount_xy * index_z0));
+
+                decltype(auto) pnt5 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x0 + amount_x * index_y0 + amount_xy * index_z1));
+                decltype(auto) pnt6 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x1 + amount_x * index_y0 + amount_xy * index_z1));
+                
+                decltype(auto) pnt7 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x0 + amount_x * index_y1 + amount_xy * index_z1));
+                decltype(auto) pnt8 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x1 + amount_x * index_y1 + amount_xy * index_z1));
+
+                std::array<double_t, 8> x_area {pnt1->x, pnt2->x, pnt3->x, pnt4->x,
+                                                pnt5->x, pnt6->x, pnt7->x, pnt8->x};
+                std::array<double_t, 8> y_area {pnt1->y, pnt2->y, pnt3->y, pnt4->y,
+                                                pnt5->y, pnt6->y, pnt7->y, pnt8->y};
+                std::array<double_t, 8> z_area {pnt1->z, pnt2->z, pnt3->z, pnt4->z,
+                                                pnt5->z, pnt6->z, pnt7->z, pnt8->z};
+                
+
+                uint8_t inside_amount(0);
+                for (const auto& point : points) {
+                    decltype(auto) converted = find_eps_nu_khi(x_area, y_area, z_area, point->x, point->y, point->z);
+                    if (abs(converted[0] <= 1.0) &&
+                        abs(converted[1] <= 1.0) &&
+                        abs(converted[2] <= 1.0)) inside_amount++;
+                }
+                if (inside_amount == 8) return std::array<double_t, 3> {area.mu, area.gamma, area.sigma};
+            }
+            // Write logger.
+            throw std::exception("No value was return in lambda CurvedCartesian3DMeshGenerator::generate_elements::select_element_parameters");
+            };
+
+        decltype(auto) rx = _mesh->_surfaces_x - 1; decltype(auto) ry = _mesh->_surfaces_y - 1;
+        decltype(auto) nx = _mesh->_surfaces_x;	    decltype(auto) ny = _mesh->_surfaces_y;
+        decltype(auto) nz = _mesh->_surfaces_z;
+        decltype(auto) rxy = rx * ny + ry * nx;
+        decltype(auto) nxy = nx * ny;
+
+        for (size_t k(0); k < _mesh->_surfaces_z - 1; ++k) {
+            for (size_t j(0); j < _mesh->_surfaces_y - 1; ++j) {
+                for (size_t i(0); i < _mesh->_surfaces_x - 1; ++i) {
+                    decltype(auto) curr = i + j * (nx + rx) + k * (rxy + nxy);
+                    std::vector<size_t> arr_i = {
+                                       curr,               curr + rx,             curr + rx + 1,               curr + rx + nx,
+                        curr + rxy - j * rx, curr + rxy + 1 - j * rx,  curr + rxy + nx - j * rx, curr + rxy + nx + 1 - j * rx,
+                           curr + rxy + nxy,   curr + rxy + nxy + rx, curr + rxy + nxy + rx + 1,   curr + rxy + nxy + rx + nx };
+
+                    std::array<std::shared_ptr<PointXYZ>, 8> points{ 
+                        std::dynamic_pointer_cast<PointXYZ>(_mesh->point(_mesh->edge(arr_i[4]).p1_index)),
+                        std::dynamic_pointer_cast<PointXYZ>(_mesh->point(_mesh->edge(arr_i[5]).p1_index)),
+                        std::dynamic_pointer_cast<PointXYZ>(_mesh->point(_mesh->edge(arr_i[6]).p1_index)),
+                        std::dynamic_pointer_cast<PointXYZ>(_mesh->point(_mesh->edge(arr_i[7]).p1_index)),
+                        std::dynamic_pointer_cast<PointXYZ>(_mesh->point(_mesh->edge(arr_i[4]).p2_index)),
+                        std::dynamic_pointer_cast<PointXYZ>(_mesh->point(_mesh->edge(arr_i[5]).p2_index)),
+                        std::dynamic_pointer_cast<PointXYZ>(_mesh->point(_mesh->edge(arr_i[6]).p2_index)),
+                        std::dynamic_pointer_cast<PointXYZ>(_mesh->point(_mesh->edge(arr_i[7]).p2_index))
+                    };
+                    //decltype(auto) parameters = select_element_parameters(points);      // returns in order: mu, gamma, sigma
+                    //Hexahedron fig(parameters[0], parameters[2], parameters[1]);
+                    Hexahedron fig(1.0, 1.0, 1.0);
+                    _mesh->_elements.push_back(fig);
+                }
+            }
+        }
     }
 
     void generate_edges() override {
-
+        decltype(auto) nx = _mesh->_surfaces_x; decltype(auto) ny = _mesh->_surfaces_y; decltype(auto) nz = _mesh->_surfaces_z;
+        decltype(auto) nxy = nx * ny;
+        for (size_t k(0); k < nz; ++k) {
+            for (size_t j(0); j < ny; ++j) {
+                for (size_t i(0); i < nx - 1; ++i)
+                    _mesh->_edges.push_back(Edge(k * nxy + nx * j + i, k * nxy + nx * j + i + 1));
+                if (j != ny - 1)
+                    for (size_t i(0); i < nx; ++i)
+                        _mesh->_edges.push_back(Edge(k * nxy + nx * j + i, k * nxy + nx * (j + 1) + i));
+            }
+            if (k != nz - 1)
+                for (size_t j(0); j < ny; ++j)
+                    for (size_t i(0); i < nx; ++i)
+                        _mesh->_edges.push_back(Edge(k * nxy + nx * j + i, (k + 1) * nxy + nx * j + i));
+        }
     }
 
-	void generate_borders() override { }
+	void generate_borders() override {
+        decltype(auto) nx = _mesh->_surfaces_x;
+        decltype(auto) ny = _mesh->_surfaces_y;
+        decltype(auto) nz = _mesh->_surfaces_z;
+        decltype(auto) nxny = nx * ny;
+        decltype(auto) rxy = (nx - 1) * ny + (ny - 1) * nx;
+        // XY0
+        for (size_t i(0); i < ny - 1; ++i)
+            for (size_t j(0); j < nx - 1; ++j) {
+                decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
+                    std::array<size_t, 4> {i* (2 * nx - 1) + j,
+                    i* (2 * nx - 1) + j + nx - 1,
+                    i* (2 * nx - 1) + j + nx,
+                    i* (2 * nx - 1) + j + nx + nx - 1});
+                _mesh->_borders.push_back(brdr);
+            }
+
+        // X0Z
+        for (size_t i(0); i < nz - 1; ++i)
+            for (size_t j(0); j < nx - 1; ++j) {
+                decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
+                    std::array<size_t, 4> {i* (rxy + nxny) + j,
+                    i* (rxy + nxny) + j + rxy,
+                    i* (rxy + nxny) + j + rxy + 1,
+                    i* (rxy + nxny) + j + rxy + nxny});
+                _mesh->_borders.push_back(brdr);
+            }
+
+        // 0YZ
+        for (size_t i(0); i < nz - 1; ++i)
+            for (size_t j(0); j < ny - 1; ++j) {
+                decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
+                    std::array<size_t, 4> {nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1),
+                    rxy + i * (rxy + nxny) + j * nx,
+                    rxy + nx + i * (rxy + nxny) + j * nx,
+                    rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1)});
+                _mesh->_borders.push_back(brdr);
+            }
+
+        // XY1
+        for (size_t i(0); i < ny - 1; ++i)
+            for (size_t j = 0; j < nx - 1; ++j) {
+                decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
+                    std::array<size_t, 4> {(nz - 1)* (rxy + nxny) + j + i * (2 * nx - 1),
+                    (nz - 1)* (rxy + nxny) + nx - 1 + j + i * (2 * nx - 1),
+                    (nz - 1)* (rxy + nxny) + nx + j + i * (2 * nx - 1),
+                    (nz - 1)* (rxy + nxny) + nx + nx - 1 + j + i * (2 * nx - 1)});
+                _mesh->_borders.push_back(brdr);
+
+            }
+
+        // X1Z
+        for (size_t i(0); i < nz - 1; ++i)
+            for (size_t j(0); j < nx - 1; ++j) {
+                decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
+                    std::array<size_t, 4> {nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1,
+                    rxy + i * (rxy + nxny) + j * nx + nx - 1,
+                    rxy + nx + i * (rxy + nxny) + j * nx + nx - 1,
+                    rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1});
+                _mesh->_borders.push_back(brdr);
+            }
+
+        // 1YZ
+        for (size_t i(0); i < nz - 1; ++i)
+            for (size_t j(0); j < ny - 1; ++j) {
+                decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
+                    std::array<size_t, 4> {(ny - 1)* nx + (ny - 1) * (nx - 1) + j + i * (rxy + nxny),
+                    (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny - 1 + j + i * (rxy + nxny),
+                    (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + i * (rxy + nxny),
+                    (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + rxy + i * (rxy + nxny)});
+                _mesh->_borders.push_back(brdr);
+            }
+    }
 
 public:
 	CurvedCartesian3DMeshGenerator() {};
@@ -230,8 +394,9 @@ public:
 			//std::iota(_mesh->_immutable_z_indexes.begin(), _mesh->_immutable_z_indexes.end(), 0);
 
             generate_points();
-
-
+            generate_edges();
+            generate_elements();
+            generate_borders();
 
             return _mesh;
 		}

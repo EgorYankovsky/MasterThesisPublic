@@ -1,6 +1,7 @@
 #pragma once
 #include "pch.h"
 #include <algorithm>
+#include <numeric>
 #include "../IMeshGenerator.h"
 
 template <typename T>
