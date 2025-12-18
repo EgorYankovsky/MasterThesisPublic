@@ -149,7 +149,7 @@ private:
                     if (figure[k][j][i] != nullptr_t())
                         current_line.push_back(figure[k][j][i]);
                 decltype(auto) original_t = generate_t(current_line);
-                decltype(auto) current_t = make_t(original_t, _buffer.points_y_delimeters());
+                decltype(auto) current_t = make_t(original_t, _buffer.points_z_delimeters());
 
                 for (size_t k(0); k < current_t.size(); ++k)
                     if (std::find(original_t.begin(), original_t.end(), current_t[k]) != original_t.end() &&
@@ -338,10 +338,14 @@ private:
         for (size_t i(0); i < nz - 1; ++i)
             for (size_t j(0); j < nx - 1; ++j) {
                 decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
-                    std::array<size_t, 4> {nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1,
-                    rxy + i * (rxy + nxny) + j * nx + nx - 1,
-                    rxy + nx + i * (rxy + nxny) + j * nx + nx - 1,
-                    rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1});
+                    std::array<size_t, 4> {(ny - 1)* nx + (ny - 1) * (nx - 1) + j + i * (rxy + nxny),
+                    (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny - 1 + j + i * (rxy + nxny),
+                    (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + i * (rxy + nxny),
+                    (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + rxy + i * (rxy + nxny)});
+                    //std::array<size_t, 4> {nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1,
+                    //rxy + i * (rxy + nxny) + j * nx + nx - 1,
+                    //rxy + nx + i * (rxy + nxny) + j * nx + nx - 1,
+                    //rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1});
                 _mesh->_borders.push_back(brdr);
             }
 
@@ -349,10 +353,15 @@ private:
         for (size_t i(0); i < nz - 1; ++i)
             for (size_t j(0); j < ny - 1; ++j) {
                 decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
-                    std::array<size_t, 4> {(ny - 1)* nx + (ny - 1) * (nx - 1) + j + i * (rxy + nxny),
-                    (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny - 1 + j + i * (rxy + nxny),
-                    (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + i * (rxy + nxny),
-                    (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + rxy + i * (rxy + nxny)});
+                    std::array<size_t, 4> {nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1,
+                    rxy + i * (rxy + nxny) + j * nx + nx - 1,
+                    rxy + nx + i * (rxy + nxny) + j * nx + nx - 1,
+                    rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1});
+
+                    //std::array<size_t, 4> {(ny - 1)* nx + (ny - 1) * (nx - 1) + j + i * (rxy + nxny),
+                    //(ny - 1)* nx + (ny - 1) * (nx - 1) + nxny - 1 + j + i * (rxy + nxny),
+                    //(ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + i * (rxy + nxny),
+                    //(ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + rxy + i * (rxy + nxny)});
                 _mesh->_borders.push_back(brdr);
             }
     }

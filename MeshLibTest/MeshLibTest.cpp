@@ -870,45 +870,354 @@ public:
 		std::shared_ptr<IMeshGenerator> mesh_generator;
 		std::shared_ptr<IMesh> mesh;
 	public:
-		TEST_METHOD_INITIALIZE(TestFixUp) {
+		
+		TEST_METHOD(DrawingCubic) {
+			size_t additional_x = 3;
+			size_t additional_y = 3;
+			size_t additional_z = 3;
+
+			std::vector<std::array<double_t, 3>> points{
+				{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {2.0, 0.0, 0.0},
+				{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0}, {2.0, 1.0, 0.0},
+				{0.0, 2.0, 0.0}, {1.0, 2.0, 0.0}, {2.0, 2.0, 0.0},
+
+				{0.0, 0.0, 1.0}, {1.0, 0.0, 1.0}, {2.0, 0.0, 1.0},
+				{0.0, 1.0, 1.0}, {1.0, 1.0, 1.0}, {2.0, 1.0, 1.0},
+				{0.0, 2.0, 1.0}, {1.0, 2.0, 1.0}, {2.0, 2.0, 1.0},
+
+				{0.0, 0.0, 2.0}, {1.0, 0.0, 2.0}, {2.0, 0.0, 2.0},
+				{0.0, 1.0, 2.0}, {1.0, 1.0, 2.0}, {2.0, 1.0, 2.0},
+				{0.0, 2.0, 2.0}, {1.0, 2.0, 2.0}, {2.0, 2.0, 2.0},
+
+			};
+
+			//std::vector<std::array<double_t, 3>> points{
+			//	{4.0, -1.0, 0.0}, {4.0, 0.0, 0.0}, {3.4641, 2.0, 0.0}, {2.0, 3.4641, 0.0}, {0.0, 4.0, 0.0}, {-1.0, 4.0, 0.0},
+			//	{6.0, -1.0, 0.0}, {6.0, 0.0, 0.0}, {5.1962, 3.0, 0.0}, {3.0, 5.1962, 0.0}, {0.0, 6.0, 0.0}, {-1.0, 6.0, 0.0},
+			//	
+			//	{4.0, -1.0, 1.0}, {4.0, 0.0, 1.0}, {3.4641, 2.0, 1.0}, {2.0, 3.4641, 1.0}, {0.0, 4.0, 1.0}, {-1.0, 4.0, 1.0},
+			//	{6.0, -1.0, 1.0}, {6.0, 0.0, 1.0}, {5.1962, 3.0, 1.0}, {3.0, 5.1962, 1.0}, {0.0, 6.0, 1.0}, {-1.0, 6.0, 1.0},
+			//	
+			//};
+
+			size_t areas_amount(1);
+			std::vector<NewDescriptionArea3D> areas{
+				NewDescriptionArea3D({0, 2, 0, 2, 0, 2}, 1.0, 1.0, 1.0)
+			};
+
+			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+				{1, 1.0},
+				{1, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+				{1, 1.0},
+				{1, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+				{1, 1.0},
+				{1, 1.0},
+			};
+
+			size_t borders_amount(6);
+			std::vector<std::array<size_t, 8>> borders_indexes{
+				{1, 1, 0, 2, 0, 2, 0, 0},
+				{1, 1, 0, 2, 0, 2, 2, 2},
+				{1, 1, 0, 2, 0, 0, 0, 2},
+				{1, 1, 0, 2, 2, 2, 0, 2},
+				{1, 1, 0, 0, 0, 2, 0, 2},
+				{1, 1, 2, 2, 0, 2, 0, 2},
+			};
+
+			mesh_buffer = std::make_shared<CurvedCartesian3DBuffer>(additional_x, additional_y, additional_z,
+				points,
+				areas_amount, areas,
+				points_x_delimeters, points_y_delimeters, points_z_delimeters,
+				borders_amount, borders_indexes);
+			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
+			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh = mesh_generator->generate();
+			decltype(auto) m_writer = MeshWriter::create(mesh);
+			m_writer->write();
+		}
+
+		TEST_METHOD(DrawingPlateAboveX) {
+			size_t additional_x = 4;
+			size_t additional_y = 2;
+			size_t additional_z = 2;
+
+			std::vector<std::array<double_t, 3>> points{
+				{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {2.0, 0.0, 0.0}, {3.0, 0.0, 0.0},
+				{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0}, {2.0, 1.0, 0.0}, {3.0, 1.0, 0.0},
+
+				{0.0, 0.0, 1.0}, {1.0, 0.0, 1.0}, {2.0, 0.0, 1.0}, {3.0, 0.0, 1.0},
+				{0.0, 1.0, 1.0}, {1.0, 1.0, 1.0}, {2.0, 1.0, 1.0}, {3.0, 1.0, 1.0},
+				
+			};
+
+			size_t areas_amount(1);
+			std::vector<NewDescriptionArea3D> areas{
+				NewDescriptionArea3D({0, 3, 0, 1, 0, 1}, 1.0, 1.0, 1.0)
+			};
+
+			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+				{2, 1.0},
+				{2, 1.0},
+				{2, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+				{1, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+				{1, 1.0},
+			};
+
+			size_t borders_amount(6);
+			std::vector<std::array<size_t, 8>> borders_indexes{
+				{1, 1, 0, 3, 0, 1, 0, 0},
+				{1, 1, 0, 3, 0, 1, 1, 1},
+				{1, 1, 0, 3, 0, 0, 0, 1},
+				{1, 1, 0, 3, 1, 1, 0, 1},
+				{1, 1, 0, 0, 0, 1, 0, 1},
+				{1, 1, 3, 3, 0, 1, 0, 1},
+			};
+
+			mesh_buffer = std::make_shared<CurvedCartesian3DBuffer>(additional_x, additional_y, additional_z,
+				points,
+				areas_amount, areas,
+				points_x_delimeters, points_y_delimeters, points_z_delimeters,
+				borders_amount, borders_indexes);
+			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
+			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh = mesh_generator->generate();
+			decltype(auto) m_writer = MeshWriter::create(mesh);
+			m_writer->write();
+		}
+
+		TEST_METHOD(DrawingPlateAboveY) {
+			size_t additional_x = 2;
+			size_t additional_y = 4;
+			size_t additional_z = 2;
+
+			std::vector<std::array<double_t, 3>> points{
+				{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0},
+				{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0},
+				{0.0, 2.0, 0.0}, {1.0, 2.0, 0.0},
+				{0.0, 3.0, 0.0}, {1.0, 3.0, 0.0},
+
+				{0.0, 0.0, 1.0}, {1.0, 0.0, 1.0},
+				{0.0, 1.0, 1.0}, {1.0, 1.0, 1.0},
+				{0.0, 2.0, 1.0}, {1.0, 2.0, 1.0},
+				{0.0, 3.0, 1.0}, {1.0, 3.0, 1.0},
+			};
+
+			size_t areas_amount(1);
+			std::vector<NewDescriptionArea3D> areas{
+				NewDescriptionArea3D({0, 1, 0, 3, 0, 1}, 1.0, 1.0, 1.0)
+			};
+
+			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+				{1, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+				{2, 1.0},
+				{2, 1.0},
+				{2, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+				{1, 1.0},
+			};
+
+			size_t borders_amount(6);
+			std::vector<std::array<size_t, 8>> borders_indexes{
+				{1, 1, 0, 1, 0, 3, 0, 0},
+				{1, 1, 0, 1, 0, 3, 1, 1},
+				{1, 1, 0, 1, 0, 0, 0, 1},
+				{1, 1, 0, 1, 3, 3, 0, 1},
+				{1, 1, 0, 0, 0, 3, 0, 1},
+				{1, 1, 1, 1, 0, 3, 0, 1},
+			};
+
+			mesh_buffer = std::make_shared<CurvedCartesian3DBuffer>(additional_x, additional_y, additional_z,
+				points,
+				areas_amount, areas,
+				points_x_delimeters, points_y_delimeters, points_z_delimeters,
+				borders_amount, borders_indexes);
+			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
+			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh = mesh_generator->generate();
+			decltype(auto) m_writer = MeshWriter::create(mesh);
+			m_writer->write();
+
+		}
+
+		TEST_METHOD(DrawingPlateAboveZ) {
+			size_t additional_x = 2;
+			size_t additional_y = 2;
+			size_t additional_z = 4;
+
+			std::vector<std::array<double_t, 3>> points{
+				{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0},
+				{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0},
+			
+				{0.0, 0.0, 1.0}, {1.0, 0.0, 1.0},
+				{0.0, 1.0, 1.0}, {1.0, 1.0, 1.0},
+			
+				{0.0, 0.0, 2.0}, {1.0, 0.0, 2.0},
+				{0.0, 1.0, 2.0}, {1.0, 1.0, 2.0},
+			
+				{0.0, 0.0, 3.0}, {1.0, 0.0, 3.0},
+				{0.0, 1.0, 3.0}, {1.0, 1.0, 3.0},			
+			};
+
+			size_t areas_amount(1);
+			std::vector<NewDescriptionArea3D> areas{
+				NewDescriptionArea3D({0, 1, 0, 1, 0, 3}, 1.0, 1.0, 1.0)
+			};
+
+			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+				{1, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+				{1, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+				{2, 1.0},
+				{2, 1.0},
+				{2, 1.0}, 
+			};
+
+			size_t borders_amount(6);
+			std::vector<std::array<size_t, 8>> borders_indexes{
+				{1, 1, 0, 1, 0, 1, 0, 0},
+				{1, 1, 0, 1, 0, 1, 3, 3},
+				{1, 1, 0, 1, 0, 0, 0, 3},
+				{1, 1, 0, 1, 1, 1, 0, 3},
+				{1, 1, 0, 0, 0, 1, 0, 3},
+				{1, 1, 1, 1, 0, 1, 0, 3},
+			};
+
+			mesh_buffer = std::make_shared<CurvedCartesian3DBuffer>(additional_x, additional_y, additional_z,
+				points,
+				areas_amount, areas,
+				points_x_delimeters, points_y_delimeters, points_z_delimeters,
+				borders_amount, borders_indexes);
+			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
+			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh = mesh_generator->generate();
+			decltype(auto) m_writer = MeshWriter::create(mesh);
+			m_writer->write();
+
+		}
+
+		TEST_METHOD(DrawingVenturiTube) {
+			size_t additional_x = 3;
+			size_t additional_y = 8;
+			size_t additional_z = 3;
+
+			std::vector<std::array<double_t, 3>> points{
+				{-2.12132, 0.0, -2.12132}, {0.0, 0.0, -3.0}, {2.12132, 0.0, -2.12132},
+				{-2.12132, 1.0, -2.12132}, {0.0, 1.0, -3.0}, {2.12132, 1.0, -2.12132},
+				{-2.12132, 5.0, -2.12132}, {0.0, 5.0, -3.0}, {2.12132, 5.0, -2.12132},
+				{-0.70711, 9.0, -0.70711}, {0.0, 9.0, -1.0}, {0.70711, 9.0, -0.70711},
+				{-0.70711, 11.0, -0.70711}, {0.0, 11.0, -1.0}, {0.70711, 11.0, -0.70711},
+				{-2.12132, 15.0, -2.12132}, {0.0, 15.0, -3.0}, {2.12132, 15.0, -2.12132},
+				{-2.12132, 19.0, -2.12132}, {0.0, 19.0, -3.0}, {2.12132, 19.0, -2.12132},
+				{-2.12132, 20.0, -2.12132}, {0.0, 20.0, -3.0}, {2.12132, 20.0, -2.12132},
+
+				{-3.0,  0.0, 0.0}, {0.0,  0.0, 0.0}, {3.0,  0.0, 0.0},
+				{-3.0,  1.0, 0.0}, {0.0,  1.0, 0.0}, {3.0,  1.0, 0.0},
+				{-3.0,  5.0, 0.0}, {0.0,  5.0, 0.0}, {3.0,  5.0, 0.0},
+				{-1.0,  9.0, 0.0}, {0.0,  9.0, 0.0}, {1.0,  9.0, 0.0},
+				{-1.0, 11.0, 0.0}, {0.0, 11.0, 0.0}, {1.0, 11.0, 0.0},
+				{-3.0, 15.0, 0.0}, {0.0, 15.0, 0.0}, {3.0, 15.0, 0.0},
+				{-3.0, 19.0, 0.0}, {0.0, 19.0, 0.0}, {3.0, 19.0, 0.0},
+				{-3.0, 20.0, 0.0}, {0.0, 20.0, 0.0}, {3.0, 20.0, 0.0},
+
+				{-2.12132, 0.0, 2.12132}, {0.0, 0.0, 3.0}, {2.12132, 0.0, 2.12132},
+				{-2.12132, 1.0, 2.12132}, {0.0, 1.0, 3.0}, {2.12132, 1.0, 2.12132},
+				{-2.12132, 5.0, 2.12132}, {0.0, 5.0, 3.0}, {2.12132, 5.0, 2.12132},
+				{-0.70711, 9.0, 0.70711}, {0.0, 9.0, 1.0}, {0.70711, 9.0, 0.70711},
+				{-0.70711, 11.0, 0.70711}, {0.0, 11.0, 1.0}, {0.70711, 11.0, 0.70711},
+				{-2.12132, 15.0, 2.12132}, {0.0, 15.0, 3.0}, {2.12132, 15.0, 2.12132},
+				{-2.12132, 19.0, 2.12132}, {0.0, 19.0, 3.0}, {2.12132, 19.0, 2.12132},
+				{-2.12132, 20.0, 2.12132}, {0.0, 20.0, 3.0}, {2.12132, 20.0, 2.12132},
+			};
+
+			size_t areas_amount(1);
+			std::vector<NewDescriptionArea3D> areas{
+				NewDescriptionArea3D({0, 2, 0, 5, 0, 2}, 1.0, 1.0, 1.0)
+			};
+
+			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+				{2, 1.0},
+				{2, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+				{1, 1.0},
+				{1, 1.0},
+				{3, 1.0},
+				{1, 1.0},
+				{3, 1.0},
+				{1, 1.0},
+				{1, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+				{2, 1.0},
+				{2, 1.0},
+			};
+
+			size_t borders_amount(6);
+			std::vector<std::array<size_t, 8>> borders_indexes{
+				{1, 1, 0, 2, 0, 7, 0, 0},
+				{1, 1, 0, 2, 0, 7, 2, 2},
+				{1, 1, 0, 2, 0, 0, 0, 2},
+				{1, 1, 0, 2, 7, 7, 0, 2},
+				{1, 1, 0, 0, 0, 7, 0, 2},
+				{1, 1, 2, 2, 0, 7, 0, 2},
+			};
+
+			mesh_buffer = std::make_shared<CurvedCartesian3DBuffer>(additional_x, additional_y, additional_z,
+				points,
+				areas_amount, areas,
+				points_x_delimeters, points_y_delimeters, points_z_delimeters,
+				borders_amount, borders_indexes);
+			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
+			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh = mesh_generator->generate();
+			decltype(auto) m_writer = MeshWriter::create(mesh);
+			m_writer->write();
+		}
+
+		TEST_METHOD(DrawingCurvedPlate) {
 			size_t additional_x = 6;
 			size_t additional_y = 2;
 			size_t additional_z = 2;
 
-			//std::vector<std::array<double_t, 3>> points{
-			//	{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {2.0, 0.0, 0.0},
-			//	{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0}, {2.0, 1.0, 0.0},
-			//	{0.0, 2.0, 0.0}, {1.0, 2.0, 0.0}, {2.0, 2.0, 0.0},
-			//
-			//	{0.0, 0.0, 1.0}, {1.0, 0.0, 1.0}, {2.0, 0.0, 1.0},
-			//	{0.0, 1.0, 1.0}, {1.0, 1.0, 1.0}, {2.0, 1.0, 1.0},
-			//	{0.0, 2.0, 1.0}, {1.0, 2.0, 1.0}, {2.0, 2.0, 1.0},
-			//
-			//	{0.0, 0.0, 2.0}, {1.0, 0.0, 2.0}, {2.0, 0.0, 2.0},
-			//	{0.0, 1.0, 2.0}, {1.0, 1.0, 2.0}, {2.0, 1.0, 2.0},
-			//	{0.0, 2.0, 2.0}, {1.0, 2.0, 2.0}, {2.0, 2.0, 2.0},
-			//
-			//};
 			std::vector<std::array<double_t, 3>> points{
-				{4.0, -1.0, 0.0}, {4.0, 0.0, 0.0}, {3.4641, 2.0, 0.0}, {2.0, 3.4641, 0.0}, {0.0, 4.0, 0.0}, {-1.0, 4.0, 0.0},
-				{6.0, -1.0, 0.0}, {6.0, 0.0, 0.0}, {5.1962, 3.0, 0.0}, {3.0, 5.1962, 0.0}, {0.0, 6.0, 0.0}, {-1.0, 6.0, 0.0},
+				{-1.0, 4.0, 0.0}, {0.0, 4.0, 0.0}, {2.0, 3.4641, 0.0}, {3.4641, 2.0, 0.0}, {4.0, 0.0, 0.0}, {4.0, -1.0, 0.0},
+				{-1.0, 6.0, 0.0}, {0.0, 6.0, 0.0}, {3.0, 5.1962, 0.0}, {5.1962, 3.0, 0.0}, {6.0, 0.0, 0.0}, {6.0, -1.0, 0.0},
 				
-				{4.0, -1.0, 1.0}, {4.0, 0.0, 1.0}, {3.4641, 2.0, 1.0}, {2.0, 3.4641, 1.0}, {0.0, 4.0, 1.0}, {-1.0, 4.0, 1.0},
-				{6.0, -1.0, 1.0}, {6.0, 0.0, 1.0}, {5.1962, 3.0, 1.0}, {3.0, 5.1962, 1.0}, {0.0, 6.0, 1.0}, {-1.0, 6.0, 1.0},
-				
+				{-1.0, 4.0, 1.0}, {0.0, 4.0, 1.0}, {2.0, 3.4641, 1.0}, {3.4641, 2.0, 1.0}, {4.0, 0.0, 1.0}, {4.0, -1.0, 1.0},
+				{-1.0, 6.0, 1.0}, {0.0, 6.0, 1.0}, {3.0, 5.1962, 1.0}, {5.1962, 3.0, 1.0}, {6.0, 0.0, 1.0}, {6.0, -1.0, 1.0},
 			};
+
 			size_t areas_amount(1);
 			std::vector<NewDescriptionArea3D> areas{
 				NewDescriptionArea3D({0, 5, 0, 1, 0, 1}, 1.0, 1.0, 1.0)
 			};
-			
+
 			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
 				{1, 1.0},
-				{4, 1.0},
-				{4, 1.0},
-				{4, 1.0},
+				{2, 1.0},
+				{2, 1.0},
+				{2, 1.0},
 				{1, 1.0},
-			}; 
+			};
 			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
 				{1, 1.0},
 			};
@@ -927,16 +1236,122 @@ public:
 			};
 
 			mesh_buffer = std::make_shared<CurvedCartesian3DBuffer>(additional_x, additional_y, additional_z,
-																	points, 
-																	areas_amount, areas, 
-																	points_x_delimeters, points_y_delimeters, points_z_delimeters,
-																	borders_amount, borders_indexes);
+				points,
+				areas_amount, areas,
+				points_x_delimeters, points_y_delimeters, points_z_delimeters,
+				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
 			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
 			decltype(auto) m_writer = MeshWriter::create(mesh);
 			m_writer->write();
+		}
+
+		TEST_METHOD(DrawingVase) {
+			size_t additional_x = 5;
+			size_t additional_y = 5;
+			size_t additional_z = 8;
+
+			std::vector<std::array<double_t, 3>> points{
+				{-1.41421, -1.41421, 0.0}, {-0.3473,  -1.96962, 0.0}, {0.0, -2.0, 0.0}, {0.3473,  -1.96962, 0.0}, {1.41421, -1.41421, 0.0},
+				{-1.96962, -0.3473,  0.0}, {-0.70711, -0.70711, 0.0}, {0.0, -1.0, 0.0}, {0.70711, -0.70711, 0.0}, {1.96962, -0.3473,  0.0},
+				{-2.0,      0.0,     0.0}, {-1.0,      0.0,     0.0}, {0.0,  0.0, 0.0}, {1.0,      0.0,     0.0}, {2.0,      0.0,     0.0},
+				{-1.96962,  0.3473,  0.0}, {-0.70711,  0.70711, 0.0}, {0.0,  1.0, 0.0}, {0.70711,  0.70711, 0.0}, {1.96962,  0.3473,  0.0},
+				{-1.41421,  1.41421, 0.0}, {-0.3473,   1.96962, 0.0}, {0.0,  2.0, 0.0}, {0.3473,   1.96962, 0.0}, {1.41421,  1.41421, 0.0},
+
+				{-1.41421, -1.41421, 0.5}, {-0.3473,  -1.96962, 0.5}, {0.0, -2.0, 0.5}, {0.3473,  -1.96962, 0.5}, {1.41421, -1.41421, 0.5},
+				{-1.96962, -0.3473,  0.5}, {-0.70711, -0.70711, 0.5}, {0.0, -1.0, 0.5}, {0.70711, -0.70711, 0.5}, {1.96962, -0.3473,  0.5},
+				{-2.0,      0.0,     0.5}, {-1.0,      0.0,     0.5}, {0.0,  0.0, 0.5}, {1.0,      0.0,     0.5}, {2.0,      0.0,     0.5},
+				{-1.96962,  0.3473,  0.5}, {-0.70711,  0.70711, 0.5}, {0.0,  1.0, 0.5}, {0.70711,  0.70711, 0.5}, {1.96962,  0.3473,  0.5},
+				{-1.41421,  1.41421, 0.5}, {-0.3473,   1.96962, 0.5}, {0.0,  2.0, 0.5}, {0.3473,   1.96962, 0.5}, {1.41421,  1.41421, 0.5},
+
+				{-2.12132, -2.12132, 1.0}, {-0.52094, -2.95442, 1.0}, {0.0, -3.0, 1.0}, {0.52094, -2.95442, 1.0}, {2.12132, -2.12132, 1.0},
+				{-2.95442, -0.52094, 1.0}, {-1.06066, -1.06066, 1.0}, {0.0, -1.5, 1.0}, {1.06066, -1.06066, 1.0}, {2.95442, -0.52094, 1.0},
+				{-3.0,      0.0,     1.0}, {-1.5,      0.0,     1.0}, {0.0,  0.0, 1.0}, {1.5,      0.0,     1.0}, {3.0,      0.0,     1.0},
+				{-2.95442,  0.52094, 1.0}, {-1.06066,  1.06066, 1.0}, {0.0,  1.5, 1.0}, {1.06066,  1.06066, 1.0}, {2.95442,  0.52094, 1.0},
+				{-2.12132,  2.12132, 1.0}, {-0.52094,  2.95442, 1.0}, {0.0,  3.0, 1.0}, {0.52094,  2.95442, 1.0}, {2.12132,  2.12132, 1.0},
+
+				{-2.82842, -2.82842, 3.0}, {-0.6946,  -3.93924, 3.0}, {0.0, -4.0, 3.0}, {0.6946,  -3.93924, 3.0}, {2.82842, -2.82842, 3.0},
+				{-3.93924, -0.6946,  3.0}, {-1.06066, -1.06066, 3.0}, {0.0, -2.0, 3.0}, {1.06066, -1.06066, 3.0}, {3.93924, -0.6946,  3.0},
+				{-4.0,      0.0,     3.0}, {-2.0,      0.0,     3.0}, {0.0,  0.0, 3.0}, {2.0,      0.0,     3.0}, {4.0,      0.0,     3.0},
+				{-3.93924,  0.6946,  3.0}, {-1.06066,  1.06066, 3.0}, {0.0,  2.0, 3.0}, {1.06066,  1.06066, 3.0}, {3.93924,  0.6946,  3.0},
+				{-2.82842,  2.82842, 3.0}, {-0.6946,   3.93924, 3.0}, {0.0,  4.0, 3.0}, {0.6946,   3.93924, 3.0}, {2.82842,  2.82842, 3.0},
+
+				{-1.41421, -1.41421, 5.0}, {-0.3473,  -1.96962, 5.0}, {0.0, -2.0, 5.0}, {0.3473,  -1.96962, 5.0}, {1.41421, -1.41421, 5.0},
+				{-1.96962, -0.3473,  5.0}, {-0.70711, -0.70711, 5.0}, {0.0, -1.0, 5.0}, {0.70711, -0.70711, 5.0}, {1.96962, -0.3473,  5.0},
+				{-2.0,      0.0,     5.0}, {-1.0,      0.0,     5.0}, {0.0,  0.0, 5.0}, {1.0,      0.0,     5.0}, {2.0,      0.0,     5.0},
+				{-1.96962,  0.3473,  5.0}, {-0.70711,  0.70711, 5.0}, {0.0,  1.0, 5.0}, {0.70711,  0.70711, 5.0}, {1.96962,  0.3473,  5.0},
+				{-1.41421,  1.41421, 5.0}, {-0.3473,   1.96962, 5.0}, {0.0,  2.0, 5.0}, {0.3473,   1.96962, 5.0}, {1.41421,  1.41421, 5.0},
+
+				{-1.41421, -1.41421, 5.5}, {-0.3473,  -1.96962, 5.5}, {0.0, -2.0, 5.5}, {0.3473,  -1.96962, 5.5}, {1.41421, -1.41421, 5.5},
+				{-1.96962, -0.3473,  5.5}, {-0.70711, -0.70711, 5.5}, {0.0, -1.0, 5.5}, {0.70711, -0.70711, 5.5}, {1.96962, -0.3473,  5.5},
+				{-2.0,      0.0,     5.5}, {-1.0,      0.0,     5.5}, {0.0,  0.0, 5.5}, {1.0,      0.0,     5.5}, {2.0,      0.0,     5.5},
+				{-1.96962,  0.3473,  5.5}, {-0.70711,  0.70711, 5.5}, {0.0,  1.0, 5.5}, {0.70711,  0.70711, 5.5}, {1.96962,  0.3473,  5.5},
+				{-1.41421,  1.41421, 5.5}, {-0.3473,   1.96962, 5.5}, {0.0,  2.0, 5.5}, {0.3473,   1.96962, 5.5}, {1.41421,  1.41421, 5.5},
+
+				{-2.82842, -2.82842, 7.0}, {-0.6946,  -3.93924, 7.0}, {0.0, -4.0, 7.0}, {0.6946,  -3.93924, 7.0}, {2.82842, -2.82842, 7.0},
+				{-3.93924, -0.6946,  7.0}, {-1.06066, -1.06066, 7.0}, {0.0, -2.0, 7.0}, {1.06066, -1.06066, 7.0}, {3.93924, -0.6946,  7.0},
+				{-4.0,      0.0,     7.0}, {-2.0,      0.0,     7.0}, {0.0,  0.0, 7.0}, {2.0,      0.0,     7.0}, {4.0,      0.0,     7.0},
+				{-3.93924,  0.6946,  7.0}, {-1.06066,  1.06066, 7.0}, {0.0,  2.0, 7.0}, {1.06066,  1.06066, 7.0}, {3.93924,  0.6946,  7.0},
+				{-2.82842,  2.82842, 7.0}, {-0.6946,   3.93924, 7.0}, {0.0,  4.0, 7.0}, {0.6946,   3.93924, 7.0}, {2.82842,  2.82842, 7.0},
+				
+				{-2.82842, -2.82842, 7.5}, {-0.6946,  -3.93924, 7.5}, {0.0, -4.0, 7.5}, {0.6946,  -3.93924, 7.5}, {2.82842, -2.82842, 7.5},
+				{-3.93924, -0.6946,  7.5}, {-1.06066, -1.06066, 7.5}, {0.0, -2.0, 7.5}, {1.06066, -1.06066, 7.5}, {3.93924, -0.6946,  7.5},
+				{-4.0,      0.0,     7.5}, {-2.0,      0.0,     7.5}, {0.0,  0.0, 7.5}, {2.0,      0.0,     7.5}, {4.0,      0.0,     7.5},
+				{-3.93924,  0.6946,  7.5}, {-1.06066,  1.06066, 7.5}, {0.0,  2.0, 7.5}, {1.06066,  1.06066, 7.5}, {3.93924,  0.6946,  7.5},
+				{-2.82842,  2.82842, 7.5}, {-0.6946,   3.93924, 7.5}, {0.0,  4.0, 7.5}, {0.6946,   3.93924, 7.5}, {2.82842,  2.82842, 7.5},
+			};
+
+			size_t areas_amount(1);
+			std::vector<NewDescriptionArea3D> areas{
+				NewDescriptionArea3D({0, 4, 0, 4, 0, 7}, 1.0, 1.0, 1.0)
+			};
+
+			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+				{1, 1.0},
+				{1, 1.0},
+				{1, 1.0},
+				{1, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+				{1, 1.0},
+				{1, 1.0},
+				{1, 1.0},
+				{1, 1.0},
+			};
+			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+				{1, 1.0},
+				{1, 1.0},
+				{2, 1.0},
+				{2, 1.0},
+				{1, 1.0},
+				{2, 1.0},
+				{1, 1.0},
+			};
+
+			size_t borders_amount(6);
+			std::vector<std::array<size_t, 8>> borders_indexes{
+				{1, 1, 0, 4, 0, 4, 0, 0},
+				{1, 1, 0, 4, 0, 4, 7, 7},
+				{1, 1, 0, 4, 0, 0, 0, 7},
+				{1, 1, 0, 4, 4, 4, 0, 7},
+				{1, 1, 0, 0, 0, 4, 0, 7},
+				{1, 1, 4, 4, 0, 4, 0, 7},
+			};
+
+			mesh_buffer = std::make_shared<CurvedCartesian3DBuffer>(additional_x, additional_y, additional_z,
+				points,
+				areas_amount, areas,
+				points_x_delimeters, points_y_delimeters, points_z_delimeters,
+				borders_amount, borders_indexes);
+			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
+			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh = mesh_generator->generate();
+			decltype(auto) m_writer = MeshWriter::create(mesh);
+			m_writer->write();
+
 		}
 
 		TEST_METHOD(TestPoints) {

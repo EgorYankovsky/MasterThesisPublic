@@ -20,6 +20,7 @@ Log.txt
 *.pch
 
 **/TextDiplo/**
+**/Data/Output/Meshes/Default/**
 
 # Compiled Dynamic libraries
 *.so

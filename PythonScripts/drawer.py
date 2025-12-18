@@ -72,9 +72,19 @@ def draw_scatter(output_status : int):
     ax.set_xlabel('X Label')
     ax.set_ylabel('Y Label')
     ax.set_zlabel('Z Label')
-    ax.set_xlim(_bmin, _bmax)
-    ax.set_ylim(_bmin, _bmax)
-    ax.set_zlim(_bmin, _bmax)
+
+    center_x, center_y, center_z = 0.0, 0.0, 0.0
+    for point in points_arr:
+        center_x += point.x
+        center_y += point.y
+        center_z += point.z
+    center_x /= len(points_arr)
+    center_y /= len(points_arr)
+    center_z /= len(points_arr)
+    ax.set_xlim(center_x - 0.5 * _bmax, center_x + 0.5 * _bmax)
+    ax.set_ylim(center_y - 0.5 * _bmax, center_y + 0.5 * _bmax)
+    ax.set_zlim(center_z - 0.5 * _bmax, center_z + 0.5 * _bmax)
+    
     ax.xaxis.set_pane_color((1.0, 1.0, 1.0, 1.0))
     ax.yaxis.set_pane_color((1.0, 1.0, 1.0, 1.0))
     ax.zaxis.set_pane_color((1.0, 1.0, 1.0, 1.0))
@@ -98,7 +108,7 @@ def draw_scatter(output_status : int):
         xm = (x[0] + x[1]) * 0.5
         ym = (y[0] + y[1]) * 0.5
         zm = (z[0] + z[1]) * 0.5
-        ax.text(xm, ym, zm, rib_num, fontsize=7, color='blue')
+        #ax.text(xm, ym, zm, rib_num, fontsize=7, color='blue')
         ax.plot(x, y, z, color=line_color, lw=line_width)
         rib_num += 1
     if output_status == 0:
