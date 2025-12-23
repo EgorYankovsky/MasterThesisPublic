@@ -81,9 +81,9 @@ def draw_scatter(output_status : int):
     center_x /= len(points_arr)
     center_y /= len(points_arr)
     center_z /= len(points_arr)
-    ax.set_xlim(center_x - 0.5 * _bmax, center_x + 0.5 * _bmax)
-    ax.set_ylim(center_y - 0.5 * _bmax, center_y + 0.5 * _bmax)
-    ax.set_zlim(center_z - 0.5 * _bmax, center_z + 0.5 * _bmax)
+    #ax.set_xlim(center_x - 0.5 * _bmax, center_x + 0.5 * _bmax)
+    #ax.set_ylim(center_y - 0.5 * _bmax, center_y + 0.5 * _bmax)
+    #ax.set_zlim(center_z - 0.5 * _bmax, center_z + 0.5 * _bmax)
     
     ax.xaxis.set_pane_color((1.0, 1.0, 1.0, 1.0))
     ax.yaxis.set_pane_color((1.0, 1.0, 1.0, 1.0))
