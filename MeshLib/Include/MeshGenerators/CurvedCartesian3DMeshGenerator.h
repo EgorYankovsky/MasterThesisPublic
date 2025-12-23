@@ -4,19 +4,18 @@
 #include "../JacobiConverter/Jacobi.h"
 #include "../Splines/CurveSpline.h"
 
-
 #include "../MeshElements/Hexahedron.h"
 
 typedef std::vector<std::vector<std::vector<std::shared_ptr<IPoint>>>> area3D;
 typedef std::vector<std::vector<std::shared_ptr<IPoint>>> surface2D;
 typedef std::vector<std::shared_ptr<IPoint>> line1D;
 
-//template <typename T>
+template <typename T>
 class CurvedCartesian3DMeshGenerator final : public IMeshGenerator {
 private:
 	CurvedCartesian3DBuffer _buffer;
-	//std::shared_ptr<CartesianMesh<T>> _mesh;
-	std::shared_ptr<CartesianMesh<Hexahedron>> _mesh;
+	std::shared_ptr<CartesianMesh<T>> _mesh;
+	//std::shared_ptr<CartesianMesh<Hexahedron>> _mesh;
 	
 	void generate_points() override {
 
@@ -371,7 +370,7 @@ public:
 
 	CurvedCartesian3DMeshGenerator(const CurvedCartesian3DBuffer& buffer) : _buffer(buffer) {
 		//_mesh = std::make_shared<CartesianMesh<Hexahedron>>();
-		_mesh = std::make_shared<CartesianMesh<Hexahedron>>();
+		_mesh = std::make_shared<CartesianMesh<T>>();
 		//_mesh->_mesh_info = std::make_shared<CurvedCartesian3DBuffer>(buffer);
 	};
 	
@@ -385,7 +384,7 @@ public:
 				_mesh->_immutable_elements_indexes.push_back({});
 				for (const auto& index : areas[i].points_indexes)
 					_mesh->_immutable_elements_indexes[i].push_back(index);
-				Hexahedron hexhdr(areas[i].mu, areas[i].sigma, areas[i].gamma);
+				T hexhdr(areas[i].mu, areas[i].sigma, areas[i].gamma);
 				_mesh->_immutable_elements.push_back(hexhdr);
 			}
             _mesh->_immutable_borders_indexes = _buffer.borders_indexes();

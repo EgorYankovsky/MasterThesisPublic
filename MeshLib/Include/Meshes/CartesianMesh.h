@@ -4,7 +4,7 @@
 class IMeshGenerator;
 template <typename T>
 class SimpleCartesian3DMeshGenerator;
-//template <typename T>
+template <typename T>
 class CurvedCartesian3DMeshGenerator;
 
 
@@ -146,5 +146,5 @@ public:
 
 	friend class IMeshGenerator;
 	friend class SimpleCartesian3DMeshGenerator<T>;
-	friend class CurvedCartesian3DMeshGenerator;// <T>;
+	friend class CurvedCartesian3DMeshGenerator<T>;
 };

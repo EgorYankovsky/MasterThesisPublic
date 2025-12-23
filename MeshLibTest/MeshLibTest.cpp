@@ -935,7 +935,7 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
 			mesh = mesh_generator->generate();
 			decltype(auto) m_writer = MeshWriter::create(mesh);
 			m_writer->write();
@@ -989,7 +989,7 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
 			mesh = mesh_generator->generate();
 			decltype(auto) m_writer = MeshWriter::create(mesh);
 			m_writer->write();
@@ -1046,7 +1046,7 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
 			mesh = mesh_generator->generate();
 			decltype(auto) m_writer = MeshWriter::create(mesh);
 			m_writer->write();
@@ -1106,7 +1106,7 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
 			mesh = mesh_generator->generate();
 			decltype(auto) m_writer = MeshWriter::create(mesh);
 			m_writer->write();
@@ -1187,7 +1187,7 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
 			mesh = mesh_generator->generate();
 			decltype(auto) m_writer = MeshWriter::create(mesh);
 			m_writer->write();
@@ -1242,7 +1242,7 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
 			mesh = mesh_generator->generate();
 			decltype(auto) m_writer = MeshWriter::create(mesh);
 			m_writer->write();
@@ -1347,7 +1347,7 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
 			mesh = mesh_generator->generate();
 			decltype(auto) m_writer = MeshWriter::create(mesh);
 			m_writer->write();
@@ -1432,7 +1432,7 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
 			mesh = mesh_generator->generate();
 			decltype(auto) m_writer = MeshWriter::create(mesh);
 			m_writer->write();
