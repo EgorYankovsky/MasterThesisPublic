@@ -5,14 +5,14 @@
 class Rectangle final : public IMeshElement {
 private:
 
-	double_t _r0;
-	double_t _r1;
-	double_t _z0;
-	double_t _z1;
+	//double_t _r0;
+	//double_t _r1;
+	//double_t _z0;
+	//double_t _z1;
 
-	double_t _hr;
-	double_t _hz;
-	double_t _d;
+	//double_t _hr;
+	//double_t _hz;
+	//double_t _d;
 
 
 	double_t _mu;
@@ -37,7 +37,19 @@ private:
 													  { 1.0, 1.0} } };
 	std::array<std::array<double_t, 2>, 2> _mrr{};
 
+	void generate_local_matrices(const double_t& r0, const double_t& hr, const double_t& hz, const double_t& d) {
+		_mr1 = { { {(1.0 + d) * (1.0 + d), -d * (1.0 + d)},
+					{      -d * (1.0 + d),         d * d} } };
+		for (size_t i(0); i < 2; i++)
+			for (size_t j(0); j < 2; j++) {
+				_gr[i][j] = ((r0 + hr * 0.5) / hr) * _g[i][j];
+				_mr[i][j] = (hr / 6.0) * (r0 * _m1r[i][j] + (hr * 0.5) * _m2r[i][j]);
+				_gz[i][j] = _g[i][j] / hz;
+				_mz[i][j] = (hz / 6.0) * _mz[i][j];
+				_mrr[i][j] = log(1.0 + 1.0 / d) * _mr1[i][j] - d * _g[i][j] + 0.5 * _mr2[i][j];
+			}
 
+	}
 
 public:
 	// Just for testing
@@ -46,10 +58,11 @@ public:
 	inline auto gamma() const noexcept -> double_t { return _gamma; }
 
 
-	Rectangle() : _mu(0.0), _sigma(0.0), _gamma(0.0) {};
-	Rectangle(double_t mu, double_t sigma, double_t gamma) :
+	Rectangle() : _mu(0.0), _gamma(0.0), _sigma(0.0) {};
+	Rectangle(double_t mu, double_t gamma, double_t sigma) :
 		_mu(mu), _sigma(sigma), _gamma(gamma) { };
 	
+	/*
 	Rectangle(const std::vector<std::shared_ptr<IPoint>>& points, double_t mu, double_t sigma, double_t gamma) :
 		_mu(mu), _sigma(sigma), _gamma(gamma) {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
@@ -87,14 +100,19 @@ public:
 				_mz[i][j] = (_hz / 6.0) * _mz[i][j];
 				_mrr[i][j] = log(1.0 + 1.0 / _d) * _mr1[i][j] - _d * _g[i][j] + 0.5 * _mr2[i][j];
 			}
-	}
+	}*/
 	
 	~Rectangle() {};
 
 	auto 
-	generate_stiffness_matrix() const -> DenseMatrix override {
+	generate_stiffness_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix override {
 		decltype(auto) lgr = std::make_unique<FileLogger>();
 		try {
+			decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
+			decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
+			double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
+			double_t hr = p3->r - p0->r; double_t hz = p3->z - p0->z; double_t d = r0 / hr;
+			generate_local_matrices(r0, hr, hz, d);
 			DenseMatrix M(4);
 			for (size_t i(0); i < 4; ++i)
 				for (size_t j(0); j < 4; ++j)
@@ -113,9 +131,14 @@ public:
 	}
 	
 	auto 
-	generate_mass_matrix() const -> DenseMatrix override {
+	generate_mass_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix override {
 		decltype(auto) lgr = std::make_unique<FileLogger>();
 		try {
+			decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
+			decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
+			double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
+			double_t hr = p3->r - p0->r; double_t hz = p3->z - p0->z; double_t d = r0 / hr;
+			generate_local_matrices(r0, hr, hz, d);
 			DenseMatrix M(4);
 			for (size_t i(0); i < 4; ++i)
 				for (size_t j(0); j < 4; ++j)
@@ -134,9 +157,14 @@ public:
 	}
 	
 	auto 
-	generate_potential_matrix() const -> DenseMatrix override {
+	generate_potential_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix override {
 		decltype(auto) lgr = std::make_unique<FileLogger>();
 		try {
+			decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
+			decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
+			double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
+			double_t hr = p3->r - p0->r; double_t hz = p3->z - p0->z; double_t d = r0 / hr;
+			generate_local_matrices(r0, hr, hz, d); 
 			DenseMatrix M(4);
 			for (size_t i(0); i < 4; ++i)
 				for (size_t j(0); j < 4; ++j)
@@ -155,26 +183,31 @@ public:
 	}
 	
 	auto 
-	generate_vector(double_t  t, std::variant<function2D, function3D> f) const -> Vector override {
+	generate_vector(const std::vector<std::shared_ptr<IPoint>>& points, double_t  t, std::variant<function2D, function3D> f) -> Vector override {
 		decltype(auto) lgr = std::make_unique<FileLogger>();
 		try {
+			decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
+			decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
+			double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
+			double_t hr = p3->r - p0->r; double_t hz = p3->z - p0->z; double_t d = r0 / hr;
+			generate_local_matrices(r0, hr, hz, d);
 			Vector V(4);
-			V(0) = _mr[0][0] * _mz[0][0] * std::get<function2D>(f)(_r0, _z0, t) +
-				   _mr[0][1] * _mz[0][0] * std::get<function2D>(f)(_r1, _z0, t) +
-				   _mr[0][0] * _mz[0][1] * std::get<function2D>(f)(_r0, _z1, t) +
-				   _mr[0][1] * _mz[0][1] * std::get<function2D>(f)(_r1, _z1, t);
-			V(1) = _mr[1][0] * _mz[0][0] * std::get<function2D>(f)(_r0, _z0, t) +
-				   _mr[1][1] * _mz[0][0] * std::get<function2D>(f)(_r1, _z0, t) +
-				   _mr[1][0] * _mz[0][1] * std::get<function2D>(f)(_r0, _z1, t) +
-				   _mr[1][1] * _mz[0][1] * std::get<function2D>(f)(_r1, _z1, t);
-			V(2) = _mr[0][0] * _mz[1][0] * std::get<function2D>(f)(_r0, _z0, t) +
-				   _mr[0][1] * _mz[1][0] * std::get<function2D>(f)(_r1, _z0, t) +
-				   _mr[0][0] * _mz[1][1] * std::get<function2D>(f)(_r0, _z1, t) +
-				   _mr[0][1] * _mz[1][1] * std::get<function2D>(f)(_r1, _z1, t);
-			V(3) = _mr[1][0] * _mz[1][0] * std::get<function2D>(f)(_r0, _z0, t) +
-				   _mr[1][1] * _mz[1][0] * std::get<function2D>(f)(_r1, _z0, t) +
-				   _mr[1][0] * _mz[1][1] * std::get<function2D>(f)(_r0, _z1, t) +
-				   _mr[1][1] * _mz[1][1] * std::get<function2D>(f)(_r1, _z1, t);
+			V(0) = _mr[0][0] * _mz[0][0] * std::get<function2D>(f)(r0, z0, t) +
+				   _mr[0][1] * _mz[0][0] * std::get<function2D>(f)(r1, z0, t) +
+				   _mr[0][0] * _mz[0][1] * std::get<function2D>(f)(r0, z1, t) +
+				   _mr[0][1] * _mz[0][1] * std::get<function2D>(f)(r1, z1, t);
+			V(1) = _mr[1][0] * _mz[0][0] * std::get<function2D>(f)(r0, z0, t) +
+				   _mr[1][1] * _mz[0][0] * std::get<function2D>(f)(r1, z0, t) +
+				   _mr[1][0] * _mz[0][1] * std::get<function2D>(f)(r0, z1, t) +
+				   _mr[1][1] * _mz[0][1] * std::get<function2D>(f)(r1, z1, t);
+			V(2) = _mr[0][0] * _mz[1][0] * std::get<function2D>(f)(r0, z0, t) +
+				   _mr[0][1] * _mz[1][0] * std::get<function2D>(f)(r1, z0, t) +
+				   _mr[0][0] * _mz[1][1] * std::get<function2D>(f)(r0, z1, t) +
+				   _mr[0][1] * _mz[1][1] * std::get<function2D>(f)(r1, z1, t);
+			V(3) = _mr[1][0] * _mz[1][0] * std::get<function2D>(f)(r0, z0, t) +
+				   _mr[1][1] * _mz[1][0] * std::get<function2D>(f)(r1, z0, t) +
+				   _mr[1][0] * _mz[1][1] * std::get<function2D>(f)(r0, z1, t) +
+				   _mr[1][1] * _mz[1][1] * std::get<function2D>(f)(r1, z1, t);
 			return V;
 		}
 		catch (const std::runtime_error& rt_ex) {

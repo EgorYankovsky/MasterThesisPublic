@@ -190,12 +190,12 @@ private:
             decltype(auto) amount_xy = _mesh->surfaces_x() * _mesh->surfaces_y();
             for (const auto& area : _buffer.areas()) {
 
-                decltype(auto) index_x0 = _mesh->_immutable_x_indexes[area.points_indexes[0]];
-                decltype(auto) index_x1 = _mesh->_immutable_x_indexes[area.points_indexes[1]];
-                decltype(auto) index_y0 = _mesh->_immutable_y_indexes[area.points_indexes[2]];
-                decltype(auto) index_y1 = _mesh->_immutable_y_indexes[area.points_indexes[3]];
-                decltype(auto) index_z0 = _mesh->_immutable_z_indexes[area.points_indexes[4]];
-                decltype(auto) index_z1 = _mesh->_immutable_z_indexes[area.points_indexes[5]];
+                decltype(auto) index_x0 = _mesh->_immutable_x_indexes[area.first[0]];
+                decltype(auto) index_x1 = _mesh->_immutable_x_indexes[area.first[1]];
+                decltype(auto) index_y0 = _mesh->_immutable_y_indexes[area.first[2]];
+                decltype(auto) index_y1 = _mesh->_immutable_y_indexes[area.first[3]];
+                decltype(auto) index_z0 = _mesh->_immutable_z_indexes[area.first[4]];
+                decltype(auto) index_z1 = _mesh->_immutable_z_indexes[area.first[5]];
 
                 decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x0 + amount_x * index_y0 + amount_xy * index_z0));
                 decltype(auto) pnt2 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x1 + amount_x * index_y0 + amount_xy * index_z0));
@@ -224,7 +224,7 @@ private:
                         abs(converted[1] <= 1.0) &&
                         abs(converted[2] <= 1.0)) inside_amount++;
                 }
-                if (inside_amount == 8) return std::array<double_t, 3> {area.mu, area.gamma, area.sigma};
+                if (inside_amount == 8) return std::array<double_t, 3> {area.second[0], area.second[1], area.second[2]};
             }
             // Write logger.
             throw std::exception("No value was return in lambda CurvedCartesian3DMeshGenerator::generate_elements::select_element_parameters");
@@ -382,9 +382,8 @@ public:
 			decltype(auto) areas = _buffer.areas();
 			for (size_t i(0); i < areas.size(); ++i) {
 				_mesh->_immutable_elements_indexes.push_back({});
-				for (const auto& index : areas[i].points_indexes)
-					_mesh->_immutable_elements_indexes[i].push_back(index);
-				T hexhdr(areas[i].mu, areas[i].sigma, areas[i].gamma);
+				for (const auto& index : areas[i].first) _mesh->_immutable_elements_indexes[i].push_back(index);
+				T hexhdr(areas[i].second[0], areas[i].second[1], areas[i].second[2]);
 				_mesh->_immutable_elements.push_back(hexhdr);
 			}
             _mesh->_immutable_borders_indexes = _buffer.borders_indexes();

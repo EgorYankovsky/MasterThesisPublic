@@ -30,7 +30,7 @@ public:
 	~CylindricalMesh() {}
 
 	inline auto element_type() const -> std::shared_ptr<IMeshElement> { return std::make_shared<T>(_type_of_element); };
-
+	
 	inline auto points() const -> const std::vector<std::shared_ptr<IPoint>>& override { return _points; }
 	inline auto point(size_t index) const -> std::shared_ptr<IPoint> override {
 		if (index >= _points.size()) throw std::exception("Index out of range in CylindricalMesh::point");
@@ -67,7 +67,7 @@ public:
 
 			for (size_t i(0); i < _elements_indexes.size(); ++i) {
 				decltype(auto) indexes = _elements_indexes[i];
-				std::array<double_t, 3> values = { 1.0, 1.0, 1.0 };
+				std::array<double_t, 3> values = { _elements[i].mu(), _elements[i].gamma(), _elements[i].sigma()};
 				_formatted_elements.push_back(std::pair<std::vector<size_t>, std::array<double_t, 3>> {indexes, values});
 			}
 			return _formatted_elements;
@@ -80,7 +80,7 @@ public:
 
 
 	inline auto elements() const -> const std::vector<T>& { return _elements; }
-
+	
 	inline auto borders() const -> const std::vector<std::shared_ptr<IBorder>>& override { return _borders; }
 	inline auto border(size_t index) const -> std::shared_ptr<IBorder> {
 		if (index >= _borders.size()) throw std::exception("Index out of range in CylindricalMesh::border");

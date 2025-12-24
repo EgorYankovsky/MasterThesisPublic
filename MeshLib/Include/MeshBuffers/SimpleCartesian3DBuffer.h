@@ -2,7 +2,7 @@
 #include "pch.h"
 #include "../IMeshBuffer.h"
 
-
+/*
 struct DescriptionArea3D {
 	std::array<size_t, 6> points_indexes;
 	double_t mu;
@@ -17,6 +17,9 @@ struct DescriptionArea3D {
 	}
 	~DescriptionArea3D() {};
 };
+*/
+
+using field3D = std::pair<std::array<size_t, 6>, std::array<double_t, 3>>;
 
 class SimpleCartesian3DBuffer final : public IMeshBuffer {
 private:
@@ -30,7 +33,7 @@ private:
 	std::vector<std::pair<size_t, double_t>> _points_z_delimeters;
 
 	size_t _areas_amount;
-	std::vector<DescriptionArea3D> _areas;
+	std::vector<field3D> _areas;
 
 	size_t _borders_amount;
 	std::vector<std::array<size_t, 8>> _borders_indexes;
@@ -46,7 +49,7 @@ public:
 	SimpleCartesian3DBuffer(const std::vector<double_t>& points_x, const std::vector<std::pair<size_t, double_t>>& points_x_delimeters,
 							const std::vector<double_t>& points_y, const std::vector<std::pair<size_t, double_t>>& points_y_delimeters,
 							const std::vector<double_t>& points_z, const std::vector<std::pair<size_t, double_t>>& points_z_delimeters,
-							size_t areas_amount, const std::vector<DescriptionArea3D>& areas, size_t borders_amount,
+							size_t areas_amount, const std::vector<field3D>& areas, size_t borders_amount,
 							const std::vector<std::array<size_t, 8>>& borders_indexes) :
 							_points_x(points_x), _points_x_delimeters(points_x_delimeters),
 							_points_y(points_y), _points_y_delimeters(points_y_delimeters),
@@ -74,7 +77,7 @@ public:
 	};
 
 	inline auto areas_amount() const noexcept -> size_t { return _areas_amount; }
-	inline auto areas() const noexcept -> const std::vector<DescriptionArea3D>& { return _areas; }
+	inline auto areas() const noexcept -> const std::vector<field3D>& { return _areas; }
 
 	inline auto borders_amount() const noexcept -> size_t { return _borders_amount; }
 	inline auto borders_indexes() const noexcept -> const std::vector<std::array<size_t, 8>>& { return _borders_indexes; };

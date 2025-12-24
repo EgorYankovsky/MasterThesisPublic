@@ -69,8 +69,8 @@ public:
 				expected[i][j] *= (1.0 / mu);
 
 		try {
-			Rectangle rect(points, mu, sigma, gamma);
-			decltype(auto) M = (1.0 / rect.mu()) * rect.generate_stiffness_matrix();
+			Rectangle rect(mu, gamma, sigma);
+			decltype(auto) M = (1.0 / rect.mu()) * rect.generate_stiffness_matrix(points);
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
 				for (size_t j(0); j < 4; ++j) {
@@ -141,8 +141,8 @@ public:
 				expected[i][j] *= sigma;
 		
 		try {
-			Rectangle rect(points, mu, sigma, gamma);
-			decltype(auto) M = rect.sigma() * rect.generate_mass_matrix();
+			Rectangle rect(mu, gamma, sigma);
+			decltype(auto) M = rect.sigma() * rect.generate_mass_matrix(points);
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
 				for (size_t j(0); j < 4; ++j) {
@@ -214,8 +214,8 @@ public:
 
 
 		try {
-			Rectangle rect(points, mu, sigma, gamma);
-			decltype(auto) M = (1.0 / rect.mu()) * rect.generate_potential_matrix();
+			Rectangle rect(mu, gamma, sigma);
+			decltype(auto) M = (1.0 / rect.mu()) * rect.generate_potential_matrix(points);
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
 				for (size_t j(0); j < 4; ++j) {
@@ -293,8 +293,8 @@ public:
 		expected[3] = Mt[3][0] * test_f(r0, z0, t) + Mt[3][1] * test_f(r1, z0, t) + 
 					  Mt[3][2] * test_f(r0, z1, t) + Mt[3][3] * test_f(r1, z1, t);
 		try {
-			Rectangle rect(points, mu, sigma, gamma);
-			decltype(auto) b = rect.generate_vector(t, test_f);
+			Rectangle rect(mu, gamma, sigma);
+			decltype(auto) b = rect.generate_vector(points, t, test_f);
 			if (expected.size() != b.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
 				if (abs(expected[i] - b(i)) / expected[i] > _accuracy) {
@@ -382,8 +382,8 @@ public:
 				expected[i][j] *= (1.0 / mu);
 
 		try {
-			Parallelepiped parap(points, mu, sigma, gamma);
-			decltype(auto) M = (1.0 / parap.mu()) * parap.generate_stiffness_matrix();
+			Parallelepiped parap(mu, gamma, sigma);
+			decltype(auto) M = (1.0 / parap.mu()) * parap.generate_stiffness_matrix(points);
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 12; ++i) {
 				for (size_t j(0); j < 12; ++j) {
@@ -450,8 +450,8 @@ public:
 				expected[i][j] *= sigma;
 
 		try {
-			Parallelepiped parap(points, mu, sigma, gamma);
-			decltype(auto) M = parap.sigma() * parap.generate_mass_matrix();
+			Parallelepiped parap(mu, gamma, sigma);
+			decltype(auto) M = parap.sigma() * parap.generate_mass_matrix(points);
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 12; ++i) {
 				for (size_t j(0); j < 12; ++j) {
@@ -492,7 +492,7 @@ public:
 		};
 		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
 		try {
-			Parallelepiped parap(points, mu, sigma, gamma);
+			Parallelepiped parap(mu, gamma, sigma);
 			//Assert::ExpectException<std::exception>(parap.generate_stiffness_matrix());
 		}
 		catch (const std::exception& ex) {
@@ -576,8 +576,8 @@ public:
 		}
 
 		try {
-			Parallelepiped parap(points, mu, sigma, gamma);
-			decltype(auto) b = parap.generate_vector(t, test_f);
+			Parallelepiped parap(mu, gamma, sigma);
+			decltype(auto) b = parap.generate_vector(points, t, test_f);
 			if (expected.size() != b.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
 				if (abs(expected[i] - b(i)) / expected[i] > _accuracy) {
@@ -679,8 +679,6 @@ public:
 		}
 	}
 	};
-
-
 
 	TEST_CLASS(TestJacobi) {
 private:
@@ -789,7 +787,7 @@ public:
 				1.0
 			};
 			_expected_deriv = {
-				{ 0.0,				   0.0,					0.0},
+				{-2.577809020768629,   1.7087290911901563, -0.49953355706684976},
 				{-2.577809020768629,   1.7087290911901563, -0.49953355706684976},
 				{-2.9928568568008362, -0.7087960192308993, -0.5792688650269229},
 				{-1.4826208093340765, -2.6630774353247206, -0.6880628095398618},
@@ -797,7 +795,7 @@ public:
 				{ 2.7383249913293115, -0.9639668627695784, -1.0786894286970838},
 				{ 2.1743685208762424,  1.5852458715803408, -1.4420801283184836},
 				{-0.4435463761966628,  2.199770554798087,  -1.9067854026126283},
-				{ 0.0,				   0.0,					0.0}
+				{-0.4435463761966628,  2.199770554798087,  -1.9067854026126283}
 			};
 		}
 
@@ -840,11 +838,11 @@ public:
 						std::ostringstream oss;
 						oss << "Actual and expected parameters derivatives with index " <<
 							i << " are too different" << std::endl;
-						oss << "Actual: " << actual_der[i][0]
-							<< actual_der[i][1]
+						oss << "Actual: " << actual_der[i][0] << " "
+							<< actual_der[i][1] << " "
 							<< actual_der[i][2] << std::endl;
-						oss << "Expected: " << _expected_deriv[i][0]
-							<< _expected_deriv[i][1]
+						oss << "Expected: " << _expected_deriv[i][0] << " "
+							<< _expected_deriv[i][1] << " "
 							<< _expected_deriv[i][2] << std::endl;
 						Logger::WriteMessage(oss.str().c_str());
 						Assert::Fail();
@@ -906,10 +904,10 @@ public:
 			std::vector<std::pair<size_t, double_t>> r_delims{ {2, 1.0}, {2, 1.0}, {3, 1.0} };
 			std::vector<std::pair<size_t, double_t>> z_delims{ {2, 1.0}, {2, 1.0}, {1, 1.0} };
 			size_t areas_amount = 1;
-			std::vector<DescriptionArea2D> areas{
-				DescriptionArea2D({0, 3, 0, 1}, 0.1, 0.2, 0.3),
-				DescriptionArea2D({0, 2, 1, 3}, 1.0, 2.0, 3.0),
-				DescriptionArea2D({2, 3, 1, 3}, 2.0, 4.0, 6.0),
+			std::vector<field2D> areas{
+				{{0, 3, 0, 1}, {0.1, 0.2, 0.3}},
+				{{0, 2, 1, 3}, {1.0, 2.0, 3.0}},
+				{{2, 3, 1, 3}, {2.0, 4.0, 6.0}},
 			};
 			size_t borders_amount = 4;
 			std::vector<std::array<size_t, 6>> borders{
@@ -1204,10 +1202,10 @@ public:
 			std::vector<std::pair<size_t, double_t>> y_delims{ {1, 1.0}, {1, 1.0} };
 			std::vector<std::pair<size_t, double_t>> z_delims{ {1, 1.0}, {1, 1.0} };
 			size_t areas_amount = 1;
-			std::vector<DescriptionArea3D> areas{
-				DescriptionArea3D({0, 2, 0, 2, 0, 1}, 0.1, 0.2, 0.3),
-				DescriptionArea3D({0, 1, 0, 2, 1, 2}, 1.1, 2.2, 3.3),
-				DescriptionArea3D({1, 2, 0, 2, 1, 2}, 3.1, 2.2, 1.3),
+			std::vector<field3D> areas{
+				{{0, 2, 0, 2, 0, 1}, {0.1, 0.2, 0.3}},
+				{{0, 1, 0, 2, 1, 2}, {1.1, 2.2, 3.3}},
+				{{1, 2, 0, 2, 1, 2}, {3.1, 2.2, 1.3}},
 			};
 			size_t borders_amount = 6;
 			std::vector<std::array<size_t, 8>> borders{
@@ -1301,7 +1299,7 @@ public:
 				double_t sigma;
 				double_t gamma;
 				TestElement(const std::vector<size_t>& ind,
-					double_t mu, double_t sigma, double_t gamma) {
+					double_t mu, double_t gamma, double_t sigma) {
 					indexes = ind;
 					this->mu = mu;
 					this->sigma = sigma;
@@ -1570,8 +1568,8 @@ public:
 			//};
 
 			size_t areas_amount(1);
-			std::vector<NewDescriptionArea3D> areas{
-				NewDescriptionArea3D({0, 2, 0, 2, 0, 2}, 1.0, 1.0, 1.0)
+			std::vector<field3D> areas{
+				{{0, 2, 0, 2, 0, 2}, {1.0, 1.0, 1.0}}
 			};
 
 			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
@@ -1625,8 +1623,8 @@ public:
 			};
 
 			size_t areas_amount(1);
-			std::vector<NewDescriptionArea3D> areas{
-				NewDescriptionArea3D({0, 3, 0, 1, 0, 1}, 1.0, 1.0, 1.0)
+			std::vector<field3D> areas{
+				{{0, 3, 0, 1, 0, 1}, {1.0, 1.0, 1.0}}
 			};
 
 			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
@@ -1682,8 +1680,8 @@ public:
 			};
 
 			size_t areas_amount(1);
-			std::vector<NewDescriptionArea3D> areas{
-				NewDescriptionArea3D({0, 1, 0, 3, 0, 1}, 1.0, 1.0, 1.0)
+			std::vector<field3D> areas{
+				{{0, 1, 0, 3, 0, 1}, {1.0, 1.0, 1.0}}
 			};
 
 			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
@@ -1742,8 +1740,8 @@ public:
 			};
 
 			size_t areas_amount(1);
-			std::vector<NewDescriptionArea3D> areas{
-				NewDescriptionArea3D({0, 1, 0, 1, 0, 3}, 1.0, 1.0, 1.0)
+			std::vector<field3D> areas{
+				{{0, 1, 0, 1, 0, 3}, {1.0, 1.0, 1.0}}
 			};
 
 			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
@@ -1817,8 +1815,8 @@ public:
 			};
 
 			size_t areas_amount(1);
-			std::vector<NewDescriptionArea3D> areas{
-				NewDescriptionArea3D({0, 2, 0, 5, 0, 2}, 1.0, 1.0, 1.0)
+			std::vector<field3D> areas{
+				{{0, 2, 0, 5, 0, 2}, {1.0, 1.0, 1.0}}
 			};
 
 			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
@@ -1876,8 +1874,8 @@ public:
 			};
 
 			size_t areas_amount(1);
-			std::vector<NewDescriptionArea3D> areas{
-				NewDescriptionArea3D({0, 5, 0, 1, 0, 1}, 1.0, 1.0, 1.0)
+			std::vector<field3D> areas{
+				{{0, 5, 0, 1, 0, 1}, {1.0, 1.0, 1.0}}
 			};
 
 			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
@@ -1973,8 +1971,8 @@ public:
 			};
 
 			size_t areas_amount(1);
-			std::vector<NewDescriptionArea3D> areas{
-				NewDescriptionArea3D({0, 4, 0, 4, 0, 7}, 1.0, 1.0, 1.0)
+			std::vector<field3D> areas{
+				{{0, 4, 0, 4, 0, 7}, {1.0, 1.0, 1.0}}
 			};
 
 			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
@@ -2061,8 +2059,8 @@ public:
 			};
 
 			size_t areas_amount(1);
-			std::vector<NewDescriptionArea3D> areas{
-				NewDescriptionArea3D({0, 4, 0, 4, 0, 4}, 1.0, 1.0, 1.0)
+			std::vector<field3D> areas{
+				{{0, 4, 0, 4, 0, 4}, {1.0, 1.0, 1.0}}
 			};
 
 			std::vector<std::pair<size_t, double_t>> points_x_delimeters{

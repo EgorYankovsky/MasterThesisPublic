@@ -102,10 +102,10 @@ private:
 												const double_t y_min, const double_t y_max,
 												const double_t z_min, const double_t z_max) -> std::array<double_t, 3> {
 				for (const auto& area : _buffer.areas())
-					if (_buffer.points_x()[area.points_indexes[0]] <= x_min && x_max <= _buffer.points_x()[area.points_indexes[1]] &&
-						_buffer.points_y()[area.points_indexes[2]] <= y_min && y_max <= _buffer.points_y()[area.points_indexes[3]] &&
-						_buffer.points_z()[area.points_indexes[4]] <= z_min && z_max <= _buffer.points_z()[area.points_indexes[5]])
-						return std::array<double_t, 3> {area.mu, area.sigma, area.gamma};
+					if (_buffer.points_x()[area.first[0]] <= x_min && x_max <= _buffer.points_x()[area.first[1]] &&
+						_buffer.points_y()[area.first[2]] <= y_min && y_max <= _buffer.points_y()[area.first[3]] &&
+						_buffer.points_z()[area.first[4]] <= z_min && z_max <= _buffer.points_z()[area.first[5]])
+						return std::array<double_t, 3> {area.second[0], area.second[1], area.second[2]};
 			};
 
 		decltype(auto) rx = _mesh->_x.size() - 1; decltype(auto) ry = _mesh->_y.size() - 1;
@@ -128,7 +128,7 @@ private:
 						curr + rxy + nxy, curr + rxy + nxy + rx, curr + rxy + nxy + rx + 1, curr + rxy + nxy + rx + nx };
 
 					_mesh->_elements_indexes.push_back(arr_i);
-					T fig(coefs[0], coefs[2], coefs[1]);
+					T fig(coefs[0], coefs[1], coefs[2]);
 					_mesh->_elements.push_back(fig);
 				}
 	}
@@ -251,9 +251,8 @@ public:
 			decltype(auto) areas = _buffer.areas();
 			for (size_t i(0); i < areas.size(); ++i) {
 				_mesh->_immutable_elements_indexes.push_back({});
-				for (const auto& index : areas[i].points_indexes)
-					_mesh->_immutable_elements_indexes[i].push_back(index);
-				T paral(areas[i].mu, areas[i].sigma, areas[i].gamma);
+				for (const auto& index : areas[i].first) _mesh->_immutable_elements_indexes[i].push_back(index);
+				T paral(areas[i].second[0], areas[i].second[1], areas[i].second[2]);
 				_mesh->_immutable_elements.push_back(paral);
 			}
 			_mesh->_immutable_borders_indexes = _buffer.borders_indexes();

@@ -9,20 +9,20 @@ private:
 	double_t _gamma;
 public:
 	Hexahedron() : _mu(0.0), _sigma(0.0), _gamma(0.0) {};
-	Hexahedron(double_t mu, double_t sigma, double_t gamma) :
+	Hexahedron(double_t mu, double_t gamma, double_t sigma) :
 		_mu(mu), _sigma(sigma), _gamma(gamma) {
 	};
 	~Hexahedron() {};
-	auto generate_stiffness_matrix() const -> DenseMatrix override {
+	auto generate_stiffness_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix override {
 		throw std::exception("Hexahedron::generate_stiffness_matrix not implemented.");
 	}
-	auto generate_mass_matrix() const -> DenseMatrix override {
+	auto generate_mass_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix override {
 		throw std::exception("Hexahedron::generate_mass_matrix not implemented.");
 	}
-	auto generate_potential_matrix() const -> DenseMatrix override {
+	auto generate_potential_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix override {
 		throw std::exception("Hexahedron::generate_potential_matrix not implemented.");
 	}
-	auto generate_vector(double_t  t, std::variant<function2D, function3D>) const -> Vector override {
+	auto generate_vector(const std::vector<std::shared_ptr<IPoint>>& points, double_t  t, std::variant<function2D, function3D>) -> Vector override {
 		throw std::exception("Hexahedron::generate_vector not implemented.");
 	}
 };

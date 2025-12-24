@@ -2,6 +2,7 @@
 #include "pch.h"
 #include "../IMeshBuffer.h"
 
+/*
 struct NewDescriptionArea3D {
 	std::array<size_t, 6> points_indexes;
 	double_t mu;
@@ -16,6 +17,9 @@ struct NewDescriptionArea3D {
 	}
 	~NewDescriptionArea3D() {};
 };
+*/
+
+using field3D = std::pair<std::array<size_t, 6>, std::array<double_t, 3>>;
 
 class CurvedCartesian3DBuffer final : public IMeshBuffer {
 private:
@@ -25,7 +29,7 @@ private:
 
 	std::vector<std::array<double_t, 3>> _points;
 	size_t _areas_amount;
-	std::vector<NewDescriptionArea3D> _areas;
+	std::vector<field3D> _areas;
 
 	std::vector<std::pair<size_t, double_t>> _points_x_delimeters;
 	std::vector<std::pair<size_t, double_t>> _points_y_delimeters;
@@ -47,7 +51,7 @@ public:
 
 	CurvedCartesian3DBuffer(size_t additional_surfaces_amount_x, size_t additional_surfaces_amount_y, size_t additional_surfaces_amount_z,
 							const std::vector<std::array<double_t, 3>>& points,	size_t areas_amount,
-							const std::vector<NewDescriptionArea3D>& areas,
+							const std::vector<field3D>& areas,
 							const std::vector<std::pair<size_t, double_t>>& points_x_delimeters,
 							const std::vector<std::pair<size_t, double_t>>& points_y_delimeters,
 							const std::vector<std::pair<size_t, double_t>>& points_z_delimeters,
@@ -69,7 +73,7 @@ public:
 
 	inline auto points() const noexcept -> const std::vector<std::array<double_t, 3>>& { return _points; };
 	inline auto areas_amount() const noexcept -> size_t { return _areas_amount; }
-	inline auto areas() const noexcept -> const std::vector<NewDescriptionArea3D>& { return _areas; }
+	inline auto areas() const noexcept -> const std::vector<field3D>& { return _areas; }
 
 	inline auto points_x_delimeters() const noexcept -> const std::vector<std::pair<size_t, double_t>>& { return _points_x_delimeters;};
 	inline auto points_y_delimeters() const noexcept -> const std::vector<std::pair<size_t, double_t>>& { return _points_y_delimeters;};

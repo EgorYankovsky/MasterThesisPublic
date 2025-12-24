@@ -4,6 +4,8 @@
 #include "../IMeshGenerator.h"
 #include "../MeshBuffers.h"
 
+#include "../MeshElements/Rectangle.h"
+
 template <typename T>
 class SimpleCylindrical2DMeshGenerator final : public IMeshGenerator {
 private:
@@ -72,9 +74,12 @@ private:
 		auto select_element_parameters = [this](const double_t r_min, const double_t r_max,
 												const double_t z_min, const double_t z_max) -> std::array<double_t, 3> {
 				for (const auto& area : _buffer.areas())
-					if (_buffer.points_r()[area.points_indexes[0]] <= r_min && r_max <= _buffer.points_r()[area.points_indexes[1]] &&
-						_buffer.points_z()[area.points_indexes[2]] <= z_min && z_max <= _buffer.points_z()[area.points_indexes[3]])
-						return std::array<double_t, 3> {area.mu, area.sigma, area.gamma};
+					if (_buffer.points_r()[area.first[0]] <= r_min && r_max <= _buffer.points_r()[area.first[1]] &&
+						_buffer.points_z()[area.first[2]] <= z_min && z_max <= _buffer.points_z()[area.first[3]])
+						return std::array<double_t, 3> {area.second[0], area.second[1], area.second[2]};
+					//if (_buffer.points_r()[area.points_indexes[0]] <= r_min && r_max <= _buffer.points_r()[area.points_indexes[1]] &&
+					//	_buffer.points_z()[area.points_indexes[2]] <= z_min && z_max <= _buffer.points_z()[area.points_indexes[3]])
+					//	return std::array<double_t, 3> {area.mu, area.sigma, area.gamma};
 			};
 
 		auto sr = _mesh->_r.size();
@@ -85,7 +90,8 @@ private:
 
 				_mesh->_elements_indexes.emplace_back(std::vector<size_t>{ j * sr + i,       j * sr + i + 1,
 																		  (j + 1) * sr + i, (j + 1) * sr + i + 1 });
-				T fig(coefs[0], coefs[2], coefs[1]);
+				Rectangle fig(coefs[0], coefs[2], coefs[1]);
+				//T fig(coefs[0], coefs[2], coefs[1]);
 				_mesh->_elements.push_back(fig);
 			}
 	}
@@ -137,9 +143,9 @@ public:
 			decltype(auto) areas = _buffer.areas();
 			for (size_t i(0); i < areas.size(); ++i) {
 				_mesh->_immutable_elements_indexes.push_back({});
-				for (const auto& index : areas[i].points_indexes)
-					_mesh->_immutable_elements_indexes[i].push_back(index);
-				T rect(areas[i].mu, areas[i].sigma, areas[i].gamma);
+				for (const auto& index : areas[i].first) _mesh->_immutable_elements_indexes[i].push_back(index);
+				//T rect(areas[i].second[0], areas[i].second[1], areas[i].second[2]);
+				Rectangle rect(areas[i].second[0], areas[i].second[1], areas[i].second[2]);
 				_mesh->_immutable_elements.push_back(rect);
 			}
 			_mesh->_immutable_borders_indexes = _buffer.borders_indexes();
