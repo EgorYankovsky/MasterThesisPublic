@@ -70,7 +70,7 @@ public:
 
 		try {
 			Rectangle rect(points, mu, sigma, gamma);
-			decltype(auto) M = rect.generate_stiffness_matrix();
+			decltype(auto) M = (1.0 / rect.mu()) * rect.generate_stiffness_matrix();
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
 				for (size_t j(0); j < 4; ++j) {
@@ -142,7 +142,7 @@ public:
 		
 		try {
 			Rectangle rect(points, mu, sigma, gamma);
-			decltype(auto) M = rect.generate_mass_matrix();
+			decltype(auto) M = rect.sigma() * rect.generate_mass_matrix();
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
 				for (size_t j(0); j < 4; ++j) {
@@ -215,7 +215,7 @@ public:
 
 		try {
 			Rectangle rect(points, mu, sigma, gamma);
-			decltype(auto) M = rect.generate_potential_matrix();
+			decltype(auto) M = (1.0 / rect.mu()) * rect.generate_potential_matrix();
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
 				for (size_t j(0); j < 4; ++j) {
@@ -383,7 +383,7 @@ public:
 
 		try {
 			Parallelepiped parap(points, mu, sigma, gamma);
-			decltype(auto) M = parap.generate_stiffness_matrix();
+			decltype(auto) M = (1.0 / parap.mu()) * parap.generate_stiffness_matrix();
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 12; ++i) {
 				for (size_t j(0); j < 12; ++j) {
@@ -451,7 +451,7 @@ public:
 
 		try {
 			Parallelepiped parap(points, mu, sigma, gamma);
-			decltype(auto) M = parap.generate_mass_matrix();
+			decltype(auto) M = parap.sigma() * parap.generate_mass_matrix();
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 12; ++i) {
 				for (size_t j(0); j < 12; ++j) {
