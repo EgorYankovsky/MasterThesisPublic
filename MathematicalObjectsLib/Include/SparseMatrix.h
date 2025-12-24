@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Vector.h"
+#include "DenseMatrix.h"
 
 class SparseMatrix final {
 private:
@@ -100,4 +101,7 @@ public:
     friend SparseMatrix operator*(double_t c, const SparseMatrix& A);
     friend SparseMatrix operator+(const SparseMatrix& M1, const SparseMatrix& M2);
     friend SparseMatrix operator-(const SparseMatrix& M1, const SparseMatrix& M2);
+    
+    // It was at this moment he knew, He f*cked up
+    friend void operator<<(SparseMatrix&, std::pair<const DenseMatrix&, const std::vector<size_t>&>);
 };

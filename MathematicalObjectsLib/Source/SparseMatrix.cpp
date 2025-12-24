@@ -2,11 +2,11 @@
 #include "../Include/SparseMatrix.h"
 
 void 
-SparseMatrix::generate_portrait(const std::vector<std::vector<size_t>>& elements, 
+SparseMatrix::generate_portrait(const std::vector<std::vector<size_t>>& elements,
 								const size_t& items_amount) {
 	
-	_ig.resize(items_amount + 1);
 	decltype(auto) item_amount_per_elem = elements[0].size();
+	_ig.resize(items_amount + 1);
 	std::vector<std::vector<size_t>> additional_vector(items_amount);
 	for (auto& element : elements)
 		for (size_t i(0); i < item_amount_per_elem; ++i)
@@ -120,4 +120,34 @@ operator-(const SparseMatrix& M1, const SparseMatrix& M2) {
 		ans._al[i] = M1._al[i] - M2._al[i]; ans._au[i] = M1._au[i] - M2._au[i];
 	}
 	return ans;
+}
+
+void 
+operator<<(SparseMatrix& big_matrix, std::pair<const DenseMatrix&, const std::vector<size_t>&> kek) {
+	decltype(auto) local_matrix = kek.first;
+	decltype(auto) elems = kek.second;
+	
+	
+	size_t ii(0);
+	size_t n = local_matrix.get_size();
+	for (const auto& i : elems) {
+		size_t jj(0);
+		for (const auto& j : elems) {
+			size_t ind(0);
+			double_t value = local_matrix(ii, jj);
+			if (i == j) big_matrix._di[i] += value;
+			else if (i < j) {
+				ind = big_matrix._ig[j];
+				for (; ind <= big_matrix._ig[j + 1] - 1; ind++) if (big_matrix._jg[ind] == i) break;
+				big_matrix._au[ind] += value;
+			}
+			else if (i > j) {
+				ind = big_matrix._ig[i];
+				for (; ind <= big_matrix._ig[i + 1] - 1; ind++) if (big_matrix._jg[ind] == j) break;
+				big_matrix._al[ind] += value;
+			}
+			++jj;
+		}
+		++ii;
+	}
 }

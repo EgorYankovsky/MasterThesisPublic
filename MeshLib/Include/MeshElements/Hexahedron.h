@@ -13,16 +13,16 @@ public:
 		_mu(mu), _sigma(sigma), _gamma(gamma) {
 	};
 	~Hexahedron() {};
-	auto generate_stiffness_matrix() const -> DenseMatrix override {
+	auto generate_stiffness_matrix() -> DenseMatrix override {
 		throw std::exception("Hexahedron::generate_stiffness_matrix not implemented.");
 	}
-	auto generate_mass_matrix() const -> DenseMatrix override {
+	auto generate_mass_matrix() -> DenseMatrix override {
 		throw std::exception("Hexahedron::generate_mass_matrix not implemented.");
 	}
-	auto generate_potential_matrix() const -> DenseMatrix override {
+	auto generate_potential_matrix() -> DenseMatrix override {
 		throw std::exception("Hexahedron::generate_potential_matrix not implemented.");
 	}
-	auto generate_vector() const -> Vector override {
+	auto generate_vector(double_t  t, std::variant<function2D, function3D>) -> Vector override {
 		throw std::exception("Hexahedron::generate_vector not implemented.");
 	}
 };

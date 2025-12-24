@@ -4,8 +4,7 @@
 
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
-namespace MathematicalObjectsLibTest
-{
+namespace MathematicalObjectsLibTest {
 	TEST_CLASS(VectorTest)
 	{
 	private:

@@ -11,8 +11,471 @@
 
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
-namespace MeshLibTest
-{
+namespace MeshLibTest {
+
+	TEST_CLASS(TestElements) {
+private:
+	double_t _accuracy = 1e-16;
+public:
+
+	TEST_METHOD(TestRectangleStiffnessMatrix) {
+		std::vector<std::shared_ptr<IPoint>> points = {
+			std::make_shared<PointRZ>(0.001, 0.0),
+			std::make_shared<PointRZ>(0.002, 0.0),
+			std::make_shared<PointRZ>(0.001, 0.1),
+			std::make_shared<PointRZ>(0.002, 0.1),
+		};
+		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
+		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
+
+
+		double_t r0 = p0->r; double_t r1 = p3->r; double_t hr = r1 - r0;
+		double_t z0 = p0->z; double_t z1 = p3->z; double_t hz = z1 - z0;
+		
+		double_t kGr = (r0 + 0.5 * hr) / hr;
+		double_t kGz = 1.0 / hz;
+		double_t k1Mr = r0 * hr / 6.0; double_t k2Mr = hr * hr / 12.0;
+		double_t kMz = hz / 6.0;
+		
+		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+
+		std::vector<std::vector<double_t>> expected = { {0.0, 0.0, 0.0, 0.0},
+														{0.0, 0.0, 0.0, 0.0},
+														{0.0, 0.0, 0.0, 0.0},
+														{0.0, 0.0, 0.0, 0.0} };
+
+		expected[0][0] = kGr * 1.0 * kMz * 2.0 + (k1Mr * 2.0 + k2Mr * 1.0) * kGz * 1.0;
+		expected[0][1] = kGr * -1.0 * kMz * 2.0 + (k1Mr * 1.0 + k2Mr * 1.0) * kGz * 1.0;
+		expected[0][2] = kGr * 1.0 * kMz * 1.0 + (k1Mr * 2.0 + k2Mr * 1.0) * kGz * -1.0;
+		expected[0][3] = kGr * -1.0 * kMz * 1.0 + (k1Mr * 1.0 + k2Mr * 1.0) * kGz * -1.0;
+
+		expected[1][0] = kGr * -1.0 * kMz * 2.0 + (k1Mr * 1.0 + k2Mr * 1.0) * kGz * 1.0;
+		expected[1][1] = kGr * 1.0 * kMz * 2.0 + (k1Mr * 2.0 + k2Mr * 3.0) * kGz * 1.0;
+		expected[1][2] = kGr * -1.0 * kMz * 1.0 + (k1Mr * 1.0 + k2Mr * 1.0) * kGz * -1.0;
+		expected[1][3] = kGr * 1.0 * kMz * 1.0 + (k1Mr * 2.0 + k2Mr * 3.0) * kGz * -1.0;
+
+		expected[2][0] = kGr * 1.0 * kMz * 1.0 + (k1Mr * 2.0 + k2Mr * 1.0) * kGz * -1.0;
+		expected[2][1] = kGr * -1.0 * kMz * 1.0 + (k1Mr * 1.0 + k2Mr * 1.0) * kGz * -1.0;
+		expected[2][2] = kGr * 1.0 * kMz * 2.0 + (k1Mr * 2.0 + k2Mr * 1.0) * kGz * 1.0;
+		expected[2][3] = kGr * -1.0 * kMz * 2.0 + (k1Mr * 1.0 + k2Mr * 1.0) * kGz * 1.0;
+
+		expected[3][0] = kGr * -1.0 * kMz * 1.0 + (k1Mr * 1.0 + k2Mr * 1.0) * kGz * -1.0;
+		expected[3][1] = kGr * 1.0 * kMz * 1.0 + (k1Mr * 2.0 + k2Mr * 3.0) * kGz * -1.0;
+		expected[3][2] = kGr * -1.0 * kMz * 2.0 + (k1Mr * 1.0 + k2Mr * 1.0) * kGz * 1.0;
+		expected[3][3] = kGr * 1.0 * kMz * 2.0 + (k1Mr * 2.0 + k2Mr * 3.0) * kGz * 1.0;
+
+		for (size_t i(0); i < 4; ++i)
+			for (size_t j(0); j < 4; ++j)
+				expected[i][j] *= (1.0 / mu);
+
+		try {
+			Rectangle rect(points, mu, sigma, gamma);
+			decltype(auto) M = rect.generate_stiffness_matrix();
+			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
+			for (size_t i(0); i < 4; ++i) {
+				for (size_t j(0); j < 4; ++j) {
+					if (abs(expected[i][j] - M(i, j)) / expected[i][j] > _accuracy) {
+						std::ostringstream oss;
+						oss << "Too large difference of values with indexes " << i << " " << j << " : "
+							<< expected[i][j] << " " << M(i, j) << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+				}
+			}
+			Assert::IsTrue(true);
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestRectangleStiffnessMatrix:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+
+	TEST_METHOD(TestRectangleMassMatrix) {
+
+		std::vector<std::shared_ptr<IPoint>> points = {
+			std::make_shared<PointRZ>(0.001, 0.0),
+			std::make_shared<PointRZ>(0.002, 0.0),
+			std::make_shared<PointRZ>(0.001, 0.1),
+			std::make_shared<PointRZ>(0.002, 0.1),
+		};
+		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
+		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
+
+
+		double_t r0 = p0->r; double_t r1 = p3->r; double_t hr = r1 - r0;
+		double_t z0 = p0->z; double_t z1 = p3->z; double_t hz = z1 - z0;
+		double_t k1Mr = r0 * hr / 6.0; double_t k2Mr = hr * hr / 12.0;
+		double_t kMz = hz / 6.0;
+		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+		
+		std::vector<std::vector<double_t>> expected = { {0.0, 0.0, 0.0, 0.0},
+														{0.0, 0.0, 0.0, 0.0},
+														{0.0, 0.0, 0.0, 0.0},
+														{0.0, 0.0, 0.0, 0.0} };
+
+		expected[0][0] = (k1Mr * 2.0 + k2Mr * 1.0) * kMz * 2.0;
+		expected[0][1] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 2.0;
+		expected[0][2] = (k1Mr * 2.0 + k2Mr * 1.0) * kMz * 1.0;
+		expected[0][3] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 1.0;
+
+		expected[1][0] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 2.0;
+		expected[1][1] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 2.0;
+		expected[1][2] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 1.0;
+		expected[1][3] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 1.0;
+
+		expected[2][0] = (k1Mr * 2.0 + k2Mr * 1.0) * kMz * 1.0;
+		expected[2][1] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 1.0;
+		expected[2][2] = (k1Mr * 2.0 + k2Mr * 1.0) * kMz * 2.0;
+		expected[2][3] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 2.0;
+
+		expected[3][0] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 1.0;
+		expected[3][1] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 1.0;
+		expected[3][2] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 2.0;
+		expected[3][3] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 2.0;
+
+		for (size_t i(0); i < 4; ++i)
+			for (size_t j(0); j < 4; ++j)
+				expected[i][j] *= sigma;
+		
+		try {
+			Rectangle rect(points, mu, sigma, gamma);
+			decltype(auto) M = rect.generate_mass_matrix();
+			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
+			for (size_t i(0); i < 4; ++i) {
+				for (size_t j(0); j < 4; ++j) {
+					if (abs(expected[i][j] - M(i, j)) / expected[i][j] > _accuracy) {
+						std::ostringstream oss;
+						oss << "Too large difference of values with indexes " << i << " " << j << " : "
+							<< expected[i][j] << " " << M(i, j) << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+				}
+			}
+			Assert::IsTrue(true);
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestRectangleMassMatrix:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+
+	TEST_METHOD(TestRectanglePotentialMatrix) {
+		std::vector<std::shared_ptr<IPoint>> points = {
+					std::make_shared<PointRZ>(0.001, 0.0),
+					std::make_shared<PointRZ>(0.002, 0.0),
+					std::make_shared<PointRZ>(0.001, 0.1),
+					std::make_shared<PointRZ>(0.002, 0.1),
+		};
+		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
+		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
+
+
+		double_t r0 = p0->r; double_t r1 = p3->r; double_t hr = r1 - r0;
+		double_t z0 = p0->z; double_t z1 = p3->z; double_t hz = z1 - z0;
+		double_t d = r0 / hr;
+		double_t k1Mr = log(1.0 + 1.0 / d); double_t k2Mr = -d; double_t k3Mr = 0.5;
+		double_t kMz = hz / 6.0;
+		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+
+		std::vector<std::vector<double_t>> expected = { {0.0, 0.0, 0.0, 0.0},
+														{0.0, 0.0, 0.0, 0.0},
+														{0.0, 0.0, 0.0, 0.0},
+														{0.0, 0.0, 0.0, 0.0} };
+
+		expected[0][0] = (k1Mr*(1.0 + d)*(1.0 + d) + k2Mr*1.0 + k3Mr*-3.0) * kMz*2.0;
+		expected[0][1] = (k1Mr*-d*(1.0 + d) + k2Mr*-1.0 + k3Mr*1.0) * kMz * 2.0;
+		expected[0][2] = (k1Mr * (1.0 + d) * (1.0 + d) + k2Mr * 1.0 + k3Mr * -3.0) * kMz * 1.0;
+		expected[0][3] = (k1Mr * -d * (1.0 + d) + k2Mr * -1.0 + k3Mr * 1.0) * kMz * 1.0;
+
+		expected[1][0] = (k1Mr * -d*(1.0 + d) + k2Mr*-1.0 + k3Mr*1.0) * kMz * 2.0;
+		expected[1][1] = (k1Mr * d * d + k2Mr * 1.0 + k3Mr * 1.0) * kMz * 2.0;
+		expected[1][2] = (k1Mr * -d * (1.0 + d) + k2Mr * -1.0 + k3Mr * 1.0) * kMz * 1.0;
+		expected[1][3] = (k1Mr * d * d + k2Mr * 1.0 + k3Mr * 1.0) * kMz * 1.0;
+
+		expected[2][0] = (k1Mr * (1.0 + d) * (1.0 + d) + k2Mr * 1.0 + k3Mr * -3.0) * kMz * 1.0;
+		expected[2][1] = (k1Mr * -d * (1.0 + d) + k2Mr * -1.0 + k3Mr * 1.0) * kMz * 1.0;
+		expected[2][2] = (k1Mr * (1.0 + d) * (1.0 + d) + k2Mr * 1.0 + k3Mr * -3.0) * kMz * 2.0;
+		expected[2][3] = (k1Mr * -d * (1.0 + d) + k2Mr * -1.0 + k3Mr * 1.0) * kMz * 2.0;
+
+		expected[3][0] = (k1Mr * -d * (1.0 + d) + k2Mr * -1.0 + k3Mr * 1.0) * kMz * 1.0;
+		expected[3][1] = (k1Mr * d * d + k2Mr * 1.0 + k3Mr * 1.0) * kMz * 1.0;
+		expected[3][2] = (k1Mr * -d * (1.0 + d) + k2Mr * -1.0 + k3Mr * 1.0) * kMz * 2.0;
+		expected[3][3] = (k1Mr * d * d + k2Mr * 1.0 + k3Mr * 1.0) * kMz * 2.0;
+
+		for (size_t i(0); i < 4; ++i)
+			for (size_t j(0); j < 4; ++j)
+				expected[i][j] *= (1.0 / mu);
+
+
+		try {
+			Rectangle rect(points, mu, sigma, gamma);
+			decltype(auto) M = rect.generate_potential_matrix();
+			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
+			for (size_t i(0); i < 4; ++i) {
+				for (size_t j(0); j < 4; ++j) {
+					if (abs(expected[i][j] - M(i, j)) / expected[i][j] > _accuracy) {
+						std::ostringstream oss;
+						oss << "Too large difference of values with indexes " << i << " " << j << " : "
+							<< expected[i][j] << " " << M(i, j) << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+				}
+			}
+			Assert::IsTrue(true);
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestRectanglePotentialMatrix:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+
+	TEST_METHOD(TestRectangleVector) {
+		std::vector<std::shared_ptr<IPoint>> points = {
+							std::make_shared<PointRZ>(0.001, 0.0),
+							std::make_shared<PointRZ>(0.002, 0.0),
+							std::make_shared<PointRZ>(0.001, 0.1),
+							std::make_shared<PointRZ>(0.002, 0.1),
+		};
+		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
+		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
+
+
+		double_t r0 = p0->r; double_t r1 = p3->r; double_t hr = r1 - r0;
+		double_t z0 = p0->z; double_t z1 = p3->z; double_t hz = z1 - z0;
+		double_t d = r0 / hr;
+		double_t k1Mr = r0 * hr / 6.0; double_t k2Mr = hr * hr / 12.0;
+		double_t kMz = hz / 6.0;
+		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+		double_t t = 0.0025055;
+
+		std::vector<std::vector<double_t>> Mt = { {0.0, 0.0, 0.0, 0.0},
+												  {0.0, 0.0, 0.0, 0.0},
+												  {0.0, 0.0, 0.0, 0.0},
+												  {0.0, 0.0, 0.0, 0.0} };
+
+		Mt[0][0] = (k1Mr * 2.0 + k2Mr * 1.0) * kMz * 2.0;
+		Mt[0][1] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 2.0;
+		Mt[0][2] = (k1Mr * 2.0 + k2Mr * 1.0) * kMz * 1.0;
+		Mt[0][3] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 1.0;
+
+		Mt[1][0] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 2.0;
+		Mt[1][1] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 2.0;
+		Mt[1][2] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 1.0;
+		Mt[1][3] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 1.0;
+
+		Mt[2][0] = (k1Mr * 2.0 + k2Mr * 1.0) * kMz * 1.0;
+		Mt[2][1] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 1.0;
+		Mt[2][2] = (k1Mr * 2.0 + k2Mr * 1.0) * kMz * 2.0;
+		Mt[2][3] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 2.0;
+
+		Mt[3][0] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 1.0;
+		Mt[3][1] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 1.0;
+		Mt[3][2] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 2.0;
+		Mt[3][3] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 2.0;
+		auto test_f = [](double_t r, double_t z, double_t t) -> double_t { return 2.0; };
+
+		std::vector<double_t> expected = { 0.0, 0.0, 0.0, 0.0 };
+		expected[0] = Mt[0][0] * test_f(r0, z0, t) + Mt[0][1] * test_f(r1, z0, t) + 
+					  Mt[0][2] * test_f(r0, z1, t) + Mt[0][3] * test_f(r1, z1, t);
+		expected[1] = Mt[1][0] * test_f(r0, z0, t) + Mt[1][1] * test_f(r1, z0, t) + 
+					  Mt[1][2] * test_f(r0, z1, t) + Mt[1][3] * test_f(r1, z1, t);
+		expected[2] = Mt[2][0] * test_f(r0, z0, t) + Mt[2][1] * test_f(r1, z0, t) + 
+					  Mt[2][2] * test_f(r0, z1, t) + Mt[2][3] * test_f(r1, z1, t);
+		expected[3] = Mt[3][0] * test_f(r0, z0, t) + Mt[3][1] * test_f(r1, z0, t) + 
+					  Mt[3][2] * test_f(r0, z1, t) + Mt[3][3] * test_f(r1, z1, t);
+		try {
+			Rectangle rect(points, mu, sigma, gamma);
+			decltype(auto) b = rect.generate_vector(t, test_f);
+			if (expected.size() != b.get_size()) throw std::exception("Wrong matrix sizes.");
+			for (size_t i(0); i < 4; ++i) {
+				if (abs(expected[i] - b(i)) / expected[i] > _accuracy) {
+					std::ostringstream oss;
+					oss << "Too large difference of values with index " << i << " : "
+						<< expected[i] << " " << b(i) << std::endl;
+					Logger::WriteMessage(oss.str().c_str());
+					Assert::Fail();
+				}
+			}
+			Assert::IsTrue(true);
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestRectangleVector:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+
+
+	BEGIN_TEST_METHOD_ATTRIBUTE(TestParallelepipedStiffnessMatrix)
+		TEST_IGNORE()
+		END_TEST_METHOD_ATTRIBUTE()
+		TEST_METHOD(TestParallelepipedStiffnessMatrix) {
+		std::vector<std::vector<double_t>> expected = { {},
+														{},
+														{},
+														{} };
+		try {
+
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestParallelepipedStiffnessMatrix:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+
+	BEGIN_TEST_METHOD_ATTRIBUTE(TestParallelepipedMassMatrix)
+		TEST_IGNORE()
+		END_TEST_METHOD_ATTRIBUTE()
+		TEST_METHOD(TestParallelepipedMassMatrix) {
+		std::vector<std::vector<double_t>> expected = { {},
+														{},
+														{},
+														{} };
+		try {
+
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestParallelepipedMassMatrix:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+
+	BEGIN_TEST_METHOD_ATTRIBUTE(TestParallelepipedPotentialMatrix)
+		TEST_IGNORE()
+		END_TEST_METHOD_ATTRIBUTE()
+		TEST_METHOD(TestParallelepipedPotentialMatrix) {
+		std::vector<std::vector<double_t>> expected = { {},
+														{},
+														{},
+														{} };
+		try {
+
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestParallelepipedPotentialMatrix:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+
+	BEGIN_TEST_METHOD_ATTRIBUTE(TestParallelepipedVector)
+		TEST_IGNORE()
+		END_TEST_METHOD_ATTRIBUTE()
+		TEST_METHOD(TestParallelepipedVector) {
+		std::vector<std::vector<double_t>> expected = { {},
+														{},
+														{},
+														{} };
+		try {
+
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestParallelepipedVector:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+
+
+
+
+
+
+	BEGIN_TEST_METHOD_ATTRIBUTE(TestHexahedronStiffnessMatrix)
+		TEST_IGNORE()
+		END_TEST_METHOD_ATTRIBUTE()
+		TEST_METHOD(TestHexahedronStiffnessMatrix) {
+		std::vector<std::vector<double_t>> expected = { {},
+														{},
+														{},
+														{} };
+		try {
+
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestHexahedronStiffnessMatrix:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+
+	BEGIN_TEST_METHOD_ATTRIBUTE(TestHexahedronMassMatrix)
+		TEST_IGNORE()
+		END_TEST_METHOD_ATTRIBUTE()
+		TEST_METHOD(TestHexahedronMassMatrix) {
+		std::vector<std::vector<double_t>> expected = { {},
+														{},
+														{},
+														{} };
+		try {
+
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestHexahedronMassMatrix:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+
+	BEGIN_TEST_METHOD_ATTRIBUTE(TestHexahedronPotentialMatrix)
+		TEST_IGNORE()
+		END_TEST_METHOD_ATTRIBUTE()
+		TEST_METHOD(TestHexahedronPotentialMatrix) {
+		std::vector<std::vector<double_t>> expected = { {},
+														{},
+														{},
+														{} };
+		try {
+
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestHexahedronPotentialMatrix:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+
+	BEGIN_TEST_METHOD_ATTRIBUTE(TestHexahedronVector)
+		TEST_IGNORE()
+		END_TEST_METHOD_ATTRIBUTE()
+		TEST_METHOD(TestHexahedronVector) {
+		std::vector<std::vector<double_t>> expected = { {},
+														{},
+														{},
+														{} };
+		try {
+
+		}
+		catch (const std::exception& ex) {
+			std::ostringstream oss;
+			oss << "Some unexpected exception raised during test TestHexahedronVector:" << ex.what() << std::endl;
+			Logger::WriteMessage(oss.str().c_str());
+			Assert::Fail();
+		}
+	}
+	};
+
+
+
 	TEST_CLASS(TestJacobi) {
 private:
 	double_t accuracy = 1e-8;
