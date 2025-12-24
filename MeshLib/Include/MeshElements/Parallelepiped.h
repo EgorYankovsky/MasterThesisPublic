@@ -280,6 +280,20 @@ double_t LocalMatrixM3D::operator()(size_t i, size_t j) const {
 
 class Parallelepiped final : public IMeshElement {
 private:
+
+	double_t _x0;
+	double_t _x1;
+	
+	double_t _y0;
+	double_t _y1;
+	
+	double_t _z0;
+	double_t _z1;
+
+	double_t _hx;
+	double_t _hy;
+	double_t _hz;
+
 	double_t _mu;
 	double_t _sigma;
 	double_t _gamma; 
@@ -316,31 +330,58 @@ public:
 	Parallelepiped(double_t mu, double_t sigma, double_t gamma) :
 		_mu(mu), _sigma(sigma), _gamma(gamma) {
 	};
+	
+	Parallelepiped(const std::vector<std::shared_ptr<IPoint>>& points, 
+				   double_t mu, double_t sigma, double_t gamma) :
+		_mu(mu), _sigma(sigma), _gamma(gamma) {
+		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
+		decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
+		_x0 = p0->x; _y0 = p0->y; _z0 = p0->z;
+		_x1 = p7->x; _y1 = p7->y; _z1 = p7->z;
+		_hx = _x1 - _x0; _hy = _y1 - _y0; _hz = _z1 - _z0;
+	};
+
 	~Parallelepiped() {};
 	
-	auto generate_stiffness_matrix() -> DenseMatrix override {
+	auto 
+	generate_stiffness_matrix() -> DenseMatrix override {
 		decltype(auto) lgr = std::make_unique<FileLogger>();
 		decltype(auto) clgr = std::make_unique<ConsoleLogger>(); clgr->write_warning_message("No matter what is going on, but check mu statement");
 		clgr->write_warning_message("No matter what is going on, but check element_index statement");
 		try {
-			//decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
-			//decltype(auto) p8 = std::dynamic_pointer_cast<PointXYZ>(points[8]);
-			//double_t hx = p8->x - p0->x;
-			//double_t hy = p8->y - p0->y;
-			//double_t hz = p8->z - p0->z;
-			
-
 			DenseMatrix M(12);
-			//for (size_t i(0); i < 12; ++i)
-			//	for (size_t j(0); j < 12; ++j) {
-			//		if (i / 4 == 0 && j / 4 == 0) M(i,j) = _mu * (hx * hy) / (6.0 * hz) * G1[i % 4][j % 4] + (hx * hz) / (6.0 * hy) * G2[i % 4][j % 4];
-			//		if (i / 4 == 1 && j / 4 == 1) M(i,j) = _mu * (hx * hy) / (6.0 * hz) * G1[i % 4][j % 4] + (hy * hz) / (6.0 * hx) * G2[i % 4][j % 4];
-			//		if (i / 4 == 2 && j / 4 == 2) M(i,j) = _mu * (hx * hz) / (6.0 * hy) * G1[i % 4][j % 4] + (hy * hz) / (6.0 * hx) * G2[i % 4][j % 4];
-			//		if ((i / 4 == 1 && j / 4 == 0) || (i / 4 == 0 && j / 4 == 1)) M(i, j) = _mu * -1.0 * hz / 6.0 * G2[i % 4][j % 4];
-			//		if ((i / 4 == 2 && j / 4 == 1) || (i / 4 == 1 && j / 4 == 2)) M(i, j) = _mu * -1.0 * hx / 6.0 * G1[i % 4][j % 4];
-			//		if (i / 4 == 0 && j / 4 == 2) M(i, j) = _mu * hy / 6.0 * G3[i % 4][j % 4];
-			//		if (i / 4 == 2 && j / 4 == 0) M(i, j) = _mu * hy / 6.0 * G3[j % 4][i % 4];
-			//	}
+			for (size_t i(0); i < 12; ++i)
+				for (size_t j(0); j < 12; ++j) {
+					if (i / 4 == 0 && j / 4 == 0) {
+						M(i, j) = (1.0 / _mu) * ((_hx * _hy) / (6.0 * _hz) * G1[i % 4][j % 4] + (_hx * _hz) / (6.0 * _hy) * G2[i % 4][j % 4]);
+						continue;
+					}
+					else if (i / 4 == 1 && j / 4 == 1) {
+						M(i, j) = (1.0 / _mu) * ((_hx * _hy) / (6.0 * _hz) * G1[i % 4][j % 4] + (_hy * _hz) / (6.0 * _hx) * G2[i % 4][j % 4]);
+						continue;
+					}
+					else if (i / 4 == 2 && j / 4 == 2) {
+						M(i, j) = (1.0 / _mu) * ((_hx * _hz) / (6.0 * _hy) * G1[i % 4][j % 4] + (_hy * _hz) / (6.0 * _hx) * G2[i % 4][j % 4]);
+						continue;
+					}
+					else if ((i / 4 == 1 && j / 4 == 0) || (i / 4 == 0 && j / 4 == 1)) {
+						M(i, j) = (1.0 / _mu) * -1.0 * _hz / 6.0 * G2[i % 4][j % 4];
+						continue;
+					}
+					else if ((i / 4 == 2 && j / 4 == 1) || (i / 4 == 1 && j / 4 == 2)) {
+						M(i, j) = (1.0 / _mu) * -1.0 * _hx / 6.0 * G1[i % 4][j % 4];
+						continue;
+					}
+					else if (i / 4 == 0 && j / 4 == 2) {
+						M(i, j) = (1.0 / _mu) * _hy / 6.0 * G3[i % 4][j % 4];
+						continue;
+					}
+					else if (i / 4 == 2 && j / 4 == 0) {
+						M(i, j) = (1.0 / _mu) * _hy / 6.0 * G3[j % 4][i % 4];
+						continue;
+					}
+					else lgr->write_alert_message("Out of range.");
+			}
 			return M;
 		}
 		catch (const std::runtime_error& rt_ex) {
@@ -353,24 +394,18 @@ public:
 		}
 	}
 
-	auto generate_mass_matrix() -> DenseMatrix override {
+	auto 
+	generate_mass_matrix() -> DenseMatrix override {
 		decltype(auto) lgr = std::make_unique<FileLogger>();
 		decltype(auto) clgr = std::make_unique<ConsoleLogger>(); clgr->write_warning_message("No matter what is going on, but check c statement");
 		clgr->write_warning_message("No matter what is going on, but check element_index statement");
 		try {
-			//decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
-			//decltype(auto) p8 = std::dynamic_pointer_cast<PointXYZ>(points[8]);
-			//double_t hx = p8->x - p0->x;
-			//double_t hy = p8->y - p0->y;
-			//double_t hz = p8->z - p0->z;
-
-
 			DenseMatrix M(12);
-			//for (size_t i(0); i < 12; ++i)
-			//	for (size_t j(0); j < 12; ++j) {
-			//		if (i / 4 == j / 4) M(i, j) = _gamma * hx * hy * hz / 36.0 * D[i % 4][j % 4];
-			//		else M(i,j) = 0.0;
-			//	}
+			for (size_t i(0); i < 12; ++i)
+				for (size_t j(0); j < 12; ++j) {
+					if (i / 4 == j / 4) M(i, j) = _sigma * _hx * _hy * _hz / 36.0 * D[i % 4][j % 4];
+					else M(i,j) = 0.0;
+				}
 			return M;
 		}
 		catch (const std::runtime_error& rt_ex) {
@@ -398,44 +433,30 @@ public:
 		auto len = [](vector3D v) -> double_t { return sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); };
 
 		try {
-			//decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
-			//decltype(auto) p8 = std::dynamic_pointer_cast<PointXYZ>(points[8]);
-			//double_t hx = p8->x - p0->x;
-			//double_t hy = p8->y - p0->y;
-			//double_t hz = p8->z - p0->z;
-			//
-			//double_t x0 = p0->x; double_t x1 = p8->x;
-			//double_t y0 = p0->y; double_t y1 = p8->y;
-			//double_t z0 = p0->z; double_t z1 = p8->z;
-			//double_t xm = 0.5 * (x0 + x1);
-			//double_t ym = 0.5 * (y0 + y1);
-			//double_t zm = 0.5 * (z0 + z1);
-
-
-
-			//std::array<double_t, 12> vect = {
-			//	scal_mult(std::get<function3D>(f)(xm, y0, z0, t), vector3D{1.0, 0.0, 0.0}),
-			//	scal_mult(std::get<function3D>(f)(xm, y1, z0, t), vector3D{1.0, 0.0, 0.0}),
-			//	scal_mult(std::get<function3D>(f)(xm, y0, z1, t), vector3D{1.0, 0.0, 0.0}),
-			//	scal_mult(std::get<function3D>(f)(xm, y1, z1, t), vector3D{1.0, 0.0, 0.0}),
-			//
-			//	scal_mult(std::get<function3D>(f)(x0, ym, z0, t), vector3D{0.0, 1.0, 0.0}),
-			//	scal_mult(std::get<function3D>(f)(x1, ym, z0, t), vector3D{0.0, 1.0, 0.0}),
-			//	scal_mult(std::get<function3D>(f)(x0, ym, z1, t), vector3D{0.0, 1.0, 0.0}),
-			//	scal_mult(std::get<function3D>(f)(x1, ym, z1, t), vector3D{0.0, 1.0, 0.0}),
-			//
-			//	scal_mult(std::get<function3D>(f)(x0, y0, zm, t), vector3D{0.0, 0.0, 1.0}),
-			//	scal_mult(std::get<function3D>(f)(x1, y0, zm, t), vector3D{0.0, 0.0, 1.0}),
-			//	scal_mult(std::get<function3D>(f)(x0, y1, zm, t), vector3D{0.0, 0.0, 1.0}),
-			//	scal_mult(std::get<function3D>(f)(x1, y1, zm, t), vector3D{0.0, 0.0, 1.0}),
-			//};
-			//decltype(auto) M = generate_mass_matrix(points);
+			double_t xm = 0.5 * (_x0 + _x1); double_t ym = 0.5 * (_y0 + _y1); double_t zm = 0.5 * (_z0 + _z1);
+			std::array<double_t, 12> vect = {
+				scal_mult(std::get<function3D>(f)(xm, _y0, _z0, t), vector3D{1.0, 0.0, 0.0}),
+				scal_mult(std::get<function3D>(f)(xm, _y1, _z0, t), vector3D{1.0, 0.0, 0.0}),
+				scal_mult(std::get<function3D>(f)(xm, _y0, _z1, t), vector3D{1.0, 0.0, 0.0}),
+				scal_mult(std::get<function3D>(f)(xm, _y1, _z1, t), vector3D{1.0, 0.0, 0.0}),
+			
+				scal_mult(std::get<function3D>(f)(_x0, ym, _z0, t), vector3D{0.0, 1.0, 0.0}),
+				scal_mult(std::get<function3D>(f)(_x1, ym, _z0, t), vector3D{0.0, 1.0, 0.0}),
+				scal_mult(std::get<function3D>(f)(_x0, ym, _z1, t), vector3D{0.0, 1.0, 0.0}),
+				scal_mult(std::get<function3D>(f)(_x1, ym, _z1, t), vector3D{0.0, 1.0, 0.0}),
+			
+				scal_mult(std::get<function3D>(f)(_x0, _y0, zm, t), vector3D{0.0, 0.0, 1.0}),
+				scal_mult(std::get<function3D>(f)(_x1, _y0, zm, t), vector3D{0.0, 0.0, 1.0}),
+				scal_mult(std::get<function3D>(f)(_x0, _y1, zm, t), vector3D{0.0, 0.0, 1.0}),
+				scal_mult(std::get<function3D>(f)(_x1, _y1, zm, t), vector3D{0.0, 0.0, 1.0}),
+			};
+			decltype(auto) M = (1.0 / _sigma) * generate_mass_matrix();
 			Vector b(12);
-			//for (size_t i(0); i < 12; ++i) {
-			//	double_t sum0(0.0);
-			//	for (size_t j(0); j < 12; ++j) sum0 += M(i, j) * vect[j];
-			//	b(i) = sum0;
-			//}
+			for (size_t i(0); i < 12; ++i) {
+				double_t sum0(0.0);
+				for (size_t j(0); j < 12; ++j) sum0 += M(i, j) * vect[j];
+				b(i) = sum0;
+			}
 			return b;
 		}
 		catch (const std::runtime_error& rt_ex) {

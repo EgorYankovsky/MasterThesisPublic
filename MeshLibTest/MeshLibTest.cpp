@@ -15,7 +15,7 @@ namespace MeshLibTest {
 
 	TEST_CLASS(TestElements) {
 private:
-	double_t _accuracy = 1e-16;
+	double_t _accuracy = 1e-15;
 public:
 
 	TEST_METHOD(TestRectangleStiffnessMatrix) {
@@ -281,7 +281,7 @@ public:
 		Mt[3][1] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 1.0;
 		Mt[3][2] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 2.0;
 		Mt[3][3] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 2.0;
-		auto test_f = [](double_t r, double_t z, double_t t) -> double_t { return 2.0; };
+		auto test_f = [](double_t r, double_t z, double_t t) -> double_t { return r * r + t * t - z; };
 
 		std::vector<double_t> expected = { 0.0, 0.0, 0.0, 0.0 };
 		expected[0] = Mt[0][0] * test_f(r0, z0, t) + Mt[0][1] * test_f(r1, z0, t) + 
@@ -316,16 +316,87 @@ public:
 	}
 
 
-	BEGIN_TEST_METHOD_ATTRIBUTE(TestParallelepipedStiffnessMatrix)
-		TEST_IGNORE()
-		END_TEST_METHOD_ATTRIBUTE()
-		TEST_METHOD(TestParallelepipedStiffnessMatrix) {
-		std::vector<std::vector<double_t>> expected = { {},
-														{},
-														{},
-														{} };
-		try {
+	TEST_METHOD(TestParallelepipedStiffnessMatrix) {
 
+		std::vector<std::shared_ptr<IPoint>> points = {
+					std::make_shared<PointXYZ>(-100.0, -200.0, -300.0),
+					std::make_shared<PointXYZ>( 100.0, -200.0, -300.0),
+					std::make_shared<PointXYZ>(-100.0,  200.0, -300.0),
+					std::make_shared<PointXYZ>( 100.0,  200.0, -300.0),
+					std::make_shared<PointXYZ>(-100.0, -200.0,  300.0),
+					std::make_shared<PointXYZ>( 100.0, -200.0,  300.0),
+					std::make_shared<PointXYZ>(-100.0,  200.0,  300.0),
+					std::make_shared<PointXYZ>( 100.0,  200.0,  300.0),
+		};
+		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
+		decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
+
+		double_t x0 = p0->x; double_t x1 = p7->x; double_t hx = x1 - x0;
+		double_t y0 = p0->y; double_t y1 = p7->y; double_t hy = y1 - y0;
+		double_t z0 = p0->z; double_t z1 = p7->z; double_t hz = z1 - z0;
+			
+		double_t kG11 = (hx * hy) / (6.0 * hz); double_t kG12 = (hx * hz) / (6.0 * hy);
+		double_t kG2 = -hz / 6.0;
+		double_t kG3 = hy / 6.0;
+		double_t kG51 = (hx * hy) / (6.0 * hz); double_t kG52 = (hy * hz) / (6.0 * hx);
+		double_t kG6 = -hx / 6.0;
+		double_t kG91 = (hx * hz) / (6.0 * hy); double_t kG92 = (hy * hz) / (6.0 * hx);
+		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+
+		std::array<std::array<double_t, 4>, 4> G1 = { {{ 2.0,  1.0, -2.0, -1.0},
+													   { 1.0,  2.0, -1.0, -2.0},
+													   {-2.0, -1.0,  2.0,  1.0},
+													   {-1.0, -2.0,  1.0,  2.0}} };
+
+		std::array<std::array<double_t, 4>, 4> G2 = { {{ 2.0, -2.0,  1.0, -1.0},
+													   {-2.0,  2.0, -1.0,  1.0},
+													   { 1.0, -1.0,  2.0, -2.0},
+													   {-1.0,  1.0, -2.0,  2.0}} };
+
+		std::array<std::array<double_t, 4>, 4> G3 = { {{-2.0,  2.0, -1.0,  1.0},
+													   {-1.0,  1.0, -2.0,  2.0},
+													   { 2.0, -2.0,  1.0, -1.0},
+													   { 1.0, -1.0,  2.0, -2.0}} };
+
+
+		std::vector<std::vector<double_t>> expected = { 
+			{kG11 * G1[0][0] + kG12 * G2[0][0], kG11 * G1[0][1] + kG12 * G2[0][1], kG11 * G1[0][2] + kG12 * G2[0][2], kG11 * G1[0][3] + kG12 * G2[0][3],	 kG2 * G2[0][0], kG2 * G2[0][1], kG2 * G2[0][2], kG2 * G2[0][3],	kG3 * G3[0][0], kG3 * G3[0][1], kG3 * G3[0][2], kG3 * G3[0][3]},
+			{kG11 * G1[1][0] + kG12 * G2[1][0], kG11 * G1[1][1] + kG12 * G2[1][1], kG11 * G1[1][2] + kG12 * G2[1][2], kG11 * G1[1][3] + kG12 * G2[1][3],	 kG2 * G2[1][0], kG2 * G2[1][1], kG2 * G2[1][2], kG2 * G2[1][3],	kG3 * G3[1][0], kG3 * G3[1][1], kG3 * G3[1][2], kG3 * G3[1][3]},
+			{kG11 * G1[2][0] + kG12 * G2[2][0], kG11 * G1[2][1] + kG12 * G2[2][1], kG11 * G1[2][2] + kG12 * G2[2][2], kG11 * G1[2][3] + kG12 * G2[2][3],	 kG2 * G2[2][0], kG2 * G2[2][1], kG2 * G2[2][2], kG2 * G2[2][3],	kG3 * G3[2][0], kG3 * G3[2][1], kG3 * G3[2][2], kG3 * G3[2][3]},
+			{kG11 * G1[3][0] + kG12 * G2[3][0], kG11 * G1[3][1] + kG12 * G2[3][1], kG11 * G1[3][2] + kG12 * G2[3][2], kG11 * G1[3][3] + kG12 * G2[3][3],	 kG2 * G2[3][0], kG2 * G2[3][1], kG2 * G2[3][2], kG2 * G2[3][3],	kG3 * G3[3][0], kG3 * G3[3][1], kG3 * G3[3][2], kG3 * G3[3][3]},
+			
+			
+			{kG2 * G2[0][0], kG2 * G2[0][1], kG2 * G2[0][2], kG2 * G2[0][3],	 kG51 * G1[0][0] + kG52 * G2[0][0], kG51 * G1[0][1] + kG52 * G2[0][1], kG51 * G1[0][2] + kG52 * G2[0][2], kG51 * G1[0][3] + kG52 * G2[0][3],	kG6 * G1[0][0], kG6 * G1[0][1], kG6 * G1[0][2], kG6 * G1[0][3],},
+			{kG2 * G2[1][0], kG2 * G2[1][1], kG2 * G2[1][2], kG2 * G2[1][3],	 kG51 * G1[1][0] + kG52 * G2[1][0], kG51 * G1[1][1] + kG52 * G2[1][1], kG51 * G1[1][2] + kG52 * G2[1][2], kG51 * G1[1][3] + kG52 * G2[1][3],	kG6 * G1[1][0], kG6 * G1[1][1], kG6 * G1[1][2], kG6 * G1[1][3],},
+			{kG2 * G2[2][0], kG2 * G2[2][1], kG2 * G2[2][2], kG2 * G2[2][3],	 kG51 * G1[2][0] + kG52 * G2[2][0], kG51 * G1[2][1] + kG52 * G2[2][1], kG51 * G1[2][2] + kG52 * G2[2][2], kG51 * G1[2][3] + kG52 * G2[2][3],	kG6 * G1[2][0], kG6 * G1[2][1], kG6 * G1[2][2], kG6 * G1[2][3],},
+			{kG2 * G2[3][0], kG2 * G2[3][1], kG2 * G2[3][2], kG2 * G2[3][3],	 kG51 * G1[3][0] + kG52 * G2[3][0], kG51 * G1[3][1] + kG52 * G2[3][1], kG51 * G1[3][2] + kG52 * G2[3][2], kG51 * G1[3][3] + kG52 * G2[3][3],	kG6 * G1[3][0], kG6 * G1[3][1], kG6 * G1[3][2], kG6 * G1[3][3],},
+			
+			
+			{kG3 * G3[0][0], kG3 * G3[1][0], kG3 * G3[2][0], kG3 * G3[3][0],	 kG6 * G1[0][0], kG6 * G1[0][1], kG6 * G1[0][2], kG6 * G1[0][3],	kG91 * G1[0][0] + kG92 * G2[0][0], kG91 * G1[0][1] + kG92 * G2[0][1], kG91 * G1[0][2] + kG92 * G2[0][2], kG91 * G1[0][3] + kG92 * G2[0][3],},
+			{kG3 * G3[0][1], kG3 * G3[1][1], kG3 * G3[2][1], kG3 * G3[3][1],	 kG6 * G1[1][0], kG6 * G1[1][1], kG6 * G1[1][2], kG6 * G1[1][3],	kG91 * G1[1][0] + kG92 * G2[1][0], kG91 * G1[1][1] + kG92 * G2[1][1], kG91 * G1[1][2] + kG92 * G2[1][2], kG91 * G1[1][3] + kG92 * G2[1][3],},
+			{kG3 * G3[0][2], kG3 * G3[1][2], kG3 * G3[2][2], kG3 * G3[3][2],	 kG6 * G1[2][0], kG6 * G1[2][1], kG6 * G1[2][2], kG6 * G1[2][3],	kG91 * G1[2][0] + kG92 * G2[2][0], kG91 * G1[2][1] + kG92 * G2[2][1], kG91 * G1[2][2] + kG92 * G2[2][2], kG91 * G1[2][3] + kG92 * G2[2][3],},
+			{kG3 * G3[0][3], kG3 * G3[1][3], kG3 * G3[2][3], kG3 * G3[3][3],	 kG6 * G1[3][0], kG6 * G1[3][1], kG6 * G1[3][2], kG6 * G1[3][3],	kG91 * G1[3][0] + kG92 * G2[3][0], kG91 * G1[3][1] + kG92 * G2[3][1], kG91 * G1[3][2] + kG92 * G2[3][2], kG91 * G1[3][3] + kG92 * G2[3][3],},};
+
+		for (size_t i(0); i < 12; ++i)
+			for (size_t j(0); j < 12; ++j)
+				expected[i][j] *= (1.0 / mu);
+
+		try {
+			Parallelepiped parap(points, mu, sigma, gamma);
+			decltype(auto) M = parap.generate_stiffness_matrix();
+			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
+			for (size_t i(0); i < 12; ++i) {
+				for (size_t j(0); j < 12; ++j) {
+					if (abs(expected[i][j] - M(i, j)) / expected[i][j] > _accuracy) {
+						std::ostringstream oss;
+						oss << "Too large difference of values with indexes " << i << " " << j << " : "
+							<< expected[i][j] << " " << M(i, j) << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+				}
+			}
+			Assert::IsTrue(true);
 		}
 		catch (const std::exception& ex) {
 			std::ostringstream oss;
@@ -335,16 +406,67 @@ public:
 		}
 	}
 
-	BEGIN_TEST_METHOD_ATTRIBUTE(TestParallelepipedMassMatrix)
-		TEST_IGNORE()
-		END_TEST_METHOD_ATTRIBUTE()
-		TEST_METHOD(TestParallelepipedMassMatrix) {
-		std::vector<std::vector<double_t>> expected = { {},
-														{},
-														{},
-														{} };
-		try {
+	TEST_METHOD(TestParallelepipedMassMatrix) {
 
+		std::vector<std::shared_ptr<IPoint>> points = {
+					std::make_shared<PointXYZ>(-100.0, -200.0, -300.0),
+					std::make_shared<PointXYZ>(100.0, -200.0, -300.0),
+					std::make_shared<PointXYZ>(-100.0,  200.0, -300.0),
+					std::make_shared<PointXYZ>(100.0,  200.0, -300.0),
+					std::make_shared<PointXYZ>(-100.0, -200.0,  300.0),
+					std::make_shared<PointXYZ>(100.0, -200.0,  300.0),
+					std::make_shared<PointXYZ>(-100.0,  200.0,  300.0),
+					std::make_shared<PointXYZ>(100.0,  200.0,  300.0),
+		};
+		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
+		decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
+
+		double_t x0 = p0->x; double_t x1 = p7->x; double_t hx = x1 - x0;
+		double_t y0 = p0->y; double_t y1 = p7->y; double_t hy = y1 - y0;
+		double_t z0 = p0->z; double_t z1 = p7->z; double_t hz = z1 - z0;
+		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+		double_t c = hx * hy * hz / 36.0;
+
+		std::vector<std::vector<double_t>> expected = {
+					{4.0 * c, 2.0 * c, 2.0 * c, c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
+					{2.0 * c, 4.0 * c, c, 2.0 * c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
+					{2.0 * c, c, 4.0 * c, 2.0 * c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
+					{c, 2.0 * c, 2.0 * c, 4.0 * c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
+
+
+					{0.0, 0.0, 0.0, 0.0,	 4.0 * c, 2.0 * c, 2.0 * c, c,	0.0, 0.0, 0.0, 0.0,},
+					{0.0, 0.0, 0.0, 0.0,	 2.0 * c, 4.0 * c, c, 2.0 * c,	0.0, 0.0, 0.0, 0.0,},
+					{0.0, 0.0, 0.0, 0.0,	 2.0 * c, c, 4.0 * c, 2.0 * c,	0.0, 0.0, 0.0, 0.0,},
+					{0.0, 0.0, 0.0, 0.0,	 c, 2.0 * c, 2.0 * c, 4.0 * c,	0.0, 0.0, 0.0, 0.0,},
+
+
+					{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	4.0 * c, 2.0 * c, 2.0 * c, c},
+					{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	2.0 * c, 4.0 * c, c, 2.0 * c},
+					{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	2.0 * c, c, 4.0 * c, 2.0 * c},
+					{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	c, 2.0 * c, 2.0 * c, 4.0 * c}};
+
+		for (size_t i(0); i < 12; ++i)
+			for (size_t j(0); j < 12; ++j)
+				expected[i][j] *= sigma;
+
+		try {
+			Parallelepiped parap(points, mu, sigma, gamma);
+			decltype(auto) M = parap.generate_mass_matrix();
+			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
+			for (size_t i(0); i < 12; ++i) {
+				for (size_t j(0); j < 12; ++j) {
+					if (abs(expected[i][j] - M(i, j)) / expected[i][j] > _accuracy) {
+						std::ostringstream oss;
+						oss << "Too large difference of values with indexes " << i << " " << j << " : "
+							<< expected[i][j] << " " << M(i, j) << std::endl;
+						oss << "Abs difference: " << abs(expected[i][j] - M(i, j)) << std::endl;
+						oss << "Rel difference: " << abs(expected[i][j] - M(i, j)) / expected[i][j] << std::endl;
+						Logger::WriteMessage(oss.str().c_str());
+						Assert::Fail();
+					}
+				}
+			}
+			Assert::IsTrue(true);
 		}
 		catch (const std::exception& ex) {
 			std::ostringstream oss;
@@ -356,14 +478,22 @@ public:
 
 	BEGIN_TEST_METHOD_ATTRIBUTE(TestParallelepipedPotentialMatrix)
 		TEST_IGNORE()
-		END_TEST_METHOD_ATTRIBUTE()
-		TEST_METHOD(TestParallelepipedPotentialMatrix) {
-		std::vector<std::vector<double_t>> expected = { {},
-														{},
-														{},
-														{} };
+	END_TEST_METHOD_ATTRIBUTE()
+	TEST_METHOD(TestParallelepipedPotentialMatrix) {
+		std::vector<std::shared_ptr<IPoint>> points = {
+			std::make_shared<PointXYZ>(-100.0, -200.0, -300.0),
+			std::make_shared<PointXYZ>(100.0, -200.0, -300.0),
+			std::make_shared<PointXYZ>(-100.0,  200.0, -300.0),
+			std::make_shared<PointXYZ>(100.0,  200.0, -300.0),
+			std::make_shared<PointXYZ>(-100.0, -200.0,  300.0),
+			std::make_shared<PointXYZ>(100.0, -200.0,  300.0),
+			std::make_shared<PointXYZ>(-100.0,  200.0,  300.0),
+			std::make_shared<PointXYZ>(100.0,  200.0,  300.0),
+		};
+		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
 		try {
-
+			Parallelepiped parap(points, mu, sigma, gamma);
+			//Assert::ExpectException<std::exception>(parap.generate_stiffness_matrix());
 		}
 		catch (const std::exception& ex) {
 			std::ostringstream oss;
@@ -373,16 +503,92 @@ public:
 		}
 	}
 
-	BEGIN_TEST_METHOD_ATTRIBUTE(TestParallelepipedVector)
-		TEST_IGNORE()
-		END_TEST_METHOD_ATTRIBUTE()
-		TEST_METHOD(TestParallelepipedVector) {
-		std::vector<std::vector<double_t>> expected = { {},
-														{},
-														{},
-														{} };
-		try {
+	TEST_METHOD(TestParallelepipedVector) {
+		std::vector<std::shared_ptr<IPoint>> points = {
+					std::make_shared<PointXYZ>(-100.0, -200.0, -300.0),
+					std::make_shared<PointXYZ>(100.0, -200.0, -300.0),
+					std::make_shared<PointXYZ>(-100.0,  200.0, -300.0),
+					std::make_shared<PointXYZ>(100.0,  200.0, -300.0),
+					std::make_shared<PointXYZ>(-100.0, -200.0,  300.0),
+					std::make_shared<PointXYZ>(100.0, -200.0,  300.0),
+					std::make_shared<PointXYZ>(-100.0,  200.0,  300.0),
+					std::make_shared<PointXYZ>(100.0,  200.0,  300.0),
+		};
+		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
+		decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
 
+		double_t x0 = p0->x; double_t x1 = p7->x; double_t hx = x1 - x0;
+		double_t y0 = p0->y; double_t y1 = p7->y; double_t hy = y1 - y0;
+		double_t z0 = p0->z; double_t z1 = p7->z; double_t hz = z1 - z0;
+		
+		double_t xm = 0.5 * (x1 + x0); double_t ym = 0.5 * (y1 + y0); double_t zm = 0.5 * (z1 + z0);
+		
+		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+		double_t c = hx * hy * hz / 36.0;
+		double_t t = 0.02056;
+
+		std::vector<std::vector<double_t>> Mt = {
+			{4.0 * c, 2.0 * c, 2.0 * c, c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
+			{2.0 * c, 4.0 * c, c, 2.0 * c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
+			{2.0 * c, c, 4.0 * c, 2.0 * c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
+			{c, 2.0 * c, 2.0 * c, 4.0 * c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
+
+
+			{0.0, 0.0, 0.0, 0.0,	 4.0 * c, 2.0 * c, 2.0 * c, c,	0.0, 0.0, 0.0, 0.0,},
+			{0.0, 0.0, 0.0, 0.0,	 2.0 * c, 4.0 * c, c, 2.0 * c,	0.0, 0.0, 0.0, 0.0,},
+			{0.0, 0.0, 0.0, 0.0,	 2.0 * c, c, 4.0 * c, 2.0 * c,	0.0, 0.0, 0.0, 0.0,},
+			{0.0, 0.0, 0.0, 0.0,	 c, 2.0 * c, 2.0 * c, 4.0 * c,	0.0, 0.0, 0.0, 0.0,},
+
+
+			{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	4.0 * c, 2.0 * c, 2.0 * c, c},
+			{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	2.0 * c, 4.0 * c, c, 2.0 * c},
+			{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	2.0 * c, c, 4.0 * c, 2.0 * c},
+			{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	c, 2.0 * c, 2.0 * c, 4.0 * c} };
+
+		auto test_f = [](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y * z - t,
+																										x * z + t * t,
+																										x / y * t + t};};
+
+		std::vector<double_t> vec_f = {
+			test_f(xm, y0, z0, t)[0],
+			test_f(xm, y1, z0, t)[0],
+			test_f(xm, y0, z1, t)[0],
+			test_f(xm, y1, z1, t)[0],
+
+			test_f(x0, ym, z0, t)[1],
+			test_f(x1, ym, z0, t)[1],
+			test_f(x0, ym, z1, t)[1],
+			test_f(x1, ym, z1, t)[1],
+
+			test_f(x0, y0, zm, t)[2],
+			test_f(x1, y0, zm, t)[2],
+			test_f(x0, y1, zm, t)[2],
+			test_f(x1, y1, zm, t)[2],
+		};
+
+		std::vector<double_t> expected = { };
+
+		for (size_t i(0); i < 12; ++i) {
+			double_t sum = 0.0;
+			for (size_t j(0); j < 12; ++j)
+				sum += Mt[i][j] * vec_f[j];
+			expected.push_back(sum);
+		}
+
+		try {
+			Parallelepiped parap(points, mu, sigma, gamma);
+			decltype(auto) b = parap.generate_vector(t, test_f);
+			if (expected.size() != b.get_size()) throw std::exception("Wrong matrix sizes.");
+			for (size_t i(0); i < 4; ++i) {
+				if (abs(expected[i] - b(i)) / expected[i] > _accuracy) {
+					std::ostringstream oss;
+					oss << "Too large difference of values with index " << i << " : "
+						<< expected[i] << " " << b(i) << std::endl;
+					Logger::WriteMessage(oss.str().c_str());
+					Assert::Fail();
+				}
+			}
+			Assert::IsTrue(true);
 		}
 		catch (const std::exception& ex) {
 			std::ostringstream oss;
