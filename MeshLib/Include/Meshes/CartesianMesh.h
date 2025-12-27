@@ -1,6 +1,8 @@
 #pragma once
 #include "IMesh.h"
 
+#include <LoggersHeader.h>	// Bad bad bad
+
 class IMeshGenerator;
 template <typename T>
 class SimpleCartesian3DMeshGenerator;

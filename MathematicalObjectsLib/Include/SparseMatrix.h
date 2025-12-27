@@ -65,8 +65,8 @@ public:
     void generate_portrait(const std::vector<std::vector<size_t>>& elements, const size_t& items_amount);
 
     inline void copy_portrait(const SparseMatrix& M) {
-        this->_ig = M._ig;
-        this->_jg = M._jg;
+        this->_ig.resize(M._ig.size()); std::copy(M._ig.begin(), M._ig.end(), this->_ig.begin());
+        this->_jg.resize(M._jg.size()); std::copy(M._jg.begin(), M._jg.end(), this->_jg.begin());
         this->_di.resize(M._di.size());
         this->_al.resize(M._al.size());
         this->_au.resize(M._au.size());
@@ -75,11 +75,11 @@ public:
     };
 
     void copy(const SparseMatrix& M) {
-        this->_ig = M._ig;
-        this->_jg = M._jg;
-        this->_di = M._di;
-        this->_al = M._al;
-        this->_au = M._au;
+        this->_ig.resize(M._ig.size()); std::copy(M._ig.begin(), M._ig.end(), this->_ig.begin());
+        this->_jg.resize(M._jg.size()); std::copy(M._jg.begin(), M._jg.end(), this->_jg.begin());
+        this->_di.resize(M._di.size()); std::copy(M._di.begin(), M._di.end(), this->_di.begin());
+        this->_al.resize(M._al.size()); std::copy(M._al.begin(), M._al.end(), this->_al.begin());
+        this->_au.resize(M._au.size()); std::copy(M._au.begin(), M._au.end(), this->_au.begin());
         _is_portrait_generated = true;
         _size = M._size;
     }
@@ -102,6 +102,47 @@ public:
     friend SparseMatrix operator+(const SparseMatrix& M1, const SparseMatrix& M2);
     friend SparseMatrix operator-(const SparseMatrix& M1, const SparseMatrix& M2);
     
+    friend void symm(SparseMatrix& M, Vector& b, const size_t& index) {
+        for (size_t i(0); i < M._ig.size() - 1; ++i)
+            for (size_t j(0); j < M._ig[i + 1] - M._ig[i]; ++j) {
+                if ((index == M._jg[M._ig[i] + j] or index == M._jg[M._ig[i] + j]) and
+                    M._al[M._ig[i] + j] != 0) {
+                    auto k = -b(M._jg[M._ig[i] + j]) * M._al[M._ig[i] + j];
+                    b(i) += k;
+                    M._al[M._ig[i] + j] = 0;
+                }
+                if ((index == i or index == i) and M._au[M._ig[i] + j] != 0) {
+                    auto k = -b(i) * M._au[M._ig[i] + j];
+                    b(M._jg[M._ig[i] + j]) += k;
+                    M._au[M._ig[i] + j] = 0;
+                }
+            }
+        
+        
+        //for (size_t i(0); i < m._ig.size() - 1; ++i)
+        //    for (size_t j(0); j < m._ig[i + 1] - m._ig[i]; ++j) {
+        //        if ((rib_number == m._jg[m._ig[i] + j] or rib_number == m._jg[m._ig[i] + j]) and
+        //            m._al[m._ig[i] + j] != 0) {
+        //            auto k = -v(m._jg[m._ig[i] + j]) * m._al[m._ig[i] + j];
+        //            v(i) += k;
+        //            m._al[m._ig[i] + j] = 0;
+        //        }
+        //        if ((rib_number == i or rib_number == i) and m._au[m._ig[i] + j] != 0) {
+        //            auto k = -v(i) * m._au[m._ig[i] + j];
+        //            v(m._jg[m._ig[i] + j]) += k;
+        //            m._au[m._ig[i] + j] = 0;
+        //        }
+        //    }
+    }
+
+    friend inline void commit_boundary_condition(SparseMatrix& M, const size_t& index) { 
+        //M._di[index] *= 10e20;
+        for (size_t j(M._ig[index]); j < M._ig[index + 1]; ++j) M._al[j] = 0;
+        M._di[index] = 1.0;
+        for (size_t j = 0; j < M._jg.size(); ++j)
+            if (M._jg[j] == index) M._au[j] = 0;
+    }
+
     // It was at this moment he knew, He f*cked up
     friend void operator<<(SparseMatrix&, std::pair<const DenseMatrix&, const std::vector<size_t>&>);
 };

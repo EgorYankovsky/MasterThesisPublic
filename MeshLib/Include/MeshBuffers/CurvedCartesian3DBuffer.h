@@ -2,23 +2,6 @@
 #include "pch.h"
 #include "../IMeshBuffer.h"
 
-/*
-struct NewDescriptionArea3D {
-	std::array<size_t, 6> points_indexes;
-	double_t mu;
-	double_t gamma;
-	double_t sigma;
-	NewDescriptionArea3D(const std::array<size_t, 6>& points_indexes,
-		double_t mu, double_t gamma, double_t sigma) {
-		this->points_indexes = points_indexes;
-		this->mu = mu;
-		this->gamma = gamma;
-		this->sigma = sigma;
-	}
-	~NewDescriptionArea3D() {};
-};
-*/
-
 using field3D = std::pair<std::array<size_t, 6>, std::array<double_t, 3>>;
 
 class CurvedCartesian3DBuffer final : public IMeshBuffer {

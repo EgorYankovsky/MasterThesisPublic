@@ -79,7 +79,7 @@ public:
 	}
 
 
-	inline auto elements() const -> const std::vector<T>& { return _elements; }
+	inline auto elements() const -> std::vector<T> { return _elements; }
 	
 	inline auto borders() const -> const std::vector<std::shared_ptr<IBorder>>& override { return _borders; }
 	inline auto border(size_t index) const -> std::shared_ptr<IBorder> {

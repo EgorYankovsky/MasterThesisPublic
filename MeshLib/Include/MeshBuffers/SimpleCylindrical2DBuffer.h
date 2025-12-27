@@ -2,23 +2,6 @@
 #include "pch.h"
 #include "../IMeshBuffer.h"
 
-/*
-struct DescriptionArea2D {
-	std::array<size_t, 4> points_indexes;
-	double_t mu;
-	double_t gamma;
-	double_t sigma;
-	DescriptionArea2D(const std::array<size_t, 4>& points_indexes, 
-					  double_t mu, double_t gamma, double_t sigma) {
-		this->points_indexes = points_indexes;
-		this->mu = mu;
-		this->gamma = gamma;
-		this->sigma = sigma;
-	}
-	~DescriptionArea2D() {};
-};
-*/
-
 using field2D = std::pair<std::array<size_t, 4>, std::array<double_t, 3>>;
 
 class SimpleCylindrical2DBuffer final : public IMeshBuffer {

@@ -37,6 +37,11 @@ auto operator*(const double_t c, const Vector& v) -> Vector {
 	return ans;
 }
 
+void operator<<(Vector& big_vector, std::pair<const Vector&, const std::vector<size_t>&> kek) {
+	for (size_t i(0); i < kek.second.size(); ++i)
+		big_vector._values[kek.second[i]] += kek.first(i);
+}
+
 auto
 Vector::norma() const -> double_t {
 	double_t ans(0.0);

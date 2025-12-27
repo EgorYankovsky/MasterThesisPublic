@@ -1,6 +1,8 @@
 #pragma once
 #include "pch.h"
 
+#include <array> // Bad bad bad
+
 struct IBorder {
 	virtual ~IBorder() = default;
 };

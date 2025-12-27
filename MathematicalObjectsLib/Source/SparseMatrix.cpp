@@ -26,6 +26,7 @@ SparseMatrix::generate_portrait(const std::vector<std::vector<size_t>>& elements
 	_di.resize(items_amount);
 	_al.resize(_jg.size());
 	_au.resize(_jg.size());
+	_size = items_amount;
 	_is_portrait_generated = true;
 }
 

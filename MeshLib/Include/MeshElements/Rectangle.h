@@ -2,6 +2,8 @@
 #include "pch.h"
 #include "../IMeshElement.h"
 
+#include <array>
+
 class Rectangle final : public IMeshElement {
 private:
 
@@ -20,35 +22,35 @@ private:
 	double_t _gamma;
 
 
-	std::array<std::array<double_t, 2>, 2> _g = {{{ 1.0, -1.0},
-												  {-1.0,  1.0}}};
-	std::array<std::array<double_t, 2>, 2> _mz = {{{2.0, 1.0},
-												   {1.0, 2.0}}};
-	std::array<std::array<double_t, 2>, 2> _m1r = {{{2.0, 1.0},
-													{1.0, 2.0}}};
-	std::array<std::array<double_t, 2>, 2> _m2r = {{{1.0, 1.0},
-													{1.0, 3.0}}};
+	const std::array<std::array<double_t, 2>, 2> _g = {{{ 1.0, -1.0},
+														{-1.0,  1.0}}};
+	const std::array<std::array<double_t, 2>, 2> _m = {{{2.0, 1.0},
+													    {1.0, 2.0}}};
+	const std::array<std::array<double_t, 2>, 2> _m2r = { {{1.0, 1.0},
+														   {1.0, 3.0}} };
+
+	std::array<std::array<double_t, 2>, 2> _mrr1;
+	const std::array<std::array<double_t, 2>, 2> _mrr2 = { { {-3.0, 1.0},
+															 { 1.0, 1.0} } };
+
+
 	std::array<std::array<double_t, 2>, 2> _gr{};
 	std::array<std::array<double_t, 2>, 2> _mr{};
+	std::array<std::array<double_t, 2>, 2> _mz{};
 	std::array<std::array<double_t, 2>, 2> _gz{};
-
-	std::array<std::array<double_t, 2>, 2> _mr1;
-	std::array<std::array<double_t, 2>, 2> _mr2 = { { {-3.0, 1.0},
-													  { 1.0, 1.0} } };
 	std::array<std::array<double_t, 2>, 2> _mrr{};
 
 	void generate_local_matrices(const double_t& r0, const double_t& hr, const double_t& hz, const double_t& d) {
-		_mr1 = { { {(1.0 + d) * (1.0 + d), -d * (1.0 + d)},
-					{      -d * (1.0 + d),         d * d} } };
+		_mrr1 = { { {(1.0 + d) * (1.0 + d), -d * (1.0 + d)},
+					 {      -d * (1.0 + d),         d * d} } };
 		for (size_t i(0); i < 2; i++)
 			for (size_t j(0); j < 2; j++) {
-				_gr[i][j] = ((r0 + hr * 0.5) / hr) * _g[i][j];
-				_mr[i][j] = (hr / 6.0) * (r0 * _m1r[i][j] + (hr * 0.5) * _m2r[i][j]);
+				_gr[i][j] = ((r0 + 0.5 * hr) / hr) * _g[i][j];
+				_mr[i][j] = (hr / 6.0) * (r0 * _m[i][j] + (hr * 0.5) * _m2r[i][j]);
 				_gz[i][j] = _g[i][j] / hz;
-				_mz[i][j] = (hz / 6.0) * _mz[i][j];
-				_mrr[i][j] = log(1.0 + 1.0 / d) * _mr1[i][j] - d * _g[i][j] + 0.5 * _mr2[i][j];
+				_mz[i][j] = (hz / 6.0) * _m[i][j];
+				_mrr[i][j] = std::log(1.0 + (1.0 / d)) * _mrr1[i][j] - d * _g[i][j] + 0.5 * _mrr2[i][j];
 			}
-
 	}
 
 public:
@@ -111,12 +113,12 @@ public:
 			decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
 			decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
 			double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
-			double_t hr = p3->r - p0->r; double_t hz = p3->z - p0->z; double_t d = r0 / hr;
+			double_t hr = r1 - r0; double_t hz = z1 - z0; double_t d = r0 / hr;
 			generate_local_matrices(r0, hr, hz, d);
 			DenseMatrix M(4);
 			for (size_t i(0); i < 4; ++i)
 				for (size_t j(0); j < 4; ++j)
-					M(i, j) = (_gr[i % 2][j % 2] * _mz[i / 2][j / 2] + _mr[i % 2][j % 2] * _gz[i / 2][j / 2]);
+					M(i, j) = _gr[i % 2][j % 2] * _mz[i / 2][j / 2] + _mr[i % 2][j % 2] * _gz[i / 2][j / 2];
 					//M(i, j) = (1.0 / _mu) * (_gr[i % 2][j % 2] * _mz[i / 2][j / 2] + _mr[i % 2][j % 2] * _gz[i / 2][j / 2]);
 			return M;
 		}
@@ -137,7 +139,7 @@ public:
 			decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
 			decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
 			double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
-			double_t hr = p3->r - p0->r; double_t hz = p3->z - p0->z; double_t d = r0 / hr;
+			double_t hr = r1 - r0; double_t hz = z1 - z0; double_t d = r0 / hr;
 			generate_local_matrices(r0, hr, hz, d);
 			DenseMatrix M(4);
 			for (size_t i(0); i < 4; ++i)
@@ -163,7 +165,7 @@ public:
 			decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
 			decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
 			double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
-			double_t hr = p3->r - p0->r; double_t hz = p3->z - p0->z; double_t d = r0 / hr;
+			double_t hr = r1 - r0; double_t hz = z1 - z0; double_t d = r0 / hr;
 			generate_local_matrices(r0, hr, hz, d); 
 			DenseMatrix M(4);
 			for (size_t i(0); i < 4; ++i)
@@ -189,25 +191,21 @@ public:
 			decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
 			decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
 			double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
-			double_t hr = p3->r - p0->r; double_t hz = p3->z - p0->z; double_t d = r0 / hr;
+			double_t hr = r1 - r0; double_t hz = z1 - z0; double_t d = r0 / hr;
 			generate_local_matrices(r0, hr, hz, d);
+
+			std::vector<double_t> f_vals = {
+				std::get<function2D>(f)(r0, z0, t),
+				std::get<function2D>(f)(r1, z0, t),
+				std::get<function2D>(f)(r0, z1, t),
+				std::get<function2D>(f)(r1, z1, t)
+			};
+
 			Vector V(4);
-			V(0) = _mr[0][0] * _mz[0][0] * std::get<function2D>(f)(r0, z0, t) +
-				   _mr[0][1] * _mz[0][0] * std::get<function2D>(f)(r1, z0, t) +
-				   _mr[0][0] * _mz[0][1] * std::get<function2D>(f)(r0, z1, t) +
-				   _mr[0][1] * _mz[0][1] * std::get<function2D>(f)(r1, z1, t);
-			V(1) = _mr[1][0] * _mz[0][0] * std::get<function2D>(f)(r0, z0, t) +
-				   _mr[1][1] * _mz[0][0] * std::get<function2D>(f)(r1, z0, t) +
-				   _mr[1][0] * _mz[0][1] * std::get<function2D>(f)(r0, z1, t) +
-				   _mr[1][1] * _mz[0][1] * std::get<function2D>(f)(r1, z1, t);
-			V(2) = _mr[0][0] * _mz[1][0] * std::get<function2D>(f)(r0, z0, t) +
-				   _mr[0][1] * _mz[1][0] * std::get<function2D>(f)(r1, z0, t) +
-				   _mr[0][0] * _mz[1][1] * std::get<function2D>(f)(r0, z1, t) +
-				   _mr[0][1] * _mz[1][1] * std::get<function2D>(f)(r1, z1, t);
-			V(3) = _mr[1][0] * _mz[1][0] * std::get<function2D>(f)(r0, z0, t) +
-				   _mr[1][1] * _mz[1][0] * std::get<function2D>(f)(r1, z0, t) +
-				   _mr[1][0] * _mz[1][1] * std::get<function2D>(f)(r0, z1, t) +
-				   _mr[1][1] * _mz[1][1] * std::get<function2D>(f)(r1, z1, t);
+			V(0) = _mr[0][0] * _mz[0][0] * f_vals[0] +  _mr[0][1] * _mz[0][0] * f_vals[1] + _mr[0][0] * _mz[0][1] * f_vals[2] +  _mr[0][1] * _mz[0][1] * f_vals[3];
+			V(1) = _mr[1][0] * _mz[0][0] * f_vals[0] +  _mr[1][1] * _mz[0][0] * f_vals[1] + _mr[1][0] * _mz[0][1] * f_vals[2] +  _mr[1][1] * _mz[0][1] * f_vals[3];
+			V(2) = _mr[0][0] * _mz[1][0] * f_vals[0] +  _mr[0][1] * _mz[1][0] * f_vals[1] + _mr[0][0] * _mz[1][1] * f_vals[2] +  _mr[0][1] * _mz[1][1] * f_vals[3];
+			V(3) = _mr[1][0] * _mz[1][0] * f_vals[0] +  _mr[1][1] * _mz[1][0] * f_vals[1] + _mr[1][0] * _mz[1][1] * f_vals[2] +  _mr[1][1] * _mz[1][1] * f_vals[3];
 			return V;
 		}
 		catch (const std::runtime_error& rt_ex) {

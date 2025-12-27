@@ -42,4 +42,12 @@ public:
     friend auto operator-(const Vector&, const Vector&) -> Vector;
     friend auto operator*(const Vector&, const Vector&) -> double_t;
     friend auto operator*(const double_t, const Vector&) -> Vector;
+
+    friend inline void commit_boundary_condition(Vector& v, const double_t& func_v, const size_t& index) { 
+        //v._values[index] += func_v*10e20; 
+        v._values[index] = func_v; 
+    }
+
+    // It was at this moment he knew, He f*cked up
+    friend void operator<<(Vector&, std::pair<const Vector&, const std::vector<size_t>&>);
 };

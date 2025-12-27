@@ -1,0 +1,90 @@
+#include "pch.h"
+#include "../../Include/TimeSchemes/ImplicitTimeScheme.h"
+
+void ImplicitTimeScheme::basis_1(SparseMatrix& A
+								, const SparseMatrix& M
+								, Vector& b
+								, const Vector& bi
+								, std::shared_ptr<IMesh> mesh
+								, std::vector<double_t>::const_iterator current_time
+								, const std::vector<Vector>::const_reverse_iterator& last_sltn) {
+	throw std::exception("Not implemented");
+}
+
+void ImplicitTimeScheme::basis_2(SparseMatrix& A
+								, const SparseMatrix& M
+								, Vector& b
+								, const Vector& bi
+								, std::shared_ptr<IMesh> mesh
+								, std::vector<double_t>::const_iterator current_time
+								, const std::vector<Vector>::const_reverse_iterator& last_sltn) {
+	decltype(auto) q_1 = *last_sltn;
+	decltype(auto) q_2 = *(last_sltn + 1);
+
+	decltype(auto) t_i = *current_time;
+	decltype(auto) t_i_1 = *(current_time - 1);
+	decltype(auto) t_i_2 = *(current_time - 2);
+
+	decltype(auto) deltT = t_i - t_i_2;
+	decltype(auto) deltT0 = t_i - t_i_1;
+	decltype(auto) deltT1 = t_i_1 - t_i_2;
+
+	SparseMatrix A1; A1.copy(A);
+	A = (deltT + deltT0) / (deltT * deltT0) * M + A1;
+	b = bi - deltT0 / (deltT * deltT1) * M * q_2 + deltT / (deltT1 * deltT0) * M * q_1;
+}
+
+void ImplicitTimeScheme::basis_3(SparseMatrix& A
+								, const SparseMatrix& M
+								, Vector& b
+								, const Vector& bi
+								, std::shared_ptr<IMesh> mesh
+								, std::vector<double_t>::const_iterator current_time
+								, const std::vector<Vector>::const_reverse_iterator& last_sltn) {
+	throw std::exception("Not implemented");
+}
+
+void ImplicitTimeScheme::apply(SparseMatrix& A
+							  , const SparseMatrix& M
+							  , Vector& b
+							  , const Vector& bi
+							  , std::shared_ptr<IMesh> mesh
+							  , std::vector<double_t>::const_iterator current_time
+							  , const std::vector<Vector>::const_reverse_iterator& last_sltn) {
+	switch (_basis_num) {
+	case 1: {
+		basis_1(A, M, b, bi, mesh, current_time, last_sltn);
+		break;
+	}
+	case 2: {
+		basis_2(A, M, b, bi, mesh, current_time, last_sltn);
+		break;
+	}
+	case 3: {
+		basis_3(A, M, b, bi, mesh, current_time, last_sltn);
+		break;
+	}
+	default: throw std::exception("Kekus))");
+	}
+}
+
+void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
+												, const function2D& init_cond
+												, std::shared_ptr<IMesh> mesh
+												, std::vector<double_t>::iterator& time) {
+	decltype(auto) points = mesh->points();
+	Vector v(points.size());
+	for (size_t i(0); i < v.get_size(); ++i) {
+		decltype(auto) pnt = std::dynamic_pointer_cast<PointRZ>(points[i]);
+		v(i) = init_cond(pnt->r, pnt->z, *time);
+	}
+	sltns.push_back(v);
+	time++;
+}
+
+void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
+												, const function3D& init_cond
+												, std::shared_ptr<IMesh> mesh
+												, std::vector<double_t>::iterator& time) {
+	throw std::exception("Not implemented");
+}
