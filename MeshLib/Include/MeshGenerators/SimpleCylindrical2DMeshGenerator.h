@@ -6,12 +6,11 @@
 
 #include "../MeshElements/Rectangle.h"
 
-template <typename T>
-class SimpleCylindrical2DMeshGenerator final : public IMeshGenerator {
+class MESHES_API SimpleCylindrical2DMeshGenerator final : public IMeshGenerator {
 private:
 	SimpleCylindrical2DBuffer _buffer;
-	std::shared_ptr<CylindricalMesh<T>> _mesh;
-	
+	std::shared_ptr<CylindricalMesh> _mesh;
+	/*
 	void generate_points() override {
 		auto nodes_r_generator = [this]() mutable -> std::vector<double_t> {
 			std::vector<double_t> r{};
@@ -128,15 +127,22 @@ private:
 		}
 
 	}
+	*/
+
+	virtual void generate_points() override;
+	virtual void generate_elements() override;
+	virtual void generate_edges() override;
+	virtual void generate_borders() override;
 
 public:
 	SimpleCylindrical2DMeshGenerator() {}
 	SimpleCylindrical2DMeshGenerator(const SimpleCylindrical2DBuffer& buffer) : _buffer(buffer) {
-		_mesh = std::make_shared<CylindricalMesh<T>>();
+		_mesh = std::make_shared<CylindricalMesh>();
 		_mesh->_mesh_info = std::make_shared<SimpleCylindrical2DBuffer>(buffer);
 	};
 	~SimpleCylindrical2DMeshGenerator() {};
 		
+	/*
 	auto generate() -> std::shared_ptr<IMesh> override {
 		auto lgr = std::make_unique<FileLogger>();
 		try {
@@ -164,4 +170,6 @@ public:
 			lgr->write_alert_message(ex.what());
 		}
 	}
+	*/
+	auto generate() -> std::shared_ptr<IMesh> override;
 };

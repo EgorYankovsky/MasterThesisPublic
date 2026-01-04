@@ -40,13 +40,13 @@
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
-    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
-    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
@@ -145,6 +145,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Include\IMesh.h" />
     <ClInclude Include="Include\IMeshBuffer.h" />
     <ClInclude Include="Include\IMeshElement.h" />
     <ClInclude Include="Include\IMeshGenerator.h" />
@@ -157,9 +158,9 @@
     <ClInclude Include="Include\MeshElements\Parallelepiped.h" />
     <ClInclude Include="Include\MeshElements\Rectangle.h" />
     <ClInclude Include="Include\Meshes.h" />
+    <ClInclude Include="Include\Meshes\CartesianHexahedronMesh.h" />
     <ClInclude Include="Include\Meshes\CartesianMesh.h" />
     <ClInclude Include="Include\Meshes\CylindricalMesh.h" />
-    <ClInclude Include="Include\Meshes\IMesh.h" />
     <ClInclude Include="Include\MeshGenerators.h" />
     <ClInclude Include="Include\MeshGenerators\CurvedCartesian3DMeshGenerator.h" />
     <ClInclude Include="Include\MeshGenerators\SimpleCartesian3DMeshGenerator.h" />
@@ -180,6 +181,11 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="Source\MeshElements\Hexahedron.cpp" />
+    <ClCompile Include="Source\MeshElements\Parallelepiped.cpp" />
+    <ClCompile Include="Source\MeshElements\Rectangle.cpp" />
+    <ClCompile Include="Source\Meshes\CartesianMesh.cpp" />
+    <ClCompile Include="Source\Meshes\CylindricalMesh.cpp" />
     <ClCompile Include="Source\MeshGenerators\CurvedCartesian3DMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshGenerators\SimpleCartesian3DMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshGenerators\SimpleCylindrical2DMeshGenerator.cpp" />

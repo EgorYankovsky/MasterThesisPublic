@@ -43,6 +43,9 @@
     <Filter Include="Файлы заголовков\JacobiConverter">
       <UniqueIdentifier>{333ef37b-fd8f-492a-80cf-7923d4c1b83b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Исходные файлы\Meshes">
+      <UniqueIdentifier>{b45cbeec-6b73-4994-81e2-14ad70a0ed48}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -105,9 +108,6 @@
     <ClInclude Include="Include\Meshes\CylindricalMesh.h">
       <Filter>Файлы заголовков\Meshes</Filter>
     </ClInclude>
-    <ClInclude Include="Include\Meshes\IMesh.h">
-      <Filter>Файлы заголовков\Meshes</Filter>
-    </ClInclude>
     <ClInclude Include="Include\Meshes.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
@@ -126,6 +126,12 @@
     <ClInclude Include="Include\JacobiConverter\Jacobi.h">
       <Filter>Файлы заголовков\JacobiConverter</Filter>
     </ClInclude>
+    <ClInclude Include="Include\IMesh.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Meshes\CartesianHexahedronMesh.h">
+      <Filter>Файлы заголовков\Meshes</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -142,6 +148,21 @@
     </ClCompile>
     <ClCompile Include="Source\Splines\CurveSpline.cpp">
       <Filter>Исходные файлы\Splines</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Meshes\CylindricalMesh.cpp">
+      <Filter>Исходные файлы\Meshes</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\MeshElements\Hexahedron.cpp">
+      <Filter>Исходные файлы\MeshElements</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\MeshElements\Parallelepiped.cpp">
+      <Filter>Исходные файлы\MeshElements</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\MeshElements\Rectangle.cpp">
+      <Filter>Исходные файлы\MeshElements</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Meshes\CartesianMesh.cpp">
+      <Filter>Исходные файлы\Meshes</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

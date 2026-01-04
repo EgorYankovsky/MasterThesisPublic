@@ -2,7 +2,7 @@
 #include "pch.h"
 #include "Meshes.h"
 
-class IMeshGenerator {
+class MESHES_API IMeshGenerator {
 private:
 	virtual void generate_points() = 0;
 	virtual void generate_elements() = 0;

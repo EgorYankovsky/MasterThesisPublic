@@ -1,123 +1,70 @@
 #pragma once
-#include "IMesh.h"
+#include "../IMesh.h"
 
 class IMeshGenerator;
-template <typename T>
 class SimpleCylindrical2DMeshGenerator;
 
-template<typename T>
-class CylindricalMesh final : public IMesh {
+class MESHES_API CylindricalMesh final : public IMesh {
 private:
-	T _type_of_element;
+	// Am I need this?
 	std::shared_ptr<SimpleCylindrical2DBuffer> _mesh_info;
+	std::vector<double_t> _immutable_r;		// Am I need this?
+	std::vector<double_t> _immutable_z;		// Am I need this?
+
+	// Main data.
+
 	std::vector<std::shared_ptr<IPoint>> _points;
 	std::vector<std::vector<size_t>> _elements_indexes;
-	std::vector<T> _elements;
+	std::vector<std::shared_ptr<IMeshElement>> _elements;
 	std::vector<std::shared_ptr<IBorder>> _borders;
 	std::vector<Edge> _edges;
 
+	// Additional data.
+
 	std::vector<double_t> _r;
 	std::vector<double_t> _z;
-	std::vector<double_t> _immutable_r;
-	std::vector<double_t> _immutable_z;
 	std::vector<size_t> _immutable_r_indexes;
 	std::vector<size_t> _immutable_z_indexes;
 	std::vector<std::vector<size_t>> _immutable_elements_indexes;
-	std::vector<T> _immutable_elements;
+	std::vector<std::shared_ptr<IMeshElement>> _immutable_elements;
 	std::vector<std::array<size_t, 6>> _immutable_borders_indexes;
 public:
 	CylindricalMesh() {}
 	~CylindricalMesh() {}
-
-	inline auto element_type() const -> std::shared_ptr<IMeshElement> { return std::make_shared<T>(_type_of_element); };
 	
 	inline auto points() const -> const std::vector<std::shared_ptr<IPoint>>& override { return _points; }
 	inline auto point(size_t index) const -> std::shared_ptr<IPoint> override {
 		if (index >= _points.size()) throw std::exception("Index out of range in CylindricalMesh::point");
 		return _points[index];
 	}
-	auto points_to_write() const -> const std::vector<std::vector<double_t>> override {
-		decltype(auto) lgr = std::make_unique<FileLogger>();
-		std::vector<std::vector<double_t>> _formatted_points{};
-		try {
-			for (const auto& pnt : _points) {
-				decltype(auto) converted_point = std::dynamic_pointer_cast<PointRZ>(pnt);
-				_formatted_points.push_back({ converted_point->r, converted_point->z });
-			}
-			return _formatted_points;
-		}
-		catch (const std::exception& ex) {
-			lgr->write_warning_message("Unexpected exception in CylindricalMesh::points_to_write. Returned empty data.");
-			return _formatted_points;
-		}
-	}
+	auto points_to_write() const -> const std::vector<std::vector<double_t>> override;
 
 	inline auto elements_indexes() const -> const std::vector<std::vector<size_t>> & override { return _elements_indexes; }
 	inline auto element_indexes(size_t index) const -> const std::vector<size_t>& {
 		if (index >= _elements_indexes.size()) throw std::exception("Index out of range in CylindricalMesh::element_indexes");
 		return _elements_indexes[index];
 	}
-	auto elements_to_write() const -> const std::vector<std::pair<std::vector<size_t>, std::array<double_t, 3>>> {
-		decltype(auto) lgr = std::make_unique<FileLogger>();
-		lgr->write_warning_message("CylindricalMesh::elements_to_write should be commited.");
-		std::vector<std::pair<std::vector<size_t>, std::array<double_t, 3>>> _formatted_elements{};
-		try {
-			if (_elements_indexes.size() != _elements.size())
-				throw std::exception("Raised exception in CylindricalMesh::elements_to_write, that shouldn't be raised.");
-
-			for (size_t i(0); i < _elements_indexes.size(); ++i) {
-				decltype(auto) indexes = _elements_indexes[i];
-				std::array<double_t, 3> values = { _elements[i].mu(), _elements[i].gamma(), _elements[i].sigma()};
-				_formatted_elements.push_back(std::pair<std::vector<size_t>, std::array<double_t, 3>> {indexes, values});
-			}
-			return _formatted_elements;
-		}
-		catch (const std::exception& ex) {
-			lgr->write_warning_message("Unexpected exception in CylindricalMesh::elements_to_write. Returned empty data.");
-			return _formatted_elements;
-		}
+	inline auto elements() const -> const std::vector<std::shared_ptr<IMeshElement>>& override { return _elements; }
+	inline auto element(size_t index) const -> std::shared_ptr<IMeshElement> override {
+		if (index >= _elements.size()) throw std::exception("Index out of range in CylindricalMesh::element");
+		return _elements[index];
 	}
-
-
-	inline auto elements() const -> std::vector<T> { return _elements; }
+	auto elements_to_write() const -> const writable_field override;
 	
 	inline auto borders() const -> const std::vector<std::shared_ptr<IBorder>>& override { return _borders; }
 	inline auto border(size_t index) const -> std::shared_ptr<IBorder> {
 		if (index >= _borders.size()) throw std::exception("Index out of range in CylindricalMesh::border");
 		return _borders[index];
 	}
-	auto borders_to_write() const -> const std::vector<std::vector<size_t>> override {
-		decltype(auto) lgr = std::make_unique<FileLogger>();
-		std::vector<std::vector<size_t>> _formatted_borders{};
-		try {
-			for (const auto& brdr : _borders) {
-				decltype(auto) converted_border = std::dynamic_pointer_cast<Border2D>(brdr);
-				_formatted_borders.push_back({ converted_border->border_type, converted_border->formula_num,
-											   converted_border->p1_index, converted_border->p2_index });
-			}
-			return _formatted_borders;
-		}
-		catch (const std::exception& ex) {
-			lgr->write_warning_message("Unexpected exception in CylindricalMesh::borders_to_write. Returned empty data.");
-			return _formatted_borders;
-		}
-	}
+	auto borders_to_write() const -> const std::vector<std::vector<size_t>> override;
 
 	inline auto edges() const -> const std::vector<Edge>& override { throw std::exception("CylindricalMesh::edges not implemented."); }
 	inline auto edge(size_t index) const -> const Edge & override { throw std::exception("CylindricalMesh::edge not implemented."); }
-	auto edges_to_write() const -> const std::vector<std::vector<size_t>> {
-		decltype(auto) lgr = std::make_unique<FileLogger>();
-		std::vector<std::vector<size_t>> _formatted_edges{};
-		try {
-			for (const auto& edg : _edges) _formatted_edges.push_back({ edg.p1_index, edg.p2_index });
-			return _formatted_edges;
-		}
-		catch (const std::exception& ex) {
-			lgr->write_warning_message("Unexpected exception in CylindricalMesh::edges_to_write. Returned empty data.");
-			return _formatted_edges;
-		}
-	}
+	auto edges_to_write() const -> const std::vector<std::vector<size_t>> override;
+
+	auto get_points_indexes(std::shared_ptr<IPoint> pnt) const -> const std::vector<size_t> & override;
+	auto get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double_t override;
 
 	friend class IMeshGenerator;
-	friend class SimpleCylindrical2DMeshGenerator<T>;
+	friend class SimpleCylindrical2DMeshGenerator;
 };
