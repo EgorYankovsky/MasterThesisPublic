@@ -241,8 +241,8 @@ CurvedCartesian3DMeshGenerator::generate_elements() {
                 };
                 //decltype(auto) parameters = select_element_parameters(points);      // returns in order: mu, gamma, sigma
                 //Hexahedron fig(parameters[0], parameters[2], parameters[1]);
-                Hexahedron fig(1.0, 1.0, 1.0);
-                _mesh->_elements.push_back(std::make_shared<Hexahedron>(1.0, 1.0, 1.0));
+                //Hexahedron fig(1.0, 1.0, 1.0);
+                _mesh->_elements.push_back(std::make_shared<MeshElements::Hexahedron>(1.0, 1.0, 1.0));
             }
         }
     }
@@ -360,7 +360,7 @@ CurvedCartesian3DMeshGenerator::generate() -> std::shared_ptr<IMesh> {
             _mesh->_immutable_elements_indexes.push_back({});
             for (const auto& index : areas[i].first) _mesh->_immutable_elements_indexes[i].push_back(index);
             //T hexhdr(areas[i].second[0], areas[i].second[1], areas[i].second[2]);
-            _mesh->_immutable_elements.push_back(std::make_shared<Hexahedron>(areas[i].second[0], areas[i].second[1], areas[i].second[2]));
+            _mesh->_immutable_elements.push_back(std::make_shared<MeshElements::Hexahedron>(areas[i].second[0], areas[i].second[1], areas[i].second[2]));
         }
         _mesh->_immutable_borders_indexes = _buffer.borders_indexes();
 

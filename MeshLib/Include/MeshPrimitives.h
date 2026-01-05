@@ -1,5 +1,4 @@
 #pragma once
-#include "pch.h"
 
 #include "MeshPrimitives/Borders.h"
 #include "MeshPrimitives/Points.h"

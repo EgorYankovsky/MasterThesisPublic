@@ -1,5 +1,4 @@
 #pragma once
-#include "pch.h"
 #include "../IMeshBuffer.h"
 
 using field2D = std::pair<std::array<size_t, 4>, std::array<double_t, 3>>;

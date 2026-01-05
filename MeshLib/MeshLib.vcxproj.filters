@@ -132,6 +132,15 @@
     <ClInclude Include="Include\Meshes\CartesianHexahedronMesh.h">
       <Filter>Файлы заголовков\Meshes</Filter>
     </ClInclude>
+    <ClInclude Include="Include\MeshWriters.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshReaders.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="MeshImport.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -163,6 +172,18 @@
     </ClCompile>
     <ClCompile Include="Source\Meshes\CartesianMesh.cpp">
       <Filter>Исходные файлы\Meshes</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Meshes\CartesianHexahedronMesh.cpp">
+      <Filter>Исходные файлы\Meshes</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\MeshWriters.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="dllmain.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\MeshReaders.cpp">
+      <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

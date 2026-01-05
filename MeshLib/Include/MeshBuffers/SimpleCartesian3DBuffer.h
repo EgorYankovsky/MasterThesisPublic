@@ -1,23 +1,5 @@
 #pragma once
-#include "pch.h"
 #include "../IMeshBuffer.h"
-
-/*
-struct DescriptionArea3D {
-	std::array<size_t, 6> points_indexes;
-	double_t mu;
-	double_t gamma;
-	double_t sigma;
-	DescriptionArea3D(const std::array<size_t, 6>& points_indexes, 
-		double_t mu, double_t gamma, double_t sigma) {
-		this->points_indexes = points_indexes;
-		this->mu = mu;
-		this->gamma = gamma;
-		this->sigma = sigma;
-	}
-	~DescriptionArea3D() {};
-};
-*/
 
 using field3D = std::pair<std::array<size_t, 6>, std::array<double_t, 3>>;
 

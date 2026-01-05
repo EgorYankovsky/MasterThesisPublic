@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../../Include/MeshGenerators/SimpleCylindrical2DMeshGenerator.h"
+#include "Include/MeshGenerators/SimpleCylindrical2DMeshGenerator.h"
 
 void 
 SimpleCylindrical2DMeshGenerator::generate_points() {
@@ -81,10 +81,10 @@ SimpleCylindrical2DMeshGenerator::generate_elements() {
 
 			_mesh->_elements_indexes.emplace_back(std::vector<size_t>{ j* sr + i, j* sr + i + 1,
 				(j + 1)* sr + i, (j + 1)* sr + i + 1 });
-			Rectangle fig(coefs[0], coefs[2], coefs[1]);
+			//Rectangle fig(coefs[0], coefs[2], coefs[1]);
 			//T fig(coefs[0], coefs[2], coefs[1]);
 			//_mesh->_elements.push_back(fig);
-			_mesh->_elements.push_back(std::make_shared<Rectangle>(coefs[0], coefs[2], coefs[1]));
+			_mesh->_elements.push_back(std::make_shared<MeshElements::Rectangle>(coefs[0], coefs[2], coefs[1]));
 		}
 }
 
@@ -134,7 +134,7 @@ SimpleCylindrical2DMeshGenerator::generate() -> std::shared_ptr<IMesh> {
 			for (const auto& index : areas[i].first) _mesh->_immutable_elements_indexes[i].push_back(index);
 			//T rect(areas[i].second[0], areas[i].second[1], areas[i].second[2]);
 			//Rectangle rect(areas[i].second[0], areas[i].second[1], areas[i].second[2]);
-			_mesh->_immutable_elements.push_back(std::make_shared<Rectangle>(areas[i].second[0], areas[i].second[1], areas[i].second[2]));
+			_mesh->_immutable_elements.push_back(std::make_shared<MeshElements::Rectangle>(areas[i].second[0], areas[i].second[1], areas[i].second[2]));
 		}
 		_mesh->_immutable_borders_indexes = _buffer.borders_indexes();
 		_mesh->_immutable_r.resize(_buffer.points_r().size());

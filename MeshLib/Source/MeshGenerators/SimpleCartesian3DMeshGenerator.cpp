@@ -119,7 +119,7 @@ SimpleCartesian3DMeshGenerator::generate_elements() {
 				_mesh->_elements_indexes.push_back(arr_i);
 				//T fig(coefs[0], coefs[1], coefs[2]);
 				//_mesh->_elements.push_back(fig);
-				_mesh->_elements.push_back(std::make_shared<Parallelepiped>(coefs[0], coefs[1], coefs[2]));
+				_mesh->_elements.push_back(std::make_shared<MeshElements::Parallelepiped>(coefs[0], coefs[1], coefs[2]));
 			}
 }
 
@@ -238,7 +238,7 @@ SimpleCartesian3DMeshGenerator::generate() -> std::shared_ptr<IMesh> {
 			_mesh->_immutable_elements_indexes.push_back({});
 			for (const auto& index : areas[i].first) _mesh->_immutable_elements_indexes[i].push_back(index);
 			//T paral(areas[i].second[0], areas[i].second[1], areas[i].second[2]);
-			_mesh->_immutable_elements.push_back(std::make_shared<Parallelepiped>(areas[i].second[0], areas[i].second[1], areas[i].second[2]));
+			_mesh->_immutable_elements.push_back(std::make_shared<MeshElements::Parallelepiped>(areas[i].second[0], areas[i].second[1], areas[i].second[2]));
 		}
 		_mesh->_immutable_borders_indexes = _buffer.borders_indexes();
 

@@ -1,15 +1,7 @@
 #pragma once
-#include "pch.h"
-#include "MeshPrimitives.h"
+//#include "MeshPrimitives.h"
 #include "MeshBuffers.h"
 #include "IMeshElement.h"
-
-#define MESHES_EXPORTS
-#ifdef MESHES_EXPORTS
-#define MESHES_API __declspec(dllexport)
-#else
-#define MESHES_API __declspec(dllimport)
-#endif
 
 using writable_field = std::vector<std::pair<std::vector<size_t>, std::array<double_t, 3>>>;
 
@@ -32,7 +24,7 @@ binary_search_interval(const double_t& value
 	throw std::exception("Binary search failed.");
 }
 
-class MESHES_API IMesh {
+class IMesh {
 public:
 	virtual ~IMesh() = default;
 
@@ -46,8 +38,8 @@ public:
 
 	virtual auto elements_indexes() const -> const std::vector<std::vector<size_t>>& = 0;
 	virtual auto element_indexes(size_t index) const -> const std::vector<size_t>& = 0;
-	virtual auto elements() const -> const std::vector<std::shared_ptr<IMeshElement>>& = 0;
-	virtual auto element(size_t index) const -> std::shared_ptr<IMeshElement> = 0;
+	virtual auto elements() const -> const std::vector<std::shared_ptr<MeshElements::IMeshElement>>& = 0;
+	virtual auto element(size_t index) const -> std::shared_ptr<MeshElements::IMeshElement> = 0;
 	virtual auto elements_to_write() const -> const writable_field = 0;
 
 	// Borders getters.

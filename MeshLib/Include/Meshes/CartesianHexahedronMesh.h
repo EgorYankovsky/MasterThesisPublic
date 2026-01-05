@@ -12,7 +12,7 @@ private:
 
 	std::vector<std::shared_ptr<IPoint>> _points;
 	std::vector<std::vector<size_t>> _elements_indexes;
-	std::vector<std::shared_ptr<IMeshElement>> _elements;
+	std::vector<std::shared_ptr<MeshElements::IMeshElement>> _elements;
 	std::vector<std::shared_ptr<IBorder>> _borders;
 	std::vector<Edge> _edges;
 
@@ -32,7 +32,7 @@ private:
 	std::vector<size_t> _immutable_z_indexes;
 
 	std::vector<std::vector<size_t>> _immutable_elements_indexes;
-	std::vector<std::shared_ptr<IMeshElement>> _immutable_elements;
+	std::vector<std::shared_ptr<MeshElements::IMeshElement>> _immutable_elements;
 	std::vector<std::array<size_t, 8>> _immutable_borders_indexes;
 
 
@@ -43,9 +43,9 @@ private:
 
 public:
 	
-	auto surfaces_x() const -> const size_t { return _surfaces_x; }
-	auto surfaces_y() const -> const size_t { return _surfaces_y; }
-	auto surfaces_z() const -> const size_t { return _surfaces_z; }
+	inline auto surfaces_x() const -> MESHES_API const size_t { return _surfaces_x; }
+	inline auto surfaces_y() const -> MESHES_API const size_t { return _surfaces_y; }
+	inline auto surfaces_z() const -> MESHES_API const size_t { return _surfaces_z; }
 
 
 	CartesianHexahedronMesh() {}
@@ -57,8 +57,8 @@ public:
 
 	auto elements_indexes() const -> const std::vector<std::vector<size_t>> & override { throw std::exception("Not implemented"); }
 	auto element_indexes(size_t index) const -> const std::vector<size_t> & override { throw std::exception("Not implemented"); }
-	auto elements() const -> const std::vector<std::shared_ptr<IMeshElement>> & override { throw std::exception("Not implemented"); }
-	auto element(size_t index) const -> std::shared_ptr<IMeshElement> override { throw std::exception("Not implemented"); }
+	auto elements() const -> const std::vector<std::shared_ptr<MeshElements::IMeshElement>> & override { throw std::exception("Not implemented"); }
+	auto element(size_t index) const -> std::shared_ptr<MeshElements::IMeshElement> override { throw std::exception("Not implemented"); }
 	auto elements_to_write() const -> const writable_field override { throw std::exception("Not implemented"); }
 
 	auto borders() const -> const std::vector<std::shared_ptr<IBorder>> & override { throw std::exception("Not implemented"); }

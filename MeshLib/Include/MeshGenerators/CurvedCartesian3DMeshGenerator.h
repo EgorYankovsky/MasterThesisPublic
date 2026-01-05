@@ -1,9 +1,7 @@
 #pragma once
-#include "pch.h"
 #include "../IMeshGenerator.h"
 #include "../JacobiConverter/Jacobi.h"
 #include "../Splines/CurveSpline.h"
-
 #include "../MeshElements/Hexahedron.h"
 
 using area3D    = std::vector<std::vector<std::vector<std::shared_ptr<IPoint>>>>;

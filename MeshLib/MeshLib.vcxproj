@@ -112,7 +112,7 @@
     <ClCompile>
       <WarningLevel>Level3</WarningLevel>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>MESHES_EXPORTS</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -131,7 +131,7 @@
       <FunctionLevelLinking>true</FunctionLevelLinking>
       <IntrinsicFunctions>true</IntrinsicFunctions>
       <SDLCheck>true</SDLCheck>
-      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions>MESHES_EXPORTS</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
@@ -169,12 +169,16 @@
     <ClInclude Include="Include\MeshPrimitives\Borders.h" />
     <ClInclude Include="Include\MeshPrimitives\Edge.h" />
     <ClInclude Include="Include\MeshPrimitives\Points.h" />
+    <ClInclude Include="Include\MeshReaders.h" />
+    <ClInclude Include="Include\MeshWriters.h" />
     <ClInclude Include="Include\Splines\CurveSpline.h" />
     <ClInclude Include="Include\Splines\IParametricSpline.h" />
     <ClInclude Include="MeshHeader.h" />
+    <ClInclude Include="MeshImport.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -184,11 +188,14 @@
     <ClCompile Include="Source\MeshElements\Hexahedron.cpp" />
     <ClCompile Include="Source\MeshElements\Parallelepiped.cpp" />
     <ClCompile Include="Source\MeshElements\Rectangle.cpp" />
+    <ClCompile Include="Source\Meshes\CartesianHexahedronMesh.cpp" />
     <ClCompile Include="Source\Meshes\CartesianMesh.cpp" />
     <ClCompile Include="Source\Meshes\CylindricalMesh.cpp" />
     <ClCompile Include="Source\MeshGenerators\CurvedCartesian3DMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshGenerators\SimpleCartesian3DMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshGenerators\SimpleCylindrical2DMeshGenerator.cpp" />
+    <ClCompile Include="Source\MeshReaders.cpp" />
+    <ClCompile Include="Source\MeshWriters.cpp" />
     <ClCompile Include="Source\Splines\CurveSpline.cpp" />
   </ItemGroup>
   <ItemGroup>

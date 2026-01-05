@@ -1,8 +1,7 @@
 #pragma once
-#include "pch.h"
 #include "Meshes.h"
 
-class MESHES_API IMeshGenerator {
+class IMeshGenerator {
 private:
 	virtual void generate_points() = 0;
 	virtual void generate_elements() = 0;

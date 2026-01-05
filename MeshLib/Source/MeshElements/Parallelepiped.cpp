@@ -2,7 +2,7 @@
 #include "Include/MeshElements/Parallelepiped.h"
 
 auto 
-Parallelepiped::generate_stiffness_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
+MeshElements::Parallelepiped::generate_stiffness_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
@@ -64,7 +64,7 @@ Parallelepiped::generate_stiffness_matrix(const std::vector<std::shared_ptr<IPoi
 }
 
 auto
-Parallelepiped::generate_mass_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
+MeshElements::Parallelepiped::generate_mass_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
@@ -92,12 +92,12 @@ Parallelepiped::generate_mass_matrix(const std::vector<std::shared_ptr<IPoint>>&
 }
 
 auto
-Parallelepiped::generate_potential_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
+MeshElements::Parallelepiped::generate_potential_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
 	throw std::exception("Parallelepiped::generate_potential_matrix not implemented.");
 }
 
 auto
-Parallelepiped::generate_C_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
+MeshElements::Parallelepiped::generate_C_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
@@ -125,7 +125,7 @@ Parallelepiped::generate_C_matrix(const std::vector<std::shared_ptr<IPoint>>& po
 }
 
 auto
-Parallelepiped::generate_vector(const std::vector<std::shared_ptr<IPoint>>& points
+MeshElements::Parallelepiped::generate_vector(const std::vector<std::shared_ptr<IPoint>>& points
 							  , double_t  t
 							  , std::variant<function2D, function3D> f) -> Vector {
 

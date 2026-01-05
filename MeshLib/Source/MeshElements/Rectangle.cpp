@@ -2,7 +2,7 @@
 #include "Include/MeshElements/Rectangle.h"
 
 void
-Rectangle::generate_local_matrices(const double_t& r0
+MeshElements::Rectangle::generate_local_matrices(const double_t& r0
 								 , const double_t& hr
 								 , const double_t& hz
 								 , const double_t& d) {
@@ -19,7 +19,7 @@ Rectangle::generate_local_matrices(const double_t& r0
 }
 
 auto
-Rectangle::generate_stiffness_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
+MeshElements::Rectangle::generate_stiffness_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
@@ -45,7 +45,7 @@ Rectangle::generate_stiffness_matrix(const std::vector<std::shared_ptr<IPoint>>&
 }
 
 auto
-Rectangle::generate_mass_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
+MeshElements::Rectangle::generate_mass_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
@@ -71,7 +71,7 @@ Rectangle::generate_mass_matrix(const std::vector<std::shared_ptr<IPoint>>& poin
 }
 
 auto
-Rectangle::generate_potential_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
+MeshElements::Rectangle::generate_potential_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
@@ -97,7 +97,7 @@ Rectangle::generate_potential_matrix(const std::vector<std::shared_ptr<IPoint>>&
 }
 
 auto 
-Rectangle::generate_C_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
+MeshElements::Rectangle::generate_C_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
@@ -123,7 +123,7 @@ Rectangle::generate_C_matrix(const std::vector<std::shared_ptr<IPoint>>& points)
 }
 
 auto
-Rectangle::generate_vector(const std::vector<std::shared_ptr<IPoint>>& points
+MeshElements::Rectangle::generate_vector(const std::vector<std::shared_ptr<IPoint>>& points
 						 , double_t  t
 						 , std::variant<function2D, function3D> f) -> Vector {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
