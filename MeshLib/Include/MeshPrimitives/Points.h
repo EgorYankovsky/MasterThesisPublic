@@ -21,7 +21,7 @@ struct PointRZ : public IPoint {
 			return sqrt(ans);
 		}
 		catch (std::exception& ex) {
-			return 0.0;
+			throw std::exception(ex.what());
 		}
 	};
 };
@@ -44,7 +44,7 @@ struct PointXYZ : public IPoint {
 			return sqrt(ans);
 		}
 		catch (std::exception& ex) {
-			return 0.0;
+			throw std::exception(ex.what());
 		}
 	};
 };

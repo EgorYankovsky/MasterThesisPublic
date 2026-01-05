@@ -93,7 +93,7 @@ static auto generate_t(const std::vector<std::shared_ptr<IPoint>>& points) -> st
 	}
 }
 
-class CurveSpline final : public IParametricSpline {
+class MESHES_API CurveSpline final : public IParametricSpline {
 private:
 
 	inline auto phi0(double_t e) const noexcept -> double_t { return 1.0 - 3.0*e*e + 2.0*e*e*e; }

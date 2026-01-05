@@ -54,6 +54,7 @@ CylindricalMesh::borders_to_write() const -> const std::vector<std::vector<size_
 	}
 	catch (const std::exception& ex) {
 		lgr->write_warning_message("Unexpected exception in CylindricalMesh::borders_to_write. Returned empty data.");
+		lgr->write_warning_message(ex.what());
 		return _formatted_borders;
 	}
 }
@@ -68,6 +69,7 @@ CylindricalMesh::edges_to_write() const -> const std::vector<std::vector<size_t>
 	}
 	catch (const std::exception& ex) {
 		lgr->write_warning_message("Unexpected exception in CylindricalMesh::edges_to_write. Returned empty data.");
+		lgr->write_warning_message(ex.what());
 		return _formatted_edges;
 	}
 }

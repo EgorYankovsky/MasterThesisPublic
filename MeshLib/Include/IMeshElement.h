@@ -1,4 +1,10 @@
 #pragma once
+
+#include <functional>
+#include <variant>
+
+#include <MathematicalObjects.h>
+
 #include "MeshImport.h"
 #include "MeshPrimitives.h"
 

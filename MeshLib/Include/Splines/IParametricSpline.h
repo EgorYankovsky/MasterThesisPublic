@@ -1,5 +1,6 @@
 #pragma once
 #include "../MeshPrimitives.h"
+#include "MeshImport.h"
 
 class IParametricSpline {
 public:
