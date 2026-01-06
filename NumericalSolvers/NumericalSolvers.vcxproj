@@ -190,9 +190,6 @@
     <ProjectReference Include="..\MeshLib\MeshLib.vcxproj">
       <Project>{28978bf9-1ad5-4310-9df5-bbd518740d4b}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\SolverLib\SolverLib.vcxproj">
-      <Project>{594ae52e-ce38-466f-801e-cac52aac82cf}</Project>
-    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

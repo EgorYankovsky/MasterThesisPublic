@@ -73,10 +73,10 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)SolverLib;$(SolutionDir)NumericalSolvers;$(SolutionDir)MeshLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)SolversDLL;$(SolutionDir)NumericalSolvers;$(SolutionDir)MeshLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)SolverLib;$(SolutionDir)NumericalSolvers;$(SolutionDir)MeshLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)SolversDLL;$(SolutionDir)NumericalSolvers;$(SolutionDir)MeshLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -148,8 +148,8 @@
     <ProjectReference Include="..\NumericalSolvers\NumericalSolvers.vcxproj">
       <Project>{000ea487-a93f-44cf-9a8e-97b4a6331a94}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\SolverLib\SolverLib.vcxproj">
-      <Project>{594ae52e-ce38-466f-801e-cac52aac82cf}</Project>
+    <ProjectReference Include="..\SolversDLL\SolversDLL.vcxproj">
+      <Project>{c560b223-8395-4f01-b38c-b0434a013921}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

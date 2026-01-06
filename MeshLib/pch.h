@@ -21,6 +21,7 @@
 #include <fstream>
 #include <filesystem>
 #include <sstream>
+#include <regex>
 
 // For DLL-project declaration.
 

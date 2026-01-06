@@ -1,5 +1,7 @@
 #pragma once
 
+#include <memory>
+
 struct IPoint {
 	virtual ~IPoint() = default;
 	virtual auto distance_to(std::shared_ptr<IPoint>) const -> double_t = 0;
