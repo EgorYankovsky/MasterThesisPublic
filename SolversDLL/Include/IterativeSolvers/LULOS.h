@@ -1,7 +1,8 @@
 #pragma once
+#include "SolversImport.h"
 #include "../ISparseMatrixSolver.h"
 
-class SOLVERSDLL_API LULOS final : public ISparseMatrixSolver {
+class SOLVERS_API LULOS final : public ISparseMatrixSolver {
 private:
 	void jacobi_preconditioning(SparseMatrix&
 							  , Vector&

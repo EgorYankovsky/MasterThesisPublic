@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../../Include/OtherSolvers/PardisoSolver.h"
+#include "Include/OtherSolvers/PardisoSolver.h"
 
 #pragma region PARDISOConvertation
 void
@@ -360,8 +360,3 @@ PardisoSolver::solve_64(SparseMatrix A, Vector b) -> Vector {
 }
 */
 #pragma endregion
-
-auto
-ISparseMatrixSolver::create_pardiso_solver() -> std::shared_ptr<ISparseMatrixSolver> {
-	return std::make_shared<PardisoSolver>();
-}

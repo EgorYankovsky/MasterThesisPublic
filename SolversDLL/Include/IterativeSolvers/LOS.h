@@ -1,7 +1,8 @@
 #pragma once
+#include "SolversImport.h"
 #include "../ISparseMatrixSolver.h"
 
-class SOLVERSDLL_API LOS final : public ISparseMatrixSolver {
+class SOLVERS_API LOS final : public ISparseMatrixSolver {
 public:
 	LOS() { }
 	LOS(const double_t& eps

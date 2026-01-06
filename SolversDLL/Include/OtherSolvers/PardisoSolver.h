@@ -1,7 +1,11 @@
 #pragma once
+
+#include <mkl.h>
+
+#include "SolversImport.h"
 #include "../ISparseMatrixSolver.h"
 
-class SOLVERSDLL_API PardisoSolver final : public ISparseMatrixSolver {
+class SOLVERS_API PardisoSolver final : public ISparseMatrixSolver {
 private:
 	MKL_INT _iparm[64];
 	inline void define_default_iparm() { for (int ii = 0; ii < 64; ++ii) _iparm[ii] = 0; };

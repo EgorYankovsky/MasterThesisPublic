@@ -1,7 +1,8 @@
 #pragma once
+#include "SolversImport.h"
 #include "../ISparseMatrixSolver.h"
 
-class SOLVERSDLL_API MCG final : public ISparseMatrixSolver {
+class SOLVERS_API MCG final : public ISparseMatrixSolver {
 	void jacobi_preconditioning(SparseMatrix&
 							  , Vector&
 							  , const std::vector<double_t>&);

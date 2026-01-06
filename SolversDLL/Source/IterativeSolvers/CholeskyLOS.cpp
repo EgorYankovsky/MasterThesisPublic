@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../../Include/IterativeSolvers/CholeskyLOS.h"
+#include "Include/IterativeSolvers/CholeskyLOS.h"
 
 void
 CholeskyLOS::cholesky(SparseMatrix& A) {
@@ -62,6 +62,21 @@ CholeskyLOS::move_for_cholesky(SparseMatrix& A
     return Vector();
 }
 
+void 
+CholeskyLOS::partitial_decomposition(SparseMatrix& A) {
+    throw std::exception("CholeskyLOS::partitial_decomposition not implemented.");
+}
+
+auto 
+CholeskyLOS::forward_iteration(SparseMatrix A, Vector b) -> Vector {
+    throw std::exception("CholeskyLOS::forward_iteration not implemented.");
+}
+
+auto 
+CholeskyLOS::backward_iteration(SparseMatrix A, Vector b) -> Vector {
+    throw std::exception("CholeskyLOS::backward_iteration not implemented.");
+}
+
 auto
 CholeskyLOS::solve(SparseMatrix& A
                  , Vector& b) -> Vector {
@@ -93,9 +108,4 @@ CholeskyLOS::solve(SparseMatrix& A
     clog->write_default_message("Total iterations : " + index);
     clog->write_default_message("Residual : " + std::to_string(res));
     return x;
-}
-
-auto
-ISparseMatrixSolver::create_cholesky_los() -> std::shared_ptr<ISparseMatrixSolver> {
-    return std::make_shared<CholeskyLOS>();
 }

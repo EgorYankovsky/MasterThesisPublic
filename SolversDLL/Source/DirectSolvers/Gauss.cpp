@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../../Include/DirectSolvers/Gauss.h"
+#include "Include/DirectSolvers/Gauss.h"
 
 auto
 Gauss::solve(DenseMatrix& A, Vector& b) -> Vector {

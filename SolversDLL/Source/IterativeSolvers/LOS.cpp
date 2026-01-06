@@ -58,8 +58,3 @@ LOS::solve(SparseMatrix& A
 #endif
     return x;
 }
-
-auto
-ISparseMatrixSolver::create_los() -> std::shared_ptr<ISparseMatrixSolver> {
-    return std::make_shared<LOS>();
-}

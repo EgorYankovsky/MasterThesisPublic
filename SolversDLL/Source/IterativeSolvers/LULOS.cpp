@@ -140,8 +140,3 @@ LULOS::solve(SparseMatrix& A
     if (jacobi_precondited) for (size_t i(0); i < A.get_size(); ++i) x(i) = x(i) * D[i];
     return x;
 }
-
-auto
-ISparseMatrixSolver::create_lulos() -> std::shared_ptr<ISparseMatrixSolver> {
-    return std::make_shared<LULOS>();
-}

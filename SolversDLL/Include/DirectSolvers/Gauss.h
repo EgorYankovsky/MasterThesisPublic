@@ -1,10 +1,10 @@
 #pragma once
-#include "pch.h"
-#include "../ISparseMatrixSolver.h"
+#include <MathematicalObjects.h>
+#include "SolversImport.h"
 
-class SOLVERSDLL_API Gauss final {
+class SOLVERS_API Gauss final {
 public:
 	Gauss() {}
 	~Gauss() {}
-	auto solve(DenseMatrix& A, Vector& b) -> Vector;
+	auto solve(DenseMatrix& A, Vector& b) -> SOLVERS_API Vector;
 };

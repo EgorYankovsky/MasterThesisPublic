@@ -1,7 +1,8 @@
 #pragma once
+#include "SolversImport.h"
 #include "../ISparseMatrixSolver.h"
 
-class SOLVERSDLL_API CholeskyLOS final : public ISparseMatrixSolver {
+class SOLVERS_API CholeskyLOS final : public ISparseMatrixSolver {
 private:
 	void cholesky(SparseMatrix& A);
 	auto move_for_cholesky(SparseMatrix& A
