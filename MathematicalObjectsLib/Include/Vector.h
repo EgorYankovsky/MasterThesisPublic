@@ -1,6 +1,7 @@
 #pragma once
 
-#include "pch.h"
+#include <vector>
+#include <cmath>
 
 class Vector final {
 private:

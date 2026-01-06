@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../Include/DenseMatrix.h"
+#include "Include/DenseMatrix.h"
 
 auto 
 DenseMatrix::get_value(size_t i, size_t j) const -> double_t {

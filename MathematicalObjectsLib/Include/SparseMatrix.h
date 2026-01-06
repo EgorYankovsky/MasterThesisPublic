@@ -1,7 +1,7 @@
 #pragma once
-
 #include "Vector.h"
 #include "DenseMatrix.h"
+#include <vector>
 
 class SparseMatrix final {
 private:
@@ -105,17 +105,22 @@ public:
     friend void symm(SparseMatrix& M, Vector& b, const size_t& index) {
         for (size_t i(0); i < M._ig.size() - 1; ++i)
             for (size_t j(0); j < M._ig[i + 1] - M._ig[i]; ++j) {
-                if ((index == M._jg[M._ig[i] + j] or index == M._jg[M._ig[i] + j]) and
+                if ((index == M._jg[M._ig[i] + j] || index == M._jg[M._ig[i] + j]) &&
                     M._al[M._ig[i] + j] != 0) {
                     auto k = -b(M._jg[M._ig[i] + j]) * M._al[M._ig[i] + j];
                     b(i) += k;
                     M._al[M._ig[i] + j] = 0;
                 }
-                if ((index == i or index == i) and M._au[M._ig[i] + j] != 0) {
+                if (index == i && M._au[M._ig[i] + j] != 0) {
                     auto k = -b(i) * M._au[M._ig[i] + j];
                     b(M._jg[M._ig[i] + j]) += k;
                     M._au[M._ig[i] + j] = 0;
                 }
+                //if ((index == i || index == i) && M._au[M._ig[i] + j] != 0) {
+                //    auto k = -b(i) * M._au[M._ig[i] + j];
+                //    b(M._jg[M._ig[i] + j]) += k;
+                //    M._au[M._ig[i] + j] = 0;
+                //}
             }
         
         

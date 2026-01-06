@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../Include/SparseMatrix.h"
+#include "Include/SparseMatrix.h"
 
 void 
 SparseMatrix::generate_portrait(const std::vector<std::vector<size_t>>& elements,
@@ -36,6 +36,7 @@ SparseMatrix::get_value(size_t i, size_t j) const -> double_t {
 	if (i == j) return _di[i];
 	else if (i < j) return get_au_value(j, i);
 	else if (i > j) return get_al_value(i, j);
+	throw std::exception("Wrong index parameters at SparseMatrix::get_value");
 }
 
 auto 
@@ -52,17 +53,20 @@ SparseMatrix::get_au_value(size_t i, size_t j) const noexcept -> double_t {
 	return 0.0;
 }
 
-void SparseMatrix::set_al_value(size_t i, size_t j, double_t v) {
+void 
+SparseMatrix::set_al_value(size_t i, size_t j, double_t v) {
 	for (size_t ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
 		if (_jg[_ig[i] + ii] == j) _al[_ig[i] + ii] = v;
 }
 
-void SparseMatrix::set_au_value(size_t i, size_t j, double_t v) {
+void 
+SparseMatrix::set_au_value(size_t i, size_t j, double_t v) {
 	for (size_t ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
 		if (_jg[_ig[i] + ii] == j) _au[_ig[i] + ii] = v;
 }
 
-auto SparseMatrix::create(const std::vector<double_t>& al, 
+auto 
+SparseMatrix::create(const std::vector<double_t>& al, 
 						  const std::vector<double_t>& au, 
 						  const std::vector<double_t>& di, 
 						  const std::vector<size_t>& ig, 
