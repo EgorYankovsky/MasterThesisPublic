@@ -3,11 +3,9 @@
 #include <MathematicalObjects.h>
 #include "Include/Splines/CurveSpline.h"
 #include <Include/JacobiConverter/Jacobi.h>
+#include "Include/MeshWriters.h"
 #include <vector>
 #include <memory>
-
-// Testable
-#include "../IO/Include/Writers/MeshWriter.h"
 
 using namespace Microsoft::VisualStudio::CppUnitTestFramework;
 
@@ -69,7 +67,7 @@ public:
 				expected[i][j] *= (1.0 / mu);
 
 		try {
-			Rectangle rect(mu, gamma, sigma);
+			MeshElements::Rectangle rect(mu, gamma, sigma);
 			decltype(auto) M = (1.0 / rect.mu()) * rect.generate_stiffness_matrix(points);
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
@@ -141,7 +139,7 @@ public:
 				expected[i][j] *= sigma;
 		
 		try {
-			Rectangle rect(mu, gamma, sigma);
+			MeshElements::Rectangle rect(mu, gamma, sigma);
 			decltype(auto) M = rect.sigma() * rect.generate_mass_matrix(points);
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
@@ -214,7 +212,7 @@ public:
 
 
 		try {
-			Rectangle rect(mu, gamma, sigma);
+			MeshElements::Rectangle rect(mu, gamma, sigma);
 			decltype(auto) M = (1.0 / rect.mu()) * rect.generate_potential_matrix(points);
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
@@ -293,7 +291,7 @@ public:
 		expected[3] = Mt[3][0] * test_f(r0, z0, t) + Mt[3][1] * test_f(r1, z0, t) + 
 					  Mt[3][2] * test_f(r0, z1, t) + Mt[3][3] * test_f(r1, z1, t);
 		try {
-			Rectangle rect(mu, gamma, sigma);
+			MeshElements::Rectangle rect(mu, gamma, sigma);
 			decltype(auto) b = rect.generate_vector(points, t, test_f);
 			if (expected.size() != b.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
@@ -381,7 +379,7 @@ public:
 				expected[i][j] *= (1.0 / mu);
 
 		try {
-			Parallelepiped parap(mu, gamma, sigma);
+			MeshElements::Parallelepiped parap(mu, gamma, sigma);
 			decltype(auto) M = (1.0 / parap.mu()) * parap.generate_stiffness_matrix(points);
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 12; ++i) {
@@ -449,7 +447,7 @@ public:
 				expected[i][j] *= sigma;
 
 		try {
-			Parallelepiped parap(mu, gamma, sigma);
+			MeshElements::Parallelepiped parap(mu, gamma, sigma);
 			decltype(auto) M = parap.sigma() * parap.generate_mass_matrix(points);
 			if (expected.size() != M.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 12; ++i) {
@@ -491,7 +489,7 @@ public:
 		};
 		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
 		try {
-			Parallelepiped parap(mu, gamma, sigma);
+			MeshElements::Parallelepiped parap(mu, gamma, sigma);
 			//Assert::ExpectException<std::exception>(parap.generate_stiffness_matrix());
 		}
 		catch (const std::exception& ex) {
@@ -544,7 +542,7 @@ public:
 			{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	2.0 * c, c, 4.0 * c, 2.0 * c},
 			{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	c, 2.0 * c, 2.0 * c, 4.0 * c} };
 
-		auto test_f = [](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y * z - t,
+		auto test_f = [](double_t x, double_t y, double_t z, double_t t) -> MeshElements::vector3D { return MeshElements::vector3D{ y * z - t,
 																										x * z + t * t,
 																										x / y * t + t};};
 
@@ -575,7 +573,7 @@ public:
 		}
 
 		try {
-			Parallelepiped parap(mu, gamma, sigma);
+			MeshElements::Parallelepiped parap(mu, gamma, sigma);
 			decltype(auto) b = parap.generate_vector(points, t, test_f);
 			if (expected.size() != b.get_size()) throw std::exception("Wrong matrix sizes.");
 			for (size_t i(0); i < 4; ++i) {
@@ -915,7 +913,7 @@ public:
 																	  areas_amount, areas, 
 																	  borders_amount, borders);
 			decltype(auto) buf = *std::dynamic_pointer_cast<SimpleCylindrical2DBuffer>(mesh_buffer).get();
-			mesh_generator = std::make_shared<SimpleCylindrical2DMeshGenerator<Rectangle>>(buf);
+			mesh_generator = std::make_shared<SimpleCylindrical2DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
 		}
 
@@ -1017,7 +1015,7 @@ public:
 
 			try {
 				decltype(auto) actual_areas_indexes = mesh->elements_indexes();
-				decltype(auto) actual_areas = std::dynamic_pointer_cast<CylindricalMesh<Rectangle>>(mesh)->elements();
+				decltype(auto) actual_areas = std::dynamic_pointer_cast<CylindricalMesh>(mesh)->elements();
 				if (actual_areas_indexes.size() != expected_areas.size() ||
 					actual_areas_indexes.size() != actual_areas.size()) {
 					Logger::WriteMessage("Actual and expected areas have different size.");
@@ -1043,27 +1041,27 @@ public:
 							Assert::Fail();
 						}
 					}
-					if (actual_areas[i].mu() != expected_areas[i].mu) {
+					if (actual_areas[i]->mu() != expected_areas[i].mu) {
 						std::ostringstream oss;
 						oss << "Failed area with index " << i << std::endl;
 						oss << "Expected: " << expected_areas[i].mu << std::endl;
-						oss << "Actual: " << actual_areas[i].mu() << std::endl;
+						oss << "Actual: " << actual_areas[i]->mu() << std::endl;
 						Logger::WriteMessage(oss.str().c_str());
 						Assert::Fail();
 					}
-					if (actual_areas[i].sigma() != expected_areas[i].sigma) {
+					if (actual_areas[i]->sigma() != expected_areas[i].sigma) {
 						std::ostringstream oss;
 						oss << "Failed area with index " << i << std::endl;
 						oss << "Expected: " << expected_areas[i].sigma << std::endl;
-						oss << "Actual: " << actual_areas[i].sigma() << std::endl;
+						oss << "Actual: " << actual_areas[i]->sigma() << std::endl;
 						Logger::WriteMessage(oss.str().c_str());
 						Assert::Fail();
 					}
-					if (actual_areas[i].gamma() != expected_areas[i].gamma) {
+					if (actual_areas[i]->gamma() != expected_areas[i].gamma) {
 						std::ostringstream oss;
 						oss << "Failed area with index " << i << std::endl;
 						oss << "Expected: " << expected_areas[i].gamma << std::endl;
-						oss << "Actual: " << actual_areas[i].gamma() << std::endl;
+						oss << "Actual: " << actual_areas[i]->gamma() << std::endl;
 						Logger::WriteMessage(oss.str().c_str());
 						Assert::Fail();
 					}
@@ -1215,7 +1213,7 @@ public:
 																	areas_amount, areas,
 																	borders_amount, borders);
 			decltype(auto) buf = *std::dynamic_pointer_cast<SimpleCartesian3DBuffer>(mesh_buffer).get();
-			mesh_generator = std::make_shared<SimpleCartesian3DMeshGenerator<Parallelepiped>>(buf);
+			mesh_generator = std::make_shared<SimpleCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
 		}
 
@@ -1316,7 +1314,7 @@ public:
 
 			try {
 				decltype(auto) actual_areas_indexes = mesh->elements_indexes();
-				decltype(auto) actual_areas = std::dynamic_pointer_cast<CartesianMesh<Parallelepiped>>(mesh)->elements();
+				decltype(auto) actual_areas = std::dynamic_pointer_cast<CartesianMesh>(mesh)->elements();
 				if (actual_areas_indexes.size() != expected_areas.size() ||
 					actual_areas_indexes.size() != actual_areas.size()) {
 					Logger::WriteMessage("Actual and expected areas have different size.");
@@ -1342,27 +1340,27 @@ public:
 							Assert::Fail();
 						}
 					}
-					if (actual_areas[i].mu() != expected_areas[i].mu) {
+					if (actual_areas[i]->mu() != expected_areas[i].mu) {
 						std::ostringstream oss;
 						oss << "Failed area with index " << i << std::endl;
 						oss << "Expected: " << expected_areas[i].mu << std::endl;
-						oss << "Actual: " << actual_areas[i].mu() << std::endl;
+						oss << "Actual: " << actual_areas[i]->mu() << std::endl;
 						Logger::WriteMessage(oss.str().c_str());
 						Assert::Fail();
 					}
-					if (actual_areas[i].sigma() != expected_areas[i].sigma) {
+					if (actual_areas[i]->sigma() != expected_areas[i].sigma) {
 						std::ostringstream oss;
 						oss << "Failed area with index " << i << std::endl;
 						oss << "Expected: " << expected_areas[i].sigma << std::endl;
-						oss << "Actual: " << actual_areas[i].sigma() << std::endl;
+						oss << "Actual: " << actual_areas[i]->sigma() << std::endl;
 						Logger::WriteMessage(oss.str().c_str());
 						Assert::Fail();
 					}
-					if (actual_areas[i].gamma() != expected_areas[i].gamma) {
+					if (actual_areas[i]->gamma() != expected_areas[i].gamma) {
 						std::ostringstream oss;
 						oss << "Failed area with index " << i << std::endl;
 						oss << "Expected: " << expected_areas[i].gamma << std::endl;
-						oss << "Actual: " << actual_areas[i].gamma() << std::endl;
+						oss << "Actual: " << actual_areas[i]->gamma() << std::endl;
 						Logger::WriteMessage(oss.str().c_str());
 						Assert::Fail();
 					}
@@ -1593,10 +1591,11 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
-			decltype(auto) m_writer = MeshWriter::create(mesh);
-			m_writer->write();
+			IO::write_mesh(mesh);
+			//decltype(auto) m_writer = MeshWriter::create(mesh);
+			//m_writer->write();
 		}
 
 		TEST_METHOD(DrawingCubic) {
@@ -1663,10 +1662,12 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
-			decltype(auto) m_writer = MeshWriter::create(mesh);
-			m_writer->write();
+			IO::write_mesh(mesh);
+			//decltype(auto) m_writer = MeshWriter::create(mesh);
+			//m_writer->write();
+
 		}
 
 		TEST_METHOD(DrawingPlateAboveX) {
@@ -1717,10 +1718,12 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
-			decltype(auto) m_writer = MeshWriter::create(mesh);
-			m_writer->write();
+			IO::write_mesh(mesh);
+			//decltype(auto) m_writer = MeshWriter::create(mesh);
+			//m_writer->write();
+
 		}
 
 		TEST_METHOD(DrawingPlateAboveY) {
@@ -1774,10 +1777,12 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
-			decltype(auto) m_writer = MeshWriter::create(mesh);
-			m_writer->write();
+			IO::write_mesh(mesh);
+			//decltype(auto) m_writer = MeshWriter::create(mesh);
+			//m_writer->write();
+
 
 		}
 
@@ -1834,10 +1839,12 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
-			decltype(auto) m_writer = MeshWriter::create(mesh);
-			m_writer->write();
+			IO::write_mesh(mesh);
+			//decltype(auto) m_writer = MeshWriter::create(mesh);
+			//m_writer->write();
+
 
 		}
 
@@ -1915,10 +1922,12 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
-			decltype(auto) m_writer = MeshWriter::create(mesh);
-			m_writer->write();
+			IO::write_mesh(mesh);
+			//decltype(auto) m_writer = MeshWriter::create(mesh);
+			//m_writer->write();
+
 		}
 
 		TEST_METHOD(TestCurvedSurface)
@@ -1978,10 +1987,12 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
-			decltype(auto) m_writer = MeshWriter::create(mesh);
-			m_writer->write();
+			IO::write_mesh(mesh);
+			//decltype(auto) m_writer = MeshWriter::create(mesh);
+			//m_writer->write();
+
 		}
 
 		TEST_METHOD(DrawingCurvedPlate) {
@@ -2033,10 +2044,12 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
-			decltype(auto) m_writer = MeshWriter::create(mesh);
-			m_writer->write();
+			IO::write_mesh(mesh);
+			//decltype(auto) m_writer = MeshWriter::create(mesh);
+			//m_writer->write();
+
 		}
 
 		TEST_METHOD(DrawingVase) {
@@ -2138,10 +2151,12 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
-			decltype(auto) m_writer = MeshWriter::create(mesh);
-			m_writer->write();
+			IO::write_mesh(mesh);
+			//decltype(auto) m_writer = MeshWriter::create(mesh);
+			//m_writer->write();
+
 
 		}
 
@@ -2223,10 +2238,12 @@ public:
 				borders_amount, borders_indexes);
 			decltype(auto) buf = *std::dynamic_pointer_cast<CurvedCartesian3DBuffer>(mesh_buffer).get();
 			//mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Parallelepiped>>(buf);
-			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator<Hexahedron>>(buf);
+			mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(buf);
 			mesh = mesh_generator->generate();
-			decltype(auto) m_writer = MeshWriter::create(mesh);
-			m_writer->write();
+			IO::write_mesh(mesh);
+			//decltype(auto) m_writer = MeshWriter::create(mesh);
+			//m_writer->write();
+
 
 		}
 
