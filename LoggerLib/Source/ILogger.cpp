@@ -1,6 +1,5 @@
 #include "pch.h"
-
-#include "../Include/ILogger.h"
+#include "Include/ILogger.h"
 
 auto ILogger::build_alert_message(const std::string& message) -> std::string {
     std::string str = "[Alert on ";
