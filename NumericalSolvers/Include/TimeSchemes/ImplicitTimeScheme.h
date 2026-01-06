@@ -1,8 +1,9 @@
 #pragma once
-#include "pch.h"
-#include "..\ITimeScheme.h"
 
-class ImplicitTimeScheme final : public ITimeScheme {
+#include "..\ITimeScheme.h"
+#include "NumericalSolversImport.h"
+
+class NUMERICAL_SOLVERS_API ImplicitTimeScheme final : public ITimeScheme {
 private:
 	size_t _basis_num = 0;
 
@@ -32,7 +33,7 @@ private:
 
 	ImplicitTimeScheme(size_t basis_num) : _basis_num(basis_num) {}
 public:
-	static auto create(size_t basis_num) -> ImplicitTimeScheme {
+	static auto create(size_t basis_num) -> NUMERICAL_SOLVERS_API ImplicitTimeScheme {
 		return ImplicitTimeScheme(basis_num);
 	}
 	~ImplicitTimeScheme() {}
@@ -43,7 +44,7 @@ public:
 			 , const Vector& bi
 			 , std::shared_ptr<IMesh> mesh
 			 , std::vector<double_t>::const_iterator current_time
-			 , const std::vector<Vector>::const_reverse_iterator& last_sltn);
+			 , const std::vector<Vector>::const_reverse_iterator& last_sltn) override;
 
 	void apply_initial_conditions(std::vector<Vector>& sltns
 								, const function2D& init_cond

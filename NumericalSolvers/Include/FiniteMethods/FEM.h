@@ -1,11 +1,12 @@
 #pragma once
-#include "pch.h"
-#include "..\INumericalMethod.h"
+
 #include <MeshHeader.h>
+#include <Solvers.h>
 
-using function2D = std::function<double_t(double_t, double_t, double_t)>;
+#include "NumericalSolversImport.h"
+#include "..\INumericalMethod.h"
 
-class FEM : public INumericalMethod {
+class NUMERICAL_SOLVERS_API FEM : public INumericalMethod {
 private:
 	std::shared_ptr<const function2D> _right_side;
 	std::shared_ptr<const function2D> _initial_conditions;
@@ -15,14 +16,14 @@ private:
 
 	std::shared_ptr<std::vector<double_t>> _times;
 
-	std::shared_ptr<ISolver> _solver;
+	std::shared_ptr<ISparseMatrixSolver> _solver;
 	std::shared_ptr<IMesh> _mesh;
 	std::shared_ptr<ITimeScheme> _time_scheme;
 	std::vector<Vector> _solution;
 	FEM() : _solver(nullptr_t()), _mesh(nullptr_t()), _time_scheme(nullptr_t()) {}
 	
 	[[deprecated]]
-	FEM(std::shared_ptr<ISolver> solver, std::shared_ptr<IMesh> mesh, std::shared_ptr<ITimeScheme> time_scheme) :
+	FEM(std::shared_ptr<ISparseMatrixSolver> solver, std::shared_ptr<IMesh> mesh, std::shared_ptr<ITimeScheme> time_scheme) :
 		_solver(solver), _mesh(mesh), _time_scheme(time_scheme) {}
 	
 	FEM(std::shared_ptr<IMesh> mesh,
@@ -53,7 +54,7 @@ public:
 					   std::shared_ptr<const std::vector<function2D>> _boundary_conditions_I,
 					   std::shared_ptr<const std::vector<function2D>> _boundary_conditions_II,
 					   std::shared_ptr<const std::vector<function2D>> _boundary_conditions_III,
-					   std::shared_ptr<ISolver> solver,
+					   std::shared_ptr<ISparseMatrixSolver> solver,
 					   std::shared_ptr<ITimeScheme> time_scheme = nullptr_t(),
 					   std::shared_ptr<const std::vector<function2D>> _initial_conditions = nullptr_t()) -> FEM {
 		// Shall I check that mesh is correct?
@@ -70,7 +71,7 @@ public:
 					   std::shared_ptr<const std::vector<function2D>> boundary_conditions_III,
 					   std::shared_ptr<ITimeScheme> time_scheme = nullptr_t(),
 					   std::shared_ptr<const function2D> initial_condition = nullptr_t(),
-					   std::shared_ptr<std::vector<double_t>> times = nullptr_t()) -> FEM {
+					   std::shared_ptr<std::vector<double_t>> times = nullptr_t()) -> NUMERICAL_SOLVERS_API FEM {
 		decltype(auto) lgr = std::make_unique<FileLogger>();
 		try {
 			if (!mesh) throw std::exception("Mesh isn't defined here.");
@@ -88,7 +89,7 @@ public:
 	}
 	~FEM() {}
 
-	inline void set_solver(std::shared_ptr<ISolver> solver) override { _solver = solver; }
+	inline void set_solver(std::shared_ptr<ISparseMatrixSolver> solver) override { _solver = solver; }
 	inline void set_time_scheme(std::shared_ptr<ITimeScheme> time_scheme) override { _time_scheme = time_scheme; }
 	void solve() override;
 	auto get_solution() const -> const std::vector<Vector> & override;

@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "..\..\Include\FiniteMethods\FEM.h"
+#include "Include\FiniteMethods\FEM.h"
 
 void FEM::solve_parabolic() {
     decltype(auto) lgr = std::make_unique<FileLogger>();
@@ -13,15 +13,9 @@ void FEM::solve_parabolic() {
                                                *_initial_conditions,
                                                _mesh,
                                                current_time);
-        _time_scheme->apply_initial_conditions(_solution,
-                                               *_initial_conditions,
-                                               _mesh,
-                                               current_time);
         SparseMatrix G; generate_matrix_G(TempM, G);
         SparseMatrix Mrr; generate_matrix_Mrr(TempM, Mrr);
         SparseMatrix M; generate_matrix_M(TempM, M);
-        decltype(auto) aa = _solution.crbegin();
-        decltype(auto) aqa = *(_solution.crbegin() + 1);
         while (current_time != _times->end()) {
             SparseMatrix A; A = G + Mrr;
             Vector b(points.size());
@@ -69,10 +63,10 @@ void FEM::generate_matrix_G(const SparseMatrix& template_matrix, SparseMatrix& g
         decltype(auto) local_element = _mesh->element_indexes(i);
         std::vector<std::shared_ptr<IPoint>> selected_points;
         for (const auto& v : local_element) selected_points.push_back(_mesh->point(v));
-        decltype(auto) elements_kek = std::dynamic_pointer_cast<CylindricalMesh<Rectangle>>(_mesh)->elements();
+        decltype(auto) elements_kek = std::dynamic_pointer_cast<CylindricalMesh>(_mesh)->elements();
         decltype(auto) element = elements_kek[i];
-        decltype(auto) mu = element.mu();
-        decltype(auto) local_matrix = (1.0 / mu) * element.generate_stiffness_matrix(selected_points);
+        decltype(auto) mu = element->mu();
+        decltype(auto) local_matrix = (1.0 / mu) * element->generate_stiffness_matrix(selected_points);
         generated << std::pair<const DenseMatrix&, const std::vector<size_t>&>(local_matrix, local_element);
     }
 }
@@ -84,9 +78,9 @@ void FEM::generate_matrix_M(const SparseMatrix& template_matrix, SparseMatrix& g
         decltype(auto) local_element = _mesh->element_indexes(i);
         std::vector<std::shared_ptr<IPoint>> selected_points;
         for (const auto& v : local_element) selected_points.push_back(_mesh->point(v));
-        decltype(auto) elements_kek = std::dynamic_pointer_cast<CylindricalMesh<Rectangle>>(_mesh)->elements();
+        decltype(auto) elements_kek = std::dynamic_pointer_cast<CylindricalMesh>(_mesh)->elements();
         decltype(auto) element = elements_kek[i];
-        decltype(auto) local_matrix = element.sigma() * element.generate_mass_matrix(selected_points);
+        decltype(auto) local_matrix = element->sigma() * element->generate_mass_matrix(selected_points);
         generated << std::pair<const DenseMatrix&, const std::vector<size_t>&>(local_matrix, local_element);
     }
 }
@@ -98,10 +92,10 @@ void FEM::generate_matrix_Mrr(const SparseMatrix& template_matrix, SparseMatrix&
         decltype(auto) local_element = _mesh->element_indexes(i);
         std::vector<std::shared_ptr<IPoint>> selected_points;
         for (const auto& v : local_element) selected_points.push_back(_mesh->point(v));
-        decltype(auto) elements_kek = std::dynamic_pointer_cast<CylindricalMesh<Rectangle>>(_mesh)->elements();
+        decltype(auto) elements_kek = std::dynamic_pointer_cast<CylindricalMesh>(_mesh)->elements();
         decltype(auto) element = elements_kek[i];        
-        decltype(auto) mu = element.mu();
-        decltype(auto) local_matrix = (1.0 / mu) * element.generate_potential_matrix(selected_points);
+        decltype(auto) mu = element->mu();
+        decltype(auto) local_matrix = (1.0 / mu) * element->generate_potential_matrix(selected_points);
         generated << std::pair<const DenseMatrix&, const std::vector<size_t>&>(local_matrix, local_element);
     }
 }
@@ -112,9 +106,9 @@ void FEM::generate_vector(const double_t& t, Vector& generated) {
         decltype(auto) local_element = _mesh->element_indexes(i);
         std::vector<std::shared_ptr<IPoint>> selected_points;
         for (const auto& v : local_element) selected_points.push_back(_mesh->point(v));
-        decltype(auto) elements_kek = std::dynamic_pointer_cast<CylindricalMesh<Rectangle>>(_mesh)->elements();
+        decltype(auto) elements_kek = std::dynamic_pointer_cast<CylindricalMesh>(_mesh)->elements();
         decltype(auto) element = elements_kek[i];
-        decltype(auto) local_vector = element.generate_vector(selected_points, t, *_right_side);
+        decltype(auto) local_vector = element->generate_vector(selected_points, t, *_right_side);
         generated << std::pair<const Vector&, const std::vector<size_t>&>(local_vector, local_element);
     }
 }

@@ -1,5 +1,14 @@
 #pragma once
-#include "pch.h"
+
+#include <vector>
+#include <memory>
+
+#include <MathematicalObjects.h>
+#include <MeshHeader.h>
+
+using vector3D   = std::array<double_t, 3>;
+using function2D = std::function<double_t(double_t, double_t, double_t)>;
+using function3D = std::function<vector3D(double_t, double_t, double_t, double_t)>;
 
 class ITimeScheme {
 protected:
@@ -26,6 +35,7 @@ protected:
 						, std::shared_ptr<IMesh> mesh
 						, std::vector<double_t>::const_iterator current_time
 						, const std::vector<Vector>::const_reverse_iterator& last_sltn) = 0;
+
 public:
 	virtual ~ITimeScheme() = default;
 	virtual void apply(SparseMatrix& A
@@ -35,6 +45,7 @@ public:
 					 , std::shared_ptr<IMesh> mesh
 					 , std::vector<double_t>::const_iterator current_time
 					 , const std::vector<Vector>::const_reverse_iterator& last_sltn) = 0;
+	
 	virtual void apply_initial_conditions(std::vector<Vector>& sltns
 										, const function2D& init_cond
 										, std::shared_ptr<IMesh> mesh

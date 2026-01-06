@@ -25,6 +25,12 @@
     <Filter Include="Файлы заголовков\TimeSchemes">
       <UniqueIdentifier>{2f3112bd-497b-461e-9425-748991058ef5}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Исходные файлы\SolutionInterpreters">
+      <UniqueIdentifier>{3353117b-2a48-4117-b004-6763087c6a1d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\SolutionInterpreters">
+      <UniqueIdentifier>{c6fa3ee3-dec0-45e1-b6e2-e907a07473dc}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -57,6 +63,21 @@
     <ClInclude Include="FiniteMethods.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="Include\SolutionInterpreters\ElectricField.h">
+      <Filter>Файлы заголовков\SolutionInterpreters</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\SolutionInterpreters\EMF.h">
+      <Filter>Файлы заголовков\SolutionInterpreters</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\SolutionInterpreters\Potential.h">
+      <Filter>Файлы заголовков\SolutionInterpreters</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ISolutionInterpreter.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="NumericalSolversImport.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -76,6 +97,12 @@
     </ClCompile>
     <ClCompile Include="Source\TimeSchemes\ImplicitTimeScheme.cpp">
       <Filter>Исходные файлы\TimeSchemes</Filter>
+    </ClCompile>
+    <ClCompile Include="Include\SolutionInterpreters\Potential.cpp">
+      <Filter>Исходные файлы\SolutionInterpreters</Filter>
+    </ClCompile>
+    <ClCompile Include="dllmain.cpp">
+      <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
