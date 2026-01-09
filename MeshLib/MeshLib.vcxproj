@@ -154,6 +154,7 @@
     <ClInclude Include="Include\MeshBuffers\CurvedCartesian3DBuffer.h" />
     <ClInclude Include="Include\MeshBuffers\SimpleCartesian3DBuffer.h" />
     <ClInclude Include="Include\MeshBuffers\SimpleCylindrical2DBuffer.h" />
+    <ClInclude Include="Include\MeshBuffers\TimeBuffer.h" />
     <ClInclude Include="Include\MeshElements\Hexahedron.h" />
     <ClInclude Include="Include\MeshElements\Parallelepiped.h" />
     <ClInclude Include="Include\MeshElements\Rectangle.h" />

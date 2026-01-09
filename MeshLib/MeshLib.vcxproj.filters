@@ -141,6 +141,9 @@
     <ClInclude Include="MeshImport.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="Include\MeshBuffers\TimeBuffer.h">
+      <Filter>Файлы заголовков\MeshBuffers</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">

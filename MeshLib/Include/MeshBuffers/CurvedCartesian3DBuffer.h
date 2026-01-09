@@ -6,6 +6,46 @@
 
 using field3D = std::pair<std::array<size_t, 6>, std::array<double_t, 3>>;
 
+/*
+[lines amount x] 3 [lines amount y] 3 [lines amount z] 3
+
+[field description of points]
+
+0.0 0.0 0.0     0.5 0.0 0.0     1.0 0.0 0.0
+0.0 0.5 0.2     0.5 0.5 0.2     1.0 0.5 0.2
+0.0 1.0 0.0     0.5 1.0 0.0     1.0 1.0 0.0
+
+0.0 0.0 0.5     0.5 0.0 0.5     1.0 0.0 0.5
+0.0 0.5 0.5     0.5 0.5 0.5     1.0 0.5 0.5
+0.0 1.0 0.5     0.5 1.0 0.5     1.0 1.0 0.5
+
+0.0 0.0 1.0     0.5 0.0 1.0     1.0 0.0 1.0
+0.0 0.5 0.8     0.5 0.5 0.8     1.0 0.5 0.8
+0.0 1.0 1.0     0.5 1.0 1.0     1.0 1.0 1.0
+[unique areas amount] 1
+
+[unique areas description]
+1 0 2 0 2 0 2
+
+[unique areas coefficients description]
+1 1.0 1.0
+
+[delimiters above X description] 1 1.0 1 1.0
+[delimiters above Y description] 1 1.0 1 1.0
+[delimiters above Z description] 1 1.0 1 1.0
+
+[bordersAmount] 6
+
+[borders description]
+1 1 0 2 0 0 0 2
+1 1 0 2 2 2 0 2
+1 1 0 0 0 2 0 2
+1 1 2 2 0 2 0 2
+1 1 0 2 0 2 0 0
+1 1 0 2 0 2 2 2
+*/
+
+
 class CurvedCartesian3DBuffer final : public IMeshBuffer {
 private:
 	size_t _additional_surfaces_amount_x;
