@@ -1,9 +1,9 @@
+#include <TasksHeader.h>
 #include <FiniteMethods.h>
 #include <Solvers.h>
 #include <MeshHeader.h>
 #include <LoggersHeader.h>
 #include <MathematicalObjects.h>
-
 #include <iomanip>
 
 static void 
@@ -142,5 +142,14 @@ test_scalar() {
 	}
 }
 
+static void
+test_IO() {	
+	//decltype(auto) a = TasksIO::read_direct_task_info("wefwe");
+	//decltype(auto) afe = TasksIO::read_inverse_task_info("wefwe");
+	//decltype(auto) receivers_buffer = TasksIO::read_receivers_info("..\\Data\\Input\\Receivers.txt");
+	decltype(auto) efe = TasksIO::cpp_govno();
+}
+
 int main() {
+	test_IO();
 }
