@@ -146,8 +146,7 @@ static void
 test_IO() {	
 	//decltype(auto) a = TasksIO::read_direct_task_info("wefwe");
 	//decltype(auto) afe = TasksIO::read_inverse_task_info("wefwe");
-	//decltype(auto) receivers_buffer = TasksIO::read_receivers_info("..\\Data\\Input\\Receivers.txt");
-	decltype(auto) efe = TasksIO::cpp_govno();
+	decltype(auto) receivers_buffer = TasksIO::read_receivers_info("..\\Data\\Input\\Receivers.txt");
 }
 
 int main() {

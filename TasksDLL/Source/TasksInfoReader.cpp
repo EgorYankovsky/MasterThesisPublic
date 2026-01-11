@@ -16,12 +16,48 @@ auto TasksIO::cpp_govno() -> int {
 }
 
 
-auto TASKS_API
+auto
 TasksIO::read_receivers_info(const std::string& file_path) -> ReceiversBuffer {
-	//decltype(auto) flgr = std::make_shared<FileLogger>();
-	//decltype(auto) clgr = std::make_shared<ConsoleLogger>();
+
+	auto test_pws = []() -> bool {
+		STARTUPINFOA si = { sizeof(STARTUPINFOA) };
+		PROCESS_INFORMATION pi = { 0 };
+		std::string cmd = "powershell.exe -Command \"$PSVersionTable.PSVersion.Major\"";
+		if (CreateProcessA(NULL, (LPSTR)cmd.c_str(), NULL, NULL,
+			FALSE, CREATE_NO_WINDOW, NULL, NULL, &si, &pi)) {
+			WaitForSingleObject(pi.hProcess, 3000);
+			DWORD exitCode;
+			GetExitCodeProcess(pi.hProcess, &exitCode);
+			CloseHandle(pi.hProcess);
+			CloseHandle(pi.hThread);
+			return (exitCode != STILL_ACTIVE);
+		}
+		return false;
+		};
+
+	auto select_points = [](std::vector<receiver>& receivers
+						  , std::vector<std::string>::iterator& content_iter) {
+			std::regex pattern(R"([+-]?\d+\.\d+E[+-]\d+)");
+			auto begin = std::sregex_iterator(content_iter->begin(), content_iter->end(), pattern);
+			auto end = std::sregex_iterator();
+			for (std::sregex_iterator i = begin; i != end;) 
+				receivers.push_back(receiver{ std::stod(i++->str()),
+											  std::stod(i++->str()), 
+											  std::stod(i++->str())});
+			content_iter++;
+		};
+
+
+
+
+	decltype(auto) flgr = std::make_shared<FileLogger>();
+	decltype(auto) clgr = std::make_shared<ConsoleLogger>();
 	try {
+		if (!test_pws())
+			throw std::exception("Powershell test execution failed. Fill Receivers.txt by yourself or install script runner.");
 		std::string file_to_read = file_path;
+		decltype(auto) status1 = std::filesystem::exists(file_path);
+		bool status2 = status1 ? std::filesystem::is_empty(file_path) : false;
 		while (!std::filesystem::exists(file_path) || std::filesystem::is_empty(file_path)) {
 			std::ostringstream oss;
 			oss << "Failed to read " << file_path << "\n";
@@ -30,8 +66,9 @@ TasksIO::read_receivers_info(const std::string& file_path) -> ReceiversBuffer {
 				file_to_read = _default_receivers_info_path;
 			}
 			oss << "Receivers generation script started." << "\n";
-			//clgr->write_warning_message(oss.str());
-			system(_pws_script_location.c_str());
+			clgr->write_warning_message(oss.str());
+			decltype(auto) cmd_to_run = _command_name + " " + _pws_script_location;
+			system(cmd_to_run.c_str());
 		}
 		std::ifstream fin(file_to_read);
 		if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
@@ -54,12 +91,17 @@ TasksIO::read_receivers_info(const std::string& file_path) -> ReceiversBuffer {
 		decltype(auto) content_iter = content_lines.begin();
 
 
+		size_t receivers_amount = std::stoull(*content_iter++);
+		std::vector<receiver> receivers{};
+		while (content_iter != content_lines.end()) select_points(receivers, content_iter);
+
+		return ReceiversBuffer(receivers_amount, receivers);
 	}
 	catch (const std::runtime_error& rterr) {
-		//flgr->write_alert_message(std::string("Runtime error during reading area info file. ") + rterr.what());
+		flgr->write_alert_message(std::string("Runtime error during reading area info file. ") + rterr.what());
 	}
 	catch (const std::exception&) {
-		//flgr->write_alert_message("Unexpected failure during reading area info file.");
+		flgr->write_alert_message("Unexpected failure during reading area info file.");
 	}
 	return ReceiversBuffer();
 }

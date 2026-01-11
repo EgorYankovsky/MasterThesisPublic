@@ -6,6 +6,9 @@
 
 #include "TasksImport.h"
 
+// [0] -> center x position
+// [1] -> center y position
+// [2] -> radius
 using receiver = std::array<double_t, 3>;
 
 /*

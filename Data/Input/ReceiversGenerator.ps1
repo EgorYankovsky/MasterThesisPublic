@@ -14,11 +14,11 @@ catch {
 }
 
 # reading info above X.
-$info  = Read-Host "Enter x start: "
+$info  = Read-Host "Enter x start"
 $x_start  = $null
 $status  = [double]::TryParse($info, [ref]$x_start)
 if (-not $status) { Throw [System.Exception]::new("Failed to convert $info to double.") }
-$info  = Read-Host "Enter x end: "
+$info  = Read-Host "Enter x end"
 $x_end  = $null
 $status  = [double]::TryParse($info, [ref]$x_end)
 if (-not $status) { Throw [System.Exception]::new("Failed to convert $info to double.") }
@@ -30,15 +30,15 @@ if ($x_start > $x_end) { Throw [System.Exception]::new("Start value ($x_start) i
 if ($x_amount -le 0) { Throw [System.Exception]::new("Amount of receivers above x ($x_amount)  must be non-negative.") }
 
 # reading info above Y.
-$info  = Read-Host "Enter y start: "
+$info  = Read-Host "Enter y start"
 $y_start  = $null
 $status  = [double]::TryParse($info, [ref]$y_start)
 if (-not $status) { Throw [System.Exception]::new("Failed to convert $info to double.") }
-$info  = Read-Host "Enter y end: "
+$info  = Read-Host "Enter y end"
 $y_end  = $null
 $status  = [double]::TryParse($info, [ref]$y_end)
 if (-not $status) { Throw [System.Exception]::new("Failed to convert $info to double.") }
-$info  = Read-Host "Enter receivers amount above Y line: "
+$info  = Read-Host "Enter receivers amount above Y line"
 $y_amount  = $null
 $status  = [int]::TryParse($info, [ref]$y_amount)
 if (-not $status) { Throw [System.Exception]::new("Failed to convert $info to int.") }
@@ -48,7 +48,7 @@ if ($y_amount -le 0) { Throw [System.Exception]::new("Amount of receivers above 
 $x_step = ($x_end - $x_start) / [double]$x_amount
 $y_step = ($y_end - $y_start) / [double]$y_amount
 
-$max_radius = [Math]::Min($x_step, $y_step)
+$max_radius = 0.5 * [Math]::Min($x_step, $y_step)
 
 $info = Read-Host "Enter receivers loop radius (it MUST BE LESS than $max_radius): "
 $radius = $null
@@ -57,7 +57,7 @@ if (-not $status) { Throw [System.Exception]::new("Failed to convert $info to do
 if ($radius -ge $max_radius) { Throw [System.Exception]::new("Radius ($radius) must be less than max radius ($max_radius).") }
 
 
-$receivers_amount = $x_amount * $y_amount
+$receivers_amount = ($x_amount + 1) * ($y_amount + 1)
 Add-Content -Path $file_path -Value "[Receivers amount] $receivers_amount" 
 for ($j = 0; $j -le $y_amount; $j++) {
 	for ($i = 0; $i -le $x_amount; $i++) {
