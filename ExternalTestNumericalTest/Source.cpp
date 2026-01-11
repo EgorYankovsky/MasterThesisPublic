@@ -144,9 +144,10 @@ test_scalar() {
 
 static void
 test_IO() {	
-	//decltype(auto) a = TasksIO::read_direct_task_info("wefwe");
+	decltype(auto) a = TasksIO::read_direct_task_info("..\\Data\\Input\\DirectTaskInfo.txt");
+	std::cout << "ewfw";
 	//decltype(auto) afe = TasksIO::read_inverse_task_info("wefwe");
-	decltype(auto) receivers_buffer = TasksIO::read_receivers_info("..\\Data\\Input\\Receivers.txt");
+	//decltype(auto) receivers_buffer = TasksIO::read_receivers_info("..\\Data\\Input\\Receivers.txt");
 }
 
 int main() {

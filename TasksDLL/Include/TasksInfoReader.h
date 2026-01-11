@@ -12,12 +12,11 @@ namespace TasksIO {
 	const std::string _command_name = "powershell.exe -ExecutionPolicy Bypass -File";
 	const std::string _pws_script_location = "..\\Data\\Input\\ReceiversGenerator.ps1";
 	
-	TASKS_API auto read_direct_task_info(const std::string&) -> DirectTaskBuffer;
-	TASKS_API auto read_inverse_task_info(const std::string&) -> InverseTaskBuffer;
-	auto TASKS_API cpp_govno() -> int;
+	auto TASKS_API read_direct_task_info(const std::string&)->DirectTaskBuffer;
+	[[deprecated]] auto TASKS_API read_inverse_task_info(const std::string&) -> InverseTaskBuffer;
 	auto TASKS_API read_receivers_info(const std::string&) -> ReceiversBuffer;
 
-	TASKS_API auto read_direct_task_info() -> DirectTaskBuffer;
-	TASKS_API auto read_inverse_task_info() -> InverseTaskBuffer;
-	TASKS_API auto read_receivers_info() -> ReceiversBuffer;
+	auto TASKS_API read_direct_task_info()->DirectTaskBuffer;
+	[[deprecated]] auto TASKS_API read_inverse_task_info()->InverseTaskBuffer;
+	auto TASKS_API read_receivers_info() -> ReceiversBuffer;
 }

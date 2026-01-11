@@ -7,7 +7,7 @@ if ($($args.Count) -eq 0) { $file_name = $default_file_name }
 if ($($args.Count) -gt 0) { $file_name = $args[0] }
 $file_path = $script_path + "\" + $file_name
 try {
-	Clear-Content -Path $file_name
+	Clear-Content -Path $file_path
 }
 catch {
 	Write-Host "Can't find file $filename. Clearing document passed."

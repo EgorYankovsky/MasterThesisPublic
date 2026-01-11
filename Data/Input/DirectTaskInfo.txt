@@ -1,0 +1,3 @@
+[Amount of additional layers] 1
+[Electric density] 10.0
+[Induction loop radius] 20.0
