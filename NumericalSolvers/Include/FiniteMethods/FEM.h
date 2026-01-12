@@ -8,14 +8,19 @@
 
 class NUMERICAL_SOLVERS_API FEM : public INumericalMethod {
 private:
+
+	// Necessary functions.
+
 	std::shared_ptr<const function2D> _right_side;
 	std::shared_ptr<const function2D> _initial_conditions;
 	std::shared_ptr<const std::vector<function2D>> _boundary_conditions_I;
 	std::shared_ptr<const std::vector<function2D>> _boundary_conditions_II;
 	std::shared_ptr<const std::vector<function2D>> _boundary_conditions_III;
 
+	// Time partition.
 	std::shared_ptr<std::vector<double_t>> _times;
 
+	// SLAE solver.
 	std::shared_ptr<ISparseMatrixSolver> _solver;
 	std::shared_ptr<IMesh> _mesh;
 	std::shared_ptr<ITimeScheme> _time_scheme;

@@ -91,7 +91,7 @@ CylindricalMesh::get_points_indexes(std::shared_ptr<IPoint> pnt) const -> const 
 		else throw std::exception("NN point type");
 		decltype(auto) r_index = binary_search_interval(r, _r);
 		decltype(auto) z_index = binary_search_interval(z, _z);
-		decltype(auto) indx = z_index * _r.size() + r_index;
+		decltype(auto) indx = z_index * (_r.size() - 1) + r_index;
 		return _elements_indexes[indx];
 	}
 	catch (const std::exception& ex) {

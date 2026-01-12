@@ -6,8 +6,15 @@
 #include <MathematicalObjects.h>
 #include <MeshHeader.h>
 
+// [0] - x component
+// [1] - y component
+// [2] - z component
 using vector3D   = std::array<double_t, 3>;
+
+// Scalar function f(r, z, t) => const.
 using function2D = std::function<double_t(double_t, double_t, double_t)>;
+
+// Vector-function F(x, y, z, t) => (c1, c2, c3).
 using function3D = std::function<vector3D(double_t, double_t, double_t, double_t)>;
 
 class ITimeScheme {

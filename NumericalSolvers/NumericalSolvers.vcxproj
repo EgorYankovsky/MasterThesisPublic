@@ -150,6 +150,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="FiniteMethods.h" />
+    <ClInclude Include="Include\BasisFunctions.h" />
     <ClInclude Include="Include\FiniteMethods\FEM.h" />
     <ClInclude Include="Include\FiniteMethods\VectorFEM.h" />
     <ClInclude Include="Include\INumericalMethod.h" />
@@ -174,6 +175,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="Source\BasisFunctions.cpp" />
     <ClCompile Include="Source\FiniteMethods\FEM.cpp" />
     <ClCompile Include="Source\FiniteMethods\VectorFEM.cpp" />
     <ClCompile Include="Source\TimeSchemes\ExplicitTimeScheme.cpp" />
