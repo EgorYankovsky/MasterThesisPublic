@@ -271,5 +271,5 @@ test_IO() {
 }
 
 int main() {
-	Tests::s_e_test_constant();
+	Tests::s_p_test_constant();
 }
