@@ -8,6 +8,8 @@
 #include <random>
 #include <limits>
 
+#include "TestsHeader.h"
+
 static void 
 test_vector() {
 	// space mesh.
@@ -72,7 +74,7 @@ test_vector() {
 	}
 }
 
-const std::string _test_output_path = "..\\Data\\Output\\TestTable.txt";
+//const std::string _test_output_path = "..\\Data\\Output\\TestTable.txt";
 
 static void test_constant() {
 
@@ -86,7 +88,7 @@ static void test_constant() {
 
 	decltype(auto) mesh_buffer = std::make_shared<SimpleCylindrical2DBuffer>(
 		std::vector<double_t> {gen_r_min, gen_r_max},									// r
-		std::vector<std::pair<size_t, double_t>> { {delims_r, 1.0}, },				// r delim
+		std::vector<std::pair<size_t, double_t>> { {delims_r, 1.0}, },					// r delim
 		std::vector<double_t> {gen_z_min, gen_z_max},									// z
 		std::vector<std::pair<size_t, double_t>> { {delims_z, 1.0}},				// z delim
 		1,																	// unique areas amount
@@ -269,5 +271,5 @@ test_IO() {
 }
 
 int main() {
-	test_constant();
+	Tests::s_e_test_constant();
 }
