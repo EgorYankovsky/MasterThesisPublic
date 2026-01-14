@@ -225,7 +225,15 @@ test_scalar() {
 	
 	// Time parameters
 	auto initial_condition = [](double_t r, double_t z, double_t t) -> double_t { return r * t; };
-	std::vector<double_t> times = { 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0 };
+	std::vector<double_t> times = { 0.0, 10.0 };
+	decltype(auto) time_buffer = std::make_shared<TimeBuffer>(
+		  std::vector<double_t> {0.0, 10.0}
+		, std::vector<std::pair<size_t, double_t>> {{5, 1.0}}
+		, TimeScheme::Implicit
+		, 2);
+	decltype(auto) time_generator = std::make_shared<TimeMeshGenerator>(*time_buffer);
+
+	decltype(auto) time_mesh = time_generator->generate();
 	decltype(auto) ptimes = std::make_shared<std::vector<double_t>>(times);
 	decltype(auto) time_scheme = std::make_shared<ImplicitTimeScheme>(ImplicitTimeScheme::create(2));
 
@@ -246,7 +254,7 @@ test_scalar() {
 		, nullptr_t()
 		, time_scheme
 		, std::make_shared<function2D>(initial_condition)
-		, ptimes);
+		, time_mesh);
 	num_fem_solver.set_solver(slvr);
 	num_fem_solver.solve();
 	decltype(auto) sln = num_fem_solver.get_solution();
@@ -271,5 +279,5 @@ test_IO() {
 }
 
 int main() {
-	Tests::s_p_test_constant();
+	Tests::s_e_test_constant();
 }

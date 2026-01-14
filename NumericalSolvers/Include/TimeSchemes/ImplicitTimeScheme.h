@@ -52,6 +52,11 @@ public:
 								, std::vector<double_t>::iterator&) override;
 	
 	void apply_initial_conditions(std::vector<Vector>& sltns
+								, const function2D& init_cond
+								, std::shared_ptr<IMesh> mesh
+								, std::vector<double_t>::const_iterator&) override;
+	
+	void apply_initial_conditions(std::vector<Vector>& sltns
 								, const function3D& init_cond
 								, std::shared_ptr<IMesh> mesh
 								, std::vector<double_t>::iterator&) override;

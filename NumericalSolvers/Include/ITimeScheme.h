@@ -45,6 +45,7 @@ protected:
 
 public:
 	virtual ~ITimeScheme() = default;
+
 	virtual void apply(SparseMatrix& A
 					 , const SparseMatrix& M
 					 , Vector& b
@@ -57,6 +58,11 @@ public:
 										, const function2D& init_cond
 										, std::shared_ptr<IMesh> mesh
 										, std::vector<double_t>::iterator& current_time) = 0;
+	
+	virtual void apply_initial_conditions(std::vector<Vector>& sltns
+										, const function2D& init_cond
+										, std::shared_ptr<IMesh> mesh
+										, std::vector<double_t>::const_iterator& current_time) = 0;
 
 	virtual void apply_initial_conditions(std::vector<Vector>& sltns
 										, const function3D& init_cond

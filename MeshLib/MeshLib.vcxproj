@@ -162,10 +162,12 @@
     <ClInclude Include="Include\Meshes\CartesianHexahedronMesh.h" />
     <ClInclude Include="Include\Meshes\CartesianMesh.h" />
     <ClInclude Include="Include\Meshes\CylindricalMesh.h" />
+    <ClInclude Include="Include\Meshes\TimeMesh.h" />
     <ClInclude Include="Include\MeshGenerators.h" />
     <ClInclude Include="Include\MeshGenerators\CurvedCartesian3DMeshGenerator.h" />
     <ClInclude Include="Include\MeshGenerators\SimpleCartesian3DMeshGenerator.h" />
     <ClInclude Include="Include\MeshGenerators\SimpleCylindrical2DMeshGenerator.h" />
+    <ClInclude Include="Include\MeshGenerators\TimeMeshGenerator.h" />
     <ClInclude Include="Include\MeshPrimitives.h" />
     <ClInclude Include="Include\MeshPrimitives\Borders.h" />
     <ClInclude Include="Include\MeshPrimitives\Edge.h" />
@@ -192,9 +194,11 @@
     <ClCompile Include="Source\Meshes\CartesianHexahedronMesh.cpp" />
     <ClCompile Include="Source\Meshes\CartesianMesh.cpp" />
     <ClCompile Include="Source\Meshes\CylindricalMesh.cpp" />
+    <ClCompile Include="Source\Meshes\TimeMesh.cpp" />
     <ClCompile Include="Source\MeshGenerators\CurvedCartesian3DMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshGenerators\SimpleCartesian3DMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshGenerators\SimpleCylindrical2DMeshGenerator.cpp" />
+    <ClCompile Include="Source\MeshGenerators\TimeMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshReaders.cpp" />
     <ClCompile Include="Source\MeshWriters.cpp" />
     <ClCompile Include="Source\Splines\CurveSpline.cpp" />

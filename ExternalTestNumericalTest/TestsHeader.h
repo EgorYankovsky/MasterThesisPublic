@@ -60,8 +60,17 @@ namespace Tests {
 	auto scalar_test_buffer_generator(const double_t&, const double_t&, const size_t&,
 									  const double_t&, const double_t&, const size_t&) -> std::shared_ptr<SimpleCylindrical2DBuffer>;
 
+	auto time_buffer_generator(const double_t&, const double_t&, const size_t&) -> std::shared_ptr<TimeBuffer>;
+
 	void generate_random_points(std::vector<std::shared_ptr<PointRZ>>&
 							  , const size_t&
+							  , const double_t&, const double_t&
+							  , const double_t&, const double_t&);
+	
+	void generate_random_points(std::vector<std::shared_ptr<PointRZ>>&
+							  , std::vector<double_t>&
+							  , const size_t&
+							  , const double_t&, const double_t&
 							  , const double_t&, const double_t&
 							  , const double_t&, const double_t&);
 

@@ -7,10 +7,10 @@ private:
 	SimpleCylindrical2DBuffer _buffer;
 	std::shared_ptr<CylindricalMesh> _mesh;
 
-	virtual void generate_points() override;
-	virtual void generate_elements() override;
-	virtual void generate_edges() override;
-	virtual void generate_borders() override;
+	void generate_points() override;
+	void generate_elements() override;
+	void generate_edges() override;
+	void generate_borders() override;
 
 public:
 	SimpleCylindrical2DMeshGenerator() {}

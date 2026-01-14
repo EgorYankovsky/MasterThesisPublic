@@ -84,6 +84,23 @@ void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 	}
 }
 
+void 
+ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
+										   , const function2D& init_cond
+										   , std::shared_ptr<IMesh> mesh
+										   , std::vector<double_t>::const_iterator& time) {
+	for (size_t itr(0); itr < _basis_num; ++itr) {
+		decltype(auto) points = mesh->points();
+		Vector v(points.size());
+		for (size_t i(0); i < v.get_size(); ++i) {
+			decltype(auto) pnt = std::dynamic_pointer_cast<PointRZ>(points[i]);
+			v(i) = init_cond(pnt->r, pnt->z, *time);
+		}
+		sltns.push_back(v);
+		time++;
+	}
+}
+
 void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 												, const function3D& init_cond
 												, std::shared_ptr<IMesh> mesh

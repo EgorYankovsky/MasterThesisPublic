@@ -144,6 +144,12 @@
     <ClInclude Include="Include\MeshBuffers\TimeBuffer.h">
       <Filter>Файлы заголовков\MeshBuffers</Filter>
     </ClInclude>
+    <ClInclude Include="Include\Meshes\TimeMesh.h">
+      <Filter>Файлы заголовков\Meshes</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\MeshGenerators\TimeMeshGenerator.h">
+      <Filter>Файлы заголовков\MeshGenerators</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -187,6 +193,12 @@
     </ClCompile>
     <ClCompile Include="Source\MeshReaders.cpp">
       <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\MeshGenerators\TimeMeshGenerator.cpp">
+      <Filter>Исходные файлы\MeshGenerators</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Meshes\TimeMesh.cpp">
+      <Filter>Исходные файлы\Meshes</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

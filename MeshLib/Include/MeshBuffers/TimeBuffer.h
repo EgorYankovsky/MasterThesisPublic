@@ -3,6 +3,8 @@
 #include <cmath>
 #include <vector>
 
+#include "MeshImport.h"
+
 enum TimeScheme {
 	NotStated,
 	Explicit,
@@ -10,7 +12,7 @@ enum TimeScheme {
 	Krank_Nicholson
 };
 
-class TimeBuffer final {
+class MESHES_API TimeBuffer final {
 private:
 	std::vector<double_t> _times;
 	std::vector<std::pair<size_t, double_t>> _times_delimeters;
