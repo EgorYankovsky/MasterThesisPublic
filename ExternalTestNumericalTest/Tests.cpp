@@ -355,6 +355,41 @@ Tests::s_e_test_constant(const std::string& file_name) {
 
 void 
 Tests::s_e_test_linear_r(const std::string& file_name = "ScalarEllipticalLinearR.txt") {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 4.0; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 4.0 / (r * r); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return 4.0; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		//std::ostream& output_stream = fout;				// File
+		std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
