@@ -119,7 +119,7 @@ Tests::elliptic_test_engine(std::ostream& output_stream
 		for (size_t i(0); i < sln.size(); ++i) {
 			output_stream << "Solution index: " << i << std::endl;
 			for (size_t gg(0); gg < 120; ++gg) output_stream << "-"; output_stream << std::endl;
-			print_template_line<std::string>(output_stream, "R", "Z", "t", "U", "Uh", "|U - Uh|", "|U - Uh|/U");
+			print_latex_template_line<std::string>(output_stream, "R", "Z", "t", "U", "Uh", "|U - Uh|", "|U - Uh|/U");
 			for (size_t j(0); j < points.size(); ++j) {
 				decltype(auto) ans = test_u->operator()(points[j]->r, points[j]->z, 0.0);
 				decltype(auto) points_indexes = mesh->get_points_indexes(points[j]);
@@ -130,7 +130,7 @@ Tests::elliptic_test_engine(std::ostream& output_stream
 				decltype(auto) ans_numeric = BasisFunctions::q4(q, selected_points, points[j]->r, points[j]->z);
 				decltype(auto) abs_diff_curr = abs(ans - ans_numeric);
 				decltype(auto) rel_diff_curr = abs((ans - ans_numeric) / ans);
-				print_template_line<double_t>(output_stream, points[j]->r, points[j]->z, 0.0,
+				print_latex_template_line<double_t>(output_stream, points[j]->r, points[j]->z, 0.0,
 					ans, ans_numeric, abs_diff_curr, rel_diff_curr);
 				abs_diffs[test_iter][j] = abs_diff_curr;
 			}
@@ -145,10 +145,10 @@ Tests::elliptic_test_engine(std::ostream& output_stream
 		output_stream << std::setprecision(8) << std::scientific <<
 			"R: " << points[i]->r << " Z: " << points[i]->z << " t: " << 0.0 << std::endl;
 		for (size_t gg(0); gg < 60; ++gg) output_stream << "-"; output_stream << std::endl;
-		print_template_line1<std::string, std::string>(output_stream, "k", "|U - Uh|", "D1 / D2", "Log(D1 / D2)");
+		print_latex_template_line1<std::string, std::string>(output_stream, "k", "|U - Uh|", "D1 / D2", "Log(D1 / D2)");
 		for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
 			if (test_iter == 0)
-				print_template_line1<size_t, double_t>(output_stream, 1, abs_diffs[test_iter][i], 0.0, INFINITE);
+				print_latex_template_line1<size_t, double_t>(output_stream, 1, abs_diffs[test_iter][i], 0.0, INFINITE);
 			else {
 				double_t kek(0.0);
 				try {
@@ -157,7 +157,7 @@ Tests::elliptic_test_engine(std::ostream& output_stream
 				catch (const std::exception&) {
 					kek = INFINITE;
 				}
-				print_template_line1<size_t, double_t>(output_stream, pow(2, test_iter), abs_diffs[test_iter][i], kek, log2(kek));
+				print_latex_template_line1<size_t, double_t>(output_stream, pow(2, test_iter), abs_diffs[test_iter][i], kek, log2(kek));
 			}
 		}
 		output_stream << std::endl << std::endl << std::endl;
@@ -236,7 +236,7 @@ Tests::parabolic_test_engine(std::ostream& output_stream
 
 
 		for (size_t gg(0); gg < 120; ++gg) output_stream << "-"; output_stream << std::endl;
-		print_template_line<std::string>(output_stream, "R", "Z", "t", "U", "Uh", "|U - Uh|", "|U - Uh|/U");
+		print_latex_template_line<std::string>(output_stream, "R", "Z", "t", "U", "Uh", "|U - Uh|", "|U - Uh|/U");
 		for (size_t pnt_indx(0); pnt_indx < points.size(); ++pnt_indx) {
 			// Find necessary solution indexes.
 			decltype(auto) ans = test_u->operator()(points[pnt_indx]->r, points[pnt_indx]->z, points_times[pnt_indx]);
@@ -278,7 +278,7 @@ Tests::parabolic_test_engine(std::ostream& output_stream
 
 			decltype(auto) abs_diff_curr = abs(ans - num_sln);
 			decltype(auto) rel_diff_curr = abs((ans - num_sln) / ans);
-			print_template_line<double_t>(output_stream, points[pnt_indx]->r, points[pnt_indx]->z, points_times[pnt_indx], ans, num_sln, abs_diff_curr, rel_diff_curr);
+			print_latex_template_line<double_t>(output_stream, points[pnt_indx]->r, points[pnt_indx]->z, points_times[pnt_indx], ans, num_sln, abs_diff_curr, rel_diff_curr);
 
 			abs_diffs[test_iter][pnt_indx] = abs_diff_curr;
 
@@ -294,11 +294,11 @@ Tests::parabolic_test_engine(std::ostream& output_stream
 		output_stream << std::setprecision(8) << std::scientific <<
 			"R: " << points[i]->r << " Z: " << points[i]->z << " t: " << points_times[i] << std::endl;
 		for (size_t gg(0); gg < 60; ++gg) output_stream << "-"; output_stream << std::endl;
-		print_template_line1<std::string, std::string>(output_stream, "k", "|U - Uh|", "D1 / D2", "Log(D1 / D2)");
+		print_latex_template_line1<std::string, std::string>(output_stream, "k", "|U - Uh|", "D1 / D2", "Log(D1 / D2)");
 		
 		for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
 			if (test_iter == 0)
-				print_template_line1<size_t, double_t>(output_stream, 1, abs_diffs[test_iter][i], 0.0, INFINITE);
+				print_latex_template_line1<size_t, double_t>(output_stream, 1, abs_diffs[test_iter][i], 0.0, INFINITE);
 			else {
 				double_t kek(0.0);
 				try {
@@ -307,7 +307,7 @@ Tests::parabolic_test_engine(std::ostream& output_stream
 				catch (const std::exception&) {
 					kek = INFINITE;
 				}
-				print_template_line1<size_t, double_t>(output_stream, pow(2, test_iter), abs_diffs[test_iter][i], kek, log2(kek));
+				print_latex_template_line1<size_t, double_t>(output_stream, pow(2, test_iter), abs_diffs[test_iter][i], kek, log2(kek));
 			}
 		}
 		output_stream << std::endl << std::endl << std::endl;
@@ -337,8 +337,8 @@ Tests::s_e_test_constant(const std::string& file_name) {
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
 		std::ofstream fout(writing_path);
-		std::ostream& output_stream = fout;				// File
-		//std::ostream& output_stream = std::cout;		// Console
+		//std::ostream& output_stream = fout;				// File
+		std::ostream& output_stream = std::cout;		// Console
 
 		elliptic_test_engine(output_stream, tests_iterations_amount,
 							 gen_r_min, gen_r_max, delims_r,

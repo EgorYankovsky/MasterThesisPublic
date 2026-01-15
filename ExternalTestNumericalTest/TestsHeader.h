@@ -38,13 +38,57 @@ namespace Tests {
 							 const T& column1, const T& column2, const T& column3
 						   , const T& column4, const T& column5, const T& column6, const T& column7) {
 		stream_out << "| " << std::scientific << std::setprecision(8) 
-						   << std::setw(14) << column1 << " | "
-						   << std::setw(14) << column2 << " | "
-						   << std::setw(14) << column3 << " | "
-						   << std::setw(14) << column4 << " | "
-						   << std::setw(14) << column5 << " | "
-						   << std::setw(14) << column6 << " | "
-						   << std::setw(14) << column7 << " |" << std::endl;
+						   << std::setw(15) << column1 << " | "
+						   << std::setw(15) << column2 << " | "
+						   << std::setw(15) << column3 << " | "
+						   << std::setw(15) << column4 << " | "
+						   << std::setw(15) << column5 << " | "
+						   << std::setw(15) << column6 << " | "
+						   << std::setw(15) << column7 << " |" << std::endl;
+	}
+	
+	/*
+	\hline
+  1 & -1.0755e+03 & -2.2975e+02 & 1.7449e+02 & -2.9750e+01 \\
+  \hline
+  2 & -1.0262e+03 & -2.4095e+02 & 4.9263e+01 & -1.1196e+01 \\
+  \hline
+  3 & -1.0078e+03 & -2.4556e+02 & 1.8485e+01 & -4.6125e+00 \\
+  \hline
+  4 & -9.9912e+02 & -2.4780e+02 & 8.6397e+00 & -2.2385e+00 \\
+  \hline
+  5 & -9.9503e+02 & -2.4888e+02 & 4.0910e+00 & -1.0801e+00 \\
+  \hline
+  6 & -9.9309e+02 & -2.4940e+02 & 1.9469e+00 & -5.1964e-01 \\
+  \hline
+  7 & -9.9216e+02 & -2.4965e+02 & 9.2713e-01 & -2.4975e-01 \\
+  \hline
+  8 & -9.9172e+02 & -2.4977e+02 & 4.3971e-01 & -1.1997e-01 \\
+  \hline
+  9 & -9.9151e+02 & -2.4982e+02 & 2.0628e-01 & -5.7640e-02 \\
+  \hline
+  10 & -9.9142e+02 & -2.4985e+02 & 9.4383e-02 & -2.7719e-02 \\
+  \hline
+  11 & -9.9138e+02 & -2.4987e+02 & 4.0732e-02 & -1.3362e-02 \\
+  \hline
+  12 & -9.9136e+02 & -2.4987e+02 & 1.4992e-02 & -6.4710e-03 \\
+  \hline
+  13 & -9.9136e+02 & -2.4987e+02 & 2.6477e-03 & -3.1644e-03 \\
+  \hline */
+
+
+	template <typename T>
+	void print_latex_template_line(std::ostream& stream_out,
+							 const T& column1, const T& column2, const T& column3
+						   , const T& column4, const T& column5, const T& column6, const T& column7) {
+		stream_out << std::scientific << std::setprecision(8) 
+				   << std::setw(15) << column1 << " & "
+				   << std::setw(15) << column2 << " & "
+				   << std::setw(15) << column3 << " & "
+				   << std::setw(15) << column4 << " & "
+				   << std::setw(15) << column5 << " & "
+				   << std::setw(15) << column6 << " & "
+				   << std::setw(15) << column7 << " \\\\" << std::endl << "\\hline" << std::endl;
 	}
 
 	template <typename T1, typename T2>
@@ -52,9 +96,21 @@ namespace Tests {
 							, const T1& column1, const T2& column2, const T2& column3, const T2& column4) {
 		stream_out << "| " << std::scientific << std::setprecision(8)
 			<< std::setw(5) << column1 << " | "
-			<< std::setw(14) << column2 << " | "
-			<< std::setw(14) << column3 << " | "
-			<< std::setw(14) << column4 << " |" << std::endl;
+			<< std::setw(15) << column2 << " | "
+			<< std::setw(15) << column3 << " | "
+			<< std::setw(15) << column4 << " |" << std::endl;
+	}
+
+	template <typename T1, typename T2>
+	void print_latex_template_line1(std::ostream& stream_out
+							, const T1& column1, const T2& column2, const T2& column3, const T2& column4) {
+		stream_out << std::scientific << std::setprecision(8)
+			<< std::setw(15) << column1 << " & "
+			<< std::setw(15) << column2 << " & "
+			<< std::setw(15) << column3 << " & "
+			<< std::setw(15) << column4 << " \\\\" << std::endl << "\\hline" << std::endl;
+
+
 	}
 
 	auto scalar_test_buffer_generator(const double_t&, const double_t&, const size_t&,
