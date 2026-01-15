@@ -70,6 +70,7 @@ public:
 	auto edges_to_write() const -> const std::vector<std::vector<size_t>> override { throw std::exception("Not implemented"); }
 
 	auto get_points_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t> & override { throw std::exception("Not implemented"); }
+	auto get_edges_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t> & override { throw std::exception("Not implemented"); }
 	auto get_sigma_at(std::shared_ptr<IPoint>) const -> double_t override { throw std::exception("Not implemented"); }
 
 	friend class IMeshGenerator;

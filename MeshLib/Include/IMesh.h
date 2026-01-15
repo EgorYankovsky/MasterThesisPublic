@@ -57,5 +57,6 @@ public:
 	// For field separation scheme.
 
 	virtual auto get_points_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t>& = 0;
+	virtual auto get_edges_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t>& = 0;
 	virtual auto get_sigma_at(std::shared_ptr<IPoint>) const -> double_t = 0;
 };
