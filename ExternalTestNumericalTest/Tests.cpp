@@ -1939,7 +1939,7 @@ Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_ite
 					kek1 = INFINITE;
 					kek2 = INFINITE;
 				}
-				print_latex_template_line1<size_t, double_t>(output_stream, 1,
+				print_latex_template_line1<size_t, double_t>(output_stream, pow(2, test_iter),
 															 abs_diffs[test_iter][i][0], abs_diffs[test_iter][i][1], abs_diffs[test_iter][i][2],
 															 kek0, kek1, kek2,
 															 log2(kek0), log2(kek1), log2(kek2));
@@ -2116,8 +2116,8 @@ Tests::v_e_test_constant(const std::string& file_name) {
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
 		std::ofstream fout(writing_path);
-		//std::ostream& output_stream = fout;				// File
-		std::ostream& output_stream = std::cout;			// Console
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
 
 
 		elliptic_test_engine(output_stream, tests_iterations_amount

@@ -304,7 +304,9 @@ namespace Tests {
 		stream_out << std::scientific << std::setprecision(6)
 					 << std::setw(13) << log_kekX << " \\\\ "
 									  << log_kekY << " \\\\ "
-									  << log_kekZ << " & ";
+									  << log_kekZ << "\\\\"
+		<< std::endl << "\\hline" << std::endl;
+
 	}
 
 	// Elliptic tests.
