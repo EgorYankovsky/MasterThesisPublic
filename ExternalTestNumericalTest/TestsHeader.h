@@ -387,42 +387,76 @@ namespace Tests {
 	// Equation:
 	// rot(rot(A)) + A + dA / dt = F
 
+	// A = (3, 2, 1); F = (3, 2, 1)
 	void v_p_test_constant(const std::string& file_name = "VectorParabolicConstant.txt");
 
+	
+	// A = (t, t, t); F = (t + 1, t + 1, t + 1)
 	void v_p_test_linear_t(const std::string& file_name);
+	// A = (0, 0, x + t); F = (0, 0, x + t + 1)
 	void v_p_test_linear_xt(const std::string& file_name);
+	// A = (y + t, 0, 0); F = (y + t + 1, 0, 0)
 	void v_p_test_linear_yt(const std::string& file_name);
+	// A = (0, z + t, 0); F = (0, z + t + 1, 0)
 	void v_p_test_linear_zt(const std::string& file_name);
+	// A = (y + t, 0, x + t); F = (y + t + 1, 0, x + t + 1)
 	void v_p_test_linear_xyt(const std::string& file_name);
+	// A = (0, z + t, x + t); F = (0, z + t + 1, x + t + 1)
 	void v_p_test_linear_xzt(const std::string& file_name);
+	// A = (y + t, z + t, 0); F = (y + t + 1, z + t + 1, 0)
 	void v_p_test_linear_yzt(const std::string& file_name);
+	// A = (y + t, x + t, z + t); F = (y + t + 1, x + t + 1, z + t + 1)
 	void v_p_test_linear_xyzt(const std::string& file_name);
 
+	// A = (t*t, t*t, t*t); F = (t*t + 2t, t*t + 2t, t*t + 2t)
 	void v_p_test_quadric_t(const std::string& file_name);
+	// A = (0, 0, x + t*t); F = (0, 0, x + t*t + 2t)
 	void v_p_test_quadric_xt(const std::string& file_name);
+	// A = (y + t*t, 0, 0); F = (y + t*t + 2t, 0, 0)
 	void v_p_test_quadric_yt(const std::string& file_name);
+	// A = (0, z + t*t, 0); F = (0, z + t*t + 2t, 0)
 	void v_p_test_quadric_zt(const std::string& file_name);
+	// A = (y + t*t + 2t, 0, x + t*t); F = (y + t*t + 2t, 0, x + t*t + 2t)
 	void v_p_test_quadric_xyt(const std::string& file_name);
+	// A = (0, z + t*t, x + t*t); F = (0, z + t*t + 2t, z + t*t + 2t)
 	void v_p_test_quadric_xzt(const std::string& file_name);
+	// A = (y + t*t, z + t*t, 0); F = (y + t*t + 2t, z + t*t + 2t, 0)
 	void v_p_test_quadric_yzt(const std::string& file_name);
+	// A = (y + t*t, z + t*t, x + t*t); F = (y + t*t + 2t, z + t*t + 2t, x + t*t + 2t)
 	void v_p_test_quadric_xyzt(const std::string& file_name);
 
+	// A = (exp(t), exp(t), exp(t)); F = (2exp(t), 2exp(t), 2exp(t))
 	void v_p_test_exponential_t(const std::string& file_name);
+	// A = (0, 0, x + exp(t)); F = (0, 0, x + 2exp(t))
 	void v_p_test_exponential_xt(const std::string& file_name);
+	// A = (y + exp(t), 0, 0); F = (y + 2exp(t), 0, 0)
 	void v_p_test_exponential_yt(const std::string& file_name);
+	// A = (0, z + exp(t), 0); F = (0, z + 2exp(t), 0)
 	void v_p_test_exponential_zt(const std::string& file_name);
+	// A = (y + exp(t), z + exp(t), 0); F = (y + 2exp(t), z + 2exp(t), 0)
 	void v_p_test_exponential_xyt(const std::string& file_name);
+	// A = (0, z + exp(t), x + exp(t)); F = (0, z + 2exp(t), x + 2exp(t))
 	void v_p_test_exponential_xzt(const std::string& file_name);
+	// A = (y + exp(t), z + exp(t), 0); F = (y + 2exp(t), z + 2exp(t), 0)
 	void v_p_test_exponential_yzt(const std::string& file_name);
+	// A = (y + exp(t), z + exp(t), x + exp(t)); F = (y + 2exp(t), z + 2exp(t), x + 2exp(t))
 	void v_p_test_exponential_xyzt(const std::string& file_name);
 	
+	// A = (sin(t), cos(t), sin(t)+cos(t)); F = (cos(t), -sin(t), cos(t) - sin(t))
 	void v_p_test_trigonometric_t(const std::string& file_name);
+	// A = (0, 0, x + sin(t)); F = (0, 0, x + sin(t) + cos(t))
 	void v_p_test_trigonometric_xt(const std::string& file_name);
+	// A = (y + sin(t), 0, 0); F = (y + sin(t) + cos(t), 0, 0)
 	void v_p_test_trigonometric_yt(const std::string& file_name);
+	// A = (0, z + sin(t), 0); F = (0, z + sin(t) + cos(t), 0)
 	void v_p_test_trigonometric_zt(const std::string& file_name);
+	// A = (y + sin(t), 0, x + sin(t)); F = (y + sin(t) + cos(t), 0, x + sin(t) + cos(t))
 	void v_p_test_trigonometric_xyt(const std::string& file_name);
+	// A = (0, z + sin(t), x + sin(t)); F = (0, z + sin(t) + cos(t), x + sin(t) + cos(t))
 	void v_p_test_trigonometric_xzt(const std::string& file_name);
+	// A = (y + sin(t), z + sin(t), 0); F = (y + sin(t) + cos(t), z + sin(t) + cos(t), 0)
 	void v_p_test_trigonometric_yzt(const std::string& file_name);
+	// A = (y + sin(t), z + sin(t), x + sin(t)); F = (y + sin(t) + cos(t), z + sin(t) + cos(t), x + sin(t) + cos(t))
 	void v_p_test_trigonometric_xyzt(const std::string& file_name);
 #pragma endregion
 };

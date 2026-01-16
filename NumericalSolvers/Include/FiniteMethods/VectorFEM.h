@@ -17,7 +17,8 @@ private:
 
 
 	// Time mesh tools
-	std::shared_ptr<std::vector<double_t>> _times;
+	//std::shared_ptr<std::vector<double_t>> _times;
+	std::shared_ptr<TimeMesh> _times;
 	std::shared_ptr<ITimeScheme> _time_scheme;
 
 	// Space mesh tools
@@ -44,7 +45,7 @@ private:
 			, std::shared_ptr<const std::vector<function3D>> boundary_conditions_III
 			, std::shared_ptr<ITimeScheme> time_scheme
 			, std::shared_ptr<const function3D> initial_conditions
-			, std::shared_ptr<std::vector<double_t>> times) : 
+			, std::shared_ptr<TimeMesh> times) :
 			  _mesh(mesh)
 			, _right_side(right_side)
 			, _boundary_conditions_I(boundary_conditions_I)
@@ -79,6 +80,27 @@ public:
 	}
 
 
+	//static auto create(const std::shared_ptr<IMesh>& mesh
+	//				 , std::shared_ptr<const function3D> right_side
+	//				 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_I
+	//				 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_II
+	//				 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_III
+	//				 , std::shared_ptr<ITimeScheme> time_scheme = nullptr_t()
+	//				 , std::shared_ptr<const function3D> initial_condition = nullptr_t()
+	//				 , std::shared_ptr<std::vector<double_t>> times = nullptr_t()) -> NUMERICAL_SOLVERS_API VectorFEM {
+	//	// Shall I check that mesh is correct?
+	//	// if something gg then return empty object
+	//	if (false) return VectorFEM();
+	//	return VectorFEM(mesh
+	//				   , right_side
+	//				   , boundary_conditions_I
+	//				   , boundary_conditions_II
+	//				   , boundary_conditions_III
+	//				   , time_scheme
+	//				   , initial_condition
+	//				   , times);
+	//}
+
 	static auto create(const std::shared_ptr<IMesh>& mesh
 					 , std::shared_ptr<const function3D> right_side
 					 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_I
@@ -86,7 +108,7 @@ public:
 					 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_III
 					 , std::shared_ptr<ITimeScheme> time_scheme = nullptr_t()
 					 , std::shared_ptr<const function3D> initial_condition = nullptr_t()
-					 , std::shared_ptr<std::vector<double_t>> times = nullptr_t()) -> NUMERICAL_SOLVERS_API VectorFEM {
+					 , std::shared_ptr<TimeMesh> times = nullptr_t()) -> NUMERICAL_SOLVERS_API VectorFEM {
 		// Shall I check that mesh is correct?
 		// if something gg then return empty object
 		if (false) return VectorFEM();
@@ -99,6 +121,8 @@ public:
 					   , initial_condition
 					   , times);
 	}
+
+
 	~VectorFEM() {}
 
 	inline void set_solver(std::shared_ptr<ISparseMatrixSolver> solver) override { _solver = solver; }

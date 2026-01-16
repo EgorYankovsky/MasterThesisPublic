@@ -7,7 +7,7 @@ void FEM::solve_parabolic() {
         auto& local_elements = _mesh->elements_indexes();
         auto& points = _mesh->points();
         SparseMatrix TempM; TempM.generate_portrait(local_elements, points.size());
-        Vector b(points.size());
+        //Vector b(points.size());
         //decltype(auto) current_time = _times->begin();
         decltype(auto) current_time = _time_mesh->times().begin();
         _time_scheme->apply_initial_conditions(_solution,

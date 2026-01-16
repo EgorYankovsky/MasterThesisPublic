@@ -105,5 +105,56 @@ void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 												, const function3D& init_cond
 												, std::shared_ptr<IMesh> mesh
 												, std::vector<double_t>::iterator& time) {
-	throw std::exception("Not implemented");
+	for (size_t itr(0); itr < _basis_num; ++itr) {
+		decltype(auto) edges = mesh->edges();
+		decltype(auto) points = mesh->points();
+		Vector v(edges.size());
+		for (size_t i(0); i < v.get_size(); ++i) {
+			decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(points[edges[i].p1_index]);
+			decltype(auto) pnt2 = std::dynamic_pointer_cast<PointXYZ>(points[edges[i].p1_index]);
+			decltype(auto) len = pnt2->distance_to(pnt1);
+			vector3D normal
+			{
+				(pnt2->x - pnt1->x) / len,
+				(pnt2->y - pnt1->y) / len,
+				(pnt2->z - pnt1->z) / len,
+			};
+			double_t mid_x = pnt1->x + (pnt2->x - pnt1->x);
+			double_t mid_y = pnt1->y + (pnt2->y - pnt1->y);
+			double_t mid_z = pnt1->z + (pnt2->z - pnt1->z);
+			decltype(auto) ans = init_cond(mid_x, mid_y, mid_z, *time);
+			v(i) = ans[0] * normal[0] + ans[1] * normal[1] + ans[2] * normal[2];
+		}
+		sltns.push_back(v);
+		time++;
+	}
+}
+
+void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
+												, const function3D& init_cond
+												, std::shared_ptr<IMesh> mesh
+												, std::vector<double_t>::const_iterator& time) {
+	for (size_t itr(0); itr < _basis_num; ++itr) {
+		decltype(auto) edges = mesh->edges();
+		decltype(auto) points = mesh->points();
+		Vector v(edges.size());
+		for (size_t i(0); i < v.get_size(); ++i) {
+			decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(points[edges[i].p1_index]);
+			decltype(auto) pnt2 = std::dynamic_pointer_cast<PointXYZ>(points[edges[i].p2_index]);
+			decltype(auto) len = pnt2->distance_to(pnt1);
+			vector3D normal
+			{
+				(pnt2->x - pnt1->x) / len,
+				(pnt2->y - pnt1->y) / len,
+				(pnt2->z - pnt1->z) / len,
+			};
+			double_t mid_x = pnt1->x + 0.5 * (pnt2->x - pnt1->x);
+			double_t mid_y = pnt1->y + 0.5 * (pnt2->y - pnt1->y);
+			double_t mid_z = pnt1->z + 0.5 * (pnt2->z - pnt1->z);
+			decltype(auto) ans = init_cond(mid_x, mid_y, mid_z, *time);
+			v(i) = ans[0] * normal[0] + ans[1] * normal[1] + ans[2] * normal[2];
+		}
+		sltns.push_back(v);
+		time++;
+	}
 }
