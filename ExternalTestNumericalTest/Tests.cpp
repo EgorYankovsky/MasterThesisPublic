@@ -1737,3 +1737,520 @@ Tests::s_p_test_trigonometric_rzt(const std::string& file_name) {
 	}
 }
 #pragma endregion
+
+
+#pragma region VectorTests
+
+void
+Tests::generate_random_points(std::vector<std::shared_ptr<PointXYZ>>& points
+							, const size_t& random_test_points_amount
+							, const double_t& x_min, const double_t& x_max
+							, const double_t& y_min, const double_t& y_max
+							, const double_t& z_min, const double_t& z_max) {
+	std::random_device rd;
+	std::mt19937 gen(rd());
+	std::uniform_real_distribution<double_t> dist_x(x_min, x_max);
+	std::uniform_real_distribution<double_t> dist_y(y_min, y_max);
+	std::uniform_real_distribution<double_t> dist_z(z_min, z_max);
+	for (size_t i(0); i < random_test_points_amount; ++i)
+		points.push_back(std::make_shared<PointXYZ>(dist_x(gen), dist_y(gen), dist_z(gen)));
+}
+
+void
+Tests::generate_random_points(std::vector<std::shared_ptr<PointXYZ>>& points
+							, std::vector<double_t>& points_times
+							, const size_t& random_test_points_amount
+							, const double_t& x_min, const double_t& x_max
+							, const double_t& y_min, const double_t& y_max
+							, const double_t& z_min, const double_t& z_max
+							, const double_t& t_min, const double_t& t_max) {
+	std::random_device rd;
+	std::mt19937 gen(rd());
+	std::uniform_real_distribution<double_t> dist_x(x_min, x_max);
+	std::uniform_real_distribution<double_t> dist_y(y_min, y_max);
+	std::uniform_real_distribution<double_t> dist_z(z_min, z_max);
+	std::uniform_real_distribution<double_t> dist_t(t_min, t_max);
+	for (size_t i(0); i < random_test_points_amount; ++i) {
+		points.push_back(std::make_shared<PointXYZ>(dist_x(gen), dist_y(gen), dist_z(gen)));
+		points_times.push_back(dist_t(gen));
+	}
+}
+
+auto 
+Tests::vector_test_buffer_generator(const double_t& gen_x_min, const double_t& gen_x_max, const size_t& delims_x
+								  , const double_t& gen_y_min, const double_t& gen_y_max, const size_t& delims_y
+								  , const double_t& gen_z_min, const double_t& gen_z_max, const size_t& delims_z) -> std::shared_ptr<SimpleCartesian3DBuffer> {
+	decltype(auto) mesh_buffer = std::make_shared<SimpleCartesian3DBuffer>(
+		std::vector<double_t> {gen_x_min, gen_x_max},								// x
+		std::vector<std::pair<size_t, double_t>> { {delims_x, 1.0}, },				// x delim
+		std::vector<double_t> {gen_y_min, gen_y_max},								// y
+		std::vector<std::pair<size_t, double_t>> { {delims_y, 1.0}, },				// y delim
+		std::vector<double_t> {gen_z_min, gen_z_max},								// z
+		std::vector<std::pair<size_t, double_t>> { {delims_z, 1.0}},				// z delim
+		1,																			// unique areas amount
+		std::vector<field3D>{														// areas descript
+			{{0, 1, 0, 1, 0, 1}, { 1.0, 1.0, 1.0 }}},
+		6,																			// unique borders amount
+		std::vector<std::array<size_t, 8>>{
+		std::array<size_t, 8>{ 1, 1, 0, 1, 0, 1, 0, 0 },							// borders descript
+		std::array<size_t, 8>{ 1, 1, 0, 1, 0, 1, 1, 1 },
+		std::array<size_t, 8>{ 1, 1, 0, 1, 0, 0, 0, 1 },
+		std::array<size_t, 8>{ 1, 1, 0, 1, 1, 1, 0, 1 },
+		std::array<size_t, 8>{ 1, 1, 0, 0, 0, 1, 0, 1 },
+		std::array<size_t, 8>{ 1, 1, 1, 1, 0, 1, 0, 1 }, }
+	);
+	return mesh_buffer;
+}
+
+
+void 
+Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_iterations_amount
+						  , const double_t& gen_x_min, const double_t& gen_x_max, size_t& delims_x
+						  , const double_t& gen_y_min, const double_t& gen_y_max, size_t& delims_y
+						  , const double_t& gen_z_min, const double_t& gen_z_max, size_t& delims_z
+						  , const size_t& random_test_points_amount
+						  , std::shared_ptr<function3D> test_u, std::shared_ptr<function3D> right_side
+						  , std::shared_ptr<std::vector<function3D>> BI) {
+	
+	// Initialize matrix of absolute differences.
+	std::vector<std::vector<std::array<double_t, 3>>> abs_diffs(tests_iterations_amount);
+	for (size_t i(0); i < tests_iterations_amount; ++i) abs_diffs[i].resize(random_test_points_amount + 2);
+
+	std::vector<std::shared_ptr<PointXYZ>> points = {};
+	generate_random_points(points, random_test_points_amount,
+						   gen_x_min, gen_x_max, 
+						   gen_y_min, gen_y_max, 
+						   gen_z_min, gen_z_max);
+
+	// Set Solver.
+	decltype(auto) slvr = std::make_shared<PardisoSolver>();
+
+	output_stream << "Approximation tests." << std::endl;
+	for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
+		output_stream << "Delimeters x: " << delims_x << ". Delimeters y: " << delims_y << ". Delimeters z: " << delims_z << std::endl;
+
+		// Mesh generation.
+		decltype(auto) mesh_buffer = vector_test_buffer_generator(gen_x_min, gen_x_max, delims_x,
+																  gen_y_min, gen_y_max, delims_y,
+																  gen_z_min, gen_z_max, delims_z);
+		decltype(auto) mesh_generator = std::make_shared<SimpleCartesian3DMeshGenerator>(*mesh_buffer);
+		decltype(auto) mesh = mesh_generator->generate();
+
+
+		// Add couple of mesh points to test points.
+		if (points.size() == random_test_points_amount) {
+			std::random_device rd;
+			std::mt19937 gen_int(rd());
+			std::uniform_int_distribution<int> dist_ind(0, mesh->points().size() - 1);
+			decltype(auto) p1 = std::dynamic_pointer_cast<PointXYZ>(mesh->point(dist_ind(rd))); points.push_back(p1);
+			decltype(auto) p2 = std::dynamic_pointer_cast<PointXYZ>(mesh->point(dist_ind(rd))); points.push_back(p2);
+		}
+
+
+		// Set numerical solver.
+		decltype(auto) num_fem_solver = VectorFEM::create(mesh
+														, right_side, BI
+														, nullptr_t(), nullptr_t());
+
+		num_fem_solver.set_solver(slvr);
+		num_fem_solver.solve();
+		decltype(auto) sln = num_fem_solver.get_solution();
+
+		for (size_t i(0); i < sln.size(); ++i) {
+			output_stream << "Solution index: " << i << std::endl;
+			for (size_t gg(0); gg < 120; ++gg) output_stream << "-"; output_stream << std::endl;
+			print_latex_template_line<std::string>(output_stream, "R", "Z", "t", "U", "Uh", "|U - Uh|", "|U - Uh|/U");
+			for (size_t j(0); j < points.size(); ++j) {
+				decltype(auto) ans = test_u->operator()(points[j]->x, points[j]->y, points[j]->z, 0.0);
+				decltype(auto) edges_indexes = mesh->get_edges_indexes(points[j]);
+
+				std::vector<double_t> q{};
+				std::vector<Edge> selected_edges{ };
+				for (const auto& indx : edges_indexes) q.push_back(sln[i](indx));
+				for (const auto& indx : edges_indexes) selected_edges.push_back(mesh->edge(indx));
+				
+				q = { q[0], q[3], q[8], q[11],
+					  q[1], q[2], q[9], q[10],
+					  q[4], q[5], q[6], q[7] };
+
+				std::vector<std::shared_ptr<IPoint>> selected_points
+				{ 
+					 mesh->point(selected_edges[0].p1_index),  mesh->point(selected_edges[0].p2_index), 
+					 mesh->point(selected_edges[3].p1_index),  mesh->point(selected_edges[3].p2_index), 
+					 mesh->point(selected_edges[8].p1_index),  mesh->point(selected_edges[8].p2_index), 
+					mesh->point(selected_edges[11].p1_index), mesh->point(selected_edges[11].p2_index), 
+				};
+
+				decltype(auto) ans_numeric = BasisFunctions::q12(q, selected_points, points[j]->x, points[j]->y, points[j]->z);
+				decltype(auto) abs_diff_curr = std::vector<double_t>
+				{ 
+					abs(ans[0] - ans_numeric[0]),
+					abs(ans[1] - ans_numeric[1]),
+					abs(ans[2] - ans_numeric[2]),
+				};
+				
+				decltype(auto) rel_diff_curr = std::vector<double_t>
+				{ 
+					abs((ans[0] - ans_numeric[0]) / ans[0]),
+					abs((ans[1] - ans_numeric[1]) / ans[1]),
+					abs((ans[2] - ans_numeric[2]) / ans[2]),
+				};
+
+				print_latex_template_line<double_t>(output_stream, 
+					points[j]->x, points[j]->y, points[j]->z, 0.0,
+					ans[0], ans[1], ans[2], 
+					ans_numeric[0], ans_numeric[1], ans_numeric[2],
+					abs_diff_curr[0], abs_diff_curr[1], abs_diff_curr[2],
+					rel_diff_curr[0], rel_diff_curr[1], rel_diff_curr[2]);
+
+				abs_diffs[test_iter][j][0] = abs_diff_curr[0];
+				abs_diffs[test_iter][j][1] = abs_diff_curr[1];
+				abs_diffs[test_iter][j][2] = abs_diff_curr[2];
+			}
+			output_stream << std::endl << std::endl;
+		}
+		delims_x *= 2; delims_y *= 2; delims_z *= 2;
+	}
+
+	// Convergence test
+	output_stream << "Convergence tests." << std::endl;
+	for (size_t i(0); i < points.size(); ++i) {
+		output_stream << std::setprecision(8) << std::scientific <<
+			"X: " << points[i]->x << " Y: " << points[i]->y << " Z: " << points[i]->z << " t: " << 0.0 << std::endl;
+		for (size_t gg(0); gg < 60; ++gg) output_stream << "-"; output_stream << std::endl;
+		print_latex_template_line1<std::string, std::string>(output_stream, "k", "|U - Uh|", "D1 / D2", "Log(D1 / D2)");
+		for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
+			if (test_iter == 0)
+				print_latex_template_line1<size_t, double_t>(output_stream, 1, 
+															 abs_diffs[test_iter][i][0], abs_diffs[test_iter][i][1], abs_diffs[test_iter][i][2],
+															 0.0, 0.0, 0.0,
+															 INFINITE, INFINITE, INFINITE);
+			else {
+				double_t kek0(0.0);
+				double_t kek1(0.0);
+				double_t kek2(0.0);
+				try {
+					kek0 = abs_diffs[test_iter - 1][i][0] / abs_diffs[test_iter][i][0];
+					kek1 = abs_diffs[test_iter - 1][i][1] / abs_diffs[test_iter][i][1];
+					kek2 = abs_diffs[test_iter - 1][i][2] / abs_diffs[test_iter][i][2];
+				}
+				catch (const std::exception&) {
+					kek0 = INFINITE;
+					kek1 = INFINITE;
+					kek2 = INFINITE;
+				}
+				print_latex_template_line1<size_t, double_t>(output_stream, 1,
+															 abs_diffs[test_iter][i][0], abs_diffs[test_iter][i][1], abs_diffs[test_iter][i][2],
+															 kek0, kek1, kek2,
+															 log2(kek0), log2(kek1), log2(kek2));
+			}
+		}
+		output_stream << std::endl << std::endl << std::endl;
+	}
+
+
+}
+
+void 
+Tests::parabolic_test_engine(std::ostream& output_stream, const size_t& tests_iterations_amount
+						   , const double_t& gen_x_min, const double_t& gen_x_max, size_t& delims_x
+						   , const double_t& gen_y_min, const double_t& gen_y_max, size_t& delims_y
+						   , const double_t& gen_z_min, const double_t& gen_z_max, size_t& delims_z
+						   , const size_t& random_test_points_amount
+						   , std::shared_ptr<function3D> test_u, std::shared_ptr<function3D> right_side
+						   , std::shared_ptr<std::vector<function3D>> BI
+						   , const double_t& gen_t_min, const double_t& gen_t_max, size_t& delims_t
+						   , std::shared_ptr<function3D> initial_condition) {
+
+	throw std::exception("Not implemented.");
+	/*
+	// Initialize matrix of absolute differences.
+	std::vector<std::vector<std::array<double_t, 3>>> abs_diffs(tests_iterations_amount);
+	for (size_t i(0); i < tests_iterations_amount; ++i) abs_diffs[i].resize(random_test_points_amount + 2);
+
+	// Generate random points.
+	std::vector<std::shared_ptr<PointXYZ>> points = {};
+	std::vector<double_t> points_times = {};
+	generate_random_points(points, points_times,
+						   random_test_points_amount,
+						   gen_x_min, gen_x_max,
+						   gen_y_min, gen_y_max,
+						   gen_z_min, gen_z_max,
+						   gen_t_min, gen_t_max);
+
+	// Set time parameters.
+	decltype(auto) time_scheme = std::make_shared<ImplicitTimeScheme>(ImplicitTimeScheme::create(2));
+
+	// Set SLAE solver.
+	decltype(auto) slvr = std::make_shared<PardisoSolver>();
+
+	output_stream << "Approximation tests." << std::endl;
+	for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
+		output_stream << "Delimeters x: " << delims_x 
+					  << ". Delimeters y: " << delims_y 
+					  << ". Delimeters z: " << delims_z 
+					  << ". Delimeters t:" << delims_t << std::endl;
+
+		decltype(auto) mesh_buffer = vector_test_buffer_generator(
+			gen_x_min, gen_x_max, delims_x,
+			gen_y_min, gen_y_max, delims_y,
+			gen_z_min, gen_z_max, delims_z
+		);
+		decltype(auto) mesh_generator = std::make_shared<SimpleCartesian3DMeshGenerator>(*mesh_buffer);
+		decltype(auto) mesh = mesh_generator->generate();
+
+		decltype(auto) time_buffer = time_buffer_generator(gen_t_min, gen_t_max, delims_t);
+		decltype(auto) time_generator = std::make_shared<TimeMeshGenerator>(*time_buffer);
+		decltype(auto) time_mesh = time_generator->generate();
+
+		// Add couple of mesh points to test points.
+		if (points.size() == random_test_points_amount) {
+			std::random_device rd;
+			std::mt19937 gen_int(rd());
+			std::uniform_int_distribution<int> dist_ind(0, mesh->points().size() - 1);
+			decltype(auto) p1 = std::dynamic_pointer_cast<PointXYZ>(mesh->point(dist_ind(rd))); points.push_back(p1);
+			decltype(auto) p2 = std::dynamic_pointer_cast<PointXYZ>(mesh->point(dist_ind(rd))); points.push_back(p2);
+			std::uniform_real_distribution<double_t> dist_t(gen_t_min, gen_t_max);
+			points_times.push_back(dist_t(gen_int));
+			points_times.push_back(dist_t(gen_int));
+		}
+
+		decltype(auto) num_fem_solver = VectorFEM::create(
+			mesh
+			, right_side
+			, BI
+			, nullptr_t()
+			, nullptr_t()
+			, time_scheme
+			, initial_condition
+			, time_mesh);
+
+		num_fem_solver.set_solver(slvr);
+		num_fem_solver.solve();
+		decltype(auto) sln = num_fem_solver.get_solution();
+
+
+		for (size_t gg(0); gg < 120; ++gg) output_stream << "-"; output_stream << std::endl;
+		print_latex_template_line<std::string>(output_stream, "R", "Z", "t", "U", "Uh", "|U - Uh|", "|U - Uh|/U");
+		for (size_t pnt_indx(0); pnt_indx < points.size(); ++pnt_indx) {
+			// Find necessary solution indexes.
+			decltype(auto) ans = test_u->operator()(points[pnt_indx]->r, points[pnt_indx]->z, points_times[pnt_indx]);
+			std::array<size_t, 3> sln_indexes = time_mesh->get_indexes(points_times[pnt_indx]);
+			decltype(auto) points_indexes = mesh->get_points_indexes(points[pnt_indx]);
+
+			std::vector<std::shared_ptr<IPoint>> selected_points{};
+			for (const auto& indx : points_indexes) selected_points.push_back(mesh->point(indx));
+
+			double_t ti = points_times[pnt_indx];
+
+			// Calculate u^j
+			std::vector<double_t> q{};
+			for (const auto& indx : points_indexes) q.push_back(sln[sln_indexes[2]](indx));
+			double_t t_j = time_mesh->times()[sln_indexes[2]];
+			decltype(auto) ans_numeric_j = BasisFunctions::q4(q, selected_points, points[pnt_indx]->r, points[pnt_indx]->z);
+
+			// Calculate u^{j - 1}
+			q = {};
+			sln_indexes = time_mesh->get_indexes(points_times[pnt_indx]);
+			for (const auto& indx : points_indexes) q.push_back(sln[sln_indexes[1]](indx));
+			double_t t_j_1 = time_mesh->times()[sln_indexes[1]];
+			decltype(auto) ans_numeric_j_1 = BasisFunctions::q4(q, selected_points, points[pnt_indx]->r, points[pnt_indx]->z);
+
+			// Calculate u^{j - 2}
+			q = {};
+			sln_indexes = time_mesh->get_indexes(points_times[pnt_indx]);
+			for (const auto& indx : points_indexes) q.push_back(sln[sln_indexes[0]](indx));
+			double_t t_j_2 = time_mesh->times()[sln_indexes[0]];
+			decltype(auto) ans_numeric_j_2 = BasisFunctions::q4(q, selected_points, points[pnt_indx]->r, points[pnt_indx]->z);
+
+			double_t eta2 = ((ti - t_j_1) * (ti - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_2));
+			double_t eta1 = -((ti - t_j_2) * (ti - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_1));
+			double_t eta0 = ((ti - t_j_2) * (ti - t_j_1)) / ((t_j - t_j_2) * (t_j - t_j_1));
+
+
+
+			double_t num_sln = eta2 * ans_numeric_j_2 + eta1 * ans_numeric_j_1 + eta0 * ans_numeric_j;
+
+			decltype(auto) abs_diff_curr = abs(ans - num_sln);
+			decltype(auto) rel_diff_curr = abs((ans - num_sln) / ans);
+			print_latex_template_line<double_t>(output_stream, points[pnt_indx]->r, points[pnt_indx]->z, points_times[pnt_indx], ans, num_sln, abs_diff_curr, rel_diff_curr);
+
+			abs_diffs[test_iter][pnt_indx] = abs_diff_curr;
+
+		}
+		output_stream << std::endl << std::endl;
+		delims_t *= 2;
+	}
+
+
+	// Time parameters
+	//auto initial_condition = [](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 2.0, 2.0, 2.0 }; };
+	//std::vector<double_t> times = { 0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0 };
+	//decltype(auto) ptimes = std::make_shared<std::vector<double_t>>(times);
+	//decltype(auto) time_scheme = std::make_shared<ImplicitTimeScheme>(ImplicitTimeScheme::create(2));
+	*/
+}
+
+
+
+
+void
+Tests::v_e_test_constant(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		//std::ostream& output_stream = fout;				// File
+		std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::v_e_test_linear_x(const std::string& file_name) {
+}
+
+void 
+Tests::v_e_test_linear_y(const std::string& file_name) {
+}
+
+void 
+Tests::v_e_test_linear_z(const std::string& file_name) {
+}
+
+void 
+Tests::v_e_test_linear_xy(const std::string& file_name) {
+}
+
+void 
+Tests::v_e_test_linear_xz(const std::string& file_name){
+}
+
+void Tests::v_e_test_linear_yz(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_linear_xyz(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_quadric_x(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_quadric_y(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_quadric_z(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_quadric_xy(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_quadric_xz(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_quadric_yz(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_quadric_xyz(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_exponential_x(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_exponential_y(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_exponential_z(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_exponential_xy(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_exponential_xz(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_exponential_yz(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_exponential_xyz(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_trigonometric_x(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_trigonometric_y(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_trigonometric_z(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_trigonometric_xy(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_trigonometric_xz(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_trigonometric_yz(const std::string& file_name)
+{
+}
+
+void Tests::v_e_test_trigonometric_xyz(const std::string& file_name)
+{
+}
+
+
+void 
+Tests::v_p_test_constant(const std::string& file_name) {
+}
+
+#pragma endregion

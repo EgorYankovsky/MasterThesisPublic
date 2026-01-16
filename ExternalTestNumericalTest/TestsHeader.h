@@ -23,10 +23,19 @@
 //		[0] => mu
 //		[1] => gamma
 //		[2] => sigma
-using field2D = std::pair<std::array<size_t, 4>, std::array<double_t, 3>>;
+using field2D    = std::pair<std::array<size_t, 4>, std::array<double_t, 3>>;
 
 // Scalar function f(r, z, t) => const.
 using function2D = std::function<double_t(double_t, double_t, double_t)>;
+
+// [0] -> x
+// [1] -> y
+// [2] -> z
+using vector3D	 = std::array<double_t, 3>;
+
+// Vector function F(x, y, z, t) => vector
+using function3D = std::function<vector3D(double_t, double_t, double_t, double_t)>;
+
 
 namespace Tests {
 	const std::string _test_output_path = "..\\Data\\Output\\EquationTests\\";
@@ -47,36 +56,6 @@ namespace Tests {
 						   << std::setw(15) << column7 << " |" << std::endl;
 	}
 	
-	/*
-	\hline
-  1 & -1.0755e+03 & -2.2975e+02 & 1.7449e+02 & -2.9750e+01 \\
-  \hline
-  2 & -1.0262e+03 & -2.4095e+02 & 4.9263e+01 & -1.1196e+01 \\
-  \hline
-  3 & -1.0078e+03 & -2.4556e+02 & 1.8485e+01 & -4.6125e+00 \\
-  \hline
-  4 & -9.9912e+02 & -2.4780e+02 & 8.6397e+00 & -2.2385e+00 \\
-  \hline
-  5 & -9.9503e+02 & -2.4888e+02 & 4.0910e+00 & -1.0801e+00 \\
-  \hline
-  6 & -9.9309e+02 & -2.4940e+02 & 1.9469e+00 & -5.1964e-01 \\
-  \hline
-  7 & -9.9216e+02 & -2.4965e+02 & 9.2713e-01 & -2.4975e-01 \\
-  \hline
-  8 & -9.9172e+02 & -2.4977e+02 & 4.3971e-01 & -1.1997e-01 \\
-  \hline
-  9 & -9.9151e+02 & -2.4982e+02 & 2.0628e-01 & -5.7640e-02 \\
-  \hline
-  10 & -9.9142e+02 & -2.4985e+02 & 9.4383e-02 & -2.7719e-02 \\
-  \hline
-  11 & -9.9138e+02 & -2.4987e+02 & 4.0732e-02 & -1.3362e-02 \\
-  \hline
-  12 & -9.9136e+02 & -2.4987e+02 & 1.4992e-02 & -6.4710e-03 \\
-  \hline
-  13 & -9.9136e+02 & -2.4987e+02 & 2.6477e-03 & -3.1644e-03 \\
-  \hline */
-
-
 	template <typename T>
 	void print_latex_template_line(std::ostream& stream_out,
 							 const T& column1, const T& column2, const T& column3
@@ -230,45 +209,183 @@ namespace Tests {
 
 #pragma region VectorTests
 
+	auto vector_test_buffer_generator(const double_t&, const double_t&, const size_t&,
+									  const double_t&, const double_t&, const size_t&,
+									  const double_t&, const double_t&, const size_t&) -> std::shared_ptr<SimpleCartesian3DBuffer>;
+	
+	void elliptic_test_engine(std::ostream&, const size_t&
+							, const double_t&, const double_t&, size_t&
+							, const double_t&, const double_t&, size_t&
+							, const double_t&, const double_t&, size_t&, const size_t&
+							, std::shared_ptr<function3D>, std::shared_ptr<function3D>
+							, std::shared_ptr<std::vector<function3D>>);
+
+	void parabolic_test_engine(std::ostream&, const size_t&
+							 , const double_t&, const double_t&, size_t&
+							 , const double_t&, const double_t&, size_t&
+							 , const double_t&, const double_t&, size_t&, const size_t&
+							 , std::shared_ptr<function3D>, std::shared_ptr<function3D>
+							 , std::shared_ptr<std::vector<function3D>>
+							 , const double_t&, const double_t&, size_t&
+							 , std::shared_ptr<function3D>);
+
+	
+	void generate_random_points(std::vector<std::shared_ptr<PointXYZ>>&
+							  , const size_t&
+							  , const double_t&, const double_t&
+							  , const double_t&, const double_t&
+							  , const double_t&, const double_t&);
+
+	void generate_random_points(std::vector<std::shared_ptr<PointXYZ>>&
+							  , std::vector<double_t>&
+							  , const size_t&
+							  , const double_t&, const double_t&
+							  , const double_t&, const double_t&
+							  , const double_t&, const double_t&
+							  , const double_t&, const double_t&);
+
+
+	template <typename T>
+	void print_latex_template_line(std::ostream& stream_out,
+		const T& X, const T& Y, const T& Z,
+		const T& t,
+		const T& ansX, const T& ansY, const T& ansZ,
+		const T& num_ansX, const T& num_ansY, const T& num_ansZ,
+		const T& abs_diffX, const T& abs_diffY, const T& abs_diffZ,
+		const T& rel_diffX, const T& rel_diffY, const T& rel_diffZ) {
+		stream_out << std::setprecision(4)
+				   << std::setw(5) << X << " \\\\ " 
+									<< Y << " \\\\ " 
+									<< Z << " & " << t << " & ";
+		
+		stream_out << std::scientific << std::setprecision(6)
+				   << std::setw(13) << ansX << " \\\\ " 
+									<< ansY << " \\\\ " 
+									<< ansZ << " & ";
+		
+		stream_out << std::scientific << std::setprecision(6)
+				   << std::setw(13) << num_ansX << " \\\\ " 
+									<< num_ansY << " \\\\ " 
+									<< num_ansZ << " & ";
+
+		stream_out << std::scientific << std::setprecision(6)
+				   << std::setw(13) << abs_diffX << " \\\\ " 
+									<< abs_diffY << " \\\\ " 
+									<< abs_diffZ << " & ";
+
+		stream_out << std::scientific << std::setprecision(6)
+				   << std::setw(13) << rel_diffX << " \\\\ " 
+									<< rel_diffY << " \\\\ " 
+									<< rel_diffZ << "\\\\" 
+				   << std::endl << "\\hline" << std::endl;
+	}
+
+
+
+	template <typename T1, typename T2>
+	void print_latex_template_line1(std::ostream& stream_out
+								  , const T1& iter
+								  , const T2& abs_diffX, const T2& abs_diffY, const T2& abs_diffZ
+								  , const T2& kekX, const T2& kekY, const T2& kekZ
+								  , const T2& log_kekX, const T2& log_kekY, const T2& log_kekZ) {
+		
+		stream_out << iter << " & ";
+		
+		stream_out << std::scientific << std::setprecision(6)
+					 << std::setw(13) << abs_diffX << " \\\\ "
+									  << abs_diffY << " \\\\ "
+									  << abs_diffZ << " & ";
+		
+		stream_out << std::scientific << std::setprecision(6)
+					 << std::setw(13) << kekX << " \\\\ "
+									  << kekY << " \\\\ "
+									  << kekZ << " & ";
+		
+		stream_out << std::scientific << std::setprecision(6)
+					 << std::setw(13) << log_kekX << " \\\\ "
+									  << log_kekY << " \\\\ "
+									  << log_kekZ << " & ";
+	}
+
 	// Elliptic tests.
+	// Equation:
+	// rot(rot(A)) + A = F
 
-	void v_e_test_constant(const std::string& file_name);
+	// A = (3, 2, 1); F = (3, 2, 1).
+	void v_e_test_constant(const std::string& file_name = "VectorEllipticConstant.txt");
 
-	void v_e_test_linear_x(const std::string& file_name);
-	void v_e_test_linear_y(const std::string& file_name);
-	void v_e_test_linear_z(const std::string& file_name);
-	void v_e_test_linear_xy(const std::string& file_name);
-	void v_e_test_linear_xz(const std::string& file_name);
-	void v_e_test_linear_yz(const std::string& file_name);
-	void v_e_test_linear_xyz(const std::string& file_name);
+
+
+	// A = (0, x, 1 + x); F = (0, x, 1 + x).
+	void v_e_test_linear_x(const std::string& file_name   = "VectorEllipticLinearX.txt");
+	// A = (y, 0, 1 + y); F = (y, 0, 1 + y).
+	void v_e_test_linear_y(const std::string& file_name   = "VectorEllipticLinearY.txt");
+	// A = (1 + z, z, 0); F = (1 + z, z, 0).
+	void v_e_test_linear_z(const std::string& file_name   = "VectorEllipticLinearZ.txt");
+	// A = (y, x, x + y); F = (y, x, x + y).
+	void v_e_test_linear_xy(const std::string& file_name  = "VectorEllipticLinearXY.txt");
+	// A = (z, x + z, x); F = (z, x + z, x).
+	void v_e_test_linear_xz(const std::string& file_name  = "VectorEllipticLinearXZ.txt");
+	// A = (y + z, z, y); F = (y + z, z, y).
+	void v_e_test_linear_yz(const std::string& file_name  = "VectorEllipticLinearYZ.txt");
+	// A = (y + z, x + z, x + y); F = (y + z, x + z, x + y).
+	void v_e_test_linear_xyz(const std::string& file_name = "VectorEllipticLinearXYZ.txt");
 	
-	void v_e_test_quadric_x(const std::string& file_name);
-	void v_e_test_quadric_y(const std::string& file_name);
-	void v_e_test_quadric_z(const std::string& file_name);
-	void v_e_test_quadric_xy(const std::string& file_name);
-	void v_e_test_quadric_xz(const std::string& file_name);
-	void v_e_test_quadric_yz(const std::string& file_name);
-	void v_e_test_quadric_xyz(const std::string& file_name);
+
+
+	// A = (0, x*x, x*x); F = (0, x*x - 2, x*x - 2).
+	void v_e_test_quadric_x(const std::string& file_name   = "VectorEllipticQuadricX.txt");
+	// A = (y*y, 0, y*y); F = (y*y - 2, 0, y*y - 2).
+	void v_e_test_quadric_y(const std::string& file_name   = "VectorEllipticQuadricY.txt");
+	// A = (z*z, z*z, 0); F = (z*z - 2, z*z - 2, 0).
+	void v_e_test_quadric_z(const std::string& file_name   = "VectorEllipticQuadricZ.txt");
+	// A = (y*y, x*x, x*x+y*y); F = (y*y - 2, x*x - 2, x*x+y*y - 4).
+	void v_e_test_quadric_xy(const std::string& file_name  = "VectorEllipticQuadricXY.txt");
+	// A = (z*z, x*x + z*z, x*x); F = (z*z - 2, x*x + z*z - 4, x*x - 2).
+	void v_e_test_quadric_xz(const std::string& file_name  = "VectorEllipticQuadricXZ.txt");
+	// A = (y*y+z*z, z*z, y*y); F = (y*y+z*z - 4, z*z - 2, y*y - 2).
+	void v_e_test_quadric_yz(const std::string& file_name  = "VectorEllipticQuadricYZ.txt");
+	// A = (y*y+z*z, x*x+z*z, x*x+y*y); F = (y*y+z*z - 4, x*x+z*z - 4, x*x+y*y - 4).
+	void v_e_test_quadric_xyz(const std::string& file_name = "VectorEllipticQuadricXYZ.txt");
 	
-	void v_e_test_exponential_x(const std::string& file_name);
-	void v_e_test_exponential_y(const std::string& file_name);
-	void v_e_test_exponential_z(const std::string& file_name);
-	void v_e_test_exponential_xy(const std::string& file_name);
-	void v_e_test_exponential_xz(const std::string& file_name);
-	void v_e_test_exponential_yz(const std::string& file_name);
-	void v_e_test_exponential_xyz(const std::string& file_name);
+
+
+	// A = (0, exp(x), exp(x + 1)); F = (0, 0, 0).
+	void v_e_test_exponential_x(const std::string& file_name   = "VectorEllipticExponentialX.txt");
+	// A = (exp(y), 0, exp(y + 1)); F = (0, 0, 0).
+	void v_e_test_exponential_y(const std::string& file_name   = "VectorEllipticExponentialY.txt");
+	// A = (exp(1 + z), exp(z), 0); F = (0, 0, 0).
+	void v_e_test_exponential_z(const std::string& file_name   = "VectorEllipticExponentialZ.txt");
+	// A = (0, exp(x), exp(y)); F = (0, 0, 0).
+	void v_e_test_exponential_xy(const std::string& file_name  = "VectorEllipticExponentialXY.txt");
+	// A = (exp(z), exp(x), 0); F = (0, 0, 0).
+	void v_e_test_exponential_xz(const std::string& file_name  = "VectorEllipticExponentialXZ.txt");
+	// A = (exp(y), 0, exp(x)); F = (0, 0, 0).
+	void v_e_test_exponential_yz(const std::string& file_name  = "VectorEllipticExponentialYZ.txt");
+	// A = (exp(y), exp(z), exp(x)); F = (0, 0, 0).
+	void v_e_test_exponential_xyz(const std::string& file_name = "VectorEllipticExponentialXYZ.txt");
 	
-	void v_e_test_trigonometric_x(const std::string& file_name);
-	void v_e_test_trigonometric_y(const std::string& file_name);
-	void v_e_test_trigonometric_z(const std::string& file_name);
-	void v_e_test_trigonometric_xy(const std::string& file_name);
-	void v_e_test_trigonometric_xz(const std::string& file_name);
-	void v_e_test_trigonometric_yz(const std::string& file_name);
-	void v_e_test_trigonometric_xyz(const std::string& file_name);
+	
+	// A = (0, 0, sin(x)); F = (0, 0, 2*sin(x)).
+	void v_e_test_trigonometric_x(const std::string& file_name   = "VectorEllipticTrigonometricX.txt");
+	// A = (sin(y), 0, 0); F = (2*sin(y), 0, 0).
+	void v_e_test_trigonometric_y(const std::string& file_name   = "VectorEllipticTrigonometricY.txt");
+	// A = (0, sin(z), 0); F = (0, 2*sin(z), 0).
+	void v_e_test_trigonometric_z(const std::string& file_name   = "VectorEllipticTrigonometricZ.txt");
+	// A = (sin(y), 0, sin(x)); F = (2*sin(y), 0, 2*sin(x)).
+	void v_e_test_trigonometric_xy(const std::string& file_name  = "VectorEllipticTrigonometricXY.txt");
+	// A = (0, sin(z), sin(x)); F = (0, 2*sin(z), 2*sin(x)).
+	void v_e_test_trigonometric_xz(const std::string& file_name  = "VectorEllipticTrigonometricXZ.txt");
+	// A = (sin(y), sin(z), 0); F = (2*sin(y), 2*sin(z), 0).
+	void v_e_test_trigonometric_yz(const std::string& file_name  = "VectorEllipticTrigonometricYZ.txt");
+	// A = (sin(y), sin(z), sin(x)); F = (2*sin(y), 2*sin(z), 2*sin(x)).
+	void v_e_test_trigonometric_xyz(const std::string& file_name = "VectorEllipticTrigonometricXYZ.txt");
 
 	// Parabolic tests.
+	// Equation:
+	// rot(rot(A)) + A + dA / dt = F
 
-	void v_p_test_constant(const std::string& file_name);
+	void v_p_test_constant(const std::string& file_name = "VectorParabolicConstant.txt");
 
 	void v_p_test_linear_t(const std::string& file_name);
 	void v_p_test_linear_xt(const std::string& file_name);
