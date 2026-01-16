@@ -337,8 +337,8 @@ Tests::s_e_test_constant(const std::string& file_name) {
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
 		std::ofstream fout(writing_path);
-		//std::ostream& output_stream = fout;				// File
-		std::ostream& output_stream = std::cout;		// Console
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
 
 		elliptic_test_engine(output_stream, tests_iterations_amount,
 							 gen_r_min, gen_r_max, delims_r,
@@ -354,77 +354,672 @@ Tests::s_e_test_constant(const std::string& file_name) {
 }
 
 void 
-Tests::s_e_test_linear_r(const std::string& file_name = "ScalarEllipticalLinearR.txt") {
+Tests::s_e_test_linear_r(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 0.0; });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_linear_z(const std::string& file_name = "ScalarEllipticalLinearZ.txt") {
+Tests::s_e_test_linear_z(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return z; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return z / (r * r); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return z; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_linear_r_z(const std::string& file_name = "ScalarEllipticalLinearR_Z.txt") {
+Tests::s_e_test_linear_r_z(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r+z; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return z / (r * r); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r+z; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_linear_rz(const std::string& file_name = "ScalarEllipticalLinearRZ.txt") {
+Tests::s_e_test_linear_rz(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 0.0; });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * z; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 
 
 void 
-Tests::s_e_test_quadric_r(const std::string& file_name = "ScalarEllipticalQuadricR.txt") {
+Tests::s_e_test_quadric_r(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * r; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -3.0; });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * r; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_quadric_z(const std::string& file_name = "ScalarEllipticalQuadricZ.txt") {
+Tests::s_e_test_quadric_z(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return z * z; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -2.0 + (z*z/(r*r)); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return z * z; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_quadric_r_z(const std::string& file_name = "ScalarEllipticalQuadricR_Z.txt") {
+Tests::s_e_test_quadric_r_z(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * r + z * z; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -5.0 + (z * z / (r * r)); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * r + z * z; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_quadric_r_z_1(const std::string& file_name = "ScalarEllipticalQuadricR_Z_1.txt") {
+Tests::s_e_test_quadric_r_z_1(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return (r + z) * (r + z); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -5.0 + (z * z / (r * r)); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return (r + z) * (r + z); }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void
-Tests::s_e_test_quadric_rz(const std::string& file_name = "ScalarEllipticalQuadricRZ.txt") {
+Tests::s_e_test_quadric_rz(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*z*r*z; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -2.0 * r * r - 3.0 * z * z; });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * z * r * z; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 
 
 void 
-Tests::s_e_test_exponential_r(const std::string& file_name = "ScalarEllipticalExponentialR.txt") {
+Tests::s_e_test_exponential_r(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(r); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -exp(r)/(r*r) * (r*r +r - 1); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(r); }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_exponential_z(const std::string& file_name = "ScalarEllipticalExponentialZ.txt") {
+Tests::s_e_test_exponential_z(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(z); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -exp(z) / (r * r) * (r * r - 1); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(z); }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_exponential_r_z(const std::string& file_name = "ScalarEllipticalExponentialR_Z.txt") {
+Tests::s_e_test_exponential_r_z(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(r) + exp(z); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -exp(r) / (r * r) * (r * r + r - 1) - exp(z) / (r * r) * (r * r - 1); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(r) + exp(z); }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_exponential_r_z_1(const std::string& file_name = "ScalarEllipticalExponentialR_Z_1.txt") {
+Tests::s_e_test_exponential_r_z_1(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(r + z); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -exp(r + z) / (r * r) * (2*r * r + r - 1); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(r+z); }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_exponential_rz(const std::string& file_name = "ScalarEllipticalExponentialRZ.txt") {
+Tests::s_e_test_exponential_rz(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(r * z); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -exp(r * z) / (r * r) * (r * r * r * r + r * r * z * z + r*z - 1); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(r * z); }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 
 
 void 
-Tests::s_e_test_trigonometric_r(const std::string& file_name = "ScalarEllipticalTrigonometricR.txt") {
+Tests::s_e_test_trigonometric_r(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(r); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -1/(r * r) * (r * cos(r) - r*r*sin(r) - sin(r)); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return sin(r); }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_trigonometric_z(const std::string& file_name = "ScalarEllipticalTrigonometricZ.txt") {
+Tests::s_e_test_trigonometric_z(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(z); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(z)/(r*r) * (r*r + 1); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return sin(z); }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_e_test_trigonometric_rz(const std::string& file_name = "ScalarEllipticalTrigonometricRZ.txt") {
+Tests::s_e_test_trigonometric_rz(const std::string& file_name) {
+	try {
+
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(r*z); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 1/(r*r) * (-r*z*(cos(r*z) - r * z * sin(r*z)) + r * r * r * r * sin(r*z) + sin(r*z)); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return sin(r*z); }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		elliptic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount, test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI));
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_e_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 
@@ -489,57 +1084,657 @@ Tests::s_p_test_constant(const std::string& file_name) {
 
 
 void 
-Tests::s_p_test_linear_t(const std::string& file_name = "ScalarParabolicLinearT.txt") {
+Tests::s_p_test_linear_t(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t / (r * r) + 1; });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return t; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t; });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_p_test_linear_rt(const std::string& file_name = "ScalarParabolicLinearRT.txt") {
+Tests::s_p_test_linear_rt(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*t; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r; });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r*t; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*t; });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_p_test_linear_rzt(const std::string& file_name = "ScalarParabolicLinearRZT.txt") {
+Tests::s_p_test_linear_rzt(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z* t; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*z; });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r *z* t; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r *z* t; });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 
 
 void 
-Tests::s_p_test_quadric_t(const std::string& file_name = "ScalarParabolicQuadricT.txt") {
+Tests::s_p_test_quadric_t(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t * t; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t * t/(r*r) + 2*t; });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return t * t; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t * t; });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_p_test_quadric_rt(const std::string& file_name = "ScalarParabolicQuadricRT.txt") {
+Tests::s_p_test_quadric_rt(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*t * t; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 2 * r * t; });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r*t * t; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*t * t; });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_p_test_quadric_rzt(const std::string& file_name = "ScalarParabolicQuadricRZT.txt") {
+Tests::s_p_test_quadric_rzt(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * t * t; });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 2 * r * z * t; });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * z * t * t; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * t * t; });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 
 
 void 
-Tests::s_p_test_exponential_t(const std::string& file_name = "ScalarParabolicExponentialT.txt") {
+Tests::s_p_test_exponential_t(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(t); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(t)/(r*r) * (1+r*r); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(t); }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(t); });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_p_test_exponential_rt(const std::string& file_name = "ScalarParabolicExponentialRT.txt") {
+Tests::s_p_test_exponential_rt(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * exp(t); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * exp(t); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * exp(t); }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * exp(t); });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_p_test_exponential_rzt(const std::string& file_name = "ScalarParabolicExponentialRZT.txt") {
+Tests::s_p_test_exponential_rzt(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * exp(t); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * exp(t); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * z * exp(t); }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * exp(t); });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 
 
 void 
-Tests::s_p_test_trigonometric_t(const std::string& file_name = "ScalarParabolicTrigonometricT.txt") {
+Tests::s_p_test_trigonometric_t(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(t); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(t)/(r*r) + cos(t); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return sin(t); }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(t); });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_p_test_trigonometric_rt(const std::string& file_name = "ScalarParabolicTrigonometricRT.txt") {
+Tests::s_p_test_trigonometric_rt(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*sin(t); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*cos(t); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r*sin(t); }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*sin(t); });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
-Tests::s_p_test_trigonometric_rzt(const std::string& file_name = "ScalarParabolicTrigonometricRZT.txt") {
+Tests::s_p_test_trigonometric_rzt(const std::string& file_name) {
+	try {
+
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_r_min = 1.0;
+		const double_t gen_r_max = 5.0;
+		size_t delims_r = 8;
+
+		const double_t gen_z_min = 0.0;
+		const double_t gen_z_max = 4.0;
+		size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;
+		const double_t gen_t_max = 10.0;
+		size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * sin(t); });
+		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * cos(t); });
+		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * z * sin(t); }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * sin(t); });
+		std::vector<double_t> times = { };
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream, tests_iterations_amount,
+			gen_r_min, gen_r_max, delims_r,
+			gen_z_min, gen_z_max, delims_z,
+			random_test_points_amount,
+			test_u, right_side,
+			std::make_shared<std::vector<function2D>>(bI),
+			gen_t_min, gen_t_max, delims_t,
+			initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::s_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 #pragma endregion
 

@@ -60,11 +60,11 @@ namespace Tests {
 	void print_latex_template_line(std::ostream& stream_out,
 							 const T& column1, const T& column2, const T& column3
 						   , const T& column4, const T& column5, const T& column6, const T& column7) {
-		stream_out << std::scientific << std::setprecision(8) 
+		stream_out << std::fixed << std::setprecision(2)
 				   << std::setw(15) << column1 << " & "
 				   << std::setw(15) << column2 << " & "
 				   << std::setw(15) << column3 << " & "
-				   << std::setw(15) << column4 << " & "
+				   << std::scientific << std::setprecision(6) << std::setw(15) << column4 << " & "
 				   << std::setw(15) << column5 << " & "
 				   << std::setw(15) << column6 << " & "
 				   << std::setw(15) << column7 << " \\\\" << std::endl << "\\hline" << std::endl;
@@ -73,7 +73,7 @@ namespace Tests {
 	template <typename T1, typename T2>
 	void print_template_line1(std::ostream& stream_out
 							, const T1& column1, const T2& column2, const T2& column3, const T2& column4) {
-		stream_out << "| " << std::scientific << std::setprecision(8)
+		stream_out << "| " << std::scientific << std::setprecision(3)
 			<< std::setw(5) << column1 << " | "
 			<< std::setw(15) << column2 << " | "
 			<< std::setw(15) << column3 << " | "
@@ -83,7 +83,7 @@ namespace Tests {
 	template <typename T1, typename T2>
 	void print_latex_template_line1(std::ostream& stream_out
 							, const T1& column1, const T2& column2, const T2& column3, const T2& column4) {
-		stream_out << std::scientific << std::setprecision(8)
+		stream_out << std::scientific << std::setprecision(6)
 			<< std::setw(15) << column1 << " & "
 			<< std::setw(15) << column2 << " & "
 			<< std::setw(15) << column3 << " & "
@@ -134,42 +134,42 @@ namespace Tests {
 	void s_e_test_constant(const std::string& file_name = "ScalarEllipticalConstant.txt");
 
 	// U = r; F = 0.0
-	void s_e_test_linear_r(const std::string& file_name);
+	void s_e_test_linear_r(const std::string& file_name = "ScalarEllipticalLinearR.txt");
 	// U = z; F = z / r^2
-	void s_e_test_linear_z(const std::string& file_name);
+	void s_e_test_linear_z(const std::string& file_name = "ScalarEllipticalLinearZ.txt");
 	// U = r+z; F = z / r^2 
-	void s_e_test_linear_r_z(const std::string& file_name);
+	void s_e_test_linear_r_z(const std::string& file_name = "ScalarEllipticalLinearR_Z.txt");
 	// U = r*z; F = 0.0
-	void s_e_test_linear_rz(const std::string& file_name);
+	void s_e_test_linear_rz(const std::string& file_name = "ScalarEllipticalLinearRZ.txt");
 	
 	// U = r^2; F = -3.0
-	void s_e_test_quadric_r(const std::string& file_name);
+	void s_e_test_quadric_r(const std::string& file_name = "ScalarEllipticalQuadricR.txt");
 	// U = z^2; F = -2.0 + (z^2 / r^2)
-	void s_e_test_quadric_z(const std::string& file_name);
+	void s_e_test_quadric_z(const std::string& file_name = "ScalarEllipticalQuadricZ.txt");
 	// U = r^2 + z^2; F = -5.0 + (z^2 / r^2)
-	void s_e_test_quadric_r_z(const std::string& file_name);
+	void s_e_test_quadric_r_z(const std::string& file_name = "ScalarEllipticalQuadricR_Z.txt");
 	// U = (r + z)^2; F = -5.0 + (z^2 / r^2)
-	void s_e_test_quadric_r_z_1(const std::string& file_name);
+	void s_e_test_quadric_r_z_1(const std::string& file_name = "ScalarEllipticalQuadricR_Z_1.txt");
 	// U = (rz)^2; F = -2.0*r^2 - 3.0*z^2
-	void s_e_test_quadric_rz(const std::string&);
+	void s_e_test_quadric_rz(const std::string& file_name = "ScalarEllipticalQuadricRZ.txt");
 	
 	// U = exp(r); F = -exp(r) / r^2 * (r^2 + r - 1)
-	void s_e_test_exponential_r(const std::string& file_name);
+	void s_e_test_exponential_r(const std::string& file_name = "ScalarEllipticalExponentialR.txt");
 	// U = exp(z); F = -exp(z) / r^2 * (r^2 - 1)
-	void s_e_test_exponential_z(const std::string& file_name);
+	void s_e_test_exponential_z(const std::string& file_name = "ScalarEllipticalExponentialZ.txt");
 	// U = exp(r) + exp(z); F = - (exp(r) / r^2 * (r^2 + r - 1) + exp(z) / r^2 * (r^2 - 1))
-	void s_e_test_exponential_r_z(const std::string& file_name);
+	void s_e_test_exponential_r_z(const std::string& file_name = "ScalarEllipticalExponentialR_Z.txt");
 	// U = exp(r+z); F = -exp(r+z)/r^2 * (2r^2 + r - 1)
-	void s_e_test_exponential_r_z_1(const std::string& file_name);
+	void s_e_test_exponential_r_z_1(const std::string& file_name = "ScalarEllipticalExponentialR_Z_1.txt");
 	// U = exp(rz); F = -exp(rz) / r^2 * (r^4 + (rz)^2 + rz - 1)
-	void s_e_test_exponential_rz(const std::string& file_name);
+	void s_e_test_exponential_rz(const std::string& file_name = "ScalarEllipticalExponentialRZ.txt");
 
 	// U = sin(r); F = -1/(r^2) * (r*cos(r) - r^2 * sin(r) - sin(r))
-	void s_e_test_trigonometric_r(const std::string& file_name);
+	void s_e_test_trigonometric_r(const std::string& file_name = "ScalarEllipticalTrigonometricR.txt");
 	// U = sin(z); F = sin(z)/(r^2) * (r^2 + 1)
-	void s_e_test_trigonometric_z(const std::string& file_name);
+	void s_e_test_trigonometric_z(const std::string& file_name = "ScalarEllipticalTrigonometricZ.txt");
 	// U = sin(rz); F = 1/r^2 * (-rz(cos(rz) - rz*sin(rz)) +r^4 *sin(rz) + sin(rz))
-	void s_e_test_trigonometric_rz(const std::string& file_name);
+	void s_e_test_trigonometric_rz(const std::string& file_name = "ScalarEllipticalTrigonometricRZ.txt");
 
 
 	// Parabolic tests.
@@ -179,32 +179,32 @@ namespace Tests {
 	// U = 4; F = 4.0 / r^2
 	void s_p_test_constant(const std::string& file_name = "ScalarParabolicConstant.txt");
 	// U = t; F = t/r^2 + 1
-	void s_p_test_linear_t(const std::string& file_name);
+	void s_p_test_linear_t(const std::string& file_name = "ScalarParabolicLinearT.txt");
 	// U = r*t; F = r;
-	void s_p_test_linear_rt(const std::string& file_name);
+	void s_p_test_linear_rt(const std::string& file_name = "ScalarParabolicLinearRT.txt");
 	// U = r*z*t; F = rz;
-	void s_p_test_linear_rzt(const std::string& file_name);
+	void s_p_test_linear_rzt(const std::string& file_name = "ScalarParabolicLinearRZT.txt");
 
 	// U = t^2; F = (t/r)^2 + 2t;
-	void s_p_test_quadric_t(const std::string& file_name);
+	void s_p_test_quadric_t(const std::string& file_name = "ScalarParabolicQuadricT.txt");
 	// U = r*t^2; F = 2rt;
-	void s_p_test_quadric_rt(const std::string& file_name);
+	void s_p_test_quadric_rt(const std::string& file_name = "ScalarParabolicQuadricRT.txt");
 	// U = rz*t^2; F = 2rzt;
-	void s_p_test_quadric_rzt(const std::string& file_name);
+	void s_p_test_quadric_rzt(const std::string& file_name = "ScalarParabolicQuadricRZT.txt");
 	
 	// U = exp(t); F = exp(t)/r^2 * (1+r^2).
-	void s_p_test_exponential_t(const std::string& file_name);
+	void s_p_test_exponential_t(const std::string& file_name = "ScalarParabolicExponentialT.txt");
 	// U = r*exp(t); F = r*exp(t)
-	void s_p_test_exponential_rt(const std::string& file_name);
+	void s_p_test_exponential_rt(const std::string& file_name = "ScalarParabolicExponentialRT.txt");
 	// U = rz*exp(t); F = rz*exp(t)
-	void s_p_test_exponential_rzt(const std::string& file_name);
+	void s_p_test_exponential_rzt(const std::string& file_name = "ScalarParabolicExponentialRZT.txt");
 
 	// U = sin(t); F = sin(t)/r^2 + cos(t)
-	void s_p_test_trigonometric_t(const std::string& file_name);
+	void s_p_test_trigonometric_t(const std::string& file_name = "ScalarParabolicTrigonometricT.txt");
 	// U = r*sin(t); F = r*cos(t)
-	void s_p_test_trigonometric_rt(const std::string& file_name);
+	void s_p_test_trigonometric_rt(const std::string& file_name = "ScalarParabolicTrigonometricRT.txt");
 	// U = rz*sin(t); F = rz*cos(t)
-	void s_p_test_trigonometric_rzt(const std::string& file_name);
+	void s_p_test_trigonometric_rzt(const std::string& file_name = "ScalarParabolicTrigonometricRZT.txt");
 #pragma endregion
 
 #pragma region VectorTests
