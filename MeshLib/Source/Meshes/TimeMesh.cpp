@@ -2,7 +2,7 @@
 #include "Include/Meshes/TimeMesh.h"
 
 auto 
-TimeMesh::get_indexes(const double_t& time) const -> const std::array<size_t, 3>& {
+TimeMesh::get_indexes(const double_t& time) const -> std::array<size_t, 3> {
 	if (_time_basis != 2) throw std::exception("TimeMesh::get_indexes: can't handle with time basis not equal to 2.");
 
 	if (time < _times.front() ||
