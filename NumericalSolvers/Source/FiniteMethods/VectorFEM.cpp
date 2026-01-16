@@ -3,7 +3,35 @@
 
 void 
 VectorFEM::solve_parabolic() {
-    throw std::exception("Not implemented.");
+    decltype(auto) lgr = std::make_unique<FileLogger>();
+    try {
+        auto& local_elements = _mesh->elements_indexes();
+        auto& points = _mesh->points();
+        auto& edges = _mesh->edges();
+        SparseMatrix TempM; TempM.generate_portrait(local_elements, edges.size());
+        //Vector b(edges.size());
+        //decltype(auto) current_time = _times->begin();
+        decltype(auto) current_time = _times->times().begin();
+        _time_scheme->apply_initial_conditions(_solution,
+                                                *_initial_conditions,
+                                                _mesh,
+                                                current_time);
+        SparseMatrix G; generate_matrix_G(TempM, G);
+        SparseMatrix M; generate_matrix_M(TempM, M);
+        while (current_time != _times->times().end()) {
+            SparseMatrix A; A = G + M;
+            Vector b(edges.size());
+            Vector bi(edges.size()); generate_vector(*current_time, bi);
+            _time_scheme->apply(A, M, b, bi, _mesh, current_time, _solution.crbegin());
+            commit_boundary_conditions(A, b, *current_time);
+            auto x = _solver->solve(A, b);
+            _solution.push_back(x);
+            current_time++;
+        }
+    }
+    catch (const std::exception& ex) {
+        lgr->write_alert_message("Unexpected exception at VectorFEM::solve_parabolic. " + std::string(ex.what()));
+    }
 }
 
 void 
