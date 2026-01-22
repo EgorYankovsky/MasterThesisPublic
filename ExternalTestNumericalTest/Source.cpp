@@ -75,5 +75,5 @@ test_vector() {
 }
 
 int main() {
-	Tests::v_p_test_constant();
+	Tests::v_e_test_constant();
 }

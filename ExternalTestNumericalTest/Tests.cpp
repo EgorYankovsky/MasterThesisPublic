@@ -1939,7 +1939,7 @@ Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_ite
 					kek1 = INFINITE;
 					kek2 = INFINITE;
 				}
-				print_latex_template_line1<size_t, double_t>(output_stream, 1,
+				print_latex_template_line1<size_t, double_t>(output_stream, pow(2, test_iter),
 															 abs_diffs[test_iter][i][0], abs_diffs[test_iter][i][1], abs_diffs[test_iter][i][2],
 															 kek0, kek1, kek2,
 															 log2(kek0), log2(kek1), log2(kek2));
