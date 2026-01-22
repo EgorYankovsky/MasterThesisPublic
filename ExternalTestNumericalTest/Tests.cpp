@@ -2185,8 +2185,8 @@ Tests::v_e_test_constant(const std::string& file_name) {
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
 		std::ofstream fout(writing_path);
-		//std::ostream& output_stream = fout;				// File
-		std::ostream& output_stream = std::cout;			// Console
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
 
 
 		elliptic_test_engine(output_stream, tests_iterations_amount
@@ -2207,114 +2207,1178 @@ Tests::v_e_test_constant(const std::string& file_name) {
 
 void 
 Tests::v_e_test_linear_x(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u     = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x, 1.0 + x }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x, 1.0 + x }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x, 1.0 + x }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_linear_x failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
 Tests::v_e_test_linear_y(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, 0.0, 1.0 + y }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, 0.0, 1.0 + y }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, 0.0, 1.0 + y }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_linear_y failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
 Tests::v_e_test_linear_z(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u     = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 1.0 + z, z, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 1.0 + z, z, 0.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 1.0 + z, z, 0.0 }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_linear_z failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
 Tests::v_e_test_linear_xy(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, x, x + y }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, x, x + y }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, x, x + y }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_linear_xy failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void 
 Tests::v_e_test_linear_xz(const std::string& file_name){
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z, x + z, x }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z, x + z, x }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z, x + z, x }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_linear_xz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_linear_yz(const std::string& file_name)
-{
+void 
+Tests::v_e_test_linear_yz(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, z, y }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, z, y }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, z, y }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_linear_yz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_linear_xyz(const std::string& file_name)
-{
+void 
+Tests::v_e_test_linear_xyz(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u     = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, x + z, x + y }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, x + z, x + y }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, x + z, x + y }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_linear_xyz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_quadric_x(const std::string& file_name)
-{
+void 
+Tests::v_e_test_quadric_x(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x * x, x * x }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x * x - 2.0, x * x - 2.0}; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x * x, x * x }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_quadric_x failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_quadric_y(const std::string& file_name)
-{
+void 
+Tests::v_e_test_quadric_y(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y, 0.0, y*y }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y - 2.0, 0.0, y*y - 2.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y * y, 0.0, y * y }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_quadric_y failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_quadric_z(const std::string& file_name)
-{
+void 
+Tests::v_e_test_quadric_z(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z * z, z*z, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z * z - 2.0, z * z - 2.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z * z, z * z, 0.0 }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_quadric_z failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_quadric_xy(const std::string& file_name)
-{
+void 
+Tests::v_e_test_quadric_xy(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y, x*x, y*y + x*x }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y - 2.0, x*x - 2.0, y*y+x*x - 4.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y * y, x * x, y * y + x * x }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_quadric_xy failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_quadric_xz(const std::string& file_name)
-{
+void 
+Tests::v_e_test_quadric_xz(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z*z, x*x + z*z, z*z }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z*z - 2.0, x*x + z*z - 4.0, z*z - 2.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z * z, x * x + z * z, z * z }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_quadric_xz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_quadric_yz(const std::string& file_name)
-{
+void 
+Tests::v_e_test_quadric_yz(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y + z*z, z*z, y*y }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y + z*z - 4.0, z*z - 2.0, y*y - 2.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y + z*z, z*z, y*y }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_quadric_yz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_quadric_xyz(const std::string& file_name)
-{
+void 
+Tests::v_e_test_quadric_xyz(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y + z*z, x*x + z*z, x*x + y*y }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y + z*z - 4.0, x*x + z*z - 4.0, x*x + y*y - 4.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y * y + z * z, x * x + z * z, x * x + y * y }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_quadric_xyz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_exponential_x(const std::string& file_name)
-{
+void 
+Tests::v_e_test_exponential_x(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, exp(x), exp(x + 1.0)}; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, exp(x), exp(x + 1.0) }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_exponential_x failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_exponential_y(const std::string& file_name)
-{
+void 
+Tests::v_e_test_exponential_y(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), 0.0, exp(y + 1.0) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), 0.0, exp(y + 1.0) }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_exponential_y failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_exponential_z(const std::string& file_name)
-{
+void 
+Tests::v_e_test_exponential_z(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(z), exp(z + 1.0), 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(z), exp(z + 1.0), 0.0 }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_exponential_z failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_exponential_xy(const std::string& file_name)
-{
+void 
+Tests::v_e_test_exponential_xy(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), 0.0, exp(z)}; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), 0.0, exp(z) }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_exponential_xy failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_exponential_xz(const std::string& file_name)
-{
+void 
+Tests::v_e_test_exponential_xz(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, exp(z), exp(x)}; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, exp(z), exp(x) }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_exponential_xz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_exponential_yz(const std::string& file_name)
-{
+void 
+Tests::v_e_test_exponential_yz(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), exp(z), 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), exp(z), 0.0 }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_exponential_yz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_exponential_xyz(const std::string& file_name)
-{
+void 
+Tests::v_e_test_exponential_xyz(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), exp(z), exp(x)}; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), exp(z), exp(x) }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_exponential_xyz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_trigonometric_x(const std::string& file_name)
-{
+void 
+Tests::v_e_test_trigonometric_x(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, sin(x) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 2.0 * sin(x)}; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, sin(x) }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_trigonometric_x failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_trigonometric_y(const std::string& file_name)
-{
+void 
+Tests::v_e_test_trigonometric_y(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), 0.0, 0.0}; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 2.0 * sin(y), 0.0, 0.0}; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), 0.0, 0.0 }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_trigonometric_y failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_trigonometric_z(const std::string& file_name)
-{
+void 
+Tests::v_e_test_trigonometric_z(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, sin(z), 0.0}; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 2.0 * sin(z), 0.0}; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, sin(z), 0.0}; })};
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_trigonometric_z failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_trigonometric_xy(const std::string& file_name)
-{
+void 
+Tests::v_e_test_trigonometric_xy(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), 0.0, sin(x)}; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 2.0*sin(y), 0.0, 2.0*sin(x) }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), 0.0, sin(x) }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_trigonometric_xy failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_trigonometric_xz(const std::string& file_name)
-{
+void 
+Tests::v_e_test_trigonometric_xz(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, sin(z), sin(x)}; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 2.0*sin(z), 2.0*sin(x) }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, sin(z), sin(x) }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_trigonometric_xz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_trigonometric_yz(const std::string& file_name)
-{
+void 
+Tests::v_e_test_trigonometric_yz(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), sin(z), 0.0}; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 2.0*sin(y), 2.0*sin(z), 0.0 }; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), sin(z), 0.0 }; }) };
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_trigonometric_yz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_e_test_trigonometric_xyz(const std::string& file_name)
-{
+void 
+Tests::v_e_test_trigonometric_xyz(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), sin(z), sin(x)}; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 2.0 * sin(y), 2.0 * sin(z), 2.0*sin(x)}; });
+		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), sin(z), sin(x)}; })};
+
+		// (4) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;			// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_e_test_trigonometric_xyz failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 
@@ -2326,22 +3390,11 @@ Tests::v_p_test_constant(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;
-		const double_t gen_x_max = 4.0;
-		size_t delims_x = 8;
-		
-		const double_t gen_y_min = 0.0;
-		const double_t gen_y_max = 4.0;
-		size_t delims_y = 8;
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
-		size_t delims_z = 8;
-
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
-		size_t delims_t = 4;
-
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
@@ -2357,8 +3410,8 @@ Tests::v_p_test_constant(const std::string& file_name) {
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
 		std::ofstream fout(writing_path);
-		//std::ostream& output_stream = fout;				// File
-		std::ostream& output_stream = std::cout;		// Console
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
 
 		parabolic_test_engine(output_stream
 							, tests_iterations_amount
@@ -2373,132 +3426,1545 @@ Tests::v_p_test_constant(const std::string& file_name) {
 		fout.close();
 	}
 	catch (const std::exception& ex) {
-		flgr->write_warning_message(ex.what());
+		std::cout << "Test Tests::v_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
 	}
 }
 
-void Tests::v_p_test_linear_t(const std::string& file_name)
-{
+void 
+Tests::v_p_test_linear_t(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t, t, t }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t + 1, t + 1, t + 1 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { t, t, t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t, t, t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_linear_xt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_linear_xt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x+t }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + t + 1.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, 0.0, x + t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_linear_xt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_linear_yt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_linear_yt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, 0.0, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t + 1.0, 0.0, 0.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t, 0.0, 0.0 }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, 0.0, 0.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_linear_yt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_linear_zt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_linear_zt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0,  z + t + 1.0, 0.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D {  0.0, z + t, 0.0  }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t, 0.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_linear_zt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_linear_xyt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_linear_xyt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, 0.0, x + t }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t + 1.0, 0.0, x + t + 1.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D {  y + t, 0.0, x + t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, 0.0, x + t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_linear_xyt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_linear_xzt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_linear_xzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t, x + t }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t + 1.0, x + t + 1.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + t, x + t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t, x + t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_linear_xzt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_linear_yzt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_linear_yzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, z + t, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t + 1.0, z + t + 1.0, 0.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t, z + t, 0.0 }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, z + t, 0.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_linear_yzt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_linear_xyzt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_linear_xyzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, z + t, x + t }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t + 1.0, z + t + 1.0, x + t + 1.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t, z + t, x + t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, z + t, x + t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_linear_xyzt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_quadric_t(const std::string& file_name)
-{
+void 
+Tests::v_p_test_quadric_t(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t * t, t * t, t * t }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t * t + 2.0 * t, t * t + 2.0 * t, t * t + 2.0 * t }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { t * t, t * t, t * t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t * t, t * t, t * t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_quadric_t failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_quadric_xt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_quadric_xt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + t * t }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + t * t + 2.0 * t }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, 0.0, x + t * t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + t * t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_quadric_xt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_quadric_yt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_quadric_yt(const std::string& file_name) {
+		try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, 0.0, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t + 2.0*t, 0.0, 0.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t * t, 0.0, 0.0 }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, 0.0, 0.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_quadric_yt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_quadric_zt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_quadric_zt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t + 2.0 * t, 0.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + t * t, 0.0 }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t, 0.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_quadric_zt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_quadric_xyt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_quadric_xyt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, 0.0, x + t * t }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t + 2.0 * t, 0.0, x + t * t + 2.0 * t }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t * t, 0.0, x + t * t  }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, 0.0, x + t * t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_quadric_xyt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_quadric_xzt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_quadric_xzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t, x + t * t }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t + 2.0 * t, x + t * t + 2.0 * t }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + t * t, x + t * t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t, x + t * t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_quadric_xyt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_quadric_xyzt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_quadric_yzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, z + t * t, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t + 2.0 * t, z + t * t + 2.0 * t, 0.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t * t, z + t * t, 0.0 }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, z + t * t, 0.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_quadric_yzt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_exponential_t(const std::string& file_name)
-{
+void 
+Tests::v_p_test_quadric_xyzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, z + t * t, x + t * t }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t + 2.0 * t, z + t * t + 2.0 * t, x + t * t + 2.0 * t }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t * t, z + t * t, x + t * t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, z + t * t, x + t * t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_quadric_xyzt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_exponential_xt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_exponential_t(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(t), exp(t), exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 2.0 * exp(t), 2.0 * exp(t), 2.0 * exp(t) }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { exp(t), exp(t), exp(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(t), exp(t), exp(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_exponential_t failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_exponential_yt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_exponential_xt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + 2.0 * exp(t) }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, 0.0, x + exp(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + exp(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_exponential_xt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_exponential_zt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_exponential_yt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), 0.0, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + 2.0 * exp(t), 0.0, 0.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + exp(t), 0.0, 0.0 }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), 0.0, 0.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_exponential_yt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_exponential_xyt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_exponential_zt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + exp(t), 0.0}; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + 2.0 * exp(t), 0.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + exp(t), 0.0 }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + exp(t), 0.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_exponential_zt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_exponential_xzt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_exponential_xyt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), 0.0, x + exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + 2.0 * exp(t), 0.0, x + 2.0 * exp(t) }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + exp(t), 0.0, x + exp(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), 0.0, x + exp(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_exponential_xyt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_exponential_yzt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_exponential_xzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + exp(t), x + exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + 2.0 * exp(t), x + 2.0 * exp(t) }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + exp(t), x + exp(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + exp(t), x + exp(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_exponential_xzt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_exponential_xyzt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_exponential_yzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + 2.0 * exp(t), z + 2.0 * exp(t), 0.0 }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + exp(t), z + exp(t), 0.0 }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), 0.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_exponential_yzt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_trigonometric_t(const std::string& file_name)
-{
+void 
+Tests::v_p_test_exponential_xyzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), x + exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + 2.0 * exp(t), z + 2.0 * exp(t), x + 2.0 * exp(t) }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + exp(t), z + exp(t), x + exp(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), x + exp(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_exponential_yzt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_trigonometric_xt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_trigonometric_t(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(t), cos(t), sin(t) + cos(t) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ cos(t), -sin(t), cos(t) - sin(t) }; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { sin(t), cos(t), sin(t) + cos(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(t), cos(t), sin(t) + cos(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_trigonometric_t failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_trigonometric_yt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_trigonometric_xt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + sin(t) + cos(t)}; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, 0.0, x + sin(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + sin(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_trigonometric_xt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_trigonometric_zt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_trigonometric_yt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t) + cos(t), 0.0, 0.0}; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + sin(t), 0.0, 0.0 }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, 0.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_trigonometric_yt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_trigonometric_xyt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_trigonometric_zt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t), 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t) + cos(t), 0.0}; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + sin(t), 0.0 }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t), 0.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_trigonometric_zt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_trigonometric_xzt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_trigonometric_xyt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t) + cos(t), 0.0, x + sin(t) + cos(t)}; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + sin(t), 0.0, x + sin(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_trigonometric_xyt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_trigonometric_yzt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_trigonometric_xzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t), x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t) + cos(t), x + sin(t) + cos(t)}; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + sin(t), x + sin(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t), x + sin(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_trigonometric_xzt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
-void Tests::v_p_test_trigonometric_xyzt(const std::string& file_name)
-{
+void 
+Tests::v_p_test_trigonometric_yzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t) + cos(t), 0.0, x + sin(t) + cos(t)}; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + sin(t), 0.0, x + sin(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_trigonometric_yzt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::v_p_test_trigonometric_xyzt(const std::string& file_name) {
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 5;
+
+		// (1) Set mesh parameters.
+		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
+		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
+		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+
+		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Set random points amount.
+		size_t random_test_points_amount = 5;
+
+		// (3) Set equation parameters
+		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), z + sin(t), x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t) + cos(t), z + sin(t) + cos(t), x + sin(t) + cos(t)}; });
+		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + sin(t), z + sin(t), x + sin(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), z + sin(t), x + sin(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, gen_x_min, gen_x_max, delims_x
+			, gen_y_min, gen_y_max, delims_y
+			, gen_z_min, gen_z_max, delims_z
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_trigonometric_xyzt failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 #pragma endregion

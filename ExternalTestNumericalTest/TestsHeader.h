@@ -356,11 +356,11 @@ namespace Tests {
 	void v_e_test_exponential_y(const std::string& file_name   = "VectorEllipticExponentialY.txt");
 	// A = (exp(1 + z), exp(z), 0); F = (0, 0, 0).
 	void v_e_test_exponential_z(const std::string& file_name   = "VectorEllipticExponentialZ.txt");
-	// A = (0, exp(x), exp(y)); F = (0, 0, 0).
-	void v_e_test_exponential_xy(const std::string& file_name  = "VectorEllipticExponentialXY.txt");
-	// A = (exp(z), exp(x), 0); F = (0, 0, 0).
-	void v_e_test_exponential_xz(const std::string& file_name  = "VectorEllipticExponentialXZ.txt");
 	// A = (exp(y), 0, exp(x)); F = (0, 0, 0).
+	void v_e_test_exponential_xy(const std::string& file_name  = "VectorEllipticExponentialXY.txt");
+	// A = (0, exp(z), exp(x)); F = (0, 0, 0).
+	void v_e_test_exponential_xz(const std::string& file_name  = "VectorEllipticExponentialXZ.txt");
+	// A = (exp(y), exp(z), 0); F = (0, 0, 0).
 	void v_e_test_exponential_yz(const std::string& file_name  = "VectorEllipticExponentialYZ.txt");
 	// A = (exp(y), exp(z), exp(x)); F = (0, 0, 0).
 	void v_e_test_exponential_xyz(const std::string& file_name = "VectorEllipticExponentialXYZ.txt");
@@ -390,71 +390,71 @@ namespace Tests {
 
 	
 	// A = (t, t, t); F = (t + 1, t + 1, t + 1)
-	void v_p_test_linear_t(const std::string& file_name);
+	void v_p_test_linear_t(const std::string& file_name = "VectorParabolicLinearT.txt");
 	// A = (0, 0, x + t); F = (0, 0, x + t + 1)
-	void v_p_test_linear_xt(const std::string& file_name);
+	void v_p_test_linear_xt(const std::string& file_name = "VectorParabolicLinearXT.txt");
 	// A = (y + t, 0, 0); F = (y + t + 1, 0, 0)
-	void v_p_test_linear_yt(const std::string& file_name);
+	void v_p_test_linear_yt(const std::string& file_name = "VectorParabolicLinearYT.txt");
 	// A = (0, z + t, 0); F = (0, z + t + 1, 0)
-	void v_p_test_linear_zt(const std::string& file_name);
+	void v_p_test_linear_zt(const std::string& file_name = "VectorParabolicLinearZT.txt");
 	// A = (y + t, 0, x + t); F = (y + t + 1, 0, x + t + 1)
-	void v_p_test_linear_xyt(const std::string& file_name);
+	void v_p_test_linear_xyt(const std::string& file_name = "VectorParabolicLinearXYT.txt");
 	// A = (0, z + t, x + t); F = (0, z + t + 1, x + t + 1)
-	void v_p_test_linear_xzt(const std::string& file_name);
+	void v_p_test_linear_xzt(const std::string& file_name = "VectorParabolicLinearXZT.txt");
 	// A = (y + t, z + t, 0); F = (y + t + 1, z + t + 1, 0)
-	void v_p_test_linear_yzt(const std::string& file_name);
+	void v_p_test_linear_yzt(const std::string& file_name = "VectorParabolicLinearYZT.txt");
 	// A = (y + t, x + t, z + t); F = (y + t + 1, x + t + 1, z + t + 1)
-	void v_p_test_linear_xyzt(const std::string& file_name);
+	void v_p_test_linear_xyzt(const std::string& file_name = "VectorParabolicLinearXYZT.txt");
 
 	// A = (t*t, t*t, t*t); F = (t*t + 2t, t*t + 2t, t*t + 2t)
-	void v_p_test_quadric_t(const std::string& file_name);
+	void v_p_test_quadric_t(const std::string& file_name = "VectorParabolicQuadricT.txt");
 	// A = (0, 0, x + t*t); F = (0, 0, x + t*t + 2t)
-	void v_p_test_quadric_xt(const std::string& file_name);
+	void v_p_test_quadric_xt(const std::string& file_name = "VectorParabolicQuadricXT.txt");
 	// A = (y + t*t, 0, 0); F = (y + t*t + 2t, 0, 0)
-	void v_p_test_quadric_yt(const std::string& file_name);
+	void v_p_test_quadric_yt(const std::string& file_name = "VectorParabolicQuadricYT.txt");
 	// A = (0, z + t*t, 0); F = (0, z + t*t + 2t, 0)
-	void v_p_test_quadric_zt(const std::string& file_name);
-	// A = (y + t*t + 2t, 0, x + t*t); F = (y + t*t + 2t, 0, x + t*t + 2t)
-	void v_p_test_quadric_xyt(const std::string& file_name);
+	void v_p_test_quadric_zt(const std::string& file_name = "VectorParabolicQuadricZT.txt");
+	// A = (y + t*t, 0, x + t*t); F = (y + t*t + 2t, 0, x + t*t + 2t)
+	void v_p_test_quadric_xyt(const std::string& file_name = "VectorParabolicQuadricXYT.txt");
 	// A = (0, z + t*t, x + t*t); F = (0, z + t*t + 2t, z + t*t + 2t)
-	void v_p_test_quadric_xzt(const std::string& file_name);
+	void v_p_test_quadric_xzt(const std::string& file_name = "VectorParabolicQuadricXZT.txt");
 	// A = (y + t*t, z + t*t, 0); F = (y + t*t + 2t, z + t*t + 2t, 0)
-	void v_p_test_quadric_yzt(const std::string& file_name);
+	void v_p_test_quadric_yzt(const std::string& file_name = "VectorParabolicQuadricYZT.txt");
 	// A = (y + t*t, z + t*t, x + t*t); F = (y + t*t + 2t, z + t*t + 2t, x + t*t + 2t)
-	void v_p_test_quadric_xyzt(const std::string& file_name);
+	void v_p_test_quadric_xyzt(const std::string& file_name = "VectorParabolicQuadricXYZT.txt");
 
 	// A = (exp(t), exp(t), exp(t)); F = (2exp(t), 2exp(t), 2exp(t))
-	void v_p_test_exponential_t(const std::string& file_name);
+	void v_p_test_exponential_t(const std::string& file_name = "VectorParabolicExponentialT.txt");
 	// A = (0, 0, x + exp(t)); F = (0, 0, x + 2exp(t))
-	void v_p_test_exponential_xt(const std::string& file_name);
+	void v_p_test_exponential_xt(const std::string& file_name = "VectorParabolicExponentialXT.txt");
 	// A = (y + exp(t), 0, 0); F = (y + 2exp(t), 0, 0)
-	void v_p_test_exponential_yt(const std::string& file_name);
+	void v_p_test_exponential_yt(const std::string& file_name = "VectorParabolicExponentialYT.txt");
 	// A = (0, z + exp(t), 0); F = (0, z + 2exp(t), 0)
-	void v_p_test_exponential_zt(const std::string& file_name);
+	void v_p_test_exponential_zt(const std::string& file_name = "VectorParabolicExponentialZT.txt");
 	// A = (y + exp(t), z + exp(t), 0); F = (y + 2exp(t), z + 2exp(t), 0)
-	void v_p_test_exponential_xyt(const std::string& file_name);
+	void v_p_test_exponential_xyt(const std::string& file_name = "VectorParabolicExponentialXYT.txt");
 	// A = (0, z + exp(t), x + exp(t)); F = (0, z + 2exp(t), x + 2exp(t))
-	void v_p_test_exponential_xzt(const std::string& file_name);
+	void v_p_test_exponential_xzt(const std::string& file_name = "VectorParabolicExponentialXZT.txt");
 	// A = (y + exp(t), z + exp(t), 0); F = (y + 2exp(t), z + 2exp(t), 0)
-	void v_p_test_exponential_yzt(const std::string& file_name);
+	void v_p_test_exponential_yzt(const std::string& file_name = "VectorParabolicExponentialYZT.txt");
 	// A = (y + exp(t), z + exp(t), x + exp(t)); F = (y + 2exp(t), z + 2exp(t), x + 2exp(t))
-	void v_p_test_exponential_xyzt(const std::string& file_name);
+	void v_p_test_exponential_xyzt(const std::string& file_name = "VectorParabolicExponentialXYZT.txt");
 	
 	// A = (sin(t), cos(t), sin(t)+cos(t)); F = (cos(t), -sin(t), cos(t) - sin(t))
-	void v_p_test_trigonometric_t(const std::string& file_name);
+	void v_p_test_trigonometric_t(const std::string& file_name = "VectorParabolicTrigonometricXYZT.txt");
 	// A = (0, 0, x + sin(t)); F = (0, 0, x + sin(t) + cos(t))
-	void v_p_test_trigonometric_xt(const std::string& file_name);
+	void v_p_test_trigonometric_xt(const std::string& file_name = "VectorParabolicTrigonometricXYZT.txt");
 	// A = (y + sin(t), 0, 0); F = (y + sin(t) + cos(t), 0, 0)
-	void v_p_test_trigonometric_yt(const std::string& file_name);
+	void v_p_test_trigonometric_yt(const std::string& file_name = "VectorParabolicTrigonometricXYZT.txt");
 	// A = (0, z + sin(t), 0); F = (0, z + sin(t) + cos(t), 0)
-	void v_p_test_trigonometric_zt(const std::string& file_name);
+	void v_p_test_trigonometric_zt(const std::string& file_name = "VectorParabolicTrigonometricXYZT.txt");
 	// A = (y + sin(t), 0, x + sin(t)); F = (y + sin(t) + cos(t), 0, x + sin(t) + cos(t))
-	void v_p_test_trigonometric_xyt(const std::string& file_name);
+	void v_p_test_trigonometric_xyt(const std::string& file_name = "VectorParabolicTrigonometricXYZT.txt");
 	// A = (0, z + sin(t), x + sin(t)); F = (0, z + sin(t) + cos(t), x + sin(t) + cos(t))
-	void v_p_test_trigonometric_xzt(const std::string& file_name);
+	void v_p_test_trigonometric_xzt(const std::string& file_name = "VectorParabolicTrigonometricXYZT.txt");
 	// A = (y + sin(t), z + sin(t), 0); F = (y + sin(t) + cos(t), z + sin(t) + cos(t), 0)
-	void v_p_test_trigonometric_yzt(const std::string& file_name);
+	void v_p_test_trigonometric_yzt(const std::string& file_name = "VectorParabolicTrigonometricXYZT.txt");
 	// A = (y + sin(t), z + sin(t), x + sin(t)); F = (y + sin(t) + cos(t), z + sin(t) + cos(t), x + sin(t) + cos(t))
-	void v_p_test_trigonometric_xyzt(const std::string& file_name);
+	void v_p_test_trigonometric_xyzt(const std::string& file_name = "VectorParabolicTrigonometricXYZT.txt");
 #pragma endregion
 };
