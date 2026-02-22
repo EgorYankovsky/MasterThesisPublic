@@ -150,6 +150,12 @@
     <ClInclude Include="Include\MeshGenerators\TimeMeshGenerator.h">
       <Filter>Файлы заголовков\MeshGenerators</Filter>
     </ClInclude>
+    <ClInclude Include="Include\Splines\ISurfaceSpline.h">
+      <Filter>Файлы заголовков\Splines</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Splines\ThinPlateSpline.h">
+      <Filter>Файлы заголовков\Splines</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -199,6 +205,9 @@
     </ClCompile>
     <ClCompile Include="Source\Meshes\TimeMesh.cpp">
       <Filter>Исходные файлы\Meshes</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Splines\ThinPlateSpline.cpp">
+      <Filter>Исходные файлы\Splines</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

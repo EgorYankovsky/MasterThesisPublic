@@ -42,8 +42,9 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
+    <UseInteloneMKL>Parallel</UseInteloneMKL>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
@@ -71,10 +72,10 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)SolversDLL;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)SolversDLL;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -176,6 +177,8 @@
     <ClInclude Include="Include\MeshWriters.h" />
     <ClInclude Include="Include\Splines\CurveSpline.h" />
     <ClInclude Include="Include\Splines\IParametricSpline.h" />
+    <ClInclude Include="Include\Splines\ISurfaceSpline.h" />
+    <ClInclude Include="Include\Splines\ThinPlateSpline.h" />
     <ClInclude Include="MeshHeader.h" />
     <ClInclude Include="MeshImport.h" />
     <ClInclude Include="pch.h" />
@@ -202,6 +205,7 @@
     <ClCompile Include="Source\MeshReaders.cpp" />
     <ClCompile Include="Source\MeshWriters.cpp" />
     <ClCompile Include="Source\Splines\CurveSpline.cpp" />
+    <ClCompile Include="Source\Splines\ThinPlateSpline.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\LoggerLib\LoggerLib.vcxproj">
@@ -209,6 +213,9 @@
     </ProjectReference>
     <ProjectReference Include="..\MathematicalObjectsLib\MathematicalObjectsLib.vcxproj">
       <Project>{cf99e66d-258d-4eba-992a-480089c2de74}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\SolversDLL\SolversDLL.vcxproj">
+      <Project>{c560b223-8395-4f01-b38c-b0434a013921}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

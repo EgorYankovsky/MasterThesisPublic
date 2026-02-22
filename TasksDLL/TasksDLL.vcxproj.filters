@@ -16,6 +16,12 @@
     <Filter Include="Файлы заголовков\TasksBuffers">
       <UniqueIdentifier>{071cc019-670e-4351-a66b-f481974acb2a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\DirectTasks">
+      <UniqueIdentifier>{81c0e5a5-d082-4e12-b58f-24002066bb5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\DirectTasks">
+      <UniqueIdentifier>{3e321dc3-60c1-4416-b6ff-e3551f437f95}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -42,6 +48,18 @@
     <ClInclude Include="TasksHeader.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="Include\DirectTasks\DirectTask.h">
+      <Filter>Файлы заголовков\DirectTasks</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\DirectTasks\ProtoDirectTask.h">
+      <Filter>Файлы заголовков\DirectTasks</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\IDirectTask.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\InverseTask.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -51,6 +69,15 @@
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="Source\TasksInfoReader.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\DirectTasks\DirectTask.cpp">
+      <Filter>Исходные файлы\DirectTasks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\DirectTasks\ProtoDirectTask.cpp">
+      <Filter>Исходные файлы\DirectTasks</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\InverseTask.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>

@@ -42,7 +42,7 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <UseInteloneMKL>Sequential</UseInteloneMKL>
   </PropertyGroup>
@@ -147,6 +147,10 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Include\DirectTasks\DirectTask.h" />
+    <ClInclude Include="Include\DirectTasks\ProtoDirectTask.h" />
+    <ClInclude Include="Include\IDirectTask.h" />
+    <ClInclude Include="Include\InverseTask.h" />
     <ClInclude Include="Include\TasksBuffers.h" />
     <ClInclude Include="Include\TasksBuffers\DirectTaskBuffer.h" />
     <ClInclude Include="Include\TasksBuffers\InverseTaskBuffer.h" />
@@ -164,6 +168,9 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="Source\DirectTasks\DirectTask.cpp" />
+    <ClCompile Include="Source\DirectTasks\ProtoDirectTask.cpp" />
+    <ClCompile Include="Source\InverseTask.cpp" />
     <ClCompile Include="Source\TasksInfoReader.cpp" />
   </ItemGroup>
   <ItemGroup>

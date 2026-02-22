@@ -31,4 +31,5 @@
 
 #include <LoggersHeader.h>
 #include <MathematicalObjects.h>
+#include <Solvers.h>
 #endif 
