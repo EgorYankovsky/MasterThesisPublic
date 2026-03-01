@@ -54,26 +54,26 @@ CurvedCartesian3DMeshGenerator::generate_points() {
     //figure[k][j][i] = _mesh->_immutable_points[k * sxy + j * lx + i];
     //figure[k][j][i] = mesh.immutablePoints_[k * sxy + j * lx + i];
 
-// Generate above x.
-    for (size_t k(0); k < surfaces_z; ++k) {
-        for (size_t j(0); j < surfaces_y; ++j) {
-            decltype(auto) current_line = figure[k][j];
-            decltype(auto) original_t = generate_t(current_line);
-            decltype(auto) current_t = make_t(original_t, _buffer.points_x_delimeters());
-            for (size_t i(0); i < current_t.size(); ++i)
-                if (std::find(original_t.begin(), original_t.end(), current_t[i]) != original_t.end() &&
-                    std::find(_mesh->_immutable_x_indexes.begin(), _mesh->_immutable_x_indexes.end(), i) == _mesh->_immutable_x_indexes.end())
-                    _mesh->_immutable_x_indexes.push_back(i);
-            decltype(auto) spline = CurveSpline::create(current_line, original_t);
-            line1D generated_line{};
-            for (const auto& ti : current_t) generated_line.push_back(spline.count(ti));
-            figure[k][j] = generated_line;
+    // Generate above x.
+        for (size_t k(0); k < surfaces_z; ++k) {
+            for (size_t j(0); j < surfaces_y; ++j) {
+                decltype(auto) current_line = figure[k][j];
+                decltype(auto) original_t = generate_t(current_line);
+                decltype(auto) current_t = make_t(original_t, _buffer.points_x_delimeters());
+                for (size_t i(0); i < current_t.size(); ++i)
+                    if (std::find(original_t.begin(), original_t.end(), current_t[i]) != original_t.end() &&
+                        std::find(_mesh->_immutable_x_indexes.begin(), _mesh->_immutable_x_indexes.end(), i) == _mesh->_immutable_x_indexes.end())
+                        _mesh->_immutable_x_indexes.push_back(i);
+                decltype(auto) spline = CurveSpline::create(current_line, original_t);
+                line1D generated_line{};
+                for (const auto& ti : current_t) generated_line.push_back(spline.count(ti));
+                figure[k][j] = generated_line;
+            }
         }
-    }
-    surfaces_x = figure[0][0].size();
-    _mesh->_surfaces_x = surfaces_x;
-
-    // Generate above y.
+        surfaces_x = figure[0][0].size();
+        _mesh->_surfaces_x = surfaces_x;
+    
+        // Generate above y.
     for (size_t k(0); k < surfaces_z; ++k) {
         decltype(auto) total_x_surfaces(figure[0][0].size());
         size_t added_lines_x = 1;
@@ -88,7 +88,7 @@ CurvedCartesian3DMeshGenerator::generate_points() {
         }
         surfaces_y = figure[0].size();
         _mesh->_surfaces_y = surfaces_y;
-
+    
         for (size_t i(0); i < surfaces_x; ++i) {
             std::vector<std::shared_ptr<IPoint>> current_line{};
             for (size_t j(0); j < surfaces_y; ++j)
@@ -96,19 +96,19 @@ CurvedCartesian3DMeshGenerator::generate_points() {
                     current_line.push_back(figure[k][j][i]);
             decltype(auto) original_t = generate_t(current_line);
             decltype(auto) current_t = make_t(original_t, _buffer.points_y_delimeters());
-
+    
             for (size_t k(0); k < current_t.size(); ++k)
                 if (std::find(original_t.begin(), original_t.end(), current_t[k]) != original_t.end() &&
                     std::find(_mesh->_immutable_y_indexes.begin(), _mesh->_immutable_y_indexes.end(), k) == _mesh->_immutable_y_indexes.end())
                     _mesh->_immutable_y_indexes.push_back(k);
-
+    
             decltype(auto) spline = CurveSpline::create(current_line, original_t);
             line1D generated_line{};
             for (const auto& ti : current_t) generated_line.push_back(spline.count(ti));
             for (size_t j(0); j < surfaces_y; ++j) figure[k][j][i] = generated_line[j];
         }
     }
-
+    
     // Generation above z-axis.
     decltype(auto) total_x_surfaces(figure[0][0].size());
     decltype(auto) total_y_surfaces(figure[0].size());
@@ -133,20 +133,20 @@ CurvedCartesian3DMeshGenerator::generate_points() {
                     current_line.push_back(figure[k][j][i]);
             decltype(auto) original_t = generate_t(current_line);
             decltype(auto) current_t = make_t(original_t, _buffer.points_z_delimeters());
-
+    
             for (size_t k(0); k < current_t.size(); ++k)
                 if (std::find(original_t.begin(), original_t.end(), current_t[k]) != original_t.end() &&
                     std::find(_mesh->_immutable_z_indexes.begin(), _mesh->_immutable_z_indexes.end(), k) == _mesh->_immutable_z_indexes.end())
                     _mesh->_immutable_z_indexes.push_back(k);
-
-
+    
+    
             decltype(auto) spline = CurveSpline::create(current_line, original_t);
             line1D generated_line{};
             for (const auto& ti : current_t) generated_line.push_back(spline.count(ti));
             for (size_t k(0); k < surfaces_z; ++k) figure[k][j][i] = generated_line[k];
         }
     }
-
+    
     // Convert to line-format.
     _mesh->_points.resize(surfaces_x * surfaces_y * surfaces_z);
     sxy = surfaces_x * surfaces_y;
@@ -155,7 +155,7 @@ CurvedCartesian3DMeshGenerator::generate_points() {
         for (size_t j(0); j < surfaces_y; ++j)
             for (size_t i(0); i < surfaces_x; ++i)
                 _mesh->_points[k * sxy + j * lx + i] = figure[k][j][i];
-
+    
     // Convert borders array.
     for (auto& border : _mesh->_immutable_borders_indexes) {
         border[2] = _mesh->_immutable_x_indexes[border[2]];
@@ -165,55 +165,35 @@ CurvedCartesian3DMeshGenerator::generate_points() {
         border[6] = _mesh->_immutable_z_indexes[border[6]];
         border[7] = _mesh->_immutable_z_indexes[border[7]];
     }
+
+    // Convert areas array.
+    for (auto& element_indexes : _mesh->_immutable_elements_indexes) {
+        element_indexes[0] = _mesh->_immutable_x_indexes[element_indexes[0]];   // x0
+        element_indexes[1] = _mesh->_immutable_x_indexes[element_indexes[1]];   // x1
+        element_indexes[2] = _mesh->_immutable_y_indexes[element_indexes[2]];   // y0
+        element_indexes[3] = _mesh->_immutable_y_indexes[element_indexes[3]];   // y1
+        element_indexes[4] = _mesh->_immutable_z_indexes[element_indexes[4]];   // z0
+        element_indexes[5] = _mesh->_immutable_z_indexes[element_indexes[5]];   // z1
+    }
 }
 
 void 
 CurvedCartesian3DMeshGenerator::generate_elements() {
-    auto select_element_parameters = [this](const std::array<std::shared_ptr<PointXYZ>, 8>& points) -> std::array<double_t, 3> {
-        decltype(auto) amount_x = _mesh->surfaces_x();
-        decltype(auto) amount_xy = _mesh->surfaces_x() * _mesh->surfaces_y();
-        for (const auto& area : _buffer.areas()) {
 
-            decltype(auto) index_x0 = _mesh->_immutable_x_indexes[area.first[0]];
-            decltype(auto) index_x1 = _mesh->_immutable_x_indexes[area.first[1]];
-            decltype(auto) index_y0 = _mesh->_immutable_y_indexes[area.first[2]];
-            decltype(auto) index_y1 = _mesh->_immutable_y_indexes[area.first[3]];
-            decltype(auto) index_z0 = _mesh->_immutable_z_indexes[area.first[4]];
-            decltype(auto) index_z1 = _mesh->_immutable_z_indexes[area.first[5]];
-
-            decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x0 + amount_x * index_y0 + amount_xy * index_z0));
-            decltype(auto) pnt2 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x1 + amount_x * index_y0 + amount_xy * index_z0));
-
-            decltype(auto) pnt3 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x0 + amount_x * index_y1 + amount_xy * index_z0));
-            decltype(auto) pnt4 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x1 + amount_x * index_y1 + amount_xy * index_z0));
-
-            decltype(auto) pnt5 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x0 + amount_x * index_y0 + amount_xy * index_z1));
-            decltype(auto) pnt6 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x1 + amount_x * index_y0 + amount_xy * index_z1));
-
-            decltype(auto) pnt7 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x0 + amount_x * index_y1 + amount_xy * index_z1));
-            decltype(auto) pnt8 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(index_x1 + amount_x * index_y1 + amount_xy * index_z1));
-
-            std::array<double_t, 8> x_area{ pnt1->x, pnt2->x, pnt3->x, pnt4->x,
-                                            pnt5->x, pnt6->x, pnt7->x, pnt8->x };
-            std::array<double_t, 8> y_area{ pnt1->y, pnt2->y, pnt3->y, pnt4->y,
-                                            pnt5->y, pnt6->y, pnt7->y, pnt8->y };
-            std::array<double_t, 8> z_area{ pnt1->z, pnt2->z, pnt3->z, pnt4->z,
-                                            pnt5->z, pnt6->z, pnt7->z, pnt8->z };
-
-
-            uint8_t inside_amount(0);
-            for (const auto& point : points) {
-                decltype(auto) converted = find_eps_nu_khi(x_area, y_area, z_area, point->x, point->y, point->z);
-                if (abs(converted[0] <= 1.0) &&
-                    abs(converted[1] <= 1.0) &&
-                    abs(converted[2] <= 1.0)) inside_amount++;
-            }
-            if (inside_amount == 8) return std::array<double_t, 3> {area.second[0], area.second[1], area.second[2]};
+    auto select_element_parameters = [this](const size_t& _i, const size_t& _j, const size_t& _k) -> std::array<double_t, 3> {
+        size_t index(0);
+        for (const auto& area : _mesh->_immutable_elements_indexes) {
+            if (area[0] <= _i && _i + 1 <= area[1] &&
+                area[2] <= _j && _j + 1 <= area[3] &&
+                area[4] <= _k && _k + 1 <= area[5])
+                return std::array<double_t, 3> { _mesh->_immutable_elements[index]->mu(), 
+                                                 _mesh->_immutable_elements[index]->gamma(),
+                                                 _mesh->_immutable_elements[index]->sigma()};
+            ++index;
         }
-        // Write logger.
-        throw std::exception("No value was return in lambda CurvedCartesian3DMeshGenerator::generate_elements::select_element_parameters");
+        throw std::exception("Out of palce, where you shouldn't out.");
         };
-
+    
     decltype(auto) rx = _mesh->_surfaces_x - 1; decltype(auto) ry = _mesh->_surfaces_y - 1;
     decltype(auto) nx = _mesh->_surfaces_x;	    decltype(auto) ny = _mesh->_surfaces_y;
     decltype(auto) nz = _mesh->_surfaces_z;
@@ -239,10 +219,9 @@ CurvedCartesian3DMeshGenerator::generate_elements() {
                     std::dynamic_pointer_cast<PointXYZ>(_mesh->point(_mesh->edge(arr_i[6]).p2_index)),
                     std::dynamic_pointer_cast<PointXYZ>(_mesh->point(_mesh->edge(arr_i[7]).p2_index))
                 };
-                //decltype(auto) parameters = select_element_parameters(points);      // returns in order: mu, gamma, sigma
-                //Hexahedron fig(parameters[0], parameters[2], parameters[1]);
-                //Hexahedron fig(1.0, 1.0, 1.0);
-                _mesh->_elements.push_back(std::make_shared<MeshElements::Hexahedron>(1.0, 1.0, 1.0));
+                decltype(auto) parameters = select_element_parameters(i, j, k);      // returns in order: mu, gamma, sigma
+                _mesh->_elements_indexes.push_back(arr_i);
+                _mesh->_elements.push_back(std::make_shared<MeshElements::Hexahedron>(parameters[0], parameters[1], parameters[2]));
             }
         }
     }
