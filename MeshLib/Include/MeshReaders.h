@@ -1,7 +1,7 @@
 #pragma once
 
 #include <string>
-#include "IMesh.h"
+#include "Interfaces/ISpaceMesh.h"
 #include "MeshBuffers.h"
 
 namespace IO {

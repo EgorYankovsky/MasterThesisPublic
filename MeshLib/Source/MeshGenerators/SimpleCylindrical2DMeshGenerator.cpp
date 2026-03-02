@@ -125,7 +125,7 @@ SimpleCylindrical2DMeshGenerator::generate_borders() {
 }
 
 auto
-SimpleCylindrical2DMeshGenerator::generate() -> std::shared_ptr<IMesh> {
+SimpleCylindrical2DMeshGenerator::generate() -> std::shared_ptr<ISpaceMesh> {
 	auto lgr = std::make_unique<FileLogger>();
 	try {
 		decltype(auto) areas = _buffer.areas();

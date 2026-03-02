@@ -1,5 +1,5 @@
 #pragma once
-#include "../IMeshGenerator.h"
+#include "../Interfaces/IMeshGenerator.h"
 #include "../MeshElements/Rectangle.h"
 
 class MESHES_API SimpleCylindrical2DMeshGenerator final : public IMeshGenerator {
@@ -20,5 +20,5 @@ public:
 	};
 	~SimpleCylindrical2DMeshGenerator() {};
 		
-	auto generate() -> std::shared_ptr<IMesh> override;
+	auto generate() -> std::shared_ptr<ISpaceMesh> override;
 };

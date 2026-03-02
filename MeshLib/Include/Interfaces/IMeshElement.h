@@ -6,7 +6,7 @@
 #include <MathematicalObjects.h>
 
 #include "MeshImport.h"
-#include "MeshPrimitives.h"
+#include "../MeshPrimitives.h"
 
 /*
 All points local indexes sorts according following rules:

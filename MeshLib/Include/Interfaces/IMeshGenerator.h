@@ -1,5 +1,5 @@
 #pragma once
-#include "Meshes.h"
+#include "../Meshes.h"
 
 class IMeshGenerator {
 private:
@@ -9,5 +9,5 @@ private:
 	virtual void generate_borders() = 0;
 public:
 	virtual ~IMeshGenerator() = default;
-	virtual auto generate() -> std::shared_ptr<IMesh> = 0;
+	virtual auto generate() -> std::shared_ptr<ISpaceMesh> = 0;
 };

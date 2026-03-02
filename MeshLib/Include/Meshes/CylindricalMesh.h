@@ -1,10 +1,10 @@
 #pragma once
-#include "../IMesh.h"
+#include "../Interfaces/ISpaceMesh.h"
 
 class IMeshGenerator;
 class SimpleCylindrical2DMeshGenerator;
 
-class MESHES_API CylindricalMesh final : public IMesh {
+class MESHES_API CylindricalMesh final : public ISpaceMesh {
 private:
 	// Am I need this?
 	std::shared_ptr<SimpleCylindrical2DBuffer> _mesh_info;

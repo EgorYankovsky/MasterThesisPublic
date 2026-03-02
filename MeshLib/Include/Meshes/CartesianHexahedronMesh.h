@@ -1,12 +1,24 @@
 #pragma once
-#include "../IMesh.h"
+#include "../Interfaces/ISpaceMesh.h"
 
 class IMeshGenerator;
 class CurvedCartesian3DMeshGenerator;
 
-class MESHES_API CartesianHexahedronMesh final : public IMesh {
+class MESHES_API CartesianHexahedronMesh final : public ISpaceMesh {
 private:
 	std::shared_ptr<IMeshBuffer> _mesh_info;
+
+	// Anomaly surfaces for splines.
+	std::vector<std::shared_ptr<IPoint>> _anomaly_z0_surface_points;
+	std::vector<std::shared_ptr<IPoint>> _anomaly_z1_surface_points;
+	
+	std::vector<std::shared_ptr<IPoint>> _anomaly_y0_surface_points;
+	std::vector<std::shared_ptr<IPoint>> _anomaly_y1_surface_points;
+	
+	std::vector<std::shared_ptr<IPoint>> _anomaly_x0_surface_points;
+	std::vector<std::shared_ptr<IPoint>> _anomaly_x1_surface_points;
+
+
 
 	// Main data.
 
@@ -51,23 +63,38 @@ public:
 	CartesianHexahedronMesh() {}
 	~CartesianHexahedronMesh() {}
 	
-	auto points() const -> const std::vector<std::shared_ptr<IPoint>> & override { throw std::exception("Not implemented"); }
-	auto point(size_t index) const -> std::shared_ptr<IPoint> override { throw std::exception("Not implemented"); }
-	auto points_to_write() const -> const std::vector<std::vector<double_t>> override { throw std::exception("Not implemented"); }
+	inline auto points() const -> const std::vector<std::shared_ptr<IPoint>> & override { return _points; }
+	inline auto point(size_t index) const -> std::shared_ptr<IPoint> override { 
+		if (index >= _points.size()) throw std::exception("Index out of range in CartesianHexahedronMesh::point");
+		return _points[index];
+	}
+	auto points_to_write() const -> const std::vector<std::vector<double_t>> override;
 
-	auto elements_indexes() const -> const std::vector<std::vector<size_t>> & override { throw std::exception("Not implemented"); }
-	auto element_indexes(size_t index) const -> const std::vector<size_t> & override { throw std::exception("Not implemented"); }
-	auto elements() const -> const std::vector<std::shared_ptr<MeshElements::IMeshElement>> & override { throw std::exception("Not implemented"); }
-	auto element(size_t index) const -> std::shared_ptr<MeshElements::IMeshElement> override { throw std::exception("Not implemented"); }
-	auto elements_to_write() const -> const writable_field override { throw std::exception("Not implemented"); }
+	auto elements_indexes() const -> const std::vector<std::vector<size_t>> & override { return _elements_indexes; }
+	auto element_indexes(size_t index) const -> const std::vector<size_t> & override { 
+		if (index >= _elements_indexes.size()) throw std::exception("Index out of range in CartesianHexahedronMesh::element_indexes");
+		return _elements_indexes[index];
+	}
+	auto elements() const -> const std::vector<std::shared_ptr<MeshElements::IMeshElement>> & override { return _elements; }
+	auto element(size_t index) const -> std::shared_ptr<MeshElements::IMeshElement> override { 
+		if (index >= _elements.size()) throw std::exception("Index out of range in CartesianHexahedronMesh::element");
+		return _elements[index];
+	}
+	auto elements_to_write() const -> const writable_field override;
 
-	auto borders() const -> const std::vector<std::shared_ptr<IBorder>> & override { throw std::exception("Not implemented"); }
-	auto border(size_t index) const -> std::shared_ptr<IBorder> override { throw std::exception("Not implemented"); }
-	auto borders_to_write() const -> const std::vector<std::vector<size_t>> override { throw std::exception("Not implemented"); }
+	auto borders() const -> const std::vector<std::shared_ptr<IBorder>> & override { return _borders; }
+	auto border(size_t index) const -> std::shared_ptr<IBorder> override { 
+		if (index >= _borders.size()) throw std::exception("Index out of range in CartesianHexahedronMesh::border"); 
+		return _borders[index];
+	}
+	auto borders_to_write() const -> const std::vector<std::vector<size_t>> override;
 
-	auto edges() const -> const std::vector<Edge> & override { throw std::exception("Not implemented"); }
-	auto edge(size_t index) const -> const Edge & override { throw std::exception("Not implemented"); }
-	auto edges_to_write() const -> const std::vector<std::vector<size_t>> override { throw std::exception("Not implemented"); }
+	auto edges() const -> const std::vector<Edge> & override { return _edges; }
+	auto edge(size_t index) const -> const Edge & override { 
+		if (index >= _edges.size()) throw std::exception("Index out of range in CartesianHexahedronMesh::edge"); 
+		return _edges[index];
+	}
+	auto edges_to_write() const -> const std::vector<std::vector<size_t>> override;
 
 	auto get_points_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t> & override { throw std::exception("Not implemented"); }
 	auto get_edges_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t> & override { throw std::exception("Not implemented"); }

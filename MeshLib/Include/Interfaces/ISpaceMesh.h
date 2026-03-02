@@ -1,6 +1,6 @@
 #pragma once
 //#include "MeshPrimitives.h"
-#include "MeshBuffers.h"
+#include "../MeshBuffers.h"
 #include "IMeshElement.h"
 
 using writable_field = std::vector<std::pair<std::vector<size_t>, std::array<double_t, 3>>>;
@@ -24,9 +24,9 @@ binary_search_interval(const double_t& value
 	throw std::exception("Binary search failed.");
 }
 
-class IMesh {
+class ISpaceMesh {
 public:
-	virtual ~IMesh() = default;
+	virtual ~ISpaceMesh() = default;
 
 	// Points getters.
 

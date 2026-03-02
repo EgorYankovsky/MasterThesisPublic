@@ -331,7 +331,7 @@ CurvedCartesian3DMeshGenerator::generate_borders() {
 }
 
 auto 
-CurvedCartesian3DMeshGenerator::generate() -> std::shared_ptr<IMesh> {
+CurvedCartesian3DMeshGenerator::generate() -> std::shared_ptr<ISpaceMesh> {
     auto lgr = std::make_unique<FileLogger>();
     try {
         decltype(auto) areas = _buffer.areas();

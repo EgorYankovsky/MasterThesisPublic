@@ -1,6 +1,6 @@
 #pragma once
 #include <array>
-#include "../IMeshElement.h"
+#include "../Interfaces/IMeshElement.h"
 
 namespace MeshElements {
 	class MESHES_API Parallelepiped final : public IMeshElement {

@@ -230,7 +230,7 @@ SimpleCartesian3DMeshGenerator::generate_borders() {
 }
 
 auto
-SimpleCartesian3DMeshGenerator::generate() -> std::shared_ptr<IMesh> {
+SimpleCartesian3DMeshGenerator::generate() -> std::shared_ptr<ISpaceMesh> {
 	auto lgr = std::make_unique<FileLogger>();
 	try {
 		decltype(auto) areas = _buffer.areas();

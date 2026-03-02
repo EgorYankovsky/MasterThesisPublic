@@ -1,5 +1,5 @@
 #pragma once
-#include "../IMeshGenerator.h"
+#include "../Interfaces/IMeshGenerator.h"
 #include "../JacobiConverter/Jacobi.h"
 #include "../Splines/CurveSpline.h"
 #include "../MeshElements/Hexahedron.h"
@@ -29,5 +29,5 @@ public:
 	
 	~CurvedCartesian3DMeshGenerator() {};
 
-	auto generate() -> std::shared_ptr<IMesh> override;
+	auto generate() -> std::shared_ptr<ISpaceMesh> override;
 };

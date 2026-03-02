@@ -2,7 +2,7 @@
 #include "Include/MeshWriters.h"
 
 void
-IO::write_mesh(std::shared_ptr<IMesh> mesh, const std::string& path) {
+IO::write_mesh(std::shared_ptr<ISpaceMesh> mesh, const std::string& path) {
 	decltype(auto) lgr = std::make_shared<FileLogger>();
 	try {
 		std::ofstream fout;
@@ -86,14 +86,14 @@ IO::write_mesh(std::shared_ptr<IMesh> mesh, const std::string& path) {
 
 
 void
-IO::write_mesh(std::shared_ptr<IMesh> mesh) {
+IO::write_mesh(std::shared_ptr<ISpaceMesh> mesh) {
 	decltype(auto) lgr = std::make_shared<FileLogger>();
 	try {
 		std::ofstream fout;
 
 		// writing points.
 		{
-			std::filesystem::path p = _default_meshes_path + "points.txt";
+			std::filesystem::path p = _default_meshes_path1 + "points.txt";
 			fout.open(p);
 			if (!fout.is_open()) {
 				decltype(auto) parent = std::filesystem::absolute(p).parent_path();
@@ -109,7 +109,7 @@ IO::write_mesh(std::shared_ptr<IMesh> mesh) {
 
 		// writing edges.
 		{
-			std::filesystem::path p = _default_meshes_path + "edges.txt";
+			std::filesystem::path p = _default_meshes_path1 + "edges.txt";
 			fout.open(p);
 			if (!fout.is_open()) {
 				decltype(auto) parent = std::filesystem::absolute(p).parent_path();
@@ -125,7 +125,7 @@ IO::write_mesh(std::shared_ptr<IMesh> mesh) {
 
 		// writing elements.
 		{
-			std::filesystem::path p = _default_meshes_path + "elements.txt";
+			std::filesystem::path p = _default_meshes_path1 + "elements.txt";
 			fout.open(p);
 			if (!fout.is_open()) {
 				decltype(auto) parent = std::filesystem::absolute(p).parent_path();
@@ -145,7 +145,7 @@ IO::write_mesh(std::shared_ptr<IMesh> mesh) {
 
 		// writing borders.
 		{
-			std::filesystem::path p = _default_meshes_path + "borders.txt";
+			std::filesystem::path p = _default_meshes_path1 + "borders.txt";
 			fout.open(p);
 			if (!fout.is_open()) {
 				decltype(auto) parent = std::filesystem::absolute(p).parent_path();

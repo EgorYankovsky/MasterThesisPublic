@@ -1,5 +1,5 @@
 #pragma once
-#include "../IMeshElement.h"
+#include "../Interfaces/IMeshElement.h"
 
 namespace MeshElements {
 	class MESHES_API Rectangle final : public IMeshElement {

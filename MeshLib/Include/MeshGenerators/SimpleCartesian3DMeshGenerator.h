@@ -1,5 +1,5 @@
 #pragma once
-#include "../IMeshGenerator.h"
+#include "../Interfaces/IMeshGenerator.h"
 #include "../MeshElements/Parallelepiped.h"
 
 class MESHES_API SimpleCartesian3DMeshGenerator final : public IMeshGenerator {
@@ -21,5 +21,5 @@ public:
 	};
 
 	~SimpleCartesian3DMeshGenerator() {};
-	auto generate() -> std::shared_ptr<IMesh> override;
+	auto generate() -> std::shared_ptr<ISpaceMesh> override;
 };
