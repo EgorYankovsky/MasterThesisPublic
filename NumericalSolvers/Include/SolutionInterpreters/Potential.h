@@ -10,7 +10,7 @@
 class NUMERICAL_SOLVERS_API Potential final : public ISolutionInterpreter {
 private:
 	std::shared_ptr<std::vector<Vector>> _solution;
-	std::shared_ptr<IMesh> _mesh;
+	std::shared_ptr<ISpaceMesh> _mesh;
 	std::shared_ptr<std::vector<double_t>> _times;
 	std::vector<Vector> _A;
 
@@ -39,7 +39,7 @@ private:
 public:
 	Potential() {}
 	Potential(std::shared_ptr<std::vector<Vector>> solution
-			, std::shared_ptr<IMesh> mesh
+			, std::shared_ptr<ISpaceMesh> mesh
 			, std::shared_ptr<std::vector<double_t>> times) :
 			 _solution(solution)
 			, _mesh(mesh)

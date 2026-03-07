@@ -48,7 +48,8 @@ VectorFEM::solve_elliptical() {
         Vector b(edges.size()); generate_vector(0.0, b);
         A = G + M;
         std::cout << std::endl;
-        commit_boundary_conditions(A, b, 0.0);
+        //commit_boundary_conditions(A, b, 0.0);
+        commit_boundary_conditions_hex(A, b, 0.0);
         auto x = _solver->solve(A, b);
         _solution.push_back(x);
     }
@@ -74,7 +75,8 @@ VectorFEM::generate_matrix_G(const SparseMatrix& template_matrix
             _mesh->edge(local_element[11]).p1_index, _mesh->edge(local_element[11]).p2_index};
         std::vector<std::shared_ptr<IPoint>> selected_points;
         for (const auto& v : local_points_indexes) selected_points.push_back(_mesh->point(v));
-        decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianMesh>(_mesh)->elements();
+        //decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianMesh>(_mesh)->elements();
+        decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianHexahedronMesh>(_mesh)->elements();
         decltype(auto) element = elements_kek[i];
         decltype(auto) mu = element->mu();
         decltype(auto) local_matrix = (1.0 / mu) * element->generate_stiffness_matrix(selected_points);
@@ -101,7 +103,8 @@ VectorFEM::generate_matrix_M(const SparseMatrix& template_matrix
             _mesh->edge(local_element[11]).p1_index, _mesh->edge(local_element[11]).p2_index };
         std::vector<std::shared_ptr<IPoint>> selected_points;
         for (const auto& v : local_points_indexes) selected_points.push_back(_mesh->point(v));
-        decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianMesh>(_mesh)->elements();
+        //decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianMesh>(_mesh)->elements();
+        decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianHexahedronMesh>(_mesh)->elements();
         decltype(auto) element = elements_kek[i];
         decltype(auto) sigma = element->sigma();
         decltype(auto) local_matrix = sigma * element->generate_mass_matrix(selected_points);
@@ -127,7 +130,8 @@ VectorFEM::generate_vector(const double_t& time
             _mesh->edge(local_element[11]).p1_index, _mesh->edge(local_element[11]).p2_index };
         std::vector<std::shared_ptr<IPoint>> selected_points;
         for (const auto& v : local_points_indexes) selected_points.push_back(_mesh->point(v));
-        decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianMesh>(_mesh)->elements();
+        //decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianMesh>(_mesh)->elements();
+        decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianHexahedronMesh>(_mesh)->elements();
         decltype(auto) element = elements_kek[i];
         decltype(auto) sigma = element->sigma();
         decltype(auto) local_vector = element->generate_vector(selected_points, time, *_right_side);
@@ -172,25 +176,27 @@ VectorFEM::commit_boundary_conditions(SparseMatrix& M
         switch (conv_border->border_type) {
         case 1:
             for (const auto& index : surface_indexes) {
-                decltype(auto) edge = _mesh->edge(index);
-                decltype(auto) p1 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(edge.p1_index));
-                decltype(auto) p2 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(edge.p2_index));
-                decltype(auto) pm = PointXYZ(0.5 * (p2->x + p1->x),
-                                             0.5 * (p2->y + p1->y),
-                                             0.5 * (p2->z + p1->z));
-                decltype(auto) val = f(pm.x, pm.y, pm.z, t);
-                decltype(auto) vec_len = p1->distance_to(p2);
-                decltype(auto) normal = vector3D{ (p2->x - p1->x) / vec_len,
-                                                  (p2->y - p1->y) / vec_len,
-                                                  (p2->z - p1->z) / vec_len };
-                decltype(auto) q = val[0] * normal[0]
-                                 + val[1] * normal[1]
-                                 + val[2] * normal[2];
+                if (commited_edges.find(index) != commited_edges.end()) {
+                    decltype(auto) edge = _mesh->edge(index);
+                    decltype(auto) p1 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(edge.p1_index));
+                    decltype(auto) p2 = std::dynamic_pointer_cast<PointXYZ>(_mesh->point(edge.p2_index));
+                    decltype(auto) pm = PointXYZ(0.5 * (p2->x + p1->x),
+                        0.5 * (p2->y + p1->y),
+                        0.5 * (p2->z + p1->z));
+                    decltype(auto) val = f(pm.x, pm.y, pm.z, t);
+                    decltype(auto) vec_len = p1->distance_to(p2);
+                    decltype(auto) normal = vector3D{ (p2->x - p1->x) / vec_len,
+                                                      (p2->y - p1->y) / vec_len,
+                                                      (p2->z - p1->z) / vec_len };
+                    decltype(auto) q = val[0] * normal[0]
+                        + val[1] * normal[1]
+                        + val[2] * normal[2];
 
-                commit_boundary_condition(M, index);
-                commit_boundary_condition(v, q, index);
-                symm(M, v, index);
-                commited_edges.insert(index);
+                    commit_boundary_condition(M, index);
+                    commit_boundary_condition(v, q, index);
+                    symm(M, v, index);
+                    commited_edges.insert(index);
+                }
             }
             break;
         case 2:
@@ -201,5 +207,190 @@ VectorFEM::commit_boundary_conditions(SparseMatrix& M
             throw std::exception("U seriously?");
             break;
         }
+    }
+}
+
+void
+VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
+    , Vector& v
+    , const double_t& t) {
+
+    decltype(auto) borders = _mesh->borders();
+    decltype(auto) points = _mesh->points();
+    decltype(auto) edges = _mesh->edges();
+    decltype(auto) areas = _mesh->elements_indexes();
+
+    auto switcher = [](ptrdiff_t& num) {
+        std::cout << num << std::endl;
+        if (num == 0) num = num;
+        else if (num == 1) num = 4;
+        else if (num == 2) num = 5;
+        else if (num == 3) num = 1;
+        else if (num == 4) num = 8;
+        else if (num == 5) num = 9;
+        else if (num == 6) num = 10;
+        else if (num == 7) num = 11;
+        else if (num == 8) num = 2;
+        else if (num == 9) num = 6;
+        else if (num == 10) num = 7;
+        else if (num == 11) num = 3;
+        else throw std::exception("Conversation error.");
+        };
+    std::unordered_set<size_t> commited_edges;
+
+    for (const auto& border : borders) {
+        decltype(auto) conv_border = std::dynamic_pointer_cast<Border3D>(border);
+        decltype(auto) f = _boundary_conditions_I->at(conv_border->formula_num - 1);
+        decltype(auto) surface_indexes = conv_border->surface_indexes;
+
+        switch (conv_border->border_type) {
+        case 1:
+            for (const auto& index : surface_indexes) {
+                std::cout << index << " ";
+                if (commited_edges.find(index) == commited_edges.end()) {
+                    decltype(auto) boundary_element = areas[conv_border->element_index];
+
+                    decltype(auto) p11 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[5]].p1_index]);
+                    decltype(auto) p12 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[5]].p2_index]);
+                    
+                    decltype(auto) p21 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[7]].p1_index]);
+                    decltype(auto) p22 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[7]].p2_index]);
+                    
+                    decltype(auto) p31 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[6]].p1_index]);
+                    decltype(auto) p32 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[6]].p2_index]);
+                    
+                    decltype(auto) p41 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[8]].p1_index]);
+                    decltype(auto) p42 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[8]].p2_index]);
+                    
+
+                    std::array<double_t, 8> _x { p11->x, p31->x,
+                                                 p21->x, p41->x,
+                                                 p12->x, p32->x,
+                                                 p22->x, p42->x };
+                    
+                    std::array<double_t, 8> _y { p11->y, p31->y,
+                                                 p21->y, p41->y,
+                                                 p12->y, p32->y,
+                                                 p22->y, p42->y };
+                    
+                    std::array<double_t, 8> _z { p11->z, p31->z,
+                                                 p21->z, p41->z,
+                                                 p12->z, p32->z,
+                                                 p22->z, p42->z };
+
+
+                    decltype(auto) it = std::find(boundary_element.begin() + 1, boundary_element.end(), index) - (boundary_element.begin() + 1);
+                    switcher(it);
+
+                    vector3D w;
+                    vector3D local_vars;
+                    switch (it) {
+                    case 0: local_vars = { 0.0, -1.0, -1.0 }; w = { 1.0, 0.0, 0.0 }; break;
+                    case 1: local_vars = { 0.0,  1.0, -1.0 }; w = { 1.0, 0.0, 0.0 }; break;
+                    case 2: local_vars = { 0.0, -1.0,  1.0 }; w = { 1.0, 0.0, 0.0 }; break;
+                    case 3: local_vars = { 0.0,  1.0,  1.0 }; w = { 1.0, 0.0, 0.0 }; break;
+
+                    case 4: local_vars = { -1.0, 0.0, -1.0 }; w = { 0.0, 1.0, 0.0 }; break;
+                    case 5: local_vars = { 1.0, 0.0, -1.0 }; w = { 0.0, 1.0, 0.0 }; break;
+                    case 6: local_vars = { -1.0, 0.0,  1.0 }; w = { 0.0, 1.0, 0.0 }; break;
+                    case 7: local_vars = { 1.0, 0.0,  1.0 }; w = { 0.0, 1.0, 0.0 }; break;
+
+                    case 8:  local_vars = { -1.0, -1.0, 0.0 }; w = { 0.0, 0.0, 1.0 }; break;
+                    case 9:  local_vars = { 1.0, -1.0, 0.0 }; w = { 0.0, 0.0, 1.0 }; break;
+                    case 10: local_vars = { -1.0,  1.0, 0.0 }; w = { 0.0, 0.0, 1.0 }; break;
+                    case 11: local_vars = { 1.0,  1.0, 0.0 }; w = { 0.0, 0.0, 1.0 }; break;
+                    default: throw new std::exception("You've lost.");
+                    }
+
+                    decltype(auto) p1 = std::dynamic_pointer_cast<PointXYZ>(points[edges[index].p1_index]);
+                    decltype(auto) p2 = std::dynamic_pointer_cast<PointXYZ>(points[edges[index].p2_index]);
+
+                    decltype(auto) vv = std::array<double, 3>{ p2->x - p1->x,
+                                                              p2->y - p1->y,
+                                                              p2->z - p1->z };
+                    double_t l = sqrt(vv[0] * vv[0] + vv[1] * vv[1] + vv[2] * vv[2]);
+
+                    decltype(auto) middle_point = std::array<double, 3>{ 0.5 * (p1->x + p2->x),
+                                                                         0.5 * (p1->y + p2->y),
+                                                                         0.5 * (p1->z + p2->z) };
+
+
+                    std::array<std::array <double_t, 3>, 3> Jt =
+                    {
+                        {
+                            {
+                                J::GetValueAtTransposed(0,0)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtTransposed(0,1)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtTransposed(0,2)(local_vars[0], local_vars[1], local_vars[2]),
+                            },
+                            {
+                                J::GetValueAtTransposed(1,0)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtTransposed(1,1)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtTransposed(1,2)(local_vars[0], local_vars[1], local_vars[2]),
+                            },
+                            {
+                                J::GetValueAtTransposed(2,0)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtTransposed(2,1)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtTransposed(2,2)(local_vars[0], local_vars[1], local_vars[2]),
+                            }
+                        }
+                    };
+
+                    std::array<std::array <double_t, 3>, 3> J_1 =
+                    {
+                        {
+                            {
+                                J::GetValueAtInverse(0,0)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtInverse(0,1)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtInverse(0,2)(local_vars[0], local_vars[1], local_vars[2]),
+                            },
+                            {
+                                J::GetValueAtInverse(1,0)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtInverse(1,1)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtInverse(1,2)(local_vars[0], local_vars[1], local_vars[2]),
+                            },
+                            {
+                                J::GetValueAtInverse(2,0)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtInverse(2,1)(local_vars[0], local_vars[1], local_vars[2]),
+                                J::GetValueAtInverse(2,2)(local_vars[0], local_vars[1], local_vars[2]),
+                            }
+                        }
+                    };
+
+                    vector3D tau{
+                        Jt[0][0] * w[0] + Jt[0][1] * w[1] + Jt[0][2] * w[2],
+                        Jt[1][0] * w[0] + Jt[1][1] * w[1] + Jt[1][2] * w[2],
+                        Jt[2][0] * w[0] + Jt[2][1] * w[1] + Jt[2][2] * w[2]
+                    };
+                    tau[0] *= 2.0 / l; tau[1] *= 2.0 / l; tau[2] *= 2.0 / l;
+                    decltype(auto) A = f(middle_point[0], middle_point[1], middle_point[2], t);
+                    double a = A[0] * tau[0] + A[1] * tau[1] + A[2] * tau[2];
+
+                    std::array<double, 3> b1 = {
+                        J_1[0][0] * w[0] + J_1[0][1] * w[1] + J_1[0][2] * w[2],
+                        J_1[1][0] * w[0] + J_1[1][1] * w[1] + J_1[1][2] * w[2],
+                        J_1[2][0] * w[0] + J_1[2][1] * w[1] + J_1[2][2] * w[2]
+                    };
+
+                    double b = b1[0] * tau[0] + b1[1] * tau[1] + b1[2] * tau[2];
+
+                    commited_edges.insert(index);
+                    double_t q = a / b;
+                    commit_boundary_condition(M, index);
+                    commit_boundary_condition(v, q, index);
+                    symm(M, v, index);
+                }
+                std::cout << std::endl;
+            }
+            break;
+        case 2:
+        case 3:
+            throw std::exception("II and III bc impossible to commit.");
+            break;
+        default:
+            throw std::exception("U seriously?");
+            break;
+        }
+
     }
 }

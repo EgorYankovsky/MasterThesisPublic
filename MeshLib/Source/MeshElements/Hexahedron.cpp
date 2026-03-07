@@ -53,7 +53,7 @@ MeshElements::Hexahedron::generate_stiffness_matrix(const std::vector<std::share
 			//}
 
 			for (size_t k(0); k < 3; ++k) M(i, j) += _integ->Integrate((v1[k] * v2[k]) / J::GetDeterminant());
-			M(i, j) /= _mu;
+			//M(i, j) /= _mu;
 		}
 
 
@@ -79,7 +79,7 @@ MeshElements::Hexahedron::generate_mass_matrix(const std::vector<std::shared_ptr
 			//											   (J::GetValueAtInverseNoDet(0, i / 4) * J::GetValueAtInverseNoDet(0, j / 4) +
 			//											    J::GetValueAtInverseNoDet(1, i / 4) * J::GetValueAtInverseNoDet(1, j / 4) +
 			//											    J::GetValueAtInverseNoDet(2, i / 4) * J::GetValueAtInverseNoDet(2, j / 4))) / J::GetDeterminant());
-			M(i, j) = _sigma * _integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
+			M(i, j) = /*_sigma * */_integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
 				(J::GetValueAtInverseNoDet(0, i / 4) * J::GetValueAtInverseNoDet(0, j / 4) +
 					J::GetValueAtInverseNoDet(1, i / 4) * J::GetValueAtInverseNoDet(1, j / 4) +
 					J::GetValueAtInverseNoDet(2, i / 4) * J::GetValueAtInverseNoDet(2, j / 4))) / J::GetDeterminant());
@@ -119,10 +119,14 @@ MeshElements::Hexahedron::generate_C_matrix(const std::vector<std::shared_ptr<IP
 
 	for (size_t i(0); i < _local_matrix_size; ++i) {
 		for (size_t j(0); j < _local_matrix_size; ++j) {
-			std::function<double_t(double_t, double_t, double_t)> f = [](double_t, double_t, double_t) { return 0.0; };
-			for (size_t k(0); k < 3; ++k)
-				f = f + J::GetValueAtInverse(k, i / 4) * J::GetValueAtInverse(k, j / 4);
-			M(i, j) = _integ->Integrate(BasisFunction::getAt(i) * BasisFunction::getAt(j) * f);
+			
+			M(i, j) = _integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
+				(J::GetValueAtInverseNoDet(0, i / 4) * J::GetValueAtInverseNoDet(0, j / 4) +
+					J::GetValueAtInverseNoDet(1, i / 4) * J::GetValueAtInverseNoDet(1, j / 4) +
+					J::GetValueAtInverseNoDet(2, i / 4) * J::GetValueAtInverseNoDet(2, j / 4))) / J::GetDeterminant());
+
+			
+			//M(i, j) = _integ->Integrate(BasisFunction::getAt(i) * BasisFunction::getAt(j) * f);
 			//_values[i][j] = _koef * Integration::Gauss3(J::GetDeterminant() * BasisFunction::getAt(i) * 
 			//																  BasisFunction::getAt(j) * f);
 		}
@@ -134,11 +138,9 @@ auto
 MeshElements::Hexahedron::generate_vector(const std::vector<std::shared_ptr<IPoint>>& points
 										, double_t t
 										, std::variant<function2D, function3D> f) -> Vector {
-	
-	decltype(auto) conv_func = std::get<function3D>(f);
-	auto C = generate_C_matrix(points);
-
 	Vector V(12);
+	Vector Vf(12);
+
 
 	std::array<double_t, 8> _x = {};
 	std::array<double_t, 8> _y = {};
@@ -147,34 +149,135 @@ MeshElements::Hexahedron::generate_vector(const std::vector<std::shared_ptr<IPoi
 	declare_locals(points, _x, _y, _z);
 	J::SetValues(_x, _y, _z);
 
-	Vector Vf(12);
+	decltype(auto) conv_func = std::get<function3D>(f);
+	auto C = generate_C_matrix(points);
 
-	Vf(0) = conv_func(0.5 * (_x[1]+_x[0]), 0.5 * (_y[1]+_y[0]), 0.5 * (_z[1]+_z[0]), t)[0];
-	Vf(1) = conv_func(0.5 * (_x[3]+_x[2]), 0.5 * (_y[3]+_y[2]), 0.5 * (_z[3]+_z[2]), t)[0];
-	Vf(2) = conv_func(0.5 * (_x[5]+_x[4]), 0.5 * (_y[5]+_y[4]), 0.5 * (_z[5]+_z[4]), t)[0];
-	Vf(3) = conv_func(0.5 * (_x[7]+_x[6]), 0.5 * (_y[7]+_y[6]), 0.5 * (_z[7]+_z[6]), t)[0];
-	
-	Vf(4) = conv_func(0.5 * (_x[2]+_x[0]), 0.5 * (_y[2]+_y[0]), 0.5 * (_z[2]+_z[0]), t)[1];
-	Vf(5) = conv_func(0.5 * (_x[3]+_x[1]), 0.5 * (_y[3]+_y[1]), 0.5 * (_z[3]+_z[1]), t)[1];
-	Vf(6) = conv_func(0.5 * (_x[6]+_x[4]), 0.5 * (_y[6]+_y[4]), 0.5 * (_z[6]+_z[4]), t)[1];
-	Vf(7) = conv_func(0.5 * (_x[7]+_x[5]), 0.5 * (_y[7]+_y[5]), 0.5 * (_z[7]+_z[5]), t)[1];
-	
-	Vf(8) = conv_func(0.5 * (_x[4]+_x[0]), 0.5 * (_y[4]+_y[0]), 0.5 * (_z[4]+_z[0]), t)[2];
-	Vf(9) = conv_func(0.5 * (_x[5]+_x[1]), 0.5 * (_y[5]+_y[1]), 0.5 * (_z[5]+_z[1]), t)[2];
-	Vf(10) = conv_func(0.5 * (_x[6]+_x[2]), 0.5 * (_y[6]+_y[2]), 0.5 * (_z[6]+_z[2]), t)[2];
-	Vf(11) = conv_func(0.5 * (_x[7]+_x[3]), 0.5 * (_y[7]+_y[3]), 0.5 * (_z[7]+_z[3]), t)[2];
+	std::array<vector3D, 12> local_vars = { {
+		{0.0, -1.0, -1.0},
+		{0.0,  1.0, -1.0},
+		{0.0, -1.0,  1.0},
+		{0.0,  1.0,  1.0},
 
-	Vector b = V * Vf;
+		{-1.0, 0.0, -1.0},
+		{ 1.0, 0.0, -1.0},
+		{-1.0, 0.0,  1.0},
+		{ 1.0, 0.0,  1.0},
+
+		{-1.0, -1.0, 0.0},
+		{ 1.0, -1.0, 0.0},
+		{-1.0,  1.0, 0.0},
+		{ 1.0,  1.0, 0.0}
+		}
+	};
+
+	std::array<vector3D, 12> w = { {
+		{1.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {1.0, 0.0, 0.0},
+		{0.0, 1.0, 0.0}, {0.0, 1.0, 0.0}, {0.0, 1.0, 0.0}, {0.0, 1.0, 0.0},
+		{0.0, 0.0, 1.0}, {0.0, 0.0, 1.0}, {0.0, 0.0, 1.0}, {0.0, 0.0, 1.0},
+	} };
+
+
+	std::array<vector3D, 12> diffVec = { {
+	{ _x[1] - _x[0], _y[1] - _y[0], _z[1] - _z[0]},
+	{ _x[3] - _x[2], _y[3] - _y[2], _z[3] - _z[2]},
+	{ _x[5] - _x[4], _y[5] - _y[4], _z[5] - _z[4]},
+	{ _x[7] - _x[6], _y[7] - _y[6], _z[7] - _z[6]},
+	
+	{ _x[2] - _x[0], _y[2] - _y[0], _z[2] - _z[0]},
+	{ _x[3] - _x[1], _y[3] - _y[1], _z[3] - _z[1]},
+	{ _x[6] - _x[4], _y[6] - _y[4], _z[6] - _z[4]},
+	{ _x[7] - _x[5], _y[7] - _y[5], _z[7] - _z[5]},
+	
+	{ _x[4] - _x[0], _y[4] - _y[0], _z[4] - _z[0]},
+	{ _x[5] - _x[1], _y[5] - _y[1], _z[5] - _z[1]},
+	{ _x[6] - _x[2], _y[6] - _y[2], _z[6] - _z[2]},
+	{ _x[7] - _x[3], _y[7] - _y[3], _z[7] - _z[3]},
+	} };
+
+	std::array<vector3D, 12> middles = { {
+		{ 0.5 * (_x[1] + _x[0]), 0.5 * (_y[1] + _y[0]), 0.5 * (_z[1] + _z[0])},
+		{ 0.5 * (_x[3] + _x[2]), 0.5 * (_y[3] + _y[2]), 0.5 * (_z[3] + _z[2])},
+		{ 0.5 * (_x[5] + _x[4]), 0.5 * (_y[5] + _y[4]), 0.5 * (_z[5] + _z[4])},
+		{ 0.5 * (_x[7] + _x[6]), 0.5 * (_y[7] + _y[6]), 0.5 * (_z[7] + _z[6])},
+	
+		{ 0.5 * (_x[2] + _x[0]), 0.5 * (_y[2] + _y[0]), 0.5 * (_z[2] + _z[0])},
+		{ 0.5 * (_x[3] + _x[1]), 0.5 * (_y[3] + _y[1]), 0.5 * (_z[3] + _z[1])},
+		{ 0.5 * (_x[6] + _x[4]), 0.5 * (_y[6] + _y[4]), 0.5 * (_z[6] + _z[4])},
+		{ 0.5 * (_x[7] + _x[5]), 0.5 * (_y[7] + _y[5]), 0.5 * (_z[7] + _z[5])},
+	
+		{ 0.5 * (_x[4] + _x[0]), 0.5 * (_y[4] + _y[0]), 0.5 * (_z[4] + _z[0])},
+		{ 0.5 * (_x[5] + _x[1]), 0.5 * (_y[5] + _y[1]), 0.5 * (_z[5] + _z[1])},
+		{ 0.5 * (_x[6] + _x[2]), 0.5 * (_y[6] + _y[2]), 0.5 * (_z[6] + _z[2])},
+		{ 0.5 * (_x[7] + _x[3]), 0.5 * (_y[7] + _y[3]), 0.5 * (_z[7] + _z[3])},
+	} };
+
+	for (size_t i(0); i < 12; ++i) {
+		double_t l = sqrt(diffVec[i][0] * diffVec[i][0] +
+						  diffVec[i][1] * diffVec[i][1] +
+						  diffVec[i][2] * diffVec[i][2]);
+
+		std::array<std::array<double_t, 3>, 3> Jt =
+		{
+			{
+				{
+					J::GetValueAtTransposed(0,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtTransposed(0,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtTransposed(0,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+				},
+				{
+					J::GetValueAtTransposed(1,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtTransposed(1,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtTransposed(1,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+				},
+				{
+					J::GetValueAtTransposed(2,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtTransposed(2,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtTransposed(2,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+				}
+			}
+		};
+
+		std::array<std::array<double_t, 3>, 3> J_1 =
+		{
+			{
+				{
+					J::GetValueAtInverse(0,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtInverse(0,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtInverse(0,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+				},
+				{
+					J::GetValueAtInverse(1,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtInverse(1,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtInverse(1,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+				},
+				{
+					J::GetValueAtInverse(2,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtInverse(2,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J::GetValueAtInverse(2,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+				}
+			}
+		};
+
+
+		vector3D tau{
+				Jt[0][0] * w[i][0] + Jt[0][1] * w[i][1] + Jt[0][2] * w[i][2],
+				Jt[1][0] * w[i][0] + Jt[1][1] * w[i][1] + Jt[1][2] * w[i][2],
+				Jt[2][0] * w[i][0] + Jt[2][1] * w[i][1] + Jt[2][2] * w[i][2]
+		};
+
+		tau[0] *= 2.0 / l; tau[1] *= 2.0 / l; tau[2] *= 2.0 / l;
+		decltype(auto) F = conv_func(middles[i][0], middles[i][1], middles[i][2], t);
+		double a = F[0] * tau[0] + F[1] * tau[1] + F[2] * tau[2];
+		std::array<double, 3> b1 = {
+			J_1[0][0] * w[i][0] + J_1[0][1] * w[i][1] + J_1[0][2] * w[i][2],
+			J_1[1][0] * w[i][0] + J_1[1][1] * w[i][1] + J_1[1][2] * w[i][2],
+			J_1[2][0] * w[i][0] + J_1[2][1] * w[i][1] + J_1[2][2] * w[i][2]
+		};
+		double b = b1[0] * tau[0] + b1[1] * tau[1] + b1[2] * tau[2];
+		Vf(i) = a / b;
+	}
+	Vector b = C * Vf;
 	return b;
-	//for (int i(0); i < _local_matrix_size; ++i) {
-	//
-	//
-	//	auto f = Function::TestFf(_x, _y, _z);
-	//	V(i) = _integ->Integrate(BasisFunction::getAt(i) * (J::GetValueAtInverseNoDet(0, i / 4) * f[0] +
-	//														J::GetValueAtInverseNoDet(1, i / 4) * f[1] +
-	//														J::GetValueAtInverseNoDet(2, i / 4) * f[2]));
-	//}
-
 }
 
 auto 

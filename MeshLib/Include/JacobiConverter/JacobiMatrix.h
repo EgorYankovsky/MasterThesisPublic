@@ -3,7 +3,9 @@
 #include <array>
 #include <functional>
 
-class JacobiMatrix {
+#include "MeshImport.h"
+
+class MESHES_API JacobiMatrix {
 private:
 
     // Points arrays.

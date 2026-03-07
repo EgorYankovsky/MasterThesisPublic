@@ -22,23 +22,23 @@ private:
 	std::shared_ptr<ITimeScheme> _time_scheme;
 
 	// Space mesh tools
-	std::shared_ptr<IMesh> _mesh;
+	std::shared_ptr<ISpaceMesh> _mesh;
 
 	// Solvution tools
 	std::shared_ptr<ISparseMatrixSolver> _solver;
 	std::vector<Vector> _solution;
 	
 	VectorFEM() : _solver(nullptr_t()), _mesh(nullptr_t()), _time_scheme(nullptr_t()) {}
-	VectorFEM(std::shared_ptr<IMesh> mesh, std::shared_ptr<ITimeScheme> time_scheme) :
+	VectorFEM(std::shared_ptr<ISpaceMesh> mesh, std::shared_ptr<ITimeScheme> time_scheme) :
 		_solver(nullptr_t()), _mesh(mesh), _time_scheme(time_scheme) {
 	}
 
 	[[deprecated]]
-	VectorFEM(std::shared_ptr<ISparseMatrixSolver> solver, std::shared_ptr<IMesh> mesh, std::shared_ptr<ITimeScheme> time_scheme) :
+	VectorFEM(std::shared_ptr<ISparseMatrixSolver> solver, std::shared_ptr<ISpaceMesh> mesh, std::shared_ptr<ITimeScheme> time_scheme) :
 		_solver(solver), _mesh(mesh), _time_scheme(time_scheme) {
 	}
 
-	VectorFEM(std::shared_ptr<IMesh> mesh
+	VectorFEM(std::shared_ptr<ISpaceMesh> mesh
 			, std::shared_ptr<const function3D> right_side
 			, std::shared_ptr<const std::vector<function3D>> boundary_conditions_I
 			, std::shared_ptr<const std::vector<function3D>> boundary_conditions_II
@@ -66,10 +66,11 @@ private:
 	auto generate_vector() -> Vector;
 
 	void commit_boundary_conditions(SparseMatrix& M, Vector& v, const double_t& t) override;
+	void commit_boundary_conditions_hex(SparseMatrix& M, Vector& v, const double_t& t);
 
 public:
 	[[deprecated]]
-	static auto create(std::shared_ptr<IMesh> mesh
+	static auto create(std::shared_ptr<ISpaceMesh> mesh
 					 , std::shared_ptr<ISparseMatrixSolver> solver
 					 , std::shared_ptr<ITimeScheme> time_scheme = nullptr_t()) -> VectorFEM {
 		// Shall I check that mesh is correct?
@@ -101,7 +102,7 @@ public:
 	//				   , times);
 	//}
 
-	static auto create(const std::shared_ptr<IMesh>& mesh
+	static auto create(const std::shared_ptr<ISpaceMesh>& mesh
 					 , std::shared_ptr<const function3D> right_side
 					 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_I
 					 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_II

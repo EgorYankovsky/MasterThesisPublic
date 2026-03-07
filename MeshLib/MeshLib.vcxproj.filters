@@ -46,15 +46,21 @@
     <Filter Include="Исходные файлы\Meshes">
       <UniqueIdentifier>{b45cbeec-6b73-4994-81e2-14ad70a0ed48}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\Interfaces">
+      <UniqueIdentifier>{d7543016-784d-4a76-b713-fe1e6dcb4d89}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\Integrations">
+      <UniqueIdentifier>{ebe6506d-53e2-4f2e-bc83-fc93fccb5d9c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\Integrations">
+      <UniqueIdentifier>{ac65b286-abb8-4457-b3aa-2eba0dec6408}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\JacobiConverter">
+      <UniqueIdentifier>{ca7908c1-1d61-4290-9fa6-cb6e2e00aaf7}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\IMeshElement.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\IMeshGenerator.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="Include\MeshGenerators\CurvedCartesian3DMeshGenerator.h">
@@ -99,9 +105,6 @@
     <ClInclude Include="Include\MeshBuffers.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Include\IMeshBuffer.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
     <ClInclude Include="Include\Meshes\CartesianMesh.h">
       <Filter>Файлы заголовков\Meshes</Filter>
     </ClInclude>
@@ -125,9 +128,6 @@
     </ClInclude>
     <ClInclude Include="Include\JacobiConverter\Jacobi.h">
       <Filter>Файлы заголовков\JacobiConverter</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\IMesh.h">
-      <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="Include\Meshes\CartesianHexahedronMesh.h">
       <Filter>Файлы заголовков\Meshes</Filter>
@@ -155,6 +155,42 @@
     </ClInclude>
     <ClInclude Include="Include\Splines\ThinPlateSpline.h">
       <Filter>Файлы заголовков\Splines</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Interfaces\IMeshBuffer.h">
+      <Filter>Файлы заголовков\Interfaces</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Interfaces\IMeshElement.h">
+      <Filter>Файлы заголовков\Interfaces</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Interfaces\IMeshGenerator.h">
+      <Filter>Файлы заголовков\Interfaces</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Interfaces\ISpaceMesh.h">
+      <Filter>Файлы заголовков\Interfaces</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Interfaces\INumericalIntegration.h">
+      <Filter>Файлы заголовков\Interfaces</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Integrations\Gauss2.h">
+      <Filter>Файлы заголовков\Integrations</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Integrations\Gauss3.h">
+      <Filter>Файлы заголовков\Integrations</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Integrations\Gauss4.h">
+      <Filter>Файлы заголовков\Integrations</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Integrations\Gauss5.h">
+      <Filter>Файлы заголовков\Integrations</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Integrations.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\JacobiConverter\JacobiMatrix.h">
+      <Filter>Файлы заголовков\JacobiConverter</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\BasisFunctions.h">
+      <Filter>Файлы заголовков</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -208,6 +244,21 @@
     </ClCompile>
     <ClCompile Include="Source\Splines\ThinPlateSpline.cpp">
       <Filter>Исходные файлы\Splines</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Integrations\Gauss2.cpp">
+      <Filter>Исходные файлы\Integrations</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Integrations\Gauss3.cpp">
+      <Filter>Исходные файлы\Integrations</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Integrations\Gauss4.cpp">
+      <Filter>Исходные файлы\Integrations</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Integrations\Gauss5.cpp">
+      <Filter>Исходные файлы\Integrations</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\JacobiConverter\JacobiMatrix.cpp">
+      <Filter>Исходные файлы\JacobiConverter</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

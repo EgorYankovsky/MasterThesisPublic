@@ -49,7 +49,7 @@ CartesianHexahedronMesh::borders_to_write() const -> const std::vector<std::vect
 	try {
 		for (const auto& brdr : _borders) {
 			decltype(auto) converted_border = std::dynamic_pointer_cast<Border3D>(brdr);
-			std::vector<size_t> data{ converted_border->border_type, converted_border->formula_num };
+			std::vector<size_t> data{ converted_border->border_type, converted_border->formula_num, converted_border->element_index };
 			for (const auto& indx : converted_border->surface_indexes) data.push_back(indx);
 			_formatted_borders.push_back(data);
 		}

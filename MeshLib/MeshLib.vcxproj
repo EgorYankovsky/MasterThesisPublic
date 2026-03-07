@@ -146,11 +146,19 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="Include\IMesh.h" />
-    <ClInclude Include="Include\IMeshBuffer.h" />
-    <ClInclude Include="Include\IMeshElement.h" />
-    <ClInclude Include="Include\IMeshGenerator.h" />
+    <ClInclude Include="Include\BasisFunctions.h" />
+    <ClInclude Include="Include\Integrations.h" />
+    <ClInclude Include="Include\Integrations\Gauss2.h" />
+    <ClInclude Include="Include\Integrations\Gauss3.h" />
+    <ClInclude Include="Include\Integrations\Gauss4.h" />
+    <ClInclude Include="Include\Integrations\Gauss5.h" />
+    <ClInclude Include="Include\Interfaces\IMeshBuffer.h" />
+    <ClInclude Include="Include\Interfaces\IMeshElement.h" />
+    <ClInclude Include="Include\Interfaces\IMeshGenerator.h" />
+    <ClInclude Include="Include\Interfaces\INumericalIntegration.h" />
+    <ClInclude Include="Include\Interfaces\ISpaceMesh.h" />
     <ClInclude Include="Include\JacobiConverter\Jacobi.h" />
+    <ClInclude Include="Include\JacobiConverter\JacobiMatrix.h" />
     <ClInclude Include="Include\MeshBuffers.h" />
     <ClInclude Include="Include\MeshBuffers\CurvedCartesian3DBuffer.h" />
     <ClInclude Include="Include\MeshBuffers\SimpleCartesian3DBuffer.h" />
@@ -191,6 +199,11 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="Source\Integrations\Gauss2.cpp" />
+    <ClCompile Include="Source\Integrations\Gauss3.cpp" />
+    <ClCompile Include="Source\Integrations\Gauss4.cpp" />
+    <ClCompile Include="Source\Integrations\Gauss5.cpp" />
+    <ClCompile Include="Source\JacobiConverter\JacobiMatrix.cpp" />
     <ClCompile Include="Source\MeshElements\Hexahedron.cpp" />
     <ClCompile Include="Source\MeshElements\Parallelepiped.cpp" />
     <ClCompile Include="Source\MeshElements\Rectangle.cpp" />

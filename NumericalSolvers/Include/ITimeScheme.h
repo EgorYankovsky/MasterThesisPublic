@@ -23,7 +23,7 @@ protected:
 						, const SparseMatrix& M
 						, Vector& b
 						, const Vector& bi
-						, std::shared_ptr<IMesh> mesh
+						, std::shared_ptr<ISpaceMesh> mesh
 						, std::vector<double_t>::const_iterator current_time
 						, const std::vector<Vector>::const_reverse_iterator& last_sltn) = 0;
 	
@@ -31,7 +31,7 @@ protected:
 						, const SparseMatrix& M
 						, Vector& b
 						, const Vector& bi
-						, std::shared_ptr<IMesh> mesh
+						, std::shared_ptr<ISpaceMesh> mesh
 						, std::vector<double_t>::const_iterator current_time
 						, const std::vector<Vector>::const_reverse_iterator& last_sltn) = 0;
 	
@@ -39,7 +39,7 @@ protected:
 						, const SparseMatrix& M
 						, Vector& b
 						, const Vector& bi
-						, std::shared_ptr<IMesh> mesh
+						, std::shared_ptr<ISpaceMesh> mesh
 						, std::vector<double_t>::const_iterator current_time
 						, const std::vector<Vector>::const_reverse_iterator& last_sltn) = 0;
 
@@ -50,27 +50,27 @@ public:
 					 , const SparseMatrix& M
 					 , Vector& b
 					 , const Vector& bi
-					 , std::shared_ptr<IMesh> mesh
+					 , std::shared_ptr<ISpaceMesh> mesh
 					 , std::vector<double_t>::const_iterator current_time
 					 , const std::vector<Vector>::const_reverse_iterator& last_sltn) = 0;
 	
 	virtual void apply_initial_conditions(std::vector<Vector>& sltns
 										, const function2D& init_cond
-										, std::shared_ptr<IMesh> mesh
+										, std::shared_ptr<ISpaceMesh> mesh
 										, std::vector<double_t>::iterator& current_time) = 0;
 	
 	virtual void apply_initial_conditions(std::vector<Vector>& sltns
 										, const function2D& init_cond
-										, std::shared_ptr<IMesh> mesh
+										, std::shared_ptr<ISpaceMesh> mesh
 										, std::vector<double_t>::const_iterator& current_time) = 0;
 
 	virtual void apply_initial_conditions(std::vector<Vector>& sltns
 										, const function3D& init_cond
-										, std::shared_ptr<IMesh> mesh
+										, std::shared_ptr<ISpaceMesh> mesh
 										, std::vector<double_t>::iterator& current_time) = 0;
 
 	virtual void apply_initial_conditions(std::vector<Vector>& sltns
 										, const function3D& init_cond
-										, std::shared_ptr<IMesh> mesh
+										, std::shared_ptr<ISpaceMesh> mesh
 										, std::vector<double_t>::const_iterator& current_time) = 0;
 };

@@ -5,7 +5,7 @@ void ImplicitTimeScheme::basis_1(SparseMatrix& A
 								, const SparseMatrix& M
 								, Vector& b
 								, const Vector& bi
-								, std::shared_ptr<IMesh> mesh
+								, std::shared_ptr<ISpaceMesh> mesh
 								, std::vector<double_t>::const_iterator current_time
 								, const std::vector<Vector>::const_reverse_iterator& last_sltn) {
 	throw std::exception("Not implemented");
@@ -15,7 +15,7 @@ void ImplicitTimeScheme::basis_2(SparseMatrix& A
 								, const SparseMatrix& M
 								, Vector& b
 								, const Vector& bi
-								, std::shared_ptr<IMesh> mesh
+								, std::shared_ptr<ISpaceMesh> mesh
 								, std::vector<double_t>::const_iterator current_time
 								, const std::vector<Vector>::const_reverse_iterator& last_sltn) {
 	decltype(auto) q_1 = *last_sltn;
@@ -38,7 +38,7 @@ void ImplicitTimeScheme::basis_3(SparseMatrix& A
 								, const SparseMatrix& M
 								, Vector& b
 								, const Vector& bi
-								, std::shared_ptr<IMesh> mesh
+								, std::shared_ptr<ISpaceMesh> mesh
 								, std::vector<double_t>::const_iterator current_time
 								, const std::vector<Vector>::const_reverse_iterator& last_sltn) {
 	throw std::exception("Not implemented");
@@ -48,7 +48,7 @@ void ImplicitTimeScheme::apply(SparseMatrix& A
 							  , const SparseMatrix& M
 							  , Vector& b
 							  , const Vector& bi
-							  , std::shared_ptr<IMesh> mesh
+							  , std::shared_ptr<ISpaceMesh> mesh
 							  , std::vector<double_t>::const_iterator current_time
 							  , const std::vector<Vector>::const_reverse_iterator& last_sltn) {
 	switch (_basis_num) {
@@ -70,7 +70,7 @@ void ImplicitTimeScheme::apply(SparseMatrix& A
 
 void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 												, const function2D& init_cond
-												, std::shared_ptr<IMesh> mesh
+												, std::shared_ptr<ISpaceMesh> mesh
 												, std::vector<double_t>::iterator& time) {
 	for (size_t itr(0); itr < _basis_num; ++itr) {
 		decltype(auto) points = mesh->points();
@@ -87,7 +87,7 @@ void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 void 
 ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 										   , const function2D& init_cond
-										   , std::shared_ptr<IMesh> mesh
+										   , std::shared_ptr<ISpaceMesh> mesh
 										   , std::vector<double_t>::const_iterator& time) {
 	for (size_t itr(0); itr < _basis_num; ++itr) {
 		decltype(auto) points = mesh->points();
@@ -103,7 +103,7 @@ ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 
 void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 												, const function3D& init_cond
-												, std::shared_ptr<IMesh> mesh
+												, std::shared_ptr<ISpaceMesh> mesh
 												, std::vector<double_t>::iterator& time) {
 	for (size_t itr(0); itr < _basis_num; ++itr) {
 		decltype(auto) edges = mesh->edges();
@@ -132,7 +132,7 @@ void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 
 void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 												, const function3D& init_cond
-												, std::shared_ptr<IMesh> mesh
+												, std::shared_ptr<ISpaceMesh> mesh
 												, std::vector<double_t>::const_iterator& time) {
 	for (size_t itr(0); itr < _basis_num; ++itr) {
 		decltype(auto) edges = mesh->edges();

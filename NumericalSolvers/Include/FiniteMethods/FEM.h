@@ -23,17 +23,17 @@ private:
 
 	// SLAE solver.
 	std::shared_ptr<ISparseMatrixSolver> _solver;
-	std::shared_ptr<IMesh> _mesh;
+	std::shared_ptr<ISpaceMesh> _mesh;
 	std::shared_ptr<ITimeScheme> _time_scheme;
 	std::vector<Vector> _solution;
 	FEM() : _solver(nullptr_t()), _mesh(nullptr_t()), _time_scheme(nullptr_t()) {}
 	
 	[[deprecated]]
-	FEM(std::shared_ptr<ISparseMatrixSolver> solver, std::shared_ptr<IMesh> mesh, std::shared_ptr<ITimeScheme> time_scheme) :
+	FEM(std::shared_ptr<ISparseMatrixSolver> solver, std::shared_ptr<ISpaceMesh> mesh, std::shared_ptr<ITimeScheme> time_scheme) :
 		_solver(solver), _mesh(mesh), _time_scheme(time_scheme) {}
 	
 	//[[deprecated]]
-	//FEM(std::shared_ptr<IMesh> mesh,
+	//FEM(std::shared_ptr<ISpaceMesh> mesh,
 	//	std::shared_ptr<const function2D> right_side,
 	//	std::shared_ptr<const std::vector<function2D>> boundary_conditions_I,
 	//	std::shared_ptr<const std::vector<function2D>> boundary_conditions_II,
@@ -44,7 +44,7 @@ private:
 	//		_boundary_conditions_I(boundary_conditions_I), _boundary_conditions_II(boundary_conditions_II),
 	//		_boundary_conditions_III(boundary_conditions_III), _time_scheme(time_scheme), _initial_conditions(initial_conditions), _times(times) { }
 	
-	FEM(std::shared_ptr<IMesh> mesh,
+	FEM(std::shared_ptr<ISpaceMesh> mesh,
 		std::shared_ptr<const function2D> right_side,
 		std::shared_ptr<const std::vector<function2D>> boundary_conditions_I,
 		std::shared_ptr<const std::vector<function2D>> boundary_conditions_II,
@@ -67,7 +67,7 @@ private:
 	void commit_boundary_conditions(SparseMatrix& M, Vector& v, const double_t& t) override;
 public:
 	[[deprecated]]
-	static auto create(std::shared_ptr<IMesh> mesh,
+	static auto create(std::shared_ptr<ISpaceMesh> mesh,
 					   std::function<double_t(double_t, double_t, double_t)> right_side,
 					   std::shared_ptr<const std::vector<function2D>> _boundary_conditions_I,
 					   std::shared_ptr<const std::vector<function2D>> _boundary_conditions_II,
@@ -83,7 +83,7 @@ public:
 	}
 
 	//[[deprecated]]
-	//static auto create(const std::shared_ptr<IMesh>& mesh,
+	//static auto create(const std::shared_ptr<ISpaceMesh>& mesh,
 	//				   std::shared_ptr<const function2D> right_side,
 	//				   std::shared_ptr<const std::vector<function2D>> boundary_conditions_I,
 	//				   std::shared_ptr<const std::vector<function2D>> boundary_conditions_II,
@@ -107,7 +107,7 @@ public:
 	//	}
 	//}
 
-	static auto create(const std::shared_ptr<IMesh>& mesh,
+	static auto create(const std::shared_ptr<ISpaceMesh>& mesh,
 					   std::shared_ptr<const function2D> right_side,
 					   std::shared_ptr<const std::vector<function2D>> boundary_conditions_I,
 					   std::shared_ptr<const std::vector<function2D>> boundary_conditions_II,
