@@ -50,5 +50,13 @@ namespace MeshElements {
 		auto generate_vector(const std::vector<std::shared_ptr<IPoint>>& points
 			, double  t
 			, std::variant<function2D, function3D> f) -> Vector override;
+
+
+
+		auto count_scalar(const std::vector<double>&, const std::vector<std::shared_ptr<IPoint>>&, std::shared_ptr<IPoint>) -> double override {
+			throw std::exception("Not implemented");
+		};
+		auto count_vector(const std::vector<double>&, const std::vector<std::shared_ptr<IPoint>>&, std::shared_ptr<IPoint>) -> std::array<double, 3> override;
+
 	};
 }

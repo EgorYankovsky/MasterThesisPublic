@@ -67,5 +67,10 @@ namespace MeshElements {
 		virtual auto generate_potential_matrix(const std::vector<std::shared_ptr<IPoint>>&) -> DenseMatrix = 0;
 		virtual auto generate_C_matrix(const std::vector<std::shared_ptr<IPoint>>&) -> DenseMatrix = 0;
 		virtual auto generate_vector(const std::vector<std::shared_ptr<IPoint>>&, double, std::variant<function2D, function3D>) -> Vector = 0;
+
+		// Functions, that counts value on finite element.
+
+		virtual auto count_scalar(const std::vector<double>&, const std::vector<std::shared_ptr<IPoint>>&, std::shared_ptr<IPoint>) -> double = 0;
+		virtual auto count_vector(const std::vector<double>&, const std::vector<std::shared_ptr<IPoint>>&, std::shared_ptr<IPoint>) -> std::array<double, 3> = 0;
 	};
 }

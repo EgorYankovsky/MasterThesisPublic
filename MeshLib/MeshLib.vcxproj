@@ -147,6 +147,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Include\BasisFunctions.h" />
+    <ClInclude Include="Include\CoordinatesConverter.h" />
     <ClInclude Include="Include\Integrations.h" />
     <ClInclude Include="Include\Integrations\Gauss2.h" />
     <ClInclude Include="Include\Integrations\Gauss3.h" />
@@ -199,6 +200,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="Source\CoordinatesConverter.cpp" />
     <ClCompile Include="Source\Integrations\Gauss2.cpp" />
     <ClCompile Include="Source\Integrations\Gauss3.cpp" />
     <ClCompile Include="Source\Integrations\Gauss4.cpp" />

@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "Include/Meshes/CartesianHexahedronMesh.h"
 
+#include "Include/CoordinatesConverter.h"
+
 auto 
 CartesianHexahedronMesh::points_to_write() const -> const std::vector<std::vector<double>> {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
@@ -73,4 +75,38 @@ CartesianHexahedronMesh::edges_to_write() const -> const std::vector<std::vector
 		lgr->write_warning_message("Unexpected exception in CartesianMesh::edges_to_write. Returned empty data.");
 		return _formatted_edges;
 	}
+}
+
+auto 
+CartesianHexahedronMesh::get_edges_indexes(std::shared_ptr<IPoint> pnt) const -> const std::vector<size_t>& {
+	decltype(auto) conv_point = std::dynamic_pointer_cast<PointXYZ>(pnt);
+	for (const auto& el : _elements_indexes) {
+		std::array<double, 8> _x = {
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[4]].p1_index])->x, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[5]].p1_index])->x,
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[6]].p1_index])->x, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[7]].p1_index])->x,
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[4]].p2_index])->x, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[5]].p2_index])->x,
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[6]].p2_index])->x, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[7]].p2_index])->x
+		};
+		std::array<double, 8> _y = {
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[4]].p1_index])->y, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[5]].p1_index])->y,
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[6]].p1_index])->y, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[7]].p1_index])->y,
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[4]].p2_index])->y, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[5]].p2_index])->y,
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[6]].p2_index])->y, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[7]].p2_index])->y
+		};
+		std::array<double, 8> _z = {
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[4]].p1_index])->z, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[5]].p1_index])->z,
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[6]].p1_index])->z, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[7]].p1_index])->z,
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[4]].p2_index])->z, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[5]].p2_index])->z,
+			std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[6]].p2_index])->z, std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[7]].p2_index])->z
+		};
+
+		decltype(auto) local_coordinates = coordinates_converter::convert_from_xyz(conv_point->x,
+			conv_point->y, conv_point->z, _x, _y, _z);
+
+		if (abs(local_coordinates[0]) <= 1.0 &&
+			abs(local_coordinates[1]) <= 1.0 &&
+			abs(local_coordinates[2]) <= 1.0)
+			return el;
+	}
+	throw std::exception("Out of elements range");
 }

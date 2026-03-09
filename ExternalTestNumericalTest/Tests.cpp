@@ -1878,7 +1878,7 @@ Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_ite
 					 mesh->point(selected_edges[0].p1_index),  mesh->point(selected_edges[0].p2_index), 
 					 mesh->point(selected_edges[3].p1_index),  mesh->point(selected_edges[3].p2_index), 
 					 mesh->point(selected_edges[8].p1_index),  mesh->point(selected_edges[8].p2_index), 
-					mesh->point(selected_edges[11].p1_index), mesh->point(selected_edges[11].p2_index), 
+					 mesh->point(selected_edges[11].p1_index), mesh->point(selected_edges[11].p2_index), 
 				};
 
 				decltype(auto) ans_numeric = BasisFunctions::q12(q, selected_points, points[j]->x, points[j]->y, points[j]->z);
@@ -4926,9 +4926,9 @@ Tests::v_p_test_trigonometric_xyzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0;	size_t delims_x = 8;
 		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
-		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0;	size_t delims_z = 8;
 
 		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 

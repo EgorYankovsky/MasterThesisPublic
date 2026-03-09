@@ -23,4 +23,10 @@ namespace BasisFunctions {
 								 , const double&
 								 , const double&
 								 , const double&) -> std::array<double, 3>;
+
+	auto NUMERICAL_SOLVERS_API q12h(const std::vector<double>&
+								  , const std::vector<std::shared_ptr<IPoint>>&
+								  , const double&
+								  , const double&
+								  , const double&) -> std::array<double, 3>;
 }
