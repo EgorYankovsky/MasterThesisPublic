@@ -7,9 +7,9 @@ MeshElements::Parallelepiped::generate_stiffness_matrix(const std::vector<std::s
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
 		decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
-		double_t x0 = p0->x; double_t y0 = p0->y; double_t z0 = p0->z;
-		double_t x1 = p7->x; double_t y1 = p7->y; double_t z1 = p7->z;
-		double_t hx = x1 - x0; double_t hy = y1 - y0; double_t hz = z1 - z0;
+		double x0 = p0->x; double y0 = p0->y; double z0 = p0->z;
+		double x1 = p7->x; double y1 = p7->y; double z1 = p7->z;
+		double hx = x1 - x0; double hy = y1 - y0; double hz = z1 - z0;
 
 		DenseMatrix M(12);
 		for (size_t i(0); i < 12; ++i)
@@ -69,9 +69,9 @@ MeshElements::Parallelepiped::generate_mass_matrix(const std::vector<std::shared
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
 		decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
-		double_t x0 = p0->x; double_t y0 = p0->y; double_t z0 = p0->z;
-		double_t x1 = p7->x; double_t y1 = p7->y; double_t z1 = p7->z;
-		double_t hx = x1 - x0; double_t hy = y1 - y0; double_t hz = z1 - z0;
+		double x0 = p0->x; double y0 = p0->y; double z0 = p0->z;
+		double x1 = p7->x; double y1 = p7->y; double z1 = p7->z;
+		double hx = x1 - x0; double hy = y1 - y0; double hz = z1 - z0;
 		DenseMatrix M(12);
 		for (size_t i(0); i < 12; ++i)
 			for (size_t j(0); j < 12; ++j) {
@@ -102,9 +102,9 @@ MeshElements::Parallelepiped::generate_C_matrix(const std::vector<std::shared_pt
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
 		decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
-		double_t x0 = p0->x; double_t y0 = p0->y; double_t z0 = p0->z;
-		double_t x1 = p7->x; double_t y1 = p7->y; double_t z1 = p7->z;
-		double_t hx = x1 - x0; double_t hy = y1 - y0; double_t hz = z1 - z0;
+		double x0 = p0->x; double y0 = p0->y; double z0 = p0->z;
+		double x1 = p7->x; double y1 = p7->y; double z1 = p7->z;
+		double hx = x1 - x0; double hy = y1 - y0; double hz = z1 - z0;
 		DenseMatrix M(12);
 		for (size_t i(0); i < 12; ++i)
 			for (size_t j(0); j < 12; ++j) {
@@ -126,25 +126,25 @@ MeshElements::Parallelepiped::generate_C_matrix(const std::vector<std::shared_pt
 
 auto
 MeshElements::Parallelepiped::generate_vector(const std::vector<std::shared_ptr<IPoint>>& points
-							  , double_t  t
+							  , double  t
 							  , std::variant<function2D, function3D> f) -> Vector {
 
 	decltype(auto) lgr = std::make_unique<FileLogger>();
 
-	auto scal_mult = [](vector3D a, vector3D b) -> double_t { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; };
-	auto divide = [](vector3D v, double_t c) -> vector3D { return { v[0] / c, v[1] / c, v[2] / 2 }; };
-	auto len = [](vector3D v) -> double_t { return sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); };
+	auto scal_mult = [](vector3D a, vector3D b) -> double { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; };
+	auto divide = [](vector3D v, double c) -> vector3D { return { v[0] / c, v[1] / c, v[2] / 2 }; };
+	auto len = [](vector3D v) -> double { return sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]); };
 
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
 		decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
-		double_t x0 = p0->x; double_t y0 = p0->y; double_t z0 = p0->z;
-		double_t x1 = p7->x; double_t y1 = p7->y; double_t z1 = p7->z;
-		double_t hx = x1 - x0; double_t hy = y1 - y0; double_t hz = z1 - z0;
+		double x0 = p0->x; double y0 = p0->y; double z0 = p0->z;
+		double x1 = p7->x; double y1 = p7->y; double z1 = p7->z;
+		double hx = x1 - x0; double hy = y1 - y0; double hz = z1 - z0;
 
 
-		double_t xm = 0.5 * (x0 + x1); double_t ym = 0.5 * (y0 + y1); double_t zm = 0.5 * (z0 + z1);
-		std::array<double_t, 12> vect = {
+		double xm = 0.5 * (x0 + x1); double ym = 0.5 * (y0 + y1); double zm = 0.5 * (z0 + z1);
+		std::array<double, 12> vect = {
 			scal_mult(std::get<function3D>(f)(xm, y1, z0, t), vector3D{1.0, 0.0, 0.0}),
 			scal_mult(std::get<function3D>(f)(xm, y0, z0, t), vector3D{1.0, 0.0, 0.0}),
 			scal_mult(std::get<function3D>(f)(xm, y0, z1, t), vector3D{1.0, 0.0, 0.0}),
@@ -163,7 +163,7 @@ MeshElements::Parallelepiped::generate_vector(const std::vector<std::shared_ptr<
 		decltype(auto) M = generate_mass_matrix(points);
 		Vector b(12);
 		for (size_t i(0); i < 12; ++i) {
-			double_t sum0(0.0);
+			double sum0(0.0);
 			for (size_t j(0); j < 12; ++j) sum0 += M(i, j) * vect[j];
 			b(i) = sum0;
 		}

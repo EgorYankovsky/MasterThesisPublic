@@ -2,16 +2,16 @@
 
 #pragma region ScalarTests
 auto 
-Tests::scalar_test_buffer_generator(const double_t& gen_r_min, const double_t& gen_r_max
+Tests::scalar_test_buffer_generator(const double& gen_r_min, const double& gen_r_max
 							      , const size_t& delims_r
-							      , const double_t& gen_z_min, const double_t& gen_z_max
+							      , const double& gen_z_min, const double& gen_z_max
 							      , const size_t& delims_z) -> std::shared_ptr<SimpleCylindrical2DBuffer>{
 
 	decltype(auto) mesh_buffer = std::make_shared<SimpleCylindrical2DBuffer>(
-		std::vector<double_t> {gen_r_min, gen_r_max},									// r
-		std::vector<std::pair<size_t, double_t>> { {delims_r, 1.0}, },					// r delim
-		std::vector<double_t> {gen_z_min, gen_z_max},									// z
-		std::vector<std::pair<size_t, double_t>> { {delims_z, 1.0}},					// z delim
+		std::vector<double> {gen_r_min, gen_r_max},									// r
+		std::vector<std::pair<size_t, double>> { {delims_r, 1.0}, },					// r delim
+		std::vector<double> {gen_z_min, gen_z_max},									// z
+		std::vector<std::pair<size_t, double>> { {delims_z, 1.0}},					// z delim
 		1,																				// unique areas amount
 		std::vector<field2D>{															// areas description
 			{{0, 1, 0, 1}, { 1.0, 1.0, 1.0 }}},
@@ -26,10 +26,10 @@ Tests::scalar_test_buffer_generator(const double_t& gen_r_min, const double_t& g
 }
 
 auto 
-Tests::time_buffer_generator(const double_t& gen_t_min, const double_t& gen_t_max, const size_t& delims_t) -> std::shared_ptr<TimeBuffer> {
+Tests::time_buffer_generator(const double& gen_t_min, const double& gen_t_max, const size_t& delims_t) -> std::shared_ptr<TimeBuffer> {
 	decltype(auto) time_buffer = std::make_shared<TimeBuffer>(
-		std::vector<double_t> {gen_t_min, gen_t_max},
-		std::vector<std::pair<size_t, double_t>> {{delims_t, 1.0}},
+		std::vector<double> {gen_t_min, gen_t_max},
+		std::vector<std::pair<size_t, double>> {{delims_t, 1.0}},
 		TimeScheme::Implicit,
 		2);
 	return time_buffer;
@@ -40,28 +40,28 @@ Tests::time_buffer_generator(const double_t& gen_t_min, const double_t& gen_t_ma
 void
 Tests::generate_random_points(std::vector<std::shared_ptr<PointRZ>>& points
 							, const size_t& random_test_points_amount
-							, const double_t& r_min, const double_t& r_max
-							, const double_t& z_min, const double_t& z_max) {
+							, const double& r_min, const double& r_max
+							, const double& z_min, const double& z_max) {
 	std::random_device rd;
 	std::mt19937 gen(rd());
-	std::uniform_real_distribution<double_t> dist_r(r_min, r_max);
-	std::uniform_real_distribution<double_t> dist_z(z_min, z_max);
+	std::uniform_real_distribution<double> dist_r(r_min, r_max);
+	std::uniform_real_distribution<double> dist_z(z_min, z_max);
 	for (size_t i(0); i < random_test_points_amount; ++i)
 		points.push_back(std::make_shared<PointRZ>(dist_r(gen), dist_z(gen)));
 }
 
 void
 Tests::generate_random_points(std::vector<std::shared_ptr<PointRZ>>& points
-							, std::vector<double_t>& points_times
+							, std::vector<double>& points_times
 							, const size_t& random_test_points_amount
-							, const double_t& r_min, const double_t& r_max
-							, const double_t& z_min, const double_t& z_max
-							, const double_t& t_min, const double_t& t_max) {
+							, const double& r_min, const double& r_max
+							, const double& z_min, const double& z_max
+							, const double& t_min, const double& t_max) {
 	std::random_device rd;
 	std::mt19937 gen(rd());
-	std::uniform_real_distribution<double_t> dist_r(r_min, r_max);
-	std::uniform_real_distribution<double_t> dist_z(z_min, z_max);
-	std::uniform_real_distribution<double_t> dist_t(t_min, t_max);
+	std::uniform_real_distribution<double> dist_r(r_min, r_max);
+	std::uniform_real_distribution<double> dist_z(z_min, z_max);
+	std::uniform_real_distribution<double> dist_t(t_min, t_max);
 	for (size_t i(0); i < random_test_points_amount; ++i) {
 		points.push_back(std::make_shared<PointRZ>(dist_r(gen), dist_z(gen)));
 		points_times.push_back(dist_t(gen));
@@ -74,14 +74,14 @@ Tests::generate_random_points(std::vector<std::shared_ptr<PointRZ>>& points
 void
 Tests::elliptic_test_engine(std::ostream& output_stream
 						  , const size_t& tests_iterations_amount
-						  , const double_t& gen_r_min, const double_t& gen_r_max, size_t& delims_r
-                          , const double_t& gen_z_min, const double_t& gen_z_max, size_t& delims_z
+						  , const double& gen_r_min, const double& gen_r_max, size_t& delims_r
+                          , const double& gen_z_min, const double& gen_z_max, size_t& delims_z
 						  , const size_t& random_test_points_amount
 						  , std::shared_ptr<function2D> test_u
 						  , std::shared_ptr<function2D> right_side
 						  , std::shared_ptr<std::vector<function2D>> BI) {
 
-	std::vector<std::vector<double_t>> abs_diffs(tests_iterations_amount);
+	std::vector<std::vector<double>> abs_diffs(tests_iterations_amount);
 	for (size_t i(0); i < tests_iterations_amount; ++i) abs_diffs[i].resize(random_test_points_amount + 2);
 	std::vector<std::shared_ptr<PointRZ>> points = {};
 	generate_random_points(points, random_test_points_amount, gen_r_min, gen_r_max, gen_z_min, gen_z_max);
@@ -123,14 +123,14 @@ Tests::elliptic_test_engine(std::ostream& output_stream
 			for (size_t j(0); j < points.size(); ++j) {
 				decltype(auto) ans = test_u->operator()(points[j]->r, points[j]->z, 0.0);
 				decltype(auto) points_indexes = mesh->get_points_indexes(points[j]);
-				std::vector<double_t> q{};
+				std::vector<double> q{};
 				std::vector<std::shared_ptr<IPoint>> selected_points{};
 				for (const auto& indx : points_indexes) q.push_back(sln[i](indx));
 				for (const auto& indx : points_indexes) selected_points.push_back(mesh->point(indx));
 				decltype(auto) ans_numeric = BasisFunctions::q4(q, selected_points, points[j]->r, points[j]->z);
 				decltype(auto) abs_diff_curr = abs(ans - ans_numeric);
 				decltype(auto) rel_diff_curr = abs((ans - ans_numeric) / ans);
-				print_latex_template_line<double_t>(output_stream, points[j]->r, points[j]->z, 0.0,
+				print_latex_template_line<double>(output_stream, points[j]->r, points[j]->z, 0.0,
 					ans, ans_numeric, abs_diff_curr, rel_diff_curr);
 				abs_diffs[test_iter][j] = abs_diff_curr;
 			}
@@ -148,16 +148,16 @@ Tests::elliptic_test_engine(std::ostream& output_stream
 		print_latex_template_line1<std::string, std::string>(output_stream, "k", "|U - Uh|", "D1 / D2", "Log(D1 / D2)");
 		for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
 			if (test_iter == 0)
-				print_latex_template_line1<size_t, double_t>(output_stream, 1, abs_diffs[test_iter][i], 0.0, INFINITE);
+				print_latex_template_line1<size_t, double>(output_stream, 1, abs_diffs[test_iter][i], 0.0, INFINITE);
 			else {
-				double_t kek(0.0);
+				double kek(0.0);
 				try {
 					kek = abs_diffs[test_iter - 1][i] / abs_diffs[test_iter][i];
 				}
 				catch (const std::exception&) {
 					kek = INFINITE;
 				}
-				print_latex_template_line1<size_t, double_t>(output_stream, pow(2, test_iter), abs_diffs[test_iter][i], kek, log2(kek));
+				print_latex_template_line1<size_t, double>(output_stream, pow(2, test_iter), abs_diffs[test_iter][i], kek, log2(kek));
 			}
 		}
 		output_stream << std::endl << std::endl << std::endl;
@@ -167,22 +167,22 @@ Tests::elliptic_test_engine(std::ostream& output_stream
 void
 Tests::parabolic_test_engine(std::ostream& output_stream
 						   , const size_t& tests_iterations_amount
-						   , const double_t& gen_r_min, const double_t& gen_r_max, size_t& delims_r
-						   , const double_t& gen_z_min, const double_t& gen_z_max, size_t& delims_z
+						   , const double& gen_r_min, const double& gen_r_max, size_t& delims_r
+						   , const double& gen_z_min, const double& gen_z_max, size_t& delims_z
 						   , const size_t& random_test_points_amount
 						   , std::shared_ptr<function2D> test_u
 						   , std::shared_ptr<function2D> right_side
 						   , std::shared_ptr<std::vector<function2D>> BI
-						   , const double_t& gen_t_min, const double_t& gen_t_max, size_t& delims_t
+						   , const double& gen_t_min, const double& gen_t_max, size_t& delims_t
 						   , std::shared_ptr<function2D> initial_condition) {
 	
-	std::vector<std::vector<double_t>> abs_diffs(tests_iterations_amount);
+	std::vector<std::vector<double>> abs_diffs(tests_iterations_amount);
 
 	
 	// (1) Set random points generation.
 	for (size_t i(0); i < tests_iterations_amount; ++i) abs_diffs[i].resize(random_test_points_amount + 2);
 	std::vector<std::shared_ptr<PointRZ>> points = {};
-	std::vector<double_t> points_times = {};
+	std::vector<double> points_times = {};
 	generate_random_points(points, points_times
 						 , random_test_points_amount
 						 , gen_r_min, gen_r_max
@@ -214,7 +214,7 @@ Tests::parabolic_test_engine(std::ostream& output_stream
 			std::uniform_int_distribution<int> dist_ind(0, mesh->points().size() - 1);
 			decltype(auto) p1 = std::dynamic_pointer_cast<PointRZ>(mesh->point(dist_ind(rd))); points.push_back(p1);
 			decltype(auto) p2 = std::dynamic_pointer_cast<PointRZ>(mesh->point(dist_ind(rd))); points.push_back(p2);
-			std::uniform_real_distribution<double_t> dist_t(gen_t_min, gen_t_max);
+			std::uniform_real_distribution<double> dist_t(gen_t_min, gen_t_max);
 			points_times.push_back(dist_t(gen_int));
 			points_times.push_back(dist_t(gen_int));
 
@@ -246,39 +246,39 @@ Tests::parabolic_test_engine(std::ostream& output_stream
 			std::vector<std::shared_ptr<IPoint>> selected_points{};
 			for (const auto& indx : points_indexes) selected_points.push_back(mesh->point(indx));
 
-			double_t ti = points_times[pnt_indx];
+			double ti = points_times[pnt_indx];
 
 			// Calculate u^j
-			std::vector<double_t> q{};
+			std::vector<double> q{};
 			for (const auto& indx : points_indexes) q.push_back(sln[sln_indexes[2]](indx));
-			double_t t_j = time_mesh->times()[sln_indexes[2]];
+			double t_j = time_mesh->times()[sln_indexes[2]];
 			decltype(auto) ans_numeric_j = BasisFunctions::q4(q, selected_points, points[pnt_indx]->r, points[pnt_indx]->z);
 
 			// Calculate u^{j - 1}
 			q = {};
 			sln_indexes = time_mesh->get_indexes(points_times[pnt_indx]);
 			for (const auto& indx : points_indexes) q.push_back(sln[sln_indexes[1]](indx));
-			double_t t_j_1 = time_mesh->times()[sln_indexes[1]];
+			double t_j_1 = time_mesh->times()[sln_indexes[1]];
 			decltype(auto) ans_numeric_j_1 = BasisFunctions::q4(q, selected_points, points[pnt_indx]->r, points[pnt_indx]->z);
 
 			// Calculate u^{j - 2}
 			q = {};
 			sln_indexes = time_mesh->get_indexes(points_times[pnt_indx]);
 			for (const auto& indx : points_indexes) q.push_back(sln[sln_indexes[0]](indx));
-			double_t t_j_2 = time_mesh->times()[sln_indexes[0]];
+			double t_j_2 = time_mesh->times()[sln_indexes[0]];
 			decltype(auto) ans_numeric_j_2 = BasisFunctions::q4(q, selected_points, points[pnt_indx]->r, points[pnt_indx]->z);
 
-			double_t eta2 = ((ti - t_j_1) * (ti - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_2));
-			double_t eta1 = -((ti - t_j_2) * (ti - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_1));
-			double_t eta0 = ((ti - t_j_2) * (ti - t_j_1)) / ((t_j - t_j_2) * (t_j - t_j_1));
+			double eta2 = ((ti - t_j_1) * (ti - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_2));
+			double eta1 = -((ti - t_j_2) * (ti - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_1));
+			double eta0 = ((ti - t_j_2) * (ti - t_j_1)) / ((t_j - t_j_2) * (t_j - t_j_1));
 
 
 
-			double_t num_sln = eta2 * ans_numeric_j_2 + eta1 * ans_numeric_j_1 + eta0 * ans_numeric_j;
+			double num_sln = eta2 * ans_numeric_j_2 + eta1 * ans_numeric_j_1 + eta0 * ans_numeric_j;
 
 			decltype(auto) abs_diff_curr = abs(ans - num_sln);
 			decltype(auto) rel_diff_curr = abs((ans - num_sln) / ans);
-			print_latex_template_line<double_t>(output_stream, points[pnt_indx]->r, points[pnt_indx]->z, points_times[pnt_indx], ans, num_sln, abs_diff_curr, rel_diff_curr);
+			print_latex_template_line<double>(output_stream, points[pnt_indx]->r, points[pnt_indx]->z, points_times[pnt_indx], ans, num_sln, abs_diff_curr, rel_diff_curr);
 
 			abs_diffs[test_iter][pnt_indx] = abs_diff_curr;
 
@@ -298,16 +298,16 @@ Tests::parabolic_test_engine(std::ostream& output_stream
 		
 		for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
 			if (test_iter == 0)
-				print_latex_template_line1<size_t, double_t>(output_stream, 1, abs_diffs[test_iter][i], 0.0, INFINITE);
+				print_latex_template_line1<size_t, double>(output_stream, 1, abs_diffs[test_iter][i], 0.0, INFINITE);
 			else {
-				double_t kek(0.0);
+				double kek(0.0);
 				try {
 					kek = abs_diffs[test_iter - 1][i] / abs_diffs[test_iter][i];
 				}
 				catch (const std::exception&) {
 					kek = INFINITE;
 				}
-				print_latex_template_line1<size_t, double_t>(output_stream, pow(2, test_iter), abs_diffs[test_iter][i], kek, log2(kek));
+				print_latex_template_line1<size_t, double>(output_stream, pow(2, test_iter), abs_diffs[test_iter][i], kek, log2(kek));
 			}
 		}
 		output_stream << std::endl << std::endl << std::endl;
@@ -322,17 +322,17 @@ Tests::s_e_test_constant(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 		
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u     = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 4.0; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 4.0 / (r * r); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return 4.0; }) };
+		auto test_u     = std::make_shared<function2D>([](double r, double z, double t) -> double { return 4.0; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return 4.0 / (r * r); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return 4.0; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -361,17 +361,17 @@ Tests::s_e_test_linear_r(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 0.0; });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return 0.0; });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -400,17 +400,17 @@ Tests::s_e_test_linear_z(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return z; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return z / (r * r); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return z; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return z; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return z / (r * r); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return z; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -439,17 +439,17 @@ Tests::s_e_test_linear_r_z(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r+z; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return z / (r * r); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r+z; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r+z; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return z / (r * r); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r+z; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -478,17 +478,17 @@ Tests::s_e_test_linear_rz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 0.0; });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * z; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * z; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return 0.0; });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r * z; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -519,17 +519,17 @@ Tests::s_e_test_quadric_r(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * r; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -3.0; });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * r; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -3.0; });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r * r; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -558,17 +558,17 @@ Tests::s_e_test_quadric_z(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return z * z; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -2.0 + (z*z/(r*r)); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return z * z; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return z * z; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -2.0 + (z*z/(r*r)); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return z * z; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -597,17 +597,17 @@ Tests::s_e_test_quadric_r_z(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * r + z * z; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -5.0 + (z * z / (r * r)); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * r + z * z; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r + z * z; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -5.0 + (z * z / (r * r)); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r * r + z * z; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -636,17 +636,17 @@ Tests::s_e_test_quadric_r_z_1(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return (r + z) * (r + z); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -5.0 + (z * z / (r * r)); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return (r + z) * (r + z); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return (r + z) * (r + z); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -5.0 + (z * z / (r * r)); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return (r + z) * (r + z); }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -675,17 +675,17 @@ Tests::s_e_test_quadric_rz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*z*r*z; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -2.0 * r * r - 3.0 * z * z; });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * z * r * z; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r*z*r*z; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -2.0 * r * r - 3.0 * z * z; });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r * z * r * z; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -716,17 +716,17 @@ Tests::s_e_test_exponential_r(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(r); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -exp(r)/(r*r) * (r*r +r - 1); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(r); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return exp(r); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -exp(r)/(r*r) * (r*r +r - 1); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return exp(r); }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -755,17 +755,17 @@ Tests::s_e_test_exponential_z(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(z); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -exp(z) / (r * r) * (r * r - 1); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(z); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return exp(z); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -exp(z) / (r * r) * (r * r - 1); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return exp(z); }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -794,17 +794,17 @@ Tests::s_e_test_exponential_r_z(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(r) + exp(z); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -exp(r) / (r * r) * (r * r + r - 1) - exp(z) / (r * r) * (r * r - 1); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(r) + exp(z); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return exp(r) + exp(z); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -exp(r) / (r * r) * (r * r + r - 1) - exp(z) / (r * r) * (r * r - 1); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return exp(r) + exp(z); }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -833,17 +833,17 @@ Tests::s_e_test_exponential_r_z_1(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(r + z); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -exp(r + z) / (r * r) * (2*r * r + r - 1); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(r+z); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return exp(r + z); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -exp(r + z) / (r * r) * (2*r * r + r - 1); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return exp(r+z); }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -872,17 +872,17 @@ Tests::s_e_test_exponential_rz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(r * z); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -exp(r * z) / (r * r) * (r * r * r * r + r * r * z * z + r*z - 1); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(r * z); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return exp(r * z); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -exp(r * z) / (r * r) * (r * r * r * r + r * r * z * z + r*z - 1); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return exp(r * z); }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -913,17 +913,17 @@ Tests::s_e_test_trigonometric_r(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(r); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return -1/(r * r) * (r * cos(r) - r*r*sin(r) - sin(r)); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return sin(r); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return sin(r); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -1/(r * r) * (r * cos(r) - r*r*sin(r) - sin(r)); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return sin(r); }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -952,17 +952,17 @@ Tests::s_e_test_trigonometric_z(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(z); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(z)/(r*r) * (r*r + 1); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return sin(z); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return sin(z); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return sin(z)/(r*r) * (r*r + 1); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return sin(z); }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -991,17 +991,17 @@ Tests::s_e_test_trigonometric_rz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;	const double_t gen_r_max = 5.0; size_t delims_r = 4;
+		const double gen_r_min = 1.0;	const double gen_r_max = 5.0; size_t delims_r = 4;
 
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 4;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(r*z); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 1/(r*r) * (-r*z*(cos(r*z) - r * z * sin(r*z)) + r * r * r * r * sin(r*z) + sin(r*z)); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return sin(r*z); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return sin(r*z); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return 1/(r*r) * (-r*z*(cos(r*z) - r * z * sin(r*z)) + r * r * r * r * sin(r*z) + sin(r*z)); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return sin(r*z); }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1035,29 +1035,29 @@ Tests::s_p_test_constant(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u     = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 4.0; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 4.0 / (r * r); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return 4.0; }) };
+		auto test_u     = std::make_shared<function2D>([](double r, double z, double t) -> double { return 4.0; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return 4.0 / (r * r); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return 4.0; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 4.0; });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return 4.0; });
+		std::vector<double> times = { };
 		
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1091,29 +1091,29 @@ Tests::s_p_test_linear_t(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t / (r * r) + 1; });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return t; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return t; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return t / (r * r) + 1; });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return t; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t; });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return t; });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1145,29 +1145,29 @@ Tests::s_p_test_linear_rt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*t; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r; });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r*t; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r*t; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return r; });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r*t; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*t; });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r*t; });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1199,29 +1199,29 @@ Tests::s_p_test_linear_rzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z* t; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*z; });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r *z* t; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * z* t; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return r*z; });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r *z* t; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r *z* t; });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r *z* t; });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1255,29 +1255,29 @@ Tests::s_p_test_quadric_t(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t * t; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t * t/(r*r) + 2*t; });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return t * t; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return t * t; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return t * t/(r*r) + 2*t; });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return t * t; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return t * t; });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return t * t; });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1309,29 +1309,29 @@ Tests::s_p_test_quadric_rt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*t * t; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 2 * r * t; });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r*t * t; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r*t * t; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return 2 * r * t; });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r*t * t; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*t * t; });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r*t * t; });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1363,29 +1363,29 @@ Tests::s_p_test_quadric_rzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * t * t; });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return 2 * r * z * t; });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * z * t * t; }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * z * t * t; });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return 2 * r * z * t; });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r * z * t * t; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * t * t; });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * z * t * t; });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1419,29 +1419,29 @@ Tests::s_p_test_exponential_t(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(t); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(t)/(r*r) * (1+r*r); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return exp(t); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return exp(t); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return exp(t)/(r*r) * (1+r*r); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return exp(t); }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return exp(t); });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return exp(t); });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1473,29 +1473,29 @@ Tests::s_p_test_exponential_rt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * exp(t); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * exp(t); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * exp(t); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * exp(t); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * exp(t); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r * exp(t); }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * exp(t); });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * exp(t); });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1527,29 +1527,29 @@ Tests::s_p_test_exponential_rzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * exp(t); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * exp(t); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * z * exp(t); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * z * exp(t); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * z * exp(t); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r * z * exp(t); }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * exp(t); });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * z * exp(t); });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1583,29 +1583,29 @@ Tests::s_p_test_trigonometric_t(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(t); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(t)/(r*r) + cos(t); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return sin(t); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return sin(t); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return sin(t)/(r*r) + cos(t); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return sin(t); }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return sin(t); });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return sin(t); });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1637,29 +1637,29 @@ Tests::s_p_test_trigonometric_rt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*sin(t); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*cos(t); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r*sin(t); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r*sin(t); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return r*cos(t); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r*sin(t); }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r*sin(t); });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r*sin(t); });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1691,29 +1691,29 @@ Tests::s_p_test_trigonometric_rzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_r_min = 1.0;
-		const double_t gen_r_max = 5.0;
+		const double gen_r_min = 1.0;
+		const double gen_r_max = 5.0;
 		size_t delims_r = 8;
 
-		const double_t gen_z_min = 0.0;
-		const double_t gen_z_max = 4.0;
+		const double gen_z_min = 0.0;
+		const double gen_z_max = 4.0;
 		size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;
-		const double_t gen_t_max = 10.0;
+		const double gen_t_min = 0.0;
+		const double gen_t_max = 10.0;
 		size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * sin(t); });
-		auto right_side = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * cos(t); });
-		std::vector<function2D> bI = { ([](double_t r, double_t z, double_t t) -> double_t { return r * z * sin(t); }) };
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * z * sin(t); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * z * cos(t); });
+		std::vector<function2D> bI = { ([](double r, double z, double t) -> double { return r * z * sin(t); }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function2D>([](double_t r, double_t z, double_t t) -> double_t { return r * z * sin(t); });
-		std::vector<double_t> times = { };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * z * sin(t); });
+		std::vector<double> times = { };
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -1744,32 +1744,32 @@ Tests::s_p_test_trigonometric_rzt(const std::string& file_name) {
 void
 Tests::generate_random_points(std::vector<std::shared_ptr<PointXYZ>>& points
 							, const size_t& random_test_points_amount
-							, const double_t& x_min, const double_t& x_max
-							, const double_t& y_min, const double_t& y_max
-							, const double_t& z_min, const double_t& z_max) {
+							, const double& x_min, const double& x_max
+							, const double& y_min, const double& y_max
+							, const double& z_min, const double& z_max) {
 	std::random_device rd;
 	std::mt19937 gen(rd());
-	std::uniform_real_distribution<double_t> dist_x(x_min, x_max);
-	std::uniform_real_distribution<double_t> dist_y(y_min, y_max);
-	std::uniform_real_distribution<double_t> dist_z(z_min, z_max);
+	std::uniform_real_distribution<double> dist_x(x_min, x_max);
+	std::uniform_real_distribution<double> dist_y(y_min, y_max);
+	std::uniform_real_distribution<double> dist_z(z_min, z_max);
 	for (size_t i(0); i < random_test_points_amount; ++i)
 		points.push_back(std::make_shared<PointXYZ>(dist_x(gen), dist_y(gen), dist_z(gen)));
 }
 
 void
 Tests::generate_random_points(std::vector<std::shared_ptr<PointXYZ>>& points
-							, std::vector<double_t>& points_times
+							, std::vector<double>& points_times
 							, const size_t& random_test_points_amount
-							, const double_t& x_min, const double_t& x_max
-							, const double_t& y_min, const double_t& y_max
-							, const double_t& z_min, const double_t& z_max
-							, const double_t& t_min, const double_t& t_max) {
+							, const double& x_min, const double& x_max
+							, const double& y_min, const double& y_max
+							, const double& z_min, const double& z_max
+							, const double& t_min, const double& t_max) {
 	std::random_device rd;
 	std::mt19937 gen(rd());
-	std::uniform_real_distribution<double_t> dist_x(x_min, x_max);
-	std::uniform_real_distribution<double_t> dist_y(y_min, y_max);
-	std::uniform_real_distribution<double_t> dist_z(z_min, z_max);
-	std::uniform_real_distribution<double_t> dist_t(t_min, t_max);
+	std::uniform_real_distribution<double> dist_x(x_min, x_max);
+	std::uniform_real_distribution<double> dist_y(y_min, y_max);
+	std::uniform_real_distribution<double> dist_z(z_min, z_max);
+	std::uniform_real_distribution<double> dist_t(t_min, t_max);
 	for (size_t i(0); i < random_test_points_amount; ++i) {
 		points.push_back(std::make_shared<PointXYZ>(dist_x(gen), dist_y(gen), dist_z(gen)));
 		points_times.push_back(dist_t(gen));
@@ -1777,16 +1777,16 @@ Tests::generate_random_points(std::vector<std::shared_ptr<PointXYZ>>& points
 }
 
 auto 
-Tests::vector_test_buffer_generator(const double_t& gen_x_min, const double_t& gen_x_max, const size_t& delims_x
-								  , const double_t& gen_y_min, const double_t& gen_y_max, const size_t& delims_y
-								  , const double_t& gen_z_min, const double_t& gen_z_max, const size_t& delims_z) -> std::shared_ptr<SimpleCartesian3DBuffer> {
+Tests::vector_test_buffer_generator(const double& gen_x_min, const double& gen_x_max, const size_t& delims_x
+								  , const double& gen_y_min, const double& gen_y_max, const size_t& delims_y
+								  , const double& gen_z_min, const double& gen_z_max, const size_t& delims_z) -> std::shared_ptr<SimpleCartesian3DBuffer> {
 	decltype(auto) mesh_buffer = std::make_shared<SimpleCartesian3DBuffer>(
-		std::vector<double_t> {gen_x_min, gen_x_max},								// x
-		std::vector<std::pair<size_t, double_t>> { {delims_x, 1.0}, },				// x delim
-		std::vector<double_t> {gen_y_min, gen_y_max},								// y
-		std::vector<std::pair<size_t, double_t>> { {delims_y, 1.0}, },				// y delim
-		std::vector<double_t> {gen_z_min, gen_z_max},								// z
-		std::vector<std::pair<size_t, double_t>> { {delims_z, 1.0}},				// z delim
+		std::vector<double> {gen_x_min, gen_x_max},								// x
+		std::vector<std::pair<size_t, double>> { {delims_x, 1.0}, },				// x delim
+		std::vector<double> {gen_y_min, gen_y_max},								// y
+		std::vector<std::pair<size_t, double>> { {delims_y, 1.0}, },				// y delim
+		std::vector<double> {gen_z_min, gen_z_max},								// z
+		std::vector<std::pair<size_t, double>> { {delims_z, 1.0}},				// z delim
 		1,																			// unique areas amount
 		std::vector<field3D>{														// areas descript
 			{{0, 1, 0, 1, 0, 1}, { 1.0, 1.0, 1.0 }}},
@@ -1805,15 +1805,15 @@ Tests::vector_test_buffer_generator(const double_t& gen_x_min, const double_t& g
 
 void 
 Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_iterations_amount
-						  , const double_t& gen_x_min, const double_t& gen_x_max, size_t& delims_x
-						  , const double_t& gen_y_min, const double_t& gen_y_max, size_t& delims_y
-						  , const double_t& gen_z_min, const double_t& gen_z_max, size_t& delims_z
+						  , const double& gen_x_min, const double& gen_x_max, size_t& delims_x
+						  , const double& gen_y_min, const double& gen_y_max, size_t& delims_y
+						  , const double& gen_z_min, const double& gen_z_max, size_t& delims_z
 						  , const size_t& random_test_points_amount
 						  , std::shared_ptr<function3D> test_u, std::shared_ptr<function3D> right_side
 						  , std::shared_ptr<std::vector<function3D>> BI) {
 	
 	// Initialize matrix of absolute differences.
-	std::vector<std::vector<std::array<double_t, 3>>> abs_diffs(tests_iterations_amount);
+	std::vector<std::vector<std::array<double, 3>>> abs_diffs(tests_iterations_amount);
 	for (size_t i(0); i < tests_iterations_amount; ++i) abs_diffs[i].resize(random_test_points_amount + 2);
 
 	std::vector<std::shared_ptr<PointXYZ>> points = {};
@@ -1864,7 +1864,7 @@ Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_ite
 				decltype(auto) ans = test_u->operator()(points[j]->x, points[j]->y, points[j]->z, 0.0);
 				decltype(auto) edges_indexes = mesh->get_edges_indexes(points[j]);
 
-				std::vector<double_t> q{};
+				std::vector<double> q{};
 				std::vector<Edge> selected_edges{ };
 				for (const auto& indx : edges_indexes) q.push_back(sln[i](indx));
 				for (const auto& indx : edges_indexes) selected_edges.push_back(mesh->edge(indx));
@@ -1882,21 +1882,21 @@ Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_ite
 				};
 
 				decltype(auto) ans_numeric = BasisFunctions::q12(q, selected_points, points[j]->x, points[j]->y, points[j]->z);
-				decltype(auto) abs_diff_curr = std::vector<double_t>
+				decltype(auto) abs_diff_curr = std::vector<double>
 				{ 
 					abs(ans[0] - ans_numeric[0]),
 					abs(ans[1] - ans_numeric[1]),
 					abs(ans[2] - ans_numeric[2]),
 				};
 				
-				decltype(auto) rel_diff_curr = std::vector<double_t>
+				decltype(auto) rel_diff_curr = std::vector<double>
 				{ 
 					abs((ans[0] - ans_numeric[0]) / ans[0]),
 					abs((ans[1] - ans_numeric[1]) / ans[1]),
 					abs((ans[2] - ans_numeric[2]) / ans[2]),
 				};
 
-				print_latex_template_line<double_t>(output_stream, 
+				print_latex_template_line<double>(output_stream, 
 					points[j]->x, points[j]->y, points[j]->z, 0.0,
 					ans[0], ans[1], ans[2], 
 					ans_numeric[0], ans_numeric[1], ans_numeric[2],
@@ -1921,14 +1921,14 @@ Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_ite
 		print_latex_template_line1<std::string, std::string>(output_stream, "k", "|U - Uh|", "D1 / D2", "Log(D1 / D2)");
 		for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
 			if (test_iter == 0)
-				print_latex_template_line1<size_t, double_t>(output_stream, 1, 
+				print_latex_template_line1<size_t, double>(output_stream, 1, 
 															 abs_diffs[test_iter][i][0], abs_diffs[test_iter][i][1], abs_diffs[test_iter][i][2],
 															 0.0, 0.0, 0.0,
 															 INFINITE, INFINITE, INFINITE);
 			else {
-				double_t kek0(0.0);
-				double_t kek1(0.0);
-				double_t kek2(0.0);
+				double kek0(0.0);
+				double kek1(0.0);
+				double kek2(0.0);
 				try {
 					kek0 = abs_diffs[test_iter - 1][i][0] / abs_diffs[test_iter][i][0];
 					kek1 = abs_diffs[test_iter - 1][i][1] / abs_diffs[test_iter][i][1];
@@ -1939,7 +1939,7 @@ Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_ite
 					kek1 = INFINITE;
 					kek2 = INFINITE;
 				}
-				print_latex_template_line1<size_t, double_t>(output_stream, pow(2, test_iter),
+				print_latex_template_line1<size_t, double>(output_stream, pow(2, test_iter),
 															 abs_diffs[test_iter][i][0], abs_diffs[test_iter][i][1], abs_diffs[test_iter][i][2],
 															 kek0, kek1, kek2,
 															 log2(kek0), log2(kek1), log2(kek2));
@@ -1953,24 +1953,24 @@ Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_ite
 
 void 
 Tests::parabolic_test_engine(std::ostream& output_stream, const size_t& tests_iterations_amount
-						   , const double_t& gen_x_min, const double_t& gen_x_max, size_t& delims_x
-						   , const double_t& gen_y_min, const double_t& gen_y_max, size_t& delims_y
-						   , const double_t& gen_z_min, const double_t& gen_z_max, size_t& delims_z
+						   , const double& gen_x_min, const double& gen_x_max, size_t& delims_x
+						   , const double& gen_y_min, const double& gen_y_max, size_t& delims_y
+						   , const double& gen_z_min, const double& gen_z_max, size_t& delims_z
 						   , const size_t& random_test_points_amount
 						   , std::shared_ptr<function3D> test_u, std::shared_ptr<function3D> right_side
 						   , std::shared_ptr<std::vector<function3D>> BI
-						   , const double_t& gen_t_min, const double_t& gen_t_max, size_t& delims_t
+						   , const double& gen_t_min, const double& gen_t_max, size_t& delims_t
 						   , std::shared_ptr<function3D> initial_condition) {
 
 	//throw std::exception("Not implemented.");
 
 	// Initialize matrix of absolute differences.
-	std::vector<std::vector<std::array<double_t, 3>>> abs_diffs(tests_iterations_amount);
+	std::vector<std::vector<std::array<double, 3>>> abs_diffs(tests_iterations_amount);
 	for (size_t i(0); i < tests_iterations_amount; ++i) abs_diffs[i].resize(random_test_points_amount + 2);
 
 	// Generate random points.
 	std::vector<std::shared_ptr<PointXYZ>> points = {};
-	std::vector<double_t> points_times = {};
+	std::vector<double> points_times = {};
 	generate_random_points(points, points_times,
 						   random_test_points_amount,
 						   gen_x_min, gen_x_max,
@@ -2010,7 +2010,7 @@ Tests::parabolic_test_engine(std::ostream& output_stream, const size_t& tests_it
 			std::uniform_int_distribution<int> dist_ind(0, mesh->points().size() - 1);
 			decltype(auto) p1 = std::dynamic_pointer_cast<PointXYZ>(mesh->point(dist_ind(rd))); points.push_back(p1);
 			decltype(auto) p2 = std::dynamic_pointer_cast<PointXYZ>(mesh->point(dist_ind(rd))); points.push_back(p2);
-			std::uniform_real_distribution<double_t> dist_t(gen_t_min, gen_t_max);
+			std::uniform_real_distribution<double> dist_t(gen_t_min, gen_t_max);
 			points_times.push_back(dist_t(gen_int));
 			points_times.push_back(dist_t(gen_int));
 		}
@@ -2050,15 +2050,15 @@ Tests::parabolic_test_engine(std::ostream& output_stream, const size_t& tests_it
 			};
 
 
-			double_t ti = points_times[pnt_indx];
+			double ti = points_times[pnt_indx];
 
 			// Calculate u^j
-			std::vector<double_t> q{};
+			std::vector<double> q{};
 			for (const auto& indx : edges_indexes) q.push_back(sln[sln_indexes[2]](indx));
 			q = { q[0], q[3], q[8], q[11],
 				  q[1], q[2], q[9], q[10],
 				  q[4], q[5], q[6], q[7] };
-			double_t t_j = time_mesh->times()[sln_indexes[2]];
+			double t_j = time_mesh->times()[sln_indexes[2]];
 			decltype(auto) ans_numeric_j = BasisFunctions::q12(q, selected_points, points[pnt_indx]->x, points[pnt_indx]->y, points[pnt_indx]->z);
 
 			// Calculate u^{j - 1}
@@ -2068,7 +2068,7 @@ Tests::parabolic_test_engine(std::ostream& output_stream, const size_t& tests_it
 			q = { q[0], q[3], q[8], q[11],
 				  q[1], q[2], q[9], q[10],
 				  q[4], q[5], q[6], q[7] };
-			double_t t_j_1 = time_mesh->times()[sln_indexes[1]];
+			double t_j_1 = time_mesh->times()[sln_indexes[1]];
 			decltype(auto) ans_numeric_j_1 = BasisFunctions::q12(q, selected_points, points[pnt_indx]->x, points[pnt_indx]->y, points[pnt_indx]->z);
 
 			// Calculate u^{j - 2}
@@ -2078,37 +2078,37 @@ Tests::parabolic_test_engine(std::ostream& output_stream, const size_t& tests_it
 			q = { q[0], q[3], q[8], q[11],
 				  q[1], q[2], q[9], q[10],
 				  q[4], q[5], q[6], q[7] };
-			double_t t_j_2 = time_mesh->times()[sln_indexes[0]];
+			double t_j_2 = time_mesh->times()[sln_indexes[0]];
 			decltype(auto) ans_numeric_j_2 = BasisFunctions::q12(q, selected_points, points[pnt_indx]->x, points[pnt_indx]->y, points[pnt_indx]->z);
 
-			double_t eta2 = ((ti - t_j_1) * (ti - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_2));
-			double_t eta1 = -((ti - t_j_2) * (ti - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_1));
-			double_t eta0 = ((ti - t_j_2) * (ti - t_j_1)) / ((t_j - t_j_2) * (t_j - t_j_1));
+			double eta2 = ((ti - t_j_1) * (ti - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_2));
+			double eta1 = -((ti - t_j_2) * (ti - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_1));
+			double eta0 = ((ti - t_j_2) * (ti - t_j_1)) / ((t_j - t_j_2) * (t_j - t_j_1));
 
 
 
-			std::array<double_t, 3> num_sln
+			std::array<double, 3> num_sln
 			{
 				eta2 * ans_numeric_j_2[0] + eta1 * ans_numeric_j_1[0] + eta0 * ans_numeric_j[0],
 				eta2 * ans_numeric_j_2[1] + eta1 * ans_numeric_j_1[1] + eta0 * ans_numeric_j[1],
 				eta2 * ans_numeric_j_2[2] + eta1 * ans_numeric_j_1[2] + eta0 * ans_numeric_j[2],
 			};
 
-			std::array<double_t, 3> abs_diff_curr
+			std::array<double, 3> abs_diff_curr
 			{
 				abs(ans[0] - num_sln[0]),
 				abs(ans[1] - num_sln[1]),
 				abs(ans[2] - num_sln[2]),
 			};
 			
-			std::array<double_t, 3> rel_diff_curr
+			std::array<double, 3> rel_diff_curr
 			{
 				abs((ans[0] - num_sln[0]) / ans[0]),
 				abs((ans[1] - num_sln[1]) / ans[1]),
 				abs((ans[2] - num_sln[2]) / ans[2]),
 			};
 
-			print_latex_template_line<double_t>(output_stream
+			print_latex_template_line<double>(output_stream
 											  , points[pnt_indx]->x, points[pnt_indx]->y, points[pnt_indx]->z
 											  , points_times[pnt_indx]
 											  , ans[0], ans[1], ans[2]
@@ -2132,14 +2132,14 @@ Tests::parabolic_test_engine(std::ostream& output_stream, const size_t& tests_it
 		print_latex_template_line1<std::string, std::string>(output_stream, "k", "|U - Uh|", "D1 / D2", "Log(D1 / D2)");
 		for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
 			if (test_iter == 0)
-				print_latex_template_line1<size_t, double_t>(output_stream, 1,
+				print_latex_template_line1<size_t, double>(output_stream, 1,
 					abs_diffs[test_iter][i][0], abs_diffs[test_iter][i][1], abs_diffs[test_iter][i][2],
 					0.0, 0.0, 0.0,
 					INFINITE, INFINITE, INFINITE);
 			else {
-				double_t kek0(0.0);
-				double_t kek1(0.0);
-				double_t kek2(0.0);
+				double kek0(0.0);
+				double kek1(0.0);
+				double kek2(0.0);
 				try {
 					kek0 = abs_diffs[test_iter - 1][i][0] / abs_diffs[test_iter][i][0];
 					kek1 = abs_diffs[test_iter - 1][i][1] / abs_diffs[test_iter][i][1];
@@ -2150,7 +2150,7 @@ Tests::parabolic_test_engine(std::ostream& output_stream, const size_t& tests_it
 					kek1 = INFINITE;
 					kek2 = INFINITE;
 				}
-				print_latex_template_line1<size_t, double_t>(output_stream, pow(2, test_iter),
+				print_latex_template_line1<size_t, double>(output_stream, pow(2, test_iter),
 					abs_diffs[test_iter][i][0], abs_diffs[test_iter][i][1], abs_diffs[test_iter][i][2],
 					kek0, kek1, kek2,
 					log2(kek0), log2(kek1), log2(kek2));
@@ -2170,17 +2170,17 @@ Tests::v_e_test_constant(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; }) };
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2212,17 +2212,17 @@ Tests::v_e_test_linear_x(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u     = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x, 1.0 + x }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x, 1.0 + x }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x, 1.0 + x }; }) };
+		auto test_u     = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, x, 1.0 + x }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, x, 1.0 + x }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, x, 1.0 + x }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2254,17 +2254,17 @@ Tests::v_e_test_linear_y(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, 0.0, 1.0 + y }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, 0.0, 1.0 + y }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, 0.0, 1.0 + y }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, 0.0, 1.0 + y }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, 0.0, 1.0 + y }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, 0.0, 1.0 + y }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2296,17 +2296,17 @@ Tests::v_e_test_linear_z(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u     = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 1.0 + z, z, 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 1.0 + z, z, 0.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 1.0 + z, z, 0.0 }; }) };
+		auto test_u     = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 1.0 + z, z, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 1.0 + z, z, 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 1.0 + z, z, 0.0 }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2338,17 +2338,17 @@ Tests::v_e_test_linear_xy(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, x, x + y }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, x, x + y }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y, x, x + y }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, x, x + y }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, x, x + y }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, x, x + y }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2380,17 +2380,17 @@ Tests::v_e_test_linear_xz(const std::string& file_name){
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z, x + z, x }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z, x + z, x }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z, x + z, x }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ z, x + z, x }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ z, x + z, x }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ z, x + z, x }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2422,17 +2422,17 @@ Tests::v_e_test_linear_yz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, z, y }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, z, y }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, z, y }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + z, z, y }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + z, z, y }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + z, z, y }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2464,17 +2464,17 @@ Tests::v_e_test_linear_xyz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u     = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, x + z, x + y }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, x + z, x + y }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + z, x + z, x + y }; }) };
+		auto test_u     = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + z, x + z, x + y }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + z, x + z, x + y }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + z, x + z, x + y }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2506,17 +2506,17 @@ Tests::v_e_test_quadric_x(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x * x, x * x }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x * x - 2.0, x * x - 2.0}; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, x * x, x * x }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, x * x, x * x }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, x * x - 2.0, x * x - 2.0}; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, x * x, x * x }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2548,17 +2548,17 @@ Tests::v_e_test_quadric_y(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y, 0.0, y*y }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y - 2.0, 0.0, y*y - 2.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y * y, 0.0, y * y }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y*y, 0.0, y*y }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y*y - 2.0, 0.0, y*y - 2.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y * y, 0.0, y * y }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2590,17 +2590,17 @@ Tests::v_e_test_quadric_z(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z * z, z*z, 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z * z - 2.0, z * z - 2.0, 0.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z * z, z * z, 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ z * z, z*z, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ z * z - 2.0, z * z - 2.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ z * z, z * z, 0.0 }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2632,17 +2632,17 @@ Tests::v_e_test_quadric_xy(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y, x*x, y*y + x*x }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y - 2.0, x*x - 2.0, y*y+x*x - 4.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y * y, x * x, y * y + x * x }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y*y, x*x, y*y + x*x }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y*y - 2.0, x*x - 2.0, y*y+x*x - 4.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y * y, x * x, y * y + x * x }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2674,17 +2674,17 @@ Tests::v_e_test_quadric_xz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z*z, x*x + z*z, z*z }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z*z - 2.0, x*x + z*z - 4.0, z*z - 2.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ z * z, x * x + z * z, z * z }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ z*z, x*x + z*z, z*z }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ z*z - 2.0, x*x + z*z - 4.0, z*z - 2.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ z * z, x * x + z * z, z * z }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2716,17 +2716,17 @@ Tests::v_e_test_quadric_yz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y + z*z, z*z, y*y }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y + z*z - 4.0, z*z - 2.0, y*y - 2.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y + z*z, z*z, y*y }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y*y + z*z, z*z, y*y }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y*y + z*z - 4.0, z*z - 2.0, y*y - 2.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y*y + z*z, z*z, y*y }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2758,17 +2758,17 @@ Tests::v_e_test_quadric_xyz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y + z*z, x*x + z*z, x*x + y*y }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y*y + z*z - 4.0, x*x + z*z - 4.0, x*x + y*y - 4.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y * y + z * z, x * x + z * z, x * x + y * y }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y*y + z*z, x*x + z*z, x*x + y*y }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y*y + z*z - 4.0, x*x + z*z - 4.0, x*x + y*y - 4.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y * y + z * z, x * x + z * z, x * x + y * y }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2800,17 +2800,17 @@ Tests::v_e_test_exponential_x(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, exp(x), exp(x + 1.0)}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, exp(x), exp(x + 1.0) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, exp(x), exp(x + 1.0)}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, exp(x), exp(x + 1.0) }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2842,17 +2842,17 @@ Tests::v_e_test_exponential_y(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), 0.0, exp(y + 1.0) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), 0.0, exp(y + 1.0) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), 0.0, exp(y + 1.0) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), 0.0, exp(y + 1.0) }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2884,17 +2884,17 @@ Tests::v_e_test_exponential_z(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(z), exp(z + 1.0), 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(z), exp(z + 1.0), 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(z), exp(z + 1.0), 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(z), exp(z + 1.0), 0.0 }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2926,17 +2926,17 @@ Tests::v_e_test_exponential_xy(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), 0.0, exp(z)}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), 0.0, exp(z) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), 0.0, exp(z)}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), 0.0, exp(z) }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -2968,17 +2968,17 @@ Tests::v_e_test_exponential_xz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, exp(z), exp(x)}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, exp(z), exp(x) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, exp(z), exp(x)}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, exp(z), exp(x) }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3010,17 +3010,17 @@ Tests::v_e_test_exponential_yz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), exp(z), 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), exp(z), 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), exp(z), 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), exp(z), 0.0 }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3052,17 +3052,17 @@ Tests::v_e_test_exponential_xyz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), exp(z), exp(x)}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(y), exp(z), exp(x) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), exp(z), exp(x)}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), exp(z), exp(x) }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3094,17 +3094,17 @@ Tests::v_e_test_trigonometric_x(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, sin(x) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, 2.0 * sin(x)}; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, sin(x) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, sin(x) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, 2.0 * sin(x)}; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, sin(x) }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3136,17 +3136,17 @@ Tests::v_e_test_trigonometric_y(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), 0.0, 0.0}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 2.0 * sin(y), 0.0, 0.0}; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), 0.0, 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), 0.0, 0.0}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 2.0 * sin(y), 0.0, 0.0}; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), 0.0, 0.0 }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3178,17 +3178,17 @@ Tests::v_e_test_trigonometric_z(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, sin(z), 0.0}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 2.0 * sin(z), 0.0}; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, sin(z), 0.0}; })};
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, sin(z), 0.0}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 2.0 * sin(z), 0.0}; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, sin(z), 0.0}; })};
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3220,17 +3220,17 @@ Tests::v_e_test_trigonometric_xy(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), 0.0, sin(x)}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 2.0*sin(y), 0.0, 2.0*sin(x) }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), 0.0, sin(x) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), 0.0, sin(x)}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 2.0*sin(y), 0.0, 2.0*sin(x) }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), 0.0, sin(x) }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3262,17 +3262,17 @@ Tests::v_e_test_trigonometric_xz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, sin(z), sin(x)}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 2.0*sin(z), 2.0*sin(x) }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, sin(z), sin(x) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, sin(z), sin(x)}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 2.0*sin(z), 2.0*sin(x) }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, sin(z), sin(x) }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3304,17 +3304,17 @@ Tests::v_e_test_trigonometric_yz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), sin(z), 0.0}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 2.0*sin(y), 2.0*sin(z), 0.0 }; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), sin(z), 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), sin(z), 0.0}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 2.0*sin(y), 2.0*sin(z), 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), sin(z), 0.0 }; }) };
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3346,17 +3346,17 @@ Tests::v_e_test_trigonometric_xyz(const std::string& file_name) {
 		const size_t tests_iterations_amount = 4;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0;	const double_t gen_x_max = 4.0; size_t delims_x = 2;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0; size_t delims_y = 2;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 2;
+		const double gen_x_min = 0.0;	const double gen_x_max = 4.0; size_t delims_x = 2;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0; size_t delims_y = 2;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 2;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), sin(z), sin(x)}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 2.0 * sin(y), 2.0 * sin(z), 2.0*sin(x)}; });
-		std::vector<function3D> BI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(y), sin(z), sin(x)}; })};
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), sin(z), sin(x)}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 2.0 * sin(y), 2.0 * sin(z), 2.0*sin(x)}; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), sin(z), sin(x)}; })};
 
 		// (4) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3390,22 +3390,22 @@ Tests::v_p_test_constant(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u     = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D {3.0, 2.0, 1.0}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 3.0, 2.0, 1.0 }; }) };
+		auto test_u     = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D {3.0, 2.0, 1.0}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 3.0, 2.0, 1.0 }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{3.0, 2.0, 1.0}; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{3.0, 2.0, 1.0}; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3438,22 +3438,22 @@ Tests::v_p_test_linear_t(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t, t, t }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t + 1, t + 1, t + 1 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { t, t, t }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t, t, t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t + 1, t + 1, t + 1 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { t, t, t }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t, t, t }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t, t, t }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3486,22 +3486,22 @@ Tests::v_p_test_linear_xt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x+t }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + t + 1.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, 0.0, x + t }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x+t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x + t + 1.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 0.0, 0.0, x + t }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + t }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x + t }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3534,22 +3534,22 @@ Tests::v_p_test_linear_yt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, 0.0, 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t + 1.0, 0.0, 0.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t, 0.0, 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t, 0.0, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t + 1.0, 0.0, 0.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + t, 0.0, 0.0 }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, 0.0, 0.0 }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t, 0.0, 0.0 }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3582,22 +3582,22 @@ Tests::v_p_test_linear_zt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t, 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0,  z + t + 1.0, 0.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D {  0.0, z + t, 0.0  }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + t, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0,  z + t + 1.0, 0.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D {  0.0, z + t, 0.0  }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t, 0.0 }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + t, 0.0 }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3630,22 +3630,22 @@ Tests::v_p_test_linear_xyt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, 0.0, x + t }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t + 1.0, 0.0, x + t + 1.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D {  y + t, 0.0, x + t }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t, 0.0, x + t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t + 1.0, 0.0, x + t + 1.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D {  y + t, 0.0, x + t }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, 0.0, x + t }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t, 0.0, x + t }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3678,22 +3678,22 @@ Tests::v_p_test_linear_xzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t, x + t }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t + 1.0, x + t + 1.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + t, x + t }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + t, x + t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + t + 1.0, x + t + 1.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 0.0, z + t, x + t }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t, x + t }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + t, x + t }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3726,22 +3726,22 @@ Tests::v_p_test_linear_yzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, z + t, 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t + 1.0, z + t + 1.0, 0.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t, z + t, 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t, z + t, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t + 1.0, z + t + 1.0, 0.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + t, z + t, 0.0 }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, z + t, 0.0 }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t, z + t, 0.0 }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3774,22 +3774,22 @@ Tests::v_p_test_linear_xyzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, z + t, x + t }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t + 1.0, z + t + 1.0, x + t + 1.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t, z + t, x + t }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t, z + t, x + t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t + 1.0, z + t + 1.0, x + t + 1.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + t, z + t, x + t }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t, z + t, x + t }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t, z + t, x + t }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3822,22 +3822,22 @@ Tests::v_p_test_quadric_t(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t * t, t * t, t * t }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t * t + 2.0 * t, t * t + 2.0 * t, t * t + 2.0 * t }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { t * t, t * t, t * t }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t * t, t * t, t * t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t * t + 2.0 * t, t * t + 2.0 * t, t * t + 2.0 * t }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { t * t, t * t, t * t }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ t * t, t * t, t * t }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t * t, t * t, t * t }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3870,22 +3870,22 @@ Tests::v_p_test_quadric_xt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + t * t }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + t * t + 2.0 * t }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, 0.0, x + t * t }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x + t * t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x + t * t + 2.0 * t }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 0.0, 0.0, x + t * t }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + t * t }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x + t * t }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3918,22 +3918,22 @@ Tests::v_p_test_quadric_yt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, 0.0, 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t + 2.0*t, 0.0, 0.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t * t, 0.0, 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t, 0.0, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t + 2.0*t, 0.0, 0.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + t * t, 0.0, 0.0 }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, 0.0, 0.0 }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t, 0.0, 0.0 }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -3966,22 +3966,22 @@ Tests::v_p_test_quadric_zt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t, 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t + 2.0 * t, 0.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + t * t, 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + t * t, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + t * t + 2.0 * t, 0.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 0.0, z + t * t, 0.0 }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t, 0.0 }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + t * t, 0.0 }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4014,22 +4014,22 @@ Tests::v_p_test_quadric_xyt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, 0.0, x + t * t }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t + 2.0 * t, 0.0, x + t * t + 2.0 * t }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t * t, 0.0, x + t * t  }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t, 0.0, x + t * t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t + 2.0 * t, 0.0, x + t * t + 2.0 * t }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + t * t, 0.0, x + t * t  }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, 0.0, x + t * t }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t, 0.0, x + t * t }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4062,22 +4062,22 @@ Tests::v_p_test_quadric_xzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t, x + t * t }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t + 2.0 * t, x + t * t + 2.0 * t }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + t * t, x + t * t }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + t * t, x + t * t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + t * t + 2.0 * t, x + t * t + 2.0 * t }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 0.0, z + t * t, x + t * t }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + t * t, x + t * t }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + t * t, x + t * t }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4110,22 +4110,22 @@ Tests::v_p_test_quadric_yzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, z + t * t, 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t + 2.0 * t, z + t * t + 2.0 * t, 0.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t * t, z + t * t, 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t, z + t * t, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t + 2.0 * t, z + t * t + 2.0 * t, 0.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + t * t, z + t * t, 0.0 }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, z + t * t, 0.0 }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t, z + t * t, 0.0 }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4158,22 +4158,22 @@ Tests::v_p_test_quadric_xyzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, z + t * t, x + t * t }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t + 2.0 * t, z + t * t + 2.0 * t, x + t * t + 2.0 * t }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + t * t, z + t * t, x + t * t }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t, z + t * t, x + t * t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t + 2.0 * t, z + t * t + 2.0 * t, x + t * t + 2.0 * t }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + t * t, z + t * t, x + t * t }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + t * t, z + t * t, x + t * t }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t, z + t * t, x + t * t }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4206,22 +4206,22 @@ Tests::v_p_test_exponential_t(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(t), exp(t), exp(t) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 2.0 * exp(t), 2.0 * exp(t), 2.0 * exp(t) }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { exp(t), exp(t), exp(t) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(t), exp(t), exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 2.0 * exp(t), 2.0 * exp(t), 2.0 * exp(t) }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { exp(t), exp(t), exp(t) }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ exp(t), exp(t), exp(t) }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(t), exp(t), exp(t) }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4254,22 +4254,22 @@ Tests::v_p_test_exponential_xt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + exp(t) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + 2.0 * exp(t) }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, 0.0, x + exp(t) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x + exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x + 2.0 * exp(t) }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 0.0, 0.0, x + exp(t) }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + exp(t) }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x + exp(t) }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4302,22 +4302,22 @@ Tests::v_p_test_exponential_yt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), 0.0, 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + 2.0 * exp(t), 0.0, 0.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + exp(t), 0.0, 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), 0.0, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + 2.0 * exp(t), 0.0, 0.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + exp(t), 0.0, 0.0 }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), 0.0, 0.0 }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), 0.0, 0.0 }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4350,22 +4350,22 @@ Tests::v_p_test_exponential_zt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + exp(t), 0.0}; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + 2.0 * exp(t), 0.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + exp(t), 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + exp(t), 0.0}; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + 2.0 * exp(t), 0.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 0.0, z + exp(t), 0.0 }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + exp(t), 0.0 }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + exp(t), 0.0 }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4398,22 +4398,22 @@ Tests::v_p_test_exponential_xyt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), 0.0, x + exp(t) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + 2.0 * exp(t), 0.0, x + 2.0 * exp(t) }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + exp(t), 0.0, x + exp(t) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), 0.0, x + exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + 2.0 * exp(t), 0.0, x + 2.0 * exp(t) }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + exp(t), 0.0, x + exp(t) }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), 0.0, x + exp(t) }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), 0.0, x + exp(t) }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4446,22 +4446,22 @@ Tests::v_p_test_exponential_xzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + exp(t), x + exp(t) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + 2.0 * exp(t), x + 2.0 * exp(t) }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + exp(t), x + exp(t) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + exp(t), x + exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + 2.0 * exp(t), x + 2.0 * exp(t) }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 0.0, z + exp(t), x + exp(t) }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + exp(t), x + exp(t) }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + exp(t), x + exp(t) }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4494,22 +4494,22 @@ Tests::v_p_test_exponential_yzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + 2.0 * exp(t), z + 2.0 * exp(t), 0.0 }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + exp(t), z + exp(t), 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + 2.0 * exp(t), z + 2.0 * exp(t), 0.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + exp(t), z + exp(t), 0.0 }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), 0.0 }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), 0.0 }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4542,22 +4542,22 @@ Tests::v_p_test_exponential_xyzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), x + exp(t) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + 2.0 * exp(t), z + 2.0 * exp(t), x + 2.0 * exp(t) }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + exp(t), z + exp(t), x + exp(t) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), x + exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + 2.0 * exp(t), z + 2.0 * exp(t), x + 2.0 * exp(t) }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + exp(t), z + exp(t), x + exp(t) }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), x + exp(t) }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), x + exp(t) }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4590,22 +4590,22 @@ Tests::v_p_test_trigonometric_t(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(t), cos(t), sin(t) + cos(t) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ cos(t), -sin(t), cos(t) - sin(t) }; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { sin(t), cos(t), sin(t) + cos(t) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(t), cos(t), sin(t) + cos(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ cos(t), -sin(t), cos(t) - sin(t) }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { sin(t), cos(t), sin(t) + cos(t) }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ sin(t), cos(t), sin(t) + cos(t) }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(t), cos(t), sin(t) + cos(t) }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4638,22 +4638,22 @@ Tests::v_p_test_trigonometric_xt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + sin(t) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + sin(t) + cos(t)}; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, 0.0, x + sin(t) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x + sin(t) + cos(t)}; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 0.0, 0.0, x + sin(t) }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, 0.0, x + sin(t) }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, x + sin(t) }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4686,22 +4686,22 @@ Tests::v_p_test_trigonometric_yt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t) + cos(t), 0.0, 0.0}; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + sin(t), 0.0, 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), 0.0, 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t) + cos(t), 0.0, 0.0}; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + sin(t), 0.0, 0.0 }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, 0.0 }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), 0.0, 0.0 }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4734,22 +4734,22 @@ Tests::v_p_test_trigonometric_zt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t), 0.0 }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t) + cos(t), 0.0}; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + sin(t), 0.0 }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + sin(t), 0.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + sin(t) + cos(t), 0.0}; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 0.0, z + sin(t), 0.0 }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t), 0.0 }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + sin(t), 0.0 }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4782,22 +4782,22 @@ Tests::v_p_test_trigonometric_xyt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t) + cos(t), 0.0, x + sin(t) + cos(t)}; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + sin(t), 0.0, x + sin(t) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t) + cos(t), 0.0, x + sin(t) + cos(t)}; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + sin(t), 0.0, x + sin(t) }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4830,22 +4830,22 @@ Tests::v_p_test_trigonometric_xzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t), x + sin(t) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t) + cos(t), x + sin(t) + cos(t)}; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { 0.0, z + sin(t), x + sin(t) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + sin(t), x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + sin(t) + cos(t), x + sin(t) + cos(t)}; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 0.0, z + sin(t), x + sin(t) }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ 0.0, z + sin(t), x + sin(t) }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, z + sin(t), x + sin(t) }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4878,22 +4878,22 @@ Tests::v_p_test_trigonometric_yzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t) + cos(t), 0.0, x + sin(t) + cos(t)}; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + sin(t), 0.0, x + sin(t) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t) + cos(t), 0.0, x + sin(t) + cos(t)}; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + sin(t), 0.0, x + sin(t) }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), 0.0, x + sin(t) }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;
@@ -4926,22 +4926,22 @@ Tests::v_p_test_trigonometric_xyzt(const std::string& file_name) {
 		const size_t tests_iterations_amount = 5;
 
 		// (1) Set mesh parameters.
-		const double_t gen_x_min = 0.0; const double_t gen_x_max = 4.0; size_t delims_x = 8;
-		const double_t gen_y_min = 0.0;	const double_t gen_y_max = 4.0;	size_t delims_y = 8;
-		const double_t gen_z_min = 0.0;	const double_t gen_z_max = 4.0; size_t delims_z = 8;
+		const double gen_x_min = 0.0; const double gen_x_max = 4.0; size_t delims_x = 8;
+		const double gen_y_min = 0.0;	const double gen_y_max = 4.0;	size_t delims_y = 8;
+		const double gen_z_min = 0.0;	const double gen_z_max = 4.0; size_t delims_z = 8;
 
-		const double_t gen_t_min = 0.0;	const double_t gen_t_max = 10.0; size_t delims_t = 4;
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
 		// (2) Set random points amount.
 		size_t random_test_points_amount = 5;
 
 		// (3) Set equation parameters
-		auto test_u		= std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), z + sin(t), x + sin(t) }; });
-		auto right_side = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t) + cos(t), z + sin(t) + cos(t), x + sin(t) + cos(t)}; });
-		std::vector<function3D> bI = { ([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D { y + sin(t), z + sin(t), x + sin(t) }; }) };
+		auto test_u		= std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), z + sin(t), x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t) + cos(t), z + sin(t) + cos(t), x + sin(t) + cos(t)}; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + sin(t), z + sin(t), x + sin(t) }; }) };
 
 		// (4) Set time parameters
-		auto initial_condition = std::make_shared<function3D>([](double_t x, double_t y, double_t z, double_t t) -> vector3D { return vector3D{ y + sin(t), z + sin(t), x + sin(t) }; });
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), z + sin(t), x + sin(t) }; });
 
 		// (5) Set output stream.
 		decltype(auto) writing_path = _test_output_path + file_name;

@@ -10,7 +10,7 @@ namespace MathematicalObjectsLibTest {
 	private:
 		int size;
 		double* x;
-		double_t accuracy;
+		double accuracy;
 		Vector v_copy;
 	public:
 		
@@ -146,7 +146,7 @@ namespace MathematicalObjectsLibTest {
 		{
 			double* elems1 = new double[size] {4, 6, 2, 6};
 			double* elems2 = new double[size] {2, 5, 2, 7};
-			double_t elems_result = 84.0;
+			double elems_result = 84.0;
 
 			Vector v1(elems1, size);
 			Vector v2(elems2, size);
@@ -160,16 +160,16 @@ namespace MathematicalObjectsLibTest {
 
 	TEST_CLASS(SparseMatrixTest)
 	{
-		double_t accuracy;
+		double accuracy;
 
 		std::vector<size_t> ig;
 		std::vector<size_t> jg;
 
-		std::vector<double_t> di;
-		std::vector<double_t> al;
-		std::vector<double_t> au;
+		std::vector<double> di;
+		std::vector<double> al;
+		std::vector<double> au;
 		
-		std::vector<std::vector<double_t>> matrix_template =
+		std::vector<std::vector<double>> matrix_template =
 		{    {10.0, 1e-1,  0.0, 1e-3, 1e-4,  0.0,  0.0,  0.0,  0.0},
 			 {1e-1, 10.0, 1e-1, 1e-2, 1e-3, 1e-4,  0.0,  0.0,  0.0},
 			 { 0.0, 1e-1, 10.0,  0.0, 1e-2, 1e-3,  0.0,  0.0,  0.0},
@@ -180,8 +180,8 @@ namespace MathematicalObjectsLibTest {
 			 { 0.0,  0.0,  0.0, 1e-4, 1e-3, 1e-2, 1e-1, 10.0, 1e-1},
 			 { 0.0,  0.0,  0.0,  0.0, 1e-4, 1e-3,  0.0, 1e-1, 10.0},
 		};
-		std::vector<double_t> x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
-		std::vector<double_t> b = {10.2086,
+		std::vector<double> x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
+		std::vector<double> b = {10.2086,
 								   20.4861,
 								   30.261,
 								   80.6234,
@@ -366,7 +366,7 @@ namespace MathematicalObjectsLibTest {
 		TEST_METHOD(TestScalarAndMatrixMultiplication)
 		{
 			decltype(auto) M = SparseMatrix::create(al, au, di, ig, jg);
-			double_t c = 2.0;
+			double c = 2.0;
 			decltype(auto) res = c * M;
 			for (size_t i(0); i < 9; ++i)
 				for (size_t j(0); j < 9; ++j)
@@ -377,7 +377,7 @@ namespace MathematicalObjectsLibTest {
 		TEST_METHOD(TestMatrixAndMatrixAddition)
 		{
 			decltype(auto) M = SparseMatrix::create(al, au, di, ig, jg);
-			double_t c = 3.0;
+			double c = 3.0;
 			decltype(auto) M1 = c * M;
 
 			decltype(auto) res = M + M1;
@@ -391,7 +391,7 @@ namespace MathematicalObjectsLibTest {
 		TEST_METHOD(TestMatrixAndMatrixSubstraction)
 		{
 			decltype(auto) M = SparseMatrix::create(al, au, di, ig, jg);
-			double_t c = 3.0;
+			double c = 3.0;
 			decltype(auto) M1 = c * M;
 			decltype(auto) res = M - M1;
 			for (size_t i(0); i < 9; ++i)
@@ -404,8 +404,8 @@ namespace MathematicalObjectsLibTest {
 	TEST_CLASS(DenseMatrixTest)
 	{
 	private:
-		double_t accuracy;
-		std::vector<std::vector<double_t>> matrix_template =
+		double accuracy;
+		std::vector<std::vector<double>> matrix_template =
 		{ 
 			 {10.0, 1e-1,  0.0, 1e-3, 1e-4,  0.0,  0.0,  0.0,  0.0},
 			 {1e-1, 10.0, 1e-1, 1e-2, 1e-3, 1e-4,  0.0,  0.0,  0.0},
@@ -418,8 +418,8 @@ namespace MathematicalObjectsLibTest {
 			 { 0.0,  0.0,  0.0,  0.0, 1e-4, 1e-3,  0.0, 1e-1, 10.0},
 		};
 
-		std::vector<double_t> x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
-		std::vector<double_t> b = { 10.2086,
+		std::vector<double> x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
+		std::vector<double> b = { 10.2086,
 								   20.4861,
 								   30.261,
 								   80.6234,
@@ -506,7 +506,7 @@ namespace MathematicalObjectsLibTest {
 				for (size_t j(0); j < M.get_size(); ++j)
 					M(i, j) = matrix_template[i][j];
 
-			double_t c = 2.0;
+			double c = 2.0;
 			decltype(auto) res = c * M;
 			for (size_t i(0); i < 9; ++i)
 				for (size_t j(0); j < 9; ++j)
@@ -522,7 +522,7 @@ namespace MathematicalObjectsLibTest {
 				for (size_t j(0); j < M.get_size(); ++j)
 					M(i, j) = matrix_template[i][j];
 
-			double_t c = 3.0;
+			double c = 3.0;
 			decltype(auto) M1 = c * M;
 
 			decltype(auto) res = M + M1;
@@ -539,7 +539,7 @@ namespace MathematicalObjectsLibTest {
 			for (size_t i(0); i < M.get_size(); ++i)
 				for (size_t j(0); j < M.get_size(); ++j)
 					M(i, j) = matrix_template[i][j];
-			double_t c = 3.0;
+			double c = 3.0;
 			decltype(auto) M1 = c * M;
 			decltype(auto) res = M - M1;
 			for (size_t i(0); i < 9; ++i)

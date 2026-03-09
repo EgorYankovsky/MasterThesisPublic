@@ -25,7 +25,7 @@ Gauss::solve(DenseMatrix& A, Vector& b) -> Vector {
 
 
         size_t max_row = k;
-        double_t max_val = std::abs(A_copy(k, k));
+        double max_val = std::abs(A_copy(k, k));
         for (size_t i = k + 1; i < n; ++i) {
             if (std::abs(A_copy(i, k)) > max_val) {
                 max_val = std::abs(A_copy(i, k));
@@ -39,12 +39,12 @@ Gauss::solve(DenseMatrix& A, Vector& b) -> Vector {
 
         if (std::abs(A_copy(k, k)) < 1e-12) throw std::runtime_error("Matrix is singular or nearly singular");
 
-        double_t pivot = A_copy(k, k);
+        double pivot = A_copy(k, k);
         for (size_t j = k; j < n; ++j) A_copy(k, j) /= pivot;
         b_copy(k) /= pivot;
 
         for (size_t i = k + 1; i < n; ++i) {
-            double_t factor = A_copy(i, k);
+            double factor = A_copy(i, k);
             for (size_t j = k; j < n; ++j) A_copy(i, j) -= factor * A_copy(k, j);
             b_copy(i) -= factor * b_copy(k);
         }

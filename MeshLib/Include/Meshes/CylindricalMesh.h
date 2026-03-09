@@ -8,8 +8,8 @@ class MESHES_API CylindricalMesh final : public ISpaceMesh {
 private:
 	// Am I need this?
 	std::shared_ptr<SimpleCylindrical2DBuffer> _mesh_info;
-	std::vector<double_t> _immutable_r;		// Am I need this?
-	std::vector<double_t> _immutable_z;		// Am I need this?
+	std::vector<double> _immutable_r;		// Am I need this?
+	std::vector<double> _immutable_z;		// Am I need this?
 
 	// Main data.
 
@@ -21,8 +21,8 @@ private:
 
 	// Additional data.
 
-	std::vector<double_t> _r;
-	std::vector<double_t> _z;
+	std::vector<double> _r;
+	std::vector<double> _z;
 	std::vector<size_t> _immutable_r_indexes;
 	std::vector<size_t> _immutable_z_indexes;
 	std::vector<std::vector<size_t>> _immutable_elements_indexes;
@@ -37,7 +37,7 @@ public:
 		if (index >= _points.size()) throw std::exception("Index out of range in CylindricalMesh::point");
 		return _points[index];
 	}
-	auto points_to_write() const -> const std::vector<std::vector<double_t>> override;
+	auto points_to_write() const -> const std::vector<std::vector<double>> override;
 
 	inline auto elements_indexes() const -> const std::vector<std::vector<size_t>> & override { return _elements_indexes; }
 	inline auto element_indexes(size_t index) const -> const std::vector<size_t>& {
@@ -64,7 +64,7 @@ public:
 
 	auto get_points_indexes(std::shared_ptr<IPoint> pnt) const -> const std::vector<size_t> & override;
 	auto get_edges_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t> & override { throw std::exception("CylindricalMesh::get_edges_indexes not implemented."); };
-	auto get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double_t override;
+	auto get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double override;
 
 	friend class IMeshGenerator;
 	friend class SimpleCylindrical2DMeshGenerator;

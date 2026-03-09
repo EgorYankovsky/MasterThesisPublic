@@ -4,7 +4,7 @@
 void 
 ThinPlateSpline::generate_matrix(DenseMatrix& M, const std::vector<std::shared_ptr<IPoint>>& points, const AxisParameter& axis_parameter) {
 	
-	auto rho = [](const double_t& r) -> double_t { return abs(r) > 1e-10 ? r * r * log(r) : 0; };
+	auto rho = [](const double& r) -> double { return abs(r) > 1e-10 ? r * r * log(r) : 0; };
 	
 	
 	for (size_t i(0); i < points.size(); ++i) {
@@ -12,7 +12,7 @@ ThinPlateSpline::generate_matrix(DenseMatrix& M, const std::vector<std::shared_p
 
 			decltype(auto) pnt_i = std::dynamic_pointer_cast<PointXYZ>(points[i]);
 			decltype(auto) pnt_j = std::dynamic_pointer_cast<PointXYZ>(points[j]);
-			double_t r = 0.0;
+			double r = 0.0;
 
 			if (axis_parameter == Z)      r = sqrt(pow(pnt_i->x - pnt_j->x, 2) + pow(pnt_i->y - pnt_j->y, 2));
 			else if (axis_parameter == Y) r = sqrt(pow(pnt_i->x - pnt_j->x, 2) + pow(pnt_i->z - pnt_j->z, 2));
@@ -67,17 +67,17 @@ ThinPlateSpline::create(const std::vector<std::shared_ptr<IPoint>>& points, cons
 
 	x = slvr->solve(A, b);
 
-	std::vector<double_t> lambda(points.size());
+	std::vector<double> lambda(points.size());
 
 	for (size_t i(0); i < lambda.size(); ++i) lambda[i] = x(i);
 	return ThinPlateSpline(points, lambda, x(points.size()), x(points.size() + 1), x(points.size() + 2), axis_parameter);
 }
 
 auto 
-ThinPlateSpline::count(const double_t& t0, const double_t& t1) const -> double_t {
-	auto rho = [](const double_t& r) -> double_t { return abs(r) <= 1e-10 ? 0 : r * r * log(r); };
+ThinPlateSpline::count(const double& t0, const double& t1) const -> double {
+	auto rho = [](const double& r) -> double { return abs(r) <= 1e-10 ? 0 : r * r * log(r); };
 
-	double_t ans(_d0 + t0 * _d1 + t1 * _d2);
+	double ans(_d0 + t0 * _d1 + t1 * _d2);
 
 	for (size_t i(0); i < _points.size(); ++i) {
 		decltype(auto) pnt_i = std::dynamic_pointer_cast<PointXYZ>(_points[i]);

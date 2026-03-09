@@ -4,7 +4,7 @@
 void
 LULOS::jacobi_preconditioning(SparseMatrix& A
                             , Vector& b
-                            , const std::vector<double_t>& D) {
+                            , const std::vector<double>& D) {
     for (size_t i(0); i < A.get_size(); ++i) {
         A.set_value(i, i, 1.0);
         b(i) = b(i) * D[i];
@@ -27,8 +27,8 @@ LULOS::partitial_lu(SparseMatrix& A) {
             auto sdvig = A.jg(A.ig(i)) - A.jg(A.ig(jCol));
             if (sdvig > 0) jk += sdvig;
             else k -= sdvig;
-            double_t sumL = 0.0;
-            double_t sumU = 0.0;
+            double sumL = 0.0;
+            double sumU = 0.0;
             for (; k < j && jk < A.ig(jCol + 1); k++, jk++) {
                 sumL += A.al(k) * A.au(jk);
                 sumU += A.au(k) * A.al(jk);
@@ -42,7 +42,7 @@ LULOS::partitial_lu(SparseMatrix& A) {
             //        A._au[j] /= A._di[jCol];
             A.set_value(A.jg(j), i, A(A.jg(j), i) / A.di(jCol));
         }
-        double_t sumD = 0.0;
+        double sumD = 0.0;
         for (size_t j(A.ig(i)); j < A.ig(i + 1); ++j)
             sumD += A.al(j) * A.au(j);
         //A._di[i] -= sumD;
@@ -79,7 +79,7 @@ LULOS::solve(SparseMatrix& A
     decltype(auto) clog = std::make_shared<ConsoleLogger>();
     Vector x(b.get_size()); Vector x_(b.get_size());
 
-    std::vector<double_t> D{};
+    std::vector<double> D{};
     for (size_t i(0); i < A.get_size(); ++i) D.push_back(1.0 / sqrt(A(i, i)));
 
     bool jacobi_precondited = true;
@@ -114,7 +114,7 @@ LULOS::solve(SparseMatrix& A
     Vector p_(b.get_size());
     decltype(auto) start_time = std::chrono::high_resolution_clock::now();
 
-    double_t alph = 0.0; double_t beta = 0.0;
+    double alph = 0.0; double beta = 0.0;
     size_t iter = 0;
     do {
         x_ = x; z_ = z; r_ = r; p_ = p;

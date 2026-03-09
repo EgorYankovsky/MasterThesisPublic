@@ -3,19 +3,19 @@
 
 void 
 SimpleCylindrical2DMeshGenerator::generate_points() {
-	auto nodes_r_generator = [this]() mutable -> std::vector<double_t> {
-		std::vector<double_t> r{};
+	auto nodes_r_generator = [this]() mutable -> std::vector<double> {
+		std::vector<double> r{};
 		for (size_t i(0); i < _buffer.points_r().size() - 1; ++i) {
 			decltype(auto) n = _buffer.points_r_delimeters()[i].first;
 			decltype(auto) k = _buffer.points_r_delimeters()[i].second;
 			decltype(auto) r0_i = _buffer.points_r()[i];
 			decltype(auto) r1_i = _buffer.points_r()[i + 1];
 
-			double_t delimeter(0.0);
+			double delimeter(0.0);
 			for (size_t ii(0); ii < n; ++ii) delimeter += pow(k, ii);
 			auto deltR = (r1_i - r0_i) / delimeter;
 
-			double_t sum(0.0);
+			double sum(0.0);
 			for (size_t ii(0); ii < n; ++ii) {
 				r.push_back(r0_i + deltR * sum);
 				sum += pow(k, ii);
@@ -26,19 +26,19 @@ SimpleCylindrical2DMeshGenerator::generate_points() {
 		return r;
 		};
 
-	auto nodes_z_generator = [this]() mutable -> std::vector<double_t> {
-		std::vector<double_t> z{};
+	auto nodes_z_generator = [this]() mutable -> std::vector<double> {
+		std::vector<double> z{};
 		for (size_t i(0); i < _buffer.points_z().size() - 1; ++i) {
 			decltype(auto) n = _buffer.points_z_delimeters()[i].first;
 			decltype(auto) k = _buffer.points_z_delimeters()[i].second;
 			decltype(auto) z0_i = _buffer.points_z()[i];
 			decltype(auto) z1_i = _buffer.points_z()[i + 1];
 
-			double_t delimeter(0.0);
+			double delimeter(0.0);
 			for (size_t ii(0); ii < n; ++ii) delimeter += pow(k, ii);
 			decltype(auto) deltZ = (z1_i - z0_i) / delimeter;
 
-			double_t sum(0.0);
+			double sum(0.0);
 			for (size_t ii(0); ii < n; ++ii) {
 				z.push_back(z0_i + deltZ * sum);
 				sum += pow(k, ii);
@@ -62,15 +62,15 @@ SimpleCylindrical2DMeshGenerator::generate_points() {
 
 void 
 SimpleCylindrical2DMeshGenerator::generate_elements() {
-	auto select_element_parameters = [this](const double_t r_min, const double_t r_max,
-		const double_t z_min, const double_t z_max) -> std::array<double_t, 3> {
+	auto select_element_parameters = [this](const double r_min, const double r_max,
+		const double z_min, const double z_max) -> std::array<double, 3> {
 			for (const auto& area : _buffer.areas())
 				if (_buffer.points_r()[area.first[0]] <= r_min && r_max <= _buffer.points_r()[area.first[1]] &&
 					_buffer.points_z()[area.first[2]] <= z_min && z_max <= _buffer.points_z()[area.first[3]])
-					return std::array<double_t, 3> {area.second[0], area.second[1], area.second[2]};
+					return std::array<double, 3> {area.second[0], area.second[1], area.second[2]};
 			//if (_buffer.points_r()[area.points_indexes[0]] <= r_min && r_max <= _buffer.points_r()[area.points_indexes[1]] &&
 			//	_buffer.points_z()[area.points_indexes[2]] <= z_min && z_max <= _buffer.points_z()[area.points_indexes[3]])
-			//	return std::array<double_t, 3> {area.mu, area.sigma, area.gamma};
+			//	return std::array<double, 3> {area.mu, area.sigma, area.gamma};
 		};
 
 	auto sr = _mesh->_r.size();

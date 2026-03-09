@@ -3,10 +3,10 @@
 #include <functional>
 #include <array>
 
-using function = std::function<double_t(double_t, double_t, double_t)>;
+using function = std::function<double(double, double, double)>;
 
 class INumericalIntegration {
 public:
 	~INumericalIntegration() = default;
-	virtual auto Integrate(const function&) -> double_t = 0;
+	virtual auto Integrate(const function&) -> double = 0;
 };

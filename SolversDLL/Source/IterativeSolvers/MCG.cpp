@@ -5,7 +5,7 @@
 void
 MCG::jacobi_preconditioning(SparseMatrix& A
                           , Vector& b
-                          , const std::vector<double_t>& D) {
+                          , const std::vector<double>& D) {
     for (size_t i(0); i < A.get_size(); ++i) {
         A.set_value(i, i, 1.0);
         b(i) = b(i) * D[i];
@@ -20,7 +20,7 @@ auto
 MCG::solve(SparseMatrix& A
          , Vector& b) -> Vector {
     decltype(auto) clog = std::make_shared<ConsoleLogger>();
-    std::vector<double_t> D{};
+    std::vector<double> D{};
     for (size_t i(0); i < A.get_size(); ++i) D.push_back(1.0 / sqrt(A(i, i)));
 
     bool jacobi_precondited = true;
@@ -29,7 +29,7 @@ MCG::solve(SparseMatrix& A
     Vector x(b.get_size()); Vector x_(b.get_size());
     Vector r(b.get_size()); Vector r_(b.get_size());
     Vector z(b.get_size()); Vector z_(b.get_size());
-    double_t alph = 0.0; double_t beta = 0.0;
+    double alph = 0.0; double beta = 0.0;
     decltype(auto) start_time = std::chrono::high_resolution_clock::now();
 
     r = b - A * x;

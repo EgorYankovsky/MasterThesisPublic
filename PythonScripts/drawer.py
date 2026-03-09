@@ -67,7 +67,7 @@ def read_border_ribs(source_path : str):
 
 def draw_scatter(output_status : int):
     global _bmax, _bmin
-    fig = plt.figure(figsize=(19.80, 10.80))
+    fig = plt.figure(figsize=(19.20, 10.80))
     ax = fig.add_subplot(projection="3d")
     ax.set_xlabel('X Label')
     ax.set_ylabel('Y Label')
@@ -81,9 +81,9 @@ def draw_scatter(output_status : int):
     center_x /= len(points_arr)
     center_y /= len(points_arr)
     center_z /= len(points_arr)
-    ax.set_xlim(center_x - 0.75 * _bmax, center_x + 0.75 * _bmax)
-    ax.set_ylim(center_y - 0.75 * _bmax, center_y + 0.75 * _bmax)
-    ax.set_zlim(center_z - 0.75 * _bmax, center_z + 0.75 * _bmax)
+    ax.set_xlim(center_x - 1.25 * _bmax, center_x + 1.25 * _bmax)
+    ax.set_ylim(center_y - 1.25 * _bmax, center_y + 1.25 * _bmax)
+    ax.set_zlim(center_z - 1.25 * _bmax, center_z + 1.25 * _bmax)
     
     ax.xaxis.set_pane_color((1.0, 1.0, 1.0, 1.0))
     ax.yaxis.set_pane_color((1.0, 1.0, 1.0, 1.0))

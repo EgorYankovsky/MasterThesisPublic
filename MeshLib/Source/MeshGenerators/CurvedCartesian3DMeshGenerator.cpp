@@ -3,8 +3,8 @@
 
 void 
 CurvedCartesian3DMeshGenerator::generate_points() {
-    decltype(auto) make_t = [](const std::vector<double_t>& t, const std::vector<std::pair<size_t, double_t>>& delims) -> std::vector<double_t> {
-        std::vector<double_t> copy_t = {};
+    decltype(auto) make_t = [](const std::vector<double>& t, const std::vector<std::pair<size_t, double>>& delims) -> std::vector<double> {
+        std::vector<double> copy_t = {};
         if (t.size() - 1 != delims.size()) throw std::exception("Wrong parameters in inline-function update_t");
         for (size_t i(0); i < t.size() - 1; ++i) {
             decltype(auto) n = delims[i].first;
@@ -12,11 +12,11 @@ CurvedCartesian3DMeshGenerator::generate_points() {
             decltype(auto) t0_i = t[i];
             decltype(auto) t1_i = t[i + 1];
 
-            double_t delimeter(0.0);
+            double delimeter(0.0);
             for (size_t ii(0); ii < n; ++ii) delimeter += pow(k, ii);
             decltype(auto) deltT = (t1_i - t0_i) / delimeter;
 
-            double_t sum(0.0);
+            double sum(0.0);
             for (size_t ii(0); ii < n; ++ii) {
                 copy_t.push_back(t0_i + deltT * sum);
                 sum += pow(k, ii);
@@ -180,13 +180,13 @@ CurvedCartesian3DMeshGenerator::generate_points() {
 void 
 CurvedCartesian3DMeshGenerator::generate_elements() {
 
-    auto select_element_parameters = [this](const size_t& _i, const size_t& _j, const size_t& _k) -> std::array<double_t, 3> {
+    auto select_element_parameters = [this](const size_t& _i, const size_t& _j, const size_t& _k) -> std::array<double, 3> {
         size_t index(0);
         for (const auto& area : _mesh->_immutable_elements_indexes) {
             if (area[0] <= _i && _i + 1 <= area[1] &&
                 area[2] <= _j && _j + 1 <= area[3] &&
                 area[4] <= _k && _k + 1 <= area[5])
-                return std::array<double_t, 3> { _mesh->_immutable_elements[index]->mu(), 
+                return std::array<double, 3> { _mesh->_immutable_elements[index]->mu(), 
                                                  _mesh->_immutable_elements[index]->gamma(),
                                                  _mesh->_immutable_elements[index]->sigma()};
             ++index;

@@ -2,8 +2,8 @@
 #include "Include/Integrations/Gauss2.h"
 
 auto 
-Gauss2::Integrate(const function& f) -> double_t {
-	double_t ans(0.0);
+Gauss2::Integrate(const function& f) -> double {
+	double ans(0.0);
     for (size_t k(0); k < 2; ++k)
         for (size_t j(0); j < 2; ++j)
             for (size_t i(0); i < 2; ++i)

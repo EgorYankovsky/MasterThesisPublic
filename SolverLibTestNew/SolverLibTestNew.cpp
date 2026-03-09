@@ -11,13 +11,13 @@ namespace SolverLibTestNew
 	TEST_CLASS(DirectSolverLibTest)
 	{
 	private:
-		double_t difference_accuracy;
+		double difference_accuracy;
 
 		std::shared_ptr<DenseMatrix> M;
 		Vector X;
 		Vector B;
 
-		std::vector<std::vector<double_t>> matrix_template =
+		std::vector<std::vector<double>> matrix_template =
 		{
 			 {10.0, 1e-1,  0.0, 1e-3, 1e-4,  0.0,  0.0,  0.0,  0.0},
 			 {1e-1, 10.0, 1e-1, 1e-2, 1e-3, 1e-4,  0.0,  0.0,  0.0},
@@ -30,8 +30,8 @@ namespace SolverLibTestNew
 			 { 0.0,  0.0,  0.0,  0.0, 1e-4, 1e-3,  0.0, 1e-1, 10.0},
 		};
 
-		std::vector<double_t> _x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
-		std::vector<double_t> _b = { 10.2086,
+		std::vector<double> _x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
+		std::vector<double> _b = { 10.2086,
 									 20.4861,
 									 30.261,
 									 80.6234,
@@ -92,23 +92,23 @@ namespace SolverLibTestNew
     TEST_CLASS(IterativeSolverLibTest)
     {
     private:
-        double_t difference_accuracy;
-        double_t eps;
+        double difference_accuracy;
+        double eps;
         size_t max_iter;
 
         std::vector<size_t> ig;
         std::vector<size_t> jg;
 
-        std::vector<double_t> di;
-        std::vector<double_t> al;
-        std::vector<double_t> au;
+        std::vector<double> di;
+        std::vector<double> al;
+        std::vector<double> au;
 
         SparseMatrix M;
         Vector X;
         Vector B;
 
-        std::vector<double_t> _x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
-        std::vector<double_t> _b = { 10.2086,
+        std::vector<double> _x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
+        std::vector<double> _b = { 10.2086,
                                                                  20.4861,
                                                                  30.261,
                                                                  80.6234,
@@ -277,23 +277,23 @@ namespace SolverLibTestNew
 
     TEST_CLASS(SolversDLL) {
     private:
-        double_t difference_accuracy;
-        double_t eps;
+        double difference_accuracy;
+        double eps;
         size_t max_iter;
 
         std::vector<size_t> ig;
         std::vector<size_t> jg;
 
-        std::vector<double_t> di;
-        std::vector<double_t> al;
-        std::vector<double_t> au;
+        std::vector<double> di;
+        std::vector<double> al;
+        std::vector<double> au;
 
         SparseMatrix M;
         Vector X;
         Vector B;
 
-        std::vector<double_t> _x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
-        std::vector<double_t> _b = { 10.2086,
+        std::vector<double> _x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
+        std::vector<double> _b = { 10.2086,
                                                                  20.4861,
                                                                  30.261,
                                                                  80.6234,
@@ -399,23 +399,23 @@ namespace SolverLibTestNew
     TEST_CLASS(AdditionalSolverLibTest)
     {
     private:
-        double_t difference_accuracy;
-        double_t eps;
+        double difference_accuracy;
+        double eps;
         size_t max_iter = 100'000;
 
         std::vector<size_t> ig;
         std::vector<size_t> jg;
 
-        std::vector<double_t> di;
-        std::vector<double_t> al;
-        std::vector<double_t> au;
+        std::vector<double> di;
+        std::vector<double> al;
+        std::vector<double> au;
 
         SparseMatrix M;
         Vector X;
         Vector B;
 
-        std::vector<double_t> _x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
-        std::vector<double_t> _b = { 10.2086,
+        std::vector<double> _x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
+        std::vector<double> _b = { 10.2086,
                                                                  20.4861,
                                                                  30.261,
                                                                  80.6234,

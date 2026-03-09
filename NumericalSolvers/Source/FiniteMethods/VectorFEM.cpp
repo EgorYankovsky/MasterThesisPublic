@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "Include\FiniteMethods\VectorFEM.h"
 
+#include <iomanip>
+
 void 
 VectorFEM::solve_parabolic() {
     decltype(auto) lgr = std::make_unique<FileLogger>();
@@ -47,9 +49,10 @@ VectorFEM::solve_elliptical() {
         SparseMatrix M; generate_matrix_M(A, M);
         Vector b(edges.size()); generate_vector(0.0, b);
         A = G + M;
-        std::cout << std::endl;
+
         //commit_boundary_conditions(A, b, 0.0);
         commit_boundary_conditions_hex(A, b, 0.0);
+
         auto x = _solver->solve(A, b);
         _solution.push_back(x);
     }
@@ -118,7 +121,7 @@ VectorFEM::generate_matrix_M(const SparseMatrix& template_matrix
 }
 
 void 
-VectorFEM::generate_vector(const double_t& time
+VectorFEM::generate_vector(const double& time
                               , Vector& generated) {
     decltype(auto) local_elements_size = _mesh->elements_indexes().size();
     for (size_t i(0); i < local_elements_size; ++i) {
@@ -163,7 +166,7 @@ VectorFEM::get_solution() const -> const std::vector<Vector>& {
 void 
 VectorFEM::commit_boundary_conditions(SparseMatrix& M
                                     , Vector& v
-                                    , const double_t& t) {
+                                    , const double& t) {
     decltype(auto) borders = _mesh->borders();
     decltype(auto) points = _mesh->points();
     decltype(auto) edges = _mesh->edges();
@@ -213,7 +216,7 @@ VectorFEM::commit_boundary_conditions(SparseMatrix& M
 void
 VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
     , Vector& v
-    , const double_t& t) {
+    , const double& t) {
 
     decltype(auto) borders = _mesh->borders();
     decltype(auto) points = _mesh->points();
@@ -263,17 +266,17 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
                     decltype(auto) p42 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[8]].p2_index]);
                     
 
-                    std::array<double_t, 8> _x { p11->x, p31->x,
+                    std::array<double, 8> _x { p11->x, p31->x,
                                                  p21->x, p41->x,
                                                  p12->x, p32->x,
                                                  p22->x, p42->x };
                     
-                    std::array<double_t, 8> _y { p11->y, p31->y,
+                    std::array<double, 8> _y { p11->y, p31->y,
                                                  p21->y, p41->y,
                                                  p12->y, p32->y,
                                                  p22->y, p42->y };
                     
-                    std::array<double_t, 8> _z { p11->z, p31->z,
+                    std::array<double, 8> _z { p11->z, p31->z,
                                                  p21->z, p41->z,
                                                  p12->z, p32->z,
                                                  p22->z, p42->z };
@@ -308,14 +311,14 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
                     decltype(auto) vv = std::array<double, 3>{ p2->x - p1->x,
                                                               p2->y - p1->y,
                                                               p2->z - p1->z };
-                    double_t l = sqrt(vv[0] * vv[0] + vv[1] * vv[1] + vv[2] * vv[2]);
+                    double l = sqrt(vv[0] * vv[0] + vv[1] * vv[1] + vv[2] * vv[2]);
 
                     decltype(auto) middle_point = std::array<double, 3>{ 0.5 * (p1->x + p2->x),
                                                                          0.5 * (p1->y + p2->y),
                                                                          0.5 * (p1->z + p2->z) };
 
 
-                    std::array<std::array <double_t, 3>, 3> Jt =
+                    std::array<std::array <double, 3>, 3> Jt =
                     {
                         {
                             {
@@ -336,7 +339,7 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
                         }
                     };
 
-                    std::array<std::array <double_t, 3>, 3> J_1 =
+                    std::array<std::array <double, 3>, 3> J_1 =
                     {
                         {
                             {
@@ -375,7 +378,7 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
                     double b = b1[0] * tau[0] + b1[1] * tau[1] + b1[2] * tau[2];
 
                     commited_edges.insert(index);
-                    double_t q = a / b;
+                    double q = a / b;
                     commit_boundary_condition(M, index);
                     commit_boundary_condition(v, q, index);
                     symm(M, v, index);

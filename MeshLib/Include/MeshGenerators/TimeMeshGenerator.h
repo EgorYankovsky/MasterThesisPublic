@@ -11,7 +11,7 @@ private:
 	TimeBuffer _buffer;
 	std::shared_ptr<TimeMesh> _mesh;
 
-	auto generate_nodes_t() -> std::vector<double_t>;
+	auto generate_nodes_t() -> std::vector<double>;
 public:
 	TimeMeshGenerator() {};
 	TimeMeshGenerator(const TimeBuffer& buffer) : _buffer(buffer) {

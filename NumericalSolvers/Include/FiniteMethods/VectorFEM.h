@@ -17,7 +17,7 @@ private:
 
 
 	// Time mesh tools
-	//std::shared_ptr<std::vector<double_t>> _times;
+	//std::shared_ptr<std::vector<double>> _times;
 	std::shared_ptr<TimeMesh> _times;
 	std::shared_ptr<ITimeScheme> _time_scheme;
 
@@ -61,12 +61,12 @@ private:
 
 	void generate_matrix_G(const SparseMatrix&, SparseMatrix&);
 	void generate_matrix_M(const SparseMatrix&, SparseMatrix&);
-	void generate_vector(const double_t&, Vector&);
+	void generate_vector(const double&, Vector&);
 	
 	auto generate_vector() -> Vector;
 
-	void commit_boundary_conditions(SparseMatrix& M, Vector& v, const double_t& t) override;
-	void commit_boundary_conditions_hex(SparseMatrix& M, Vector& v, const double_t& t);
+	void commit_boundary_conditions(SparseMatrix& M, Vector& v, const double& t) override;
+	void commit_boundary_conditions_hex(SparseMatrix& M, Vector& v, const double& t);
 
 public:
 	[[deprecated]]
@@ -88,7 +88,7 @@ public:
 	//				 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_III
 	//				 , std::shared_ptr<ITimeScheme> time_scheme = nullptr_t()
 	//				 , std::shared_ptr<const function3D> initial_condition = nullptr_t()
-	//				 , std::shared_ptr<std::vector<double_t>> times = nullptr_t()) -> NUMERICAL_SOLVERS_API VectorFEM {
+	//				 , std::shared_ptr<std::vector<double>> times = nullptr_t()) -> NUMERICAL_SOLVERS_API VectorFEM {
 	//	// Shall I check that mesh is correct?
 	//	// if something gg then return empty object
 	//	if (false) return VectorFEM();

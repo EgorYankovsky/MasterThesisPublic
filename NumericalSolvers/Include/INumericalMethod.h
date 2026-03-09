@@ -6,15 +6,15 @@
 
 #include "TimeSchemes.h"
 
-using vector3D   = std::array<double_t, 3>;
-using function2D = std::function<double_t(double_t, double_t, double_t)>;
-using function3D = std::function<vector3D(double_t, double_t, double_t, double_t)>;
+using vector3D   = std::array<double, 3>;
+using function2D = std::function<double(double, double, double)>;
+using function3D = std::function<vector3D(double, double, double, double)>;
 
 class INumericalMethod {
 protected:
 	virtual void solve_parabolic() = 0;
 	virtual void solve_elliptical() = 0;
-	virtual void commit_boundary_conditions(SparseMatrix&, Vector&, const double_t&) = 0;
+	virtual void commit_boundary_conditions(SparseMatrix&, Vector&, const double&) = 0;
 public:
 	virtual ~INumericalMethod() = default;
 	virtual void set_solver(std::shared_ptr<ISparseMatrixSolver>) = 0;

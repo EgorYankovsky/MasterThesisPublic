@@ -31,7 +31,7 @@ SparseMatrix::generate_portrait(const std::vector<std::vector<size_t>>& elements
 }
 
 auto 
-SparseMatrix::get_value(size_t i, size_t j) const -> double_t {
+SparseMatrix::get_value(size_t i, size_t j) const -> double {
 	if (i >= _size or j >= _size)  throw std::exception("Index out of matrix size.");
 	if (i == j) return _di[i];
 	else if (i < j) return get_au_value(j, i);
@@ -40,35 +40,35 @@ SparseMatrix::get_value(size_t i, size_t j) const -> double_t {
 }
 
 auto 
-SparseMatrix::get_al_value(size_t i, size_t j) const noexcept -> double_t {
+SparseMatrix::get_al_value(size_t i, size_t j) const noexcept -> double {
 	for (size_t ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
 		if (_jg[_ig[i] + ii] == j) return _al[_ig[i] + ii];
 	return 0.0;
 }
 
 auto 
-SparseMatrix::get_au_value(size_t i, size_t j) const noexcept -> double_t {
+SparseMatrix::get_au_value(size_t i, size_t j) const noexcept -> double {
 	for (size_t ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
 		if (_jg[_ig[i] + ii] == j) return _au[_ig[i] + ii];
 	return 0.0;
 }
 
 void 
-SparseMatrix::set_al_value(size_t i, size_t j, double_t v) {
+SparseMatrix::set_al_value(size_t i, size_t j, double v) {
 	for (size_t ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
 		if (_jg[_ig[i] + ii] == j) _al[_ig[i] + ii] = v;
 }
 
 void 
-SparseMatrix::set_au_value(size_t i, size_t j, double_t v) {
+SparseMatrix::set_au_value(size_t i, size_t j, double v) {
 	for (size_t ii = 0; ii < _ig[i + 1] - _ig[i]; ii++)
 		if (_jg[_ig[i] + ii] == j) _au[_ig[i] + ii] = v;
 }
 
 auto 
-SparseMatrix::create(const std::vector<double_t>& al, 
-						  const std::vector<double_t>& au, 
-						  const std::vector<double_t>& di, 
+SparseMatrix::create(const std::vector<double>& al, 
+						  const std::vector<double>& au, 
+						  const std::vector<double>& di, 
 						  const std::vector<size_t>& ig, 
 						  const std::vector<size_t>& jg) -> SparseMatrix {
 	SparseMatrix m(al, au, di, ig, jg);
@@ -77,7 +77,7 @@ SparseMatrix::create(const std::vector<double_t>& al,
 }
 
 void 
-SparseMatrix::set_value(size_t i, size_t j, double_t value) {
+SparseMatrix::set_value(size_t i, size_t j, double value) {
 	if (i >= _size or j >= _size) throw std::exception("Index out of matrix size.");
 	if (i == j) _di[i] = value;
 	else if (i < j) set_au_value(j, i, value);
@@ -98,7 +98,7 @@ operator*(const SparseMatrix& A, const Vector& b) {
 }
 
 SparseMatrix 
-operator*(double_t c, const SparseMatrix& A) {
+operator*(double c, const SparseMatrix& A) {
 	SparseMatrix ans; ans.copy_portrait(A);
 	for (size_t i(0); i < A._jg.size(); ++i) {
 		ans._al[i] = c * A._al[i]; ans._au[i] = c * A._au[i];
@@ -139,7 +139,7 @@ operator<<(SparseMatrix& big_matrix, std::pair<const DenseMatrix&, const std::ve
 		size_t jj(0);
 		for (const auto& j : elems) {
 			size_t ind(0);
-			double_t value = local_matrix(ii, jj);
+			double value = local_matrix(ii, jj);
 			if (i == j) big_matrix._di[i] += value;
 			else if (i < j) {
 				ind = big_matrix._ig[j];

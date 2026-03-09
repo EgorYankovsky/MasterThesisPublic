@@ -9,15 +9,15 @@ class MESHES_API JacobiMatrix {
 private:
 
     // Points arrays.
-    static std::array<double_t, 8> _x;
-    static std::array<double_t, 8> _y;
-    static std::array<double_t, 8> _z;
+    static std::array<double, 8> _x;
+    static std::array<double, 8> _y;
+    static std::array<double, 8> _z;
 
     // Template functions.
     //static inline double const W_(double t) { return 0.5 * (1.0 - t); }
     //static inline double const W(double t)  { return 0.5 * (1.0 + t); }
-    static inline auto W_(const double_t& t) -> const double_t { return 1.0 - t; };
-    static inline auto  W(const double_t& t) -> const double_t { return 1.0 + t; };
+    static inline auto W_(const double& t) -> const double { return 1.0 - t; };
+    static inline auto  W(const double& t) -> const double { return 1.0 + t; };
 
     // Local derivatives. 
     /*
@@ -37,21 +37,21 @@ private:
 public:
 
     JacobiMatrix() = delete;
-    static void SetValues(const std::array<double_t, 8>& x
-                        , const std::array<double_t, 8>& y
-                        , const std::array<double_t, 8>& z);
+    static void SetValues(const std::array<double, 8>& x
+                        , const std::array<double, 8>& y
+                        , const std::array<double, 8>& z);
 
-    static inline auto dxde(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t;
-    static inline auto dyde(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t;
-    static inline auto dzde(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t;
+    static inline auto dxde(const double& eps, const double& eta, const double& zeta) -> double;
+    static inline auto dyde(const double& eps, const double& eta, const double& zeta) -> double;
+    static inline auto dzde(const double& eps, const double& eta, const double& zeta) -> double;
 
-    static inline auto dxdn(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t;
-    static inline auto dydn(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t;
-    static inline auto dzdn(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t;
+    static inline auto dxdn(const double& eps, const double& eta, const double& zeta) -> double;
+    static inline auto dydn(const double& eps, const double& eta, const double& zeta) -> double;
+    static inline auto dzdn(const double& eps, const double& eta, const double& zeta) -> double;
 
-    static inline auto dxdc(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t;
-    static inline auto dydc(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t;
-    static inline auto dzdc(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t;
+    static inline auto dxdc(const double& eps, const double& eta, const double& zeta) -> double;
+    static inline auto dydc(const double& eps, const double& eta, const double& zeta) -> double;
+    static inline auto dzdc(const double& eps, const double& eta, const double& zeta) -> double;
 
     //static std::function<double(double, double, double)> const GetValueAt(size_t i, size_t j);
     //static std::function<double(double, double, double)> const GetValueAtInverse(size_t i, size_t j);
@@ -59,9 +59,9 @@ public:
     //static std::function<double(double, double, double)> const GetValueAtTransposed(size_t i, size_t j);
     //static std::function<double(double, double, double)> const GetDeterminant();
 
-    static auto GetValueAt(const size_t& i, const size_t& j)             -> std::function<double_t(double_t, double_t, double_t)>;
-    static auto GetValueAtInverse(const size_t& i, const size_t& j)      -> std::function<double_t(double_t, double_t, double_t)>;
-    static auto GetValueAtInverseNoDet(const size_t& i, const size_t& j) -> std::function<double_t(double_t, double_t, double_t)>;
-    static auto GetValueAtTransposed(const size_t& i, const size_t& j)   -> std::function<double_t(double_t, double_t, double_t)>;
-    static auto GetDeterminant()                                         -> std::function<double_t(double_t, double_t, double_t)>;
+    static auto GetValueAt(const size_t& i, const size_t& j)             -> std::function<double(double, double, double)>;
+    static auto GetValueAtInverse(const size_t& i, const size_t& j)      -> std::function<double(double, double, double)>;
+    static auto GetValueAtInverseNoDet(const size_t& i, const size_t& j) -> std::function<double(double, double, double)>;
+    static auto GetValueAtTransposed(const size_t& i, const size_t& j)   -> std::function<double(double, double, double)>;
+    static auto GetDeterminant()                                         -> std::function<double(double, double, double)>;
 };

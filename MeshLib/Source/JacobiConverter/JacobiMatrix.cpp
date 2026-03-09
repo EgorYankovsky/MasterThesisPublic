@@ -6,16 +6,16 @@ std::array<double, 8> JacobiMatrix::_y = {};
 std::array<double, 8> JacobiMatrix::_z = {};
 
 void 
-JacobiMatrix::SetValues(const std::array<double_t, 8>& x
-					  , const std::array<double_t, 8>& y
-					  , const std::array<double_t, 8>& z) {
+JacobiMatrix::SetValues(const std::array<double, 8>& x
+					  , const std::array<double, 8>& y
+					  , const std::array<double, 8>& z) {
 	_x = x;
 	_y = y;
 	_z = z;
 }
 
 inline auto 
-JacobiMatrix::dxde(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t {
+JacobiMatrix::dxde(const double& eps, const double& eta, const double& zeta) -> double {
 	return 0.125 * (W_(eta) * W_(zeta) * (_x[1] - _x[0]) +
 					W(eta)  * W_(zeta) * (_x[3] - _x[2]) +
 					W_(eta) * W(zeta)  * (_x[5] - _x[4]) +
@@ -23,7 +23,7 @@ JacobiMatrix::dxde(const double_t& eps, const double_t& eta, const double_t& zet
 }
 
 inline auto 
-JacobiMatrix::dyde(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t {
+JacobiMatrix::dyde(const double& eps, const double& eta, const double& zeta) -> double {
 	return 0.125 * (W_(eta) * W_(zeta) * (_y[1] - _y[0]) +
 					W(eta)  * W_(zeta) * (_y[3] - _y[2]) +
 					W_(eta) * W(zeta)  * (_y[5] - _y[4]) +
@@ -31,7 +31,7 @@ JacobiMatrix::dyde(const double_t& eps, const double_t& eta, const double_t& zet
 }
 
 inline auto 
-JacobiMatrix::dzde(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t {
+JacobiMatrix::dzde(const double& eps, const double& eta, const double& zeta) -> double {
 	return 0.125 * (W_(eta) * W_(zeta) * (_z[1] - _z[0]) +
 					W(eta)  * W_(zeta) * (_z[3] - _z[2]) +
 					W_(eta) * W(zeta)  * (_z[5] - _z[4]) +
@@ -39,7 +39,7 @@ JacobiMatrix::dzde(const double_t& eps, const double_t& eta, const double_t& zet
 }
 
 inline auto 
-JacobiMatrix::dxdn(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t {
+JacobiMatrix::dxdn(const double& eps, const double& eta, const double& zeta) -> double {
 	return 0.125 * (W_(eps) * W_(zeta) * (_x[2] - _x[0]) +
 					W(eps)  * W_(zeta) * (_x[3] - _x[1]) +
 					W_(eps) * W(zeta)  * (_x[6] - _x[4]) +
@@ -47,7 +47,7 @@ JacobiMatrix::dxdn(const double_t& eps, const double_t& eta, const double_t& zet
 }
 
 inline auto 
-JacobiMatrix::dydn(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t {
+JacobiMatrix::dydn(const double& eps, const double& eta, const double& zeta) -> double {
 	return 0.125 * (W_(eps) * W_(zeta) * (_y[2] - _y[0]) +
 					W(eps)  * W_(zeta) * (_y[3] - _y[1]) +
 					W_(eps) * W(zeta)  * (_y[6] - _y[4]) +
@@ -55,7 +55,7 @@ JacobiMatrix::dydn(const double_t& eps, const double_t& eta, const double_t& zet
 }
 
 inline auto 
-JacobiMatrix::dzdn(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t {
+JacobiMatrix::dzdn(const double& eps, const double& eta, const double& zeta) -> double {
 	return 0.125 * (W_(eps) * W_(zeta) * (_z[2] - _z[0]) +
 					W(eps)  * W_(zeta) * (_z[3] - _z[1]) +
 					W_(eps) * W(zeta)  * (_z[6] - _z[4]) +
@@ -63,7 +63,7 @@ JacobiMatrix::dzdn(const double_t& eps, const double_t& eta, const double_t& zet
 }
 
 inline auto 
-JacobiMatrix::dxdc(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t {
+JacobiMatrix::dxdc(const double& eps, const double& eta, const double& zeta) -> double {
 	return 0.125 * (W_(eps) * W_(eta) * (_x[4] - _x[0]) +
 					W(eps)  * W_(eta) * (_x[5] - _x[1]) +
 					W_(eps) * W(eta)  * (_x[6] - _x[2]) +
@@ -71,7 +71,7 @@ JacobiMatrix::dxdc(const double_t& eps, const double_t& eta, const double_t& zet
 }
 
 inline auto 
-JacobiMatrix::dydc(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t {
+JacobiMatrix::dydc(const double& eps, const double& eta, const double& zeta) -> double {
 	return 0.125 * (W_(eps) * W_(eta) * (_y[4] - _y[0]) +
 					W(eps)  * W_(eta) * (_y[5] - _y[1]) +
 					W_(eps) * W(eta)  * (_y[6] - _y[2]) +
@@ -79,7 +79,7 @@ JacobiMatrix::dydc(const double_t& eps, const double_t& eta, const double_t& zet
 }
 
 inline auto 
-JacobiMatrix::dzdc(const double_t& eps, const double_t& eta, const double_t& zeta) -> double_t {
+JacobiMatrix::dzdc(const double& eps, const double& eta, const double& zeta) -> double {
 	return 0.125 * (W_(eps) * W_(eta) * (_z[4] - _z[0]) +
 					W(eps)  * W_(eta) * (_z[5] - _z[1]) +
 					W_(eps) * W(eta)  * (_z[6] - _z[2]) +
@@ -87,7 +87,7 @@ JacobiMatrix::dzdc(const double_t& eps, const double_t& eta, const double_t& zet
 }
 
 auto 
-JacobiMatrix::GetValueAt(const size_t& i, const size_t& j) -> std::function<double_t(double_t, double_t, double_t)> {
+JacobiMatrix::GetValueAt(const size_t& i, const size_t& j) -> std::function<double(double, double, double)> {
 	if (i == 0 and j == 0) return dxde;
 	if (i == 0 and j == 1) return dyde;
 	if (i == 0 and j == 2) return dzde;
@@ -102,106 +102,106 @@ JacobiMatrix::GetValueAt(const size_t& i, const size_t& j) -> std::function<doub
 }
 
 auto 
-JacobiMatrix::GetValueAtInverse(const size_t& i, const size_t& j) -> std::function<double_t(double_t, double_t, double_t)> {
+JacobiMatrix::GetValueAtInverse(const size_t& i, const size_t& j) -> std::function<double(double, double, double)> {
 	if (i == 0 and j == 0)
-		return [](double_t t0, double_t t1, double_t t2) { return (dydn(t0, t1, t2) * dzdc(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dydn(t0, t1, t2) * dzdc(t0, t1, t2) -
 																   dydc(t0, t1, t2) * dzdn(t0, t1, t2))
 																 / GetDeterminant()(t0, t1, t2); };
 	if (i == 0 and j == 1)
-		return [](double_t t0, double_t t1, double_t t2) { return (dydc(t0, t1, t2) * dzde(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dydc(t0, t1, t2) * dzde(t0, t1, t2) -
 																   dyde(t0, t1, t2) * dzdc(t0, t1, t2))
 															     / GetDeterminant()(t0, t1, t2); };
 	if (i == 0 and j == 2)
-		return [](double_t t0, double_t t1, double_t t2) { return (dyde(t0, t1, t2) * dzdn(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dyde(t0, t1, t2) * dzdn(t0, t1, t2) -
 															       dydn(t0, t1, t2) * dzde(t0, t1, t2))
 															     / GetDeterminant()(t0, t1, t2); };
 
 	if (i == 1 and j == 0)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxdc(t0, t1, t2) * dzdn(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxdc(t0, t1, t2) * dzdn(t0, t1, t2) -
 															       dxdn(t0, t1, t2) * dzdc(t0, t1, t2))
 															     / GetDeterminant()(t0, t1, t2); };
 	if (i == 1 and j == 1)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxde(t0, t1, t2) * dzdc(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxde(t0, t1, t2) * dzdc(t0, t1, t2) -
 																   dxdc(t0, t1, t2) * dzde(t0, t1, t2))
 															     / GetDeterminant()(t0, t1, t2); };
 	if (i == 1 and j == 2)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxdn(t0, t1, t2) * dzde(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxdn(t0, t1, t2) * dzde(t0, t1, t2) -
 																   dxde(t0, t1, t2) * dzdn(t0, t1, t2))
 																 / GetDeterminant()(t0, t1, t2); };
 
 	if (i == 2 and j == 0)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxdn(t0, t1, t2) * dydc(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxdn(t0, t1, t2) * dydc(t0, t1, t2) -
 																   dxdc(t0, t1, t2) * dydn(t0, t1, t2))
 															     / GetDeterminant()(t0, t1, t2); };
 	if (i == 2 and j == 1)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxdc(t0, t1, t2) * dyde(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxdc(t0, t1, t2) * dyde(t0, t1, t2) -
 																   dxde(t0, t1, t2) * dydc(t0, t1, t2))
 																 / GetDeterminant()(t0, t1, t2); };
 	if (i == 2 and j == 2)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxde(t0, t1, t2) * dydn(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxde(t0, t1, t2) * dydn(t0, t1, t2) -
 																   dxdn(t0, t1, t2) * dyde(t0, t1, t2))
 																 / GetDeterminant()(t0, t1, t2); };
 }
 
 auto 
-JacobiMatrix::GetValueAtInverseNoDet(const size_t& i, const size_t& j) -> std::function<double_t(double_t, double_t, double_t)> {
+JacobiMatrix::GetValueAtInverseNoDet(const size_t& i, const size_t& j) -> std::function<double(double, double, double)> {
 	if (i == 0 and j == 0)
-		return [](double_t t0, double_t t1, double_t t2) { return (dydn(t0, t1, t2) * dzdc(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dydn(t0, t1, t2) * dzdc(t0, t1, t2) -
 															       dydc(t0, t1, t2) * dzdn(t0, t1, t2)); };
 	//if (i == 0 and j == 1)
-	//    return [](double_t t0, double_t t1, double_t t2) { return (dzdn(t0, t1, t2) * dxde(t0, t1, t2) -
+	//    return [](double t0, double t1, double t2) { return (dzdn(t0, t1, t2) * dxde(t0, t1, t2) -
 	//                                                         dxdn(t0, t1, t2) * dzdc(t0, t1, t2)); };
 	if (i == 0 and j == 1)
-		return [](double_t t0, double_t t1, double_t t2) { return (dydc(t0, t1, t2) * dzde(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dydc(t0, t1, t2) * dzde(t0, t1, t2) -
 															       dyde(t0, t1, t2) * dzdc(t0, t1, t2)); };
 
 	//if (i == 0 and j == 2)
-	//    return [](double_t t0, double_t t1, double_t t2) { return (dxdn(t0, t1, t2) * dydc(t0, t1, t2) -
+	//    return [](double t0, double t1, double t2) { return (dxdn(t0, t1, t2) * dydc(t0, t1, t2) -
 	//                                                         dydn(t0, t1, t2) * dxdc(t0, t1, t2)); };
 	if (i == 0 and j == 2)
-		return [](double_t t0, double_t t1, double_t t2) { return (dyde(t0, t1, t2) * dzdn(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dyde(t0, t1, t2) * dzdn(t0, t1, t2) -
 															       dydn(t0, t1, t2) * dzde(t0, t1, t2)); };
 
 	//if (i == 1 and j == 0)
-	//    return [](double_t t0, double_t t1, double_t t2) { return (dzde(t0, t1, t2) * dydc(t0, t1, t2) -
+	//    return [](double t0, double t1, double t2) { return (dzde(t0, t1, t2) * dydc(t0, t1, t2) -
 	//                                                         dyde(t0, t1, t2) * dzdc(t0, t1, t2)); };
 	if (i == 1 and j == 0)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxdc(t0, t1, t2) * dzdn(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxdc(t0, t1, t2) * dzdn(t0, t1, t2) -
 															       dxdn(t0, t1, t2) * dzdc(t0, t1, t2)); };
 	if (i == 1 and j == 1)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxde(t0, t1, t2) * dzdc(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxde(t0, t1, t2) * dzdc(t0, t1, t2) -
 															       dxdc(t0, t1, t2) * dzde(t0, t1, t2)); };
 	// WRONG. REMAKE AS IT WAS.
 	//if (i == 1 and j == 2)
-	//    return [](double_t t0, double_t t1, double_t t2) { return (dxdn(t0, t1, t2) * dzde(t0, t1, t2) -
+	//    return [](double t0, double t1, double t2) { return (dxdn(t0, t1, t2) * dzde(t0, t1, t2) -
 	//                                                         dxde(t0, t1, t2) * dzdn(t0, t1, t2)); };
 	if (i == 1 and j == 2)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxdn(t0, t1, t2) * dzde(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxdn(t0, t1, t2) * dzde(t0, t1, t2) -
 															       dxde(t0, t1, t2) * dzdn(t0, t1, t2)); };
 
 	//if (i == 2 and j == 0)
-	//    return [](double_t t0, double_t t1, double_t t2) { return (dyde(t0, t1, t2) * dzdn(t0, t1, t2) -
+	//    return [](double t0, double t1, double t2) { return (dyde(t0, t1, t2) * dzdn(t0, t1, t2) -
 	//                                                         dzde(t0, t1, t2) * dydn(t0, t1, t2)); };
 	if (i == 2 and j == 0)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxdn(t0, t1, t2) * dydc(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxdn(t0, t1, t2) * dydc(t0, t1, t2) -
 															       dxdc(t0, t1, t2) * dydn(t0, t1, t2)); };
 	//if (i == 2 and j == 1)
-	//    return [](double_t t0, double_t t1, double_t t2) { return (dzde(t0, t1, t2) * dxdn(t0, t1, t2) -
+	//    return [](double t0, double t1, double t2) { return (dzde(t0, t1, t2) * dxdn(t0, t1, t2) -
 	//                                                         dxde(t0, t1, t2) * dzdn(t0, t1, t2)); };
 	if (i == 2 and j == 1)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxdc(t0, t1, t2) * dyde(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxdc(t0, t1, t2) * dyde(t0, t1, t2) -
 															       dxde(t0, t1, t2) * dydc(t0, t1, t2)); };
 	if (i == 2 and j == 2)
-		return [](double_t t0, double_t t1, double_t t2) { return (dxde(t0, t1, t2) * dydn(t0, t1, t2) -
+		return [](double t0, double t1, double t2) { return (dxde(t0, t1, t2) * dydn(t0, t1, t2) -
 															       dxdn(t0, t1, t2) * dyde(t0, t1, t2)); };
 }
 
 auto 
-JacobiMatrix::GetValueAtTransposed(const size_t& i, const size_t& j) -> std::function<double_t(double_t, double_t, double_t)> { return GetValueAt(j, i); }
+JacobiMatrix::GetValueAtTransposed(const size_t& i, const size_t& j) -> std::function<double(double, double, double)> { return GetValueAt(j, i); }
 
 auto 
-JacobiMatrix::GetDeterminant() -> std::function<double_t(double_t, double_t, double_t)> {
-	return [](double_t t0, double_t t1, double_t t2) { return
+JacobiMatrix::GetDeterminant() -> std::function<double(double, double, double)> {
+	return [](double t0, double t1, double t2) { return
 		dxde(t0, t1, t2) * dydn(t0, t1, t2) * dzdc(t0, t1, t2) +
 		dyde(t0, t1, t2) * dzdn(t0, t1, t2) * dxdc(t0, t1, t2) +
 		dzde(t0, t1, t2) * dxdn(t0, t1, t2) * dydc(t0, t1, t2) -

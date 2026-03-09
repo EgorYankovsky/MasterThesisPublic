@@ -6,8 +6,8 @@
 //#include <LoggersHeader.h>
 #include <string>
 
-const double_t difference_accuracy = 1e-9;
-const double_t eps = 1e-20;
+const double difference_accuracy = 1e-9;
+const double eps = 1e-20;
 const size_t max_iter = 100'000;
 
 std::vector<size_t> ig = { 0, 0, 1, 2, 4, 8, 11, 13, 17, 20 };
@@ -20,8 +20,8 @@ std::vector<size_t> jg = { 0,
                            3, 4, 5, 6,
                            4, 5, 7 };
 
-const std::vector<double_t> di = { 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0 };
-const std::vector<double_t> al = { 1e-1,
+const std::vector<double> di = { 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0 };
+const std::vector<double> al = { 1e-1,
                                    1e-1,
                                    1e-3, 1e-2,
                                    1e-4, 1e-3, 1e-2, 1e-1,
@@ -29,7 +29,7 @@ const std::vector<double_t> al = { 1e-1,
                                    1e-3, 1e-2,
                                    1e-4, 1e-3, 1e-2, 1e-1,
                                    1e-4, 1e-3, 1e-1 };
-const std::vector<double_t> au = { 1e-1,
+const std::vector<double> au = { 1e-1,
                                    1e-1,
                                    1e-3, 1e-2,
                                    1e-4, 1e-3, 1e-2, 1e-1,
@@ -38,8 +38,8 @@ const std::vector<double_t> au = { 1e-1,
                                    1e-4, 1e-3, 1e-2, 1e-1,
                                    1e-4, 1e-3, 1e-1 };
 
-const std::vector<double_t> _x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
-const std::vector<double_t> _b = { 10.2086,
+const std::vector<double> _x = { 1.0, 2.0, 3.0, 8.0, 6.0, 1.0, 2.0, 4.0, 1.0 };
+const std::vector<double> _b = { 10.2086,
                                    20.4861,
                                    30.261,
                                    80.6234,

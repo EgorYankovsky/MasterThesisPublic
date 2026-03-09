@@ -3,7 +3,7 @@
 
 /*
 void
-LOS::jacobi_preconditioning(SparseMatrix& A, Vector& b, const std::vector<double_t>& D) {
+LOS::jacobi_preconditioning(SparseMatrix& A, Vector& b, const std::vector<double>& D) {
     for (size_t i(0); i < A.get_size(); ++i) {
         A.set_value(i, i, 1.0);
         b(i) = b(i) * D[i];
@@ -23,7 +23,7 @@ LOS::solve(SparseMatrix& A
     Vector r(b.get_size()); Vector r_(b.get_size());
     Vector z(b.get_size()); Vector z_(b.get_size());
     Vector p(b.get_size()); Vector p_(b.get_size());
-    double_t alph = 0.0; double_t beta = 0.0;
+    double alph = 0.0; double beta = 0.0;
 
     decltype(auto) start_time = std::chrono::high_resolution_clock::now();
 

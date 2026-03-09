@@ -23,18 +23,18 @@
 //		[0] => mu
 //		[1] => gamma
 //		[2] => sigma
-using field2D    = std::pair<std::array<size_t, 4>, std::array<double_t, 3>>;
+using field2D    = std::pair<std::array<size_t, 4>, std::array<double, 3>>;
 
 // Scalar function f(r, z, t) => const.
-using function2D = std::function<double_t(double_t, double_t, double_t)>;
+using function2D = std::function<double(double, double, double)>;
 
 // [0] -> x
 // [1] -> y
 // [2] -> z
-using vector3D	 = std::array<double_t, 3>;
+using vector3D	 = std::array<double, 3>;
 
 // Vector function F(x, y, z, t) => vector
-using function3D = std::function<vector3D(double_t, double_t, double_t, double_t)>;
+using function3D = std::function<vector3D(double, double, double, double)>;
 
 
 namespace Tests {
@@ -92,22 +92,22 @@ namespace Tests {
 
 	}
 
-	auto scalar_test_buffer_generator(const double_t&, const double_t&, const size_t&,
-									  const double_t&, const double_t&, const size_t&) -> std::shared_ptr<SimpleCylindrical2DBuffer>;
+	auto scalar_test_buffer_generator(const double&, const double&, const size_t&,
+									  const double&, const double&, const size_t&) -> std::shared_ptr<SimpleCylindrical2DBuffer>;
 
-	auto time_buffer_generator(const double_t&, const double_t&, const size_t&) -> std::shared_ptr<TimeBuffer>;
+	auto time_buffer_generator(const double&, const double&, const size_t&) -> std::shared_ptr<TimeBuffer>;
 
 	void generate_random_points(std::vector<std::shared_ptr<PointRZ>>&
 							  , const size_t&
-							  , const double_t&, const double_t&
-							  , const double_t&, const double_t&);
+							  , const double&, const double&
+							  , const double&, const double&);
 	
 	void generate_random_points(std::vector<std::shared_ptr<PointRZ>>&
-							  , std::vector<double_t>&
+							  , std::vector<double>&
 							  , const size_t&
-							  , const double_t&, const double_t&
-							  , const double_t&, const double_t&
-							  , const double_t&, const double_t&);
+							  , const double&, const double&
+							  , const double&, const double&
+							  , const double&, const double&);
 
 
 	// Elliptic tests.
@@ -115,17 +115,17 @@ namespace Tests {
 	// -1/r d/dr (r du/dr) - (d^2 u / dz^2) + u/r^2 = f
 
 	void elliptic_test_engine(std::ostream&, const size_t&
-							, const double_t&, const double_t&, size_t&
-							, const double_t&, const double_t&, size_t& , const size_t&
+							, const double&, const double&, size_t&
+							, const double&, const double&, size_t& , const size_t&
 							, std::shared_ptr<function2D>, std::shared_ptr<function2D>
 							, std::shared_ptr<std::vector<function2D>>);
 	
 	void parabolic_test_engine(std::ostream&, const size_t&
-							 , const double_t&, const double_t&, size_t&
-							 , const double_t&, const double_t&, size_t& , const size_t&
+							 , const double&, const double&, size_t&
+							 , const double&, const double&, size_t& , const size_t&
 							 , std::shared_ptr<function2D>, std::shared_ptr<function2D>
 							 , std::shared_ptr<std::vector<function2D>>
-							 , const double_t&, const double_t&, size_t&
+							 , const double&, const double&, size_t&
 							 , std::shared_ptr<function2D>);
 
 
@@ -209,40 +209,40 @@ namespace Tests {
 
 #pragma region VectorTests
 
-	auto vector_test_buffer_generator(const double_t&, const double_t&, const size_t&,
-									  const double_t&, const double_t&, const size_t&,
-									  const double_t&, const double_t&, const size_t&) -> std::shared_ptr<SimpleCartesian3DBuffer>;
+	auto vector_test_buffer_generator(const double&, const double&, const size_t&,
+									  const double&, const double&, const size_t&,
+									  const double&, const double&, const size_t&) -> std::shared_ptr<SimpleCartesian3DBuffer>;
 	
 	void elliptic_test_engine(std::ostream&, const size_t&
-							, const double_t&, const double_t&, size_t&
-							, const double_t&, const double_t&, size_t&
-							, const double_t&, const double_t&, size_t&, const size_t&
+							, const double&, const double&, size_t&
+							, const double&, const double&, size_t&
+							, const double&, const double&, size_t&, const size_t&
 							, std::shared_ptr<function3D>, std::shared_ptr<function3D>
 							, std::shared_ptr<std::vector<function3D>>);
 
 	void parabolic_test_engine(std::ostream&, const size_t&
-							 , const double_t&, const double_t&, size_t&
-							 , const double_t&, const double_t&, size_t&
-							 , const double_t&, const double_t&, size_t&, const size_t&
+							 , const double&, const double&, size_t&
+							 , const double&, const double&, size_t&
+							 , const double&, const double&, size_t&, const size_t&
 							 , std::shared_ptr<function3D>, std::shared_ptr<function3D>
 							 , std::shared_ptr<std::vector<function3D>>
-							 , const double_t&, const double_t&, size_t&
+							 , const double&, const double&, size_t&
 							 , std::shared_ptr<function3D>);
 
 	
 	void generate_random_points(std::vector<std::shared_ptr<PointXYZ>>&
 							  , const size_t&
-							  , const double_t&, const double_t&
-							  , const double_t&, const double_t&
-							  , const double_t&, const double_t&);
+							  , const double&, const double&
+							  , const double&, const double&
+							  , const double&, const double&);
 
 	void generate_random_points(std::vector<std::shared_ptr<PointXYZ>>&
-							  , std::vector<double_t>&
+							  , std::vector<double>&
 							  , const size_t&
-							  , const double_t&, const double_t&
-							  , const double_t&, const double_t&
-							  , const double_t&, const double_t&
-							  , const double_t&, const double_t&);
+							  , const double&, const double&
+							  , const double&, const double&
+							  , const double&, const double&
+							  , const double&, const double&);
 
 
 	template <typename T>

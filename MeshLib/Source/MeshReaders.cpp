@@ -1,16 +1,16 @@
 #include "pch.h"
 #include "Include/MeshReaders.h"
 
-using pointXYZ = std::array<double_t, 3>;
-using field2D  = std::pair<std::array<size_t, 4>, std::array<double_t, 3>>;
-using field3D  = std::pair<std::array<size_t, 6>, std::array<double_t, 3>>;
+using pointXYZ = std::array<double, 3>;
+using field2D  = std::pair<std::array<size_t, 4>, std::array<double, 3>>;
+using field3D  = std::pair<std::array<size_t, 6>, std::array<double, 3>>;
 
 #pragma region CustomReaders
 auto
 IO::read_cylindrical_mesh(const std::string& file_path) -> SimpleCylindrical2DBuffer {
 
-    auto set_axis_parameters = [](std::vector<double_t>& nodes_axis
-                                , std::vector<std::pair<size_t, double_t>>& nodes_axis_infos
+    auto set_axis_parameters = [](std::vector<double>& nodes_axis
+                                , std::vector<std::pair<size_t, double>>& nodes_axis_infos
                                 , std::vector<std::string>::iterator& message_iterator) {
 
             std::regex inline_template_1(R"(-\d+(\.\d+)|\d+(\.\d+)?)");
@@ -27,7 +27,7 @@ IO::read_cylindrical_mesh(const std::string& file_path) -> SimpleCylindrical2DBu
         };
 
     auto set_area = [](std::vector<std::string>::iterator& iter) -> field2D {
-            const double_t kmu0 = 1.25663706143 * 1e-6;
+            const double kmu0 = 1.25663706143 * 1e-6;
             std::regex line_regex(R"((\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s(mu0|\d+\.\d+?)\s(\d+\.\d+?)\s(\d+\.\d+?))");
             std::smatch match;
             std::regex_search(*iter++, match, line_regex);
@@ -78,11 +78,11 @@ IO::read_cylindrical_mesh(const std::string& file_path) -> SimpleCylindrical2DBu
         decltype(auto) content_iter = content_lines.begin();
 
         // Set axis information.
-        std::vector<double_t> nodes_first_axis;
-        std::vector<std::pair<size_t, double_t>> nodes_first_axis_infos;
+        std::vector<double> nodes_first_axis;
+        std::vector<std::pair<size_t, double>> nodes_first_axis_infos;
         set_axis_parameters(nodes_first_axis, nodes_first_axis_infos, content_iter);
-        std::vector<double_t> nodes_third_axis;
-        std::vector<std::pair<size_t, double_t>> nodes_third_axis_infos;
+        std::vector<double> nodes_third_axis;
+        std::vector<std::pair<size_t, double>> nodes_third_axis_infos;
         set_axis_parameters(nodes_third_axis, nodes_third_axis_infos, content_iter);
 
         // Set areas information.
@@ -114,8 +114,8 @@ IO::read_cylindrical_mesh(const std::string& file_path) -> SimpleCylindrical2DBu
 auto
 IO::read_simple_cartesian_mesh(const std::string& file_path) -> SimpleCartesian3DBuffer {
     
-    auto set_axis_parameters = [](std::vector<double_t>& nodes_axis
-                                , std::vector<std::pair<size_t, double_t>>& nodes_axis_infos
+    auto set_axis_parameters = [](std::vector<double>& nodes_axis
+                                , std::vector<std::pair<size_t, double>>& nodes_axis_infos
                                 , std::vector<std::string>::iterator& message_iterator) {
 
             std::regex inline_template_1(R"(-\d+(\.\d+)|\d+(\.\d+)?)");
@@ -132,7 +132,7 @@ IO::read_simple_cartesian_mesh(const std::string& file_path) -> SimpleCartesian3
         };
 
     auto set_area = [](std::vector<std::string>::iterator& iter) -> field3D {
-            const double_t kmu0 = 1.25663706143 * 1e-6;
+            const double kmu0 = 1.25663706143 * 1e-6;
             std::regex line_regex(R"((\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s(mu0|\d+\.\d+?)\s(\d+\.\d+?)\s(\d+\.\d+?))");
             std::smatch match;
             std::regex_search(*iter++, match, line_regex);
@@ -191,14 +191,14 @@ IO::read_simple_cartesian_mesh(const std::string& file_path) -> SimpleCartesian3
 
 
         // Set axis information.
-        std::vector<double_t> nodes_first_axis;
-        std::vector<std::pair<size_t, double_t>> nodes_first_axis_infos;
+        std::vector<double> nodes_first_axis;
+        std::vector<std::pair<size_t, double>> nodes_first_axis_infos;
         set_axis_parameters(nodes_first_axis, nodes_first_axis_infos, content_iter);
-        std::vector<double_t> nodes_second_axis;
-        std::vector<std::pair<size_t, double_t>> nodes_second_axis_infos;
+        std::vector<double> nodes_second_axis;
+        std::vector<std::pair<size_t, double>> nodes_second_axis_infos;
         set_axis_parameters(nodes_second_axis, nodes_second_axis_infos, content_iter);
-        std::vector<double_t> nodes_third_axis;
-        std::vector<std::pair<size_t, double_t>> nodes_third_axis_infos;
+        std::vector<double> nodes_third_axis;
+        std::vector<std::pair<size_t, double>> nodes_third_axis_infos;
         set_axis_parameters(nodes_third_axis, nodes_third_axis_infos, content_iter);
 
         // Set areas information.
@@ -233,7 +233,7 @@ auto
 IO::read_curved_cartesian_mesh(const std::string& file_path) -> CurvedCartesian3DBuffer {
     
     auto set_points = [](const size_t& surfaces_x,
-                         std::vector<std::array<double_t, 3>>& points,
+                         std::vector<std::array<double, 3>>& points,
                          std::vector<std::string>::iterator& message_iterator) {
             std::regex inline_template_1(R"(-\d+(\.\d+)|\d+(\.\d+)?)");
             auto begin = std::sregex_iterator(message_iterator->begin(), message_iterator->end(), inline_template_1);
@@ -245,7 +245,7 @@ IO::read_curved_cartesian_mesh(const std::string& file_path) -> CurvedCartesian3
     };
 
 
-    auto set_delimeters = [](std::vector<std::pair<size_t, double_t>>& delimeters
+    auto set_delimeters = [](std::vector<std::pair<size_t, double>>& delimeters
                            , std::vector<std::string>::iterator& message_iterator) {
             std::regex inline_template_2(R"((\d+)\s(\d+(\.\d+)?))");
             auto begin = std::sregex_iterator(message_iterator->begin(), message_iterator->end(), inline_template_2);
@@ -256,7 +256,7 @@ IO::read_curved_cartesian_mesh(const std::string& file_path) -> CurvedCartesian3
         };
 
     auto set_area = [](std::vector<std::string>::iterator& message) -> field3D {
-        const double_t kmu0 = 1.25663706143 * 1e-6;
+        const double kmu0 = 1.25663706143 * 1e-6;
         std::regex line_regex(R"((\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s(mu0|\d+\.\d+?)\s(\d+\.\d+?)\s(\d+\.\d+?))");
         std::smatch match;
         std::regex_search(*message++, match, line_regex);
@@ -316,13 +316,13 @@ IO::read_curved_cartesian_mesh(const std::string& file_path) -> CurvedCartesian3
                additional_surfaces_amount_z = std::stoull(*content_iter++);
         
         // Set points information.
-        std::vector<std::array<double_t, 3>> points{};
+        std::vector<std::array<double, 3>> points{};
         for (size_t i(0); i < additional_surfaces_amount_y * additional_surfaces_amount_z; ++i)
             set_points(additional_surfaces_amount_x, points, content_iter);
 
 
         // Set points delimeters information.
-        std::vector<std::pair<size_t, double_t>> delimeters_x{}, delimeters_y{}, delimeters_z{};
+        std::vector<std::pair<size_t, double>> delimeters_x{}, delimeters_y{}, delimeters_z{};
         set_delimeters(delimeters_x, content_iter);
         set_delimeters(delimeters_y, content_iter);
         set_delimeters(delimeters_z, content_iter);
@@ -379,7 +379,7 @@ IO::read_time_mesh(const std::string& file_path) -> TimeBuffer {
 
         // Read points.
 
-        std::vector<double_t> t;
+        std::vector<double> t;
         std::regex inline_template_1(R"(\d+(\.\d+)?)");
         auto begin = std::sregex_iterator(content_iter->begin(), content_iter->end(), inline_template_1);
         auto end = std::sregex_iterator(); content_iter++;
@@ -387,7 +387,7 @@ IO::read_time_mesh(const std::string& file_path) -> TimeBuffer {
 
         // Read points delimeters.
 
-        std::vector<std::pair<size_t, double_t>> infos;
+        std::vector<std::pair<size_t, double>> infos;
         std::regex inline_template_2(R"((\d+)\s(\d+(\.\d+)?))");
         begin = std::sregex_iterator(content_iter->begin(), content_iter->end(), inline_template_2);
         end = std::sregex_iterator(); content_iter++;

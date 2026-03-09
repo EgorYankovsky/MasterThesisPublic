@@ -5,25 +5,25 @@
 
 class Vector final {
 private:
-    std::vector<double_t> _values{};
+    std::vector<double> _values{};
 public:
 
-    static auto create(const std::vector<double_t>&) -> Vector;
+    static auto create(const std::vector<double>&) -> Vector;
 
     Vector() : _values({}) { }
     Vector(size_t size) { _values.resize(size); };
-    Vector(const std::vector<double_t>& p, const std::vector<double_t>& g); // ???
+    Vector(const std::vector<double>& p, const std::vector<double>& g); // ???
     Vector(double* x, int nb) { for (int i(0); i < nb; ++i) _values.push_back(x[i]); }
     ~Vector() {};
 
-    inline auto get_at(size_t i) const -> double_t { return i < get_size() ? _values[i] : throw std::exception("Index out of range."); }
-    inline void set_at(size_t i, const double_t& value) { if (i >= get_size()) throw std::exception("Index out of range."); _values[i] = value; }
+    inline auto get_at(size_t i) const -> double { return i < get_size() ? _values[i] : throw std::exception("Index out of range."); }
+    inline void set_at(size_t i, const double& value) { if (i >= get_size()) throw std::exception("Index out of range."); _values[i] = value; }
 
-    inline auto operator()(size_t i) const -> double_t { return i < get_size() ? _values[i] : throw std::exception("Index out of range."); }
-    inline double_t& operator()(size_t i) { if (i < get_size()) return _values[i]; throw std::exception("Index out of range."); }
+    inline auto operator()(size_t i) const -> double { return i < get_size() ? _values[i] : throw std::exception("Index out of range."); }
+    inline double& operator()(size_t i) { if (i < get_size()) return _values[i]; throw std::exception("Index out of range."); }
     inline auto get_size() const -> size_t { return _values.size(); }
 
-    auto norma() const -> double_t;
+    auto norma() const -> double;
 
     inline void copy(Vector* v) { 
         for (size_t i(0); i < v->get_size(); ++i) {
@@ -41,10 +41,10 @@ public:
     
     friend auto operator+(const Vector&, const Vector&) -> Vector;
     friend auto operator-(const Vector&, const Vector&) -> Vector;
-    friend auto operator*(const Vector&, const Vector&) -> double_t;
-    friend auto operator*(const double_t, const Vector&) -> Vector;
+    friend auto operator*(const Vector&, const Vector&) -> double;
+    friend auto operator*(const double, const Vector&) -> Vector;
 
-    friend inline void commit_boundary_condition(Vector& v, const double_t& func_v, const size_t& index) { 
+    friend inline void commit_boundary_condition(Vector& v, const double& func_v, const size_t& index) { 
         //v._values[index] += func_v*10e20; 
         v._values[index] = func_v; 
     }

@@ -3,7 +3,7 @@
 
 class ISparseMatrixSolver {
 protected:
-	double_t _eps = 1E-15;
+	double _eps = 1E-15;
 	uint32_t _max_iter = 10'000;
 public:
 	virtual ~ISparseMatrixSolver() = default;
@@ -11,6 +11,6 @@ public:
 	virtual auto solve(SparseMatrix&
 					 , Vector&) -> Vector = 0;
 
-	inline virtual void change_eps(const double_t& eps) noexcept { _eps = eps; }
+	inline virtual void change_eps(const double& eps) noexcept { _eps = eps; }
 	inline virtual void change_max_iter(const uint32_t& max_iter) noexcept { _max_iter = max_iter; }
 };

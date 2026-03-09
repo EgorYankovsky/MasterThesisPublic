@@ -5,10 +5,10 @@
 class SOLVERS_API MCG final : public ISparseMatrixSolver {
 	void jacobi_preconditioning(SparseMatrix&
 							  , Vector&
-							  , const std::vector<double_t>&);
+							  , const std::vector<double>&);
 public:
 	MCG() {}
-	MCG(const double_t& eps
+	MCG(const double& eps
 	  , const uint32_t& max_iter) { _eps = eps; _max_iter = max_iter; }
 	~MCG() {}
 

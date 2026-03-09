@@ -3,9 +3,9 @@
 
 void 
 MeshElements::Hexahedron::declare_locals(const std::vector<std::shared_ptr<IPoint>>& points
-									   , std::array<double_t, 8>& x
-									   , std::array<double_t, 8>& y
-									   , std::array<double_t, 8>& z) {
+									   , std::array<double, 8>& x
+									   , std::array<double, 8>& y
+									   , std::array<double, 8>& z) {
 	size_t indx(0);
 	for (const auto& pnt : points) {
 		decltype(auto) pnt_xyz = std::dynamic_pointer_cast<PointXYZ>(pnt);
@@ -20,9 +20,9 @@ auto
 MeshElements::Hexahedron::generate_stiffness_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
 	DenseMatrix M(12);
 
-	std::array<double_t, 8> _x = {};
-	std::array<double_t, 8> _y = {};
-	std::array<double_t, 8> _z = {};
+	std::array<double, 8> _x = {};
+	std::array<double, 8> _y = {};
+	std::array<double, 8> _z = {};
 
 	declare_locals(points, _x, _y, _z);
 	J::SetValues(_x, _y, _z);
@@ -33,13 +33,13 @@ MeshElements::Hexahedron::generate_stiffness_matrix(const std::vector<std::share
 			auto rotPhi_i = BasisFunction::get_rot_at(i);
 			auto rotPhi_j = BasisFunction::get_rot_at(j);
 
-			std::array < std::function<double_t(double_t, double_t, double_t)>, 3> v1{
+			std::array < std::function<double(double, double, double)>, 3> v1{
 				J::GetValueAtTransposed(0, 0) * rotPhi_i[0] + J::GetValueAtTransposed(0, 1) * rotPhi_i[1] + J::GetValueAtTransposed(0, 2) * rotPhi_i[2],
 				J::GetValueAtTransposed(1, 0) * rotPhi_i[0] + J::GetValueAtTransposed(1, 1) * rotPhi_i[1] + J::GetValueAtTransposed(1, 2) * rotPhi_i[2],
 				J::GetValueAtTransposed(2, 0) * rotPhi_i[0] + J::GetValueAtTransposed(2, 1) * rotPhi_i[1] + J::GetValueAtTransposed(2, 2) * rotPhi_i[2],
 			};
 
-			std::array < std::function<double_t(double_t, double_t, double_t)>, 3> v2{
+			std::array < std::function<double(double, double, double)>, 3> v2{
 				J::GetValueAtTransposed(0, 0) * rotPhi_j[0] + J::GetValueAtTransposed(0, 1) * rotPhi_j[1] + J::GetValueAtTransposed(0, 2) * rotPhi_j[2],
 				J::GetValueAtTransposed(1, 0) * rotPhi_j[0] + J::GetValueAtTransposed(1, 1) * rotPhi_j[1] + J::GetValueAtTransposed(1, 2) * rotPhi_j[2],
 				J::GetValueAtTransposed(2, 0) * rotPhi_j[0] + J::GetValueAtTransposed(2, 1) * rotPhi_j[1] + J::GetValueAtTransposed(2, 2) * rotPhi_j[2],
@@ -66,9 +66,9 @@ auto
 MeshElements::Hexahedron::generate_mass_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
 	DenseMatrix M(12);
 
-	std::array<double_t, 8> _x = {};
-	std::array<double_t, 8> _y = {};
-	std::array<double_t, 8> _z = {};
+	std::array<double, 8> _x = {};
+	std::array<double, 8> _y = {};
+	std::array<double, 8> _z = {};
 
 	declare_locals(points, _x, _y, _z);
 	J::SetValues(_x, _y, _z);
@@ -110,9 +110,9 @@ auto
 MeshElements::Hexahedron::generate_C_matrix(const std::vector<std::shared_ptr<IPoint>>& points) -> DenseMatrix {
 	DenseMatrix M(12);
 
-	std::array<double_t, 8> _x = {};
-	std::array<double_t, 8> _y = {};
-	std::array<double_t, 8> _z = {};
+	std::array<double, 8> _x = {};
+	std::array<double, 8> _y = {};
+	std::array<double, 8> _z = {};
 
 	declare_locals(points, _x, _y, _z);
 	J::SetValues(_x, _y, _z);
@@ -121,7 +121,7 @@ MeshElements::Hexahedron::generate_C_matrix(const std::vector<std::shared_ptr<IP
 		for (size_t j(0); j < _local_matrix_size; ++j) {
 			
 			M(i, j) = _integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
-				(J::GetValueAtInverseNoDet(0, i / 4) * J::GetValueAtInverseNoDet(0, j / 4) +
+				   (J::GetValueAtInverseNoDet(0, i / 4) * J::GetValueAtInverseNoDet(0, j / 4) +
 					J::GetValueAtInverseNoDet(1, i / 4) * J::GetValueAtInverseNoDet(1, j / 4) +
 					J::GetValueAtInverseNoDet(2, i / 4) * J::GetValueAtInverseNoDet(2, j / 4))) / J::GetDeterminant());
 
@@ -136,15 +136,15 @@ MeshElements::Hexahedron::generate_C_matrix(const std::vector<std::shared_ptr<IP
 
 auto 
 MeshElements::Hexahedron::generate_vector(const std::vector<std::shared_ptr<IPoint>>& points
-										, double_t t
+										, double t
 										, std::variant<function2D, function3D> f) -> Vector {
 	Vector V(12);
 	Vector Vf(12);
 
 
-	std::array<double_t, 8> _x = {};
-	std::array<double_t, 8> _y = {};
-	std::array<double_t, 8> _z = {};
+	std::array<double, 8> _x = {};
+	std::array<double, 8> _y = {};
+	std::array<double, 8> _z = {};
 
 	declare_locals(points, _x, _y, _z);
 	J::SetValues(_x, _y, _z);
@@ -212,11 +212,11 @@ MeshElements::Hexahedron::generate_vector(const std::vector<std::shared_ptr<IPoi
 	} };
 
 	for (size_t i(0); i < 12; ++i) {
-		double_t l = sqrt(diffVec[i][0] * diffVec[i][0] +
+		double l = sqrt(diffVec[i][0] * diffVec[i][0] +
 						  diffVec[i][1] * diffVec[i][1] +
 						  diffVec[i][2] * diffVec[i][2]);
 
-		std::array<std::array<double_t, 3>, 3> Jt =
+		std::array<std::array<double, 3>, 3> Jt =
 		{
 			{
 				{
@@ -237,7 +237,7 @@ MeshElements::Hexahedron::generate_vector(const std::vector<std::shared_ptr<IPoi
 			}
 		};
 
-		std::array<std::array<double_t, 3>, 3> J_1 =
+		std::array<std::array<double, 3>, 3> J_1 =
 		{
 			{
 				{
@@ -281,25 +281,25 @@ MeshElements::Hexahedron::generate_vector(const std::vector<std::shared_ptr<IPoi
 }
 
 auto 
-operator*(std::function<double_t(double_t, double_t, double_t)> f1, std::function<double_t(double_t, double_t, double_t)> f2) 
-	   -> std::function<double_t(double_t, double_t, double_t)> {
-	return [f1, f2](double_t t0, double_t t1, double_t t2) { return f1(t0, t1, t2) * f2(t0, t1, t2); };
+operator*(std::function<double(double, double, double)> f1, std::function<double(double, double, double)> f2) 
+	   -> std::function<double(double, double, double)> {
+	return [f1, f2](double t0, double t1, double t2) { return f1(t0, t1, t2) * f2(t0, t1, t2); };
 }
 
 auto 
-operator+(std::function<double_t(double_t, double_t, double_t)> f1, std::function<double_t(double_t, double_t, double_t)> f2) 
-	   -> std::function<double_t(double_t, double_t, double_t)> {
-	return [f1, f2](double_t t0, double_t t1, double_t t2) { return f1(t0, t1, t2) + f2(t0, t1, t2); };
+operator+(std::function<double(double, double, double)> f1, std::function<double(double, double, double)> f2) 
+	   -> std::function<double(double, double, double)> {
+	return [f1, f2](double t0, double t1, double t2) { return f1(t0, t1, t2) + f2(t0, t1, t2); };
 }
 
 auto 
-operator/(std::function<double_t(double_t, double_t, double_t)> f1, std::function<double_t(double_t, double_t, double_t)> f2) 
-	   -> std::function<double_t(double_t, double_t, double_t)> {
-	return [f1, f2](double_t t0, double_t t1, double_t t2) { return f1(t0, t1, t2) / f2(t0, t1, t2); };
+operator/(std::function<double(double, double, double)> f1, std::function<double(double, double, double)> f2) 
+	   -> std::function<double(double, double, double)> {
+	return [f1, f2](double t0, double t1, double t2) { return f1(t0, t1, t2) / f2(t0, t1, t2); };
 }
 
 auto 
-operator/(double_t c, std::function<double_t(double_t, double_t, double_t)> f) 
-	   -> std::function<double_t(double_t, double_t, double_t)> {
-	return [c, f](double_t t0, double_t t1, double_t t2) { return c / f(t0, t1, t2); };
+operator/(double c, std::function<double(double, double, double)> f) 
+	   -> std::function<double(double, double, double)> {
+	return [c, f](double t0, double t1, double t2) { return c / f(t0, t1, t2); };
 }

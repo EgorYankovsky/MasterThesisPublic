@@ -4,8 +4,8 @@
 void
 CholeskyLOS::cholesky(SparseMatrix& A) {
     throw new std::exception("Cholesky preconditioner isn't implemented.");
-    /*double_t suml = 0.0;
-    double_t sumdi = 0.0;
+    /*double suml = 0.0;
+    double sumdi = 0.0;
     for (size_t i = 0; i < A.get_size(); i++) {
         size_t i0 = A._ig[i];
         size_t i1 = A._ig[i + 1];
@@ -41,7 +41,7 @@ CholeskyLOS::move_for_cholesky(SparseMatrix& A
     throw new std::exception("Cholesky preconditioner isn't implemented.");
     /*GlobalVector y(vector.get_size());
     GlobalVector x(vector.get_size()); y.copy(vector);
-    double_t sum = 0.0;
+    double sum = 0.0;
     for (size_t i = 0; i < vector.get_size(); i++) {
         size_t i0 = A._ig[i];
         size_t i1 = A._ig[i + 1];
@@ -86,8 +86,8 @@ CholeskyLOS::solve(SparseMatrix& A
     Vector x(b.get_size());
 
     size_t index;
-    double_t alpha, beta;
-    double_t tmp;
+    double alpha, beta;
+    double tmp;
     Vector fstTemp(b.get_size());
     Vector sndTemp(b.get_size());
     cholesky(A);

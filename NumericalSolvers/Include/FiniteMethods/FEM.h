@@ -18,7 +18,7 @@ private:
 	std::shared_ptr<const std::vector<function2D>> _boundary_conditions_III;
 
 	// Time partition.
-	//std::shared_ptr<std::vector<double_t>> _times;
+	//std::shared_ptr<std::vector<double>> _times;
 	std::shared_ptr<TimeMesh> _time_mesh;
 
 	// SLAE solver.
@@ -40,7 +40,7 @@ private:
 	//	std::shared_ptr<const std::vector<function2D>> boundary_conditions_III,
 	//	std::shared_ptr<ITimeScheme> time_scheme,
 	//	std::shared_ptr<const function2D> initial_conditions,
-	//	std::shared_ptr<std::vector<double_t>> times) : _mesh(mesh), _right_side(right_side),
+	//	std::shared_ptr<std::vector<double>> times) : _mesh(mesh), _right_side(right_side),
 	//		_boundary_conditions_I(boundary_conditions_I), _boundary_conditions_II(boundary_conditions_II),
 	//		_boundary_conditions_III(boundary_conditions_III), _time_scheme(time_scheme), _initial_conditions(initial_conditions), _times(times) { }
 	
@@ -61,14 +61,14 @@ private:
 	void generate_matrix_G(const SparseMatrix&, SparseMatrix&);
 	void generate_matrix_M(const SparseMatrix&, SparseMatrix&);
 	void generate_matrix_Mrr(const SparseMatrix&, SparseMatrix&);
-	void generate_vector(const double_t&, Vector&);
-	auto generate_vector(double_t loop_radius, double_t J_value) -> Vector;
+	void generate_vector(const double&, Vector&);
+	auto generate_vector(double loop_radius, double J_value) -> Vector;
 
-	void commit_boundary_conditions(SparseMatrix& M, Vector& v, const double_t& t) override;
+	void commit_boundary_conditions(SparseMatrix& M, Vector& v, const double& t) override;
 public:
 	[[deprecated]]
 	static auto create(std::shared_ptr<ISpaceMesh> mesh,
-					   std::function<double_t(double_t, double_t, double_t)> right_side,
+					   std::function<double(double, double, double)> right_side,
 					   std::shared_ptr<const std::vector<function2D>> _boundary_conditions_I,
 					   std::shared_ptr<const std::vector<function2D>> _boundary_conditions_II,
 					   std::shared_ptr<const std::vector<function2D>> _boundary_conditions_III,
@@ -90,7 +90,7 @@ public:
 	//				   std::shared_ptr<const std::vector<function2D>> boundary_conditions_III,
 	//				   std::shared_ptr<ITimeScheme> time_scheme = nullptr_t(),
 	//				   std::shared_ptr<const function2D> initial_condition = nullptr_t(),
-	//				   std::shared_ptr<std::vector<double_t>> times = nullptr_t()) -> NUMERICAL_SOLVERS_API FEM {
+	//				   std::shared_ptr<std::vector<double>> times = nullptr_t()) -> NUMERICAL_SOLVERS_API FEM {
 	//	decltype(auto) lgr = std::make_unique<FileLogger>();
 	//	try {
 	//		if (!mesh) throw std::exception("Mesh isn't defined here.");

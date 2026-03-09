@@ -3,11 +3,11 @@
 #include "../MeshBuffers.h"
 #include "IMeshElement.h"
 
-using writable_field = std::vector<std::pair<std::vector<size_t>, std::array<double_t, 3>>>;
+using writable_field = std::vector<std::pair<std::vector<size_t>, std::array<double, 3>>>;
 
 static auto
-binary_search_interval(const double_t& value
-					 , const std::vector<double_t>& array) -> size_t {
+binary_search_interval(const double& value
+					 , const std::vector<double>& array) -> size_t {
 	if (value < array.front() ||
 		array.back() < value) throw std::exception("Value out of array values");
 
@@ -32,7 +32,7 @@ public:
 
 	virtual auto points() const -> const std::vector<std::shared_ptr<IPoint>>& = 0;
 	virtual auto point(size_t index) const -> std::shared_ptr<IPoint> = 0;
-	virtual auto points_to_write() const -> const std::vector<std::vector<double_t>> = 0;
+	virtual auto points_to_write() const -> const std::vector<std::vector<double>> = 0;
 
 	// Elements getters.
 
@@ -58,5 +58,5 @@ public:
 
 	virtual auto get_points_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t>& = 0;
 	virtual auto get_edges_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t>& = 0;
-	virtual auto get_sigma_at(std::shared_ptr<IPoint>) const -> double_t = 0;
+	virtual auto get_sigma_at(std::shared_ptr<IPoint>) const -> double = 0;
 };

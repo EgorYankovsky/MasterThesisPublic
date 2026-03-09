@@ -5,5 +5,5 @@
 class ISurfaceSpline {
 public:
 	virtual ~ISurfaceSpline() = default;
-	virtual auto count(const double_t&, const double_t&) const -> double_t = 0;
+	virtual auto count(const double&, const double&) const -> double = 0;
 };

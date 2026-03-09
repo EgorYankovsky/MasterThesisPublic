@@ -2,9 +2,9 @@
 #include "Include/Meshes/CylindricalMesh.h"
 
 auto
-CylindricalMesh::points_to_write() const -> const std::vector<std::vector<double_t>> {
+CylindricalMesh::points_to_write() const -> const std::vector<std::vector<double>> {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
-	std::vector<std::vector<double_t>> _formatted_points{};
+	std::vector<std::vector<double>> _formatted_points{};
 	try {
 		for (const auto& pnt : _points) {
 			decltype(auto) converted_point = std::dynamic_pointer_cast<PointRZ>(pnt);
@@ -22,15 +22,15 @@ auto
 CylindricalMesh::elements_to_write() const -> const writable_field {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
 	lgr->write_warning_message("CylindricalMesh::elements_to_write should be commited.");
-	std::vector<std::pair<std::vector<size_t>, std::array<double_t, 3>>> _formatted_elements{};
+	std::vector<std::pair<std::vector<size_t>, std::array<double, 3>>> _formatted_elements{};
 	try {
 		if (_elements_indexes.size() != _elements.size())
 			throw std::exception("Raised exception in CylindricalMesh::elements_to_write, that shouldn't be raised.");
 
 		for (size_t i(0); i < _elements_indexes.size(); ++i) {
 			decltype(auto) indexes = _elements_indexes[i];
-			std::array<double_t, 3> values = { _elements[i]->mu(), _elements[i]->gamma(), _elements[i]->sigma() };
-			_formatted_elements.push_back(std::pair<std::vector<size_t>, std::array<double_t, 3>> {indexes, values});
+			std::array<double, 3> values = { _elements[i]->mu(), _elements[i]->gamma(), _elements[i]->sigma() };
+			_formatted_elements.push_back(std::pair<std::vector<size_t>, std::array<double, 3>> {indexes, values});
 		}
 		return _formatted_elements;
 	}
@@ -78,13 +78,13 @@ auto
 CylindricalMesh::get_points_indexes(std::shared_ptr<IPoint> pnt) const -> const std::vector<size_t>& {
 	decltype(auto) flog = std::make_shared<FileLogger>();
 	try {
-		double_t r(0.0); double_t z(0.0);
+		double r(0.0); double z(0.0);
 		decltype(auto) point_as_rz = std::dynamic_pointer_cast<PointRZ>(pnt);
 		decltype(auto) point_as_xyz = std::dynamic_pointer_cast<PointXYZ>(pnt);
 		if (point_as_rz) { r = point_as_rz->r; z = point_as_rz->z; }
 		else if (point_as_xyz) {
-			double_t x = point_as_xyz->x;
-			double_t y = point_as_xyz->y;
+			double x = point_as_xyz->x;
+			double y = point_as_xyz->y;
 			r = sqrt(x * x + y * y);
 			z = point_as_xyz->z;
 		}
@@ -100,6 +100,6 @@ CylindricalMesh::get_points_indexes(std::shared_ptr<IPoint> pnt) const -> const 
 }
 
 auto
-CylindricalMesh::get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double_t {
+CylindricalMesh::get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double {
 	throw std::exception("Not implemented");
 }

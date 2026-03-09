@@ -32,16 +32,16 @@ private:
 
 	std::vector<std::shared_ptr<IPoint>> _points;
 
-	std::vector<double_t> _lambda;
-	double_t _d0;
-	double_t _d1;
-	double_t _d2;
+	std::vector<double> _lambda;
+	double _d0;
+	double _d1;
+	double _d2;
 	ThinPlateSpline() : _lambda({}), _d0(0), _d1(0), _d2(0), _axis_parameter(Z) {}
 	ThinPlateSpline(const std::vector<std::shared_ptr<IPoint>>& points
-				  , const std::vector<double_t>& lambda
-				  , double_t d0
-				  , double_t d1
-				  , double_t d2
+				  , const std::vector<double>& lambda
+				  , double d0
+				  , double d1
+				  , double d2
 				  , AxisParameter axis_parameter) 
 		: _points(points), _lambda(lambda), _d0(d0), _d1(d1), _d2(d2), _axis_parameter(axis_parameter) {}
 
@@ -52,11 +52,11 @@ public:
 	static auto create(const std::vector<std::shared_ptr<IPoint>>&, const AxisParameter&) -> ThinPlateSpline;
 	~ThinPlateSpline() {}
 
-	auto count(const double_t&, const double_t&) const -> double_t override;
+	auto count(const double&, const double&) const -> double override;
 
 	// Just for tests.
-	inline auto get_lambda() -> std::vector<double_t> { 
-		std::vector<double_t> ans(_lambda.begin(), _lambda.end());
+	inline auto get_lambda() -> std::vector<double> { 
+		std::vector<double> ans(_lambda.begin(), _lambda.end());
 		ans.push_back(_d0);
 		ans.push_back(_d1);
 		ans.push_back(_d2);

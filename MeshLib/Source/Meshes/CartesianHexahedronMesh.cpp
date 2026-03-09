@@ -2,9 +2,9 @@
 #include "Include/Meshes/CartesianHexahedronMesh.h"
 
 auto 
-CartesianHexahedronMesh::points_to_write() const -> const std::vector<std::vector<double_t>> {
+CartesianHexahedronMesh::points_to_write() const -> const std::vector<std::vector<double>> {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
-	std::vector<std::vector<double_t>> _formatted_points{};
+	std::vector<std::vector<double>> _formatted_points{};
 	try {
 		for (const auto& pnt : _points) {
 			decltype(auto) converted_point = std::dynamic_pointer_cast<PointXYZ>(pnt);
@@ -22,17 +22,17 @@ auto
 CartesianHexahedronMesh::elements_to_write() const -> const writable_field {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
 	lgr->write_warning_message("CartesianHexahedronMesh::elements_to_write should be commited.");
-	std::vector<std::pair<std::vector<size_t>, std::array<double_t, 3>>> _formatted_elements{};
+	std::vector<std::pair<std::vector<size_t>, std::array<double, 3>>> _formatted_elements{};
 	try {
 		if (_elements_indexes.size() != _elements.size())
 			throw std::exception("Raised exception in CartesianHexahedronMesh::elements_to_write, that shouldn't be raised.");
 
 		for (size_t i(0); i < _elements_indexes.size(); ++i) {
 			decltype(auto) indexes = _elements_indexes[i];
-			std::array<double_t, 3> values = { _elements[i]->mu(), 
+			std::array<double, 3> values = { _elements[i]->mu(), 
 											   _elements[i]->gamma(), 
 											   _elements[i]->sigma() };
-			_formatted_elements.push_back(std::pair<std::vector<size_t>, std::array<double_t, 3>> {indexes, values});
+			_formatted_elements.push_back(std::pair<std::vector<size_t>, std::array<double, 3>> {indexes, values});
 		}
 		return _formatted_elements;
 	}

@@ -8,24 +8,24 @@ private:
     size_t _size;
     bool _is_portrait_generated;
 
-    std::vector<double_t> _al{};
-    std::vector<double_t> _au{};
-    std::vector<double_t> _di{};
+    std::vector<double> _al{};
+    std::vector<double> _au{};
+    std::vector<double> _di{};
 
     std::vector<size_t> _ig{};
     std::vector<size_t> _jg{};
 
-    auto get_al_value(size_t i, size_t j) const noexcept -> double_t;
-    auto get_au_value(size_t i, size_t j) const noexcept -> double_t;
+    auto get_al_value(size_t i, size_t j) const noexcept -> double;
+    auto get_au_value(size_t i, size_t j) const noexcept -> double;
 
-    void set_al_value(size_t i, size_t j, double_t v);
-    void set_au_value(size_t i, size_t j, double_t v);
+    void set_al_value(size_t i, size_t j, double v);
+    void set_au_value(size_t i, size_t j, double v);
 
 public:
 
-    static auto create(const std::vector<double_t>& al,
-                       const std::vector<double_t>& au,
-                       const std::vector<double_t>& di,
+    static auto create(const std::vector<double>& al,
+                       const std::vector<double>& au,
+                       const std::vector<double>& di,
                        const std::vector<size_t>& ig,
                        const std::vector<size_t>& jg) -> SparseMatrix;
 
@@ -34,9 +34,9 @@ public:
         _size(0), _is_portrait_generated(false) { };
 
     // Better to use fabric as pattern.
-    SparseMatrix(const std::vector<double_t>& al,
-        const std::vector<double_t>& au,
-        const std::vector<double_t>& di,
+    SparseMatrix(const std::vector<double>& al,
+        const std::vector<double>& au,
+        const std::vector<double>& di,
         const std::vector<size_t>& ig,
         const std::vector<size_t>& jg) :
         _al(al), _au(au), _di(di), _ig(ig), _jg(jg), _size(di.size()) {
@@ -84,21 +84,21 @@ public:
         _size = M._size;
     }
 
-    inline auto al(size_t i) const -> double_t { return i < _al.size() ? _al[i] : throw std::exception("_al argument out of range."); }
-    inline auto au(size_t i) const -> double_t { return i < _au.size() ? _au[i] : throw std::exception("_au argument out of range."); }
-    inline auto di(size_t i) const -> double_t { return i < _di.size() ? _di[i] : throw std::exception("_di argument out of range."); }
+    inline auto al(size_t i) const -> double { return i < _al.size() ? _al[i] : throw std::exception("_al argument out of range."); }
+    inline auto au(size_t i) const -> double { return i < _au.size() ? _au[i] : throw std::exception("_au argument out of range."); }
+    inline auto di(size_t i) const -> double { return i < _di.size() ? _di[i] : throw std::exception("_di argument out of range."); }
 
     inline auto ig(size_t i) const -> size_t { return i < _ig.size() ? _ig[i] : throw std::exception("_ig argument out of range."); }
     inline auto jg(size_t i) const -> size_t { return i < _jg.size() ? _jg[i] : throw std::exception("_jg argument out of range."); }
 
-    auto get_value(size_t i, size_t j) const -> double_t;
-    void set_value(size_t i, size_t j, double_t value);
+    auto get_value(size_t i, size_t j) const -> double;
+    void set_value(size_t i, size_t j, double value);
 
-    auto operator() (size_t i, size_t j) const -> double_t { return get_value(i, j); };          // getter.
-    //double_t& operator() (size_t i, size_t j); // setter.
+    auto operator() (size_t i, size_t j) const -> double { return get_value(i, j); };          // getter.
+    //double& operator() (size_t i, size_t j); // setter.
 
     friend Vector operator*(const SparseMatrix& A, const Vector& b);
-    friend SparseMatrix operator*(double_t c, const SparseMatrix& A);
+    friend SparseMatrix operator*(double c, const SparseMatrix& A);
     friend SparseMatrix operator+(const SparseMatrix& M1, const SparseMatrix& M2);
     friend SparseMatrix operator-(const SparseMatrix& M1, const SparseMatrix& M2);
     

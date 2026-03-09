@@ -18,12 +18,12 @@ private:
 
 	// Additional data.
 
-	std::vector<double_t> _x;
-	std::vector<double_t> _y;
-	std::vector<double_t> _z;
-	std::vector<double_t> _immutable_x;
-	std::vector<double_t> _immutable_y;
-	std::vector<double_t> _immutable_z;
+	std::vector<double> _x;
+	std::vector<double> _y;
+	std::vector<double> _z;
+	std::vector<double> _immutable_x;
+	std::vector<double> _immutable_y;
+	std::vector<double> _immutable_z;
 
 	std::vector<std::shared_ptr<IPoint>> _immutable_points;
 
@@ -50,7 +50,7 @@ public:
 		if (index >= _points.size()) throw std::exception("Index out of range in CartesianMesh::point");
 		return _points[index];
 	}
-	auto points_to_write() const -> const std::vector<std::vector<double_t>> override;
+	auto points_to_write() const -> const std::vector<std::vector<double>> override;
 
 
 	inline auto elements_indexes() const -> const std::vector<std::vector<size_t>> & override { return _elements_indexes; }
@@ -89,7 +89,7 @@ public:
 	
 	auto get_points_indexes(std::shared_ptr<IPoint> pnt) const -> const std::vector<size_t> & override;
 	auto get_edges_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t> & override;
-	auto get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double_t override;
+	auto get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double override;
 
 	friend class IMeshGenerator;
 	friend class SimpleCartesian3DMeshGenerator;

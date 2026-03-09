@@ -17,7 +17,7 @@ private:
 						  , Vector b) -> Vector;
 public:
 	CholeskyLOS() {}
-	CholeskyLOS(const double_t& eps
+	CholeskyLOS(const double& eps
 			  , const uint32_t& max_iter) { _eps = eps; _max_iter = max_iter; }
 	~CholeskyLOS() {}
 

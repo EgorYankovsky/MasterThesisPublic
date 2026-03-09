@@ -2,10 +2,10 @@
 #include "Include/MeshElements/Rectangle.h"
 
 void
-MeshElements::Rectangle::generate_local_matrices(const double_t& r0
-								 , const double_t& hr
-								 , const double_t& hz
-								 , const double_t& d) {
+MeshElements::Rectangle::generate_local_matrices(const double& r0
+								 , const double& hr
+								 , const double& hz
+								 , const double& d) {
 	_mrr1 = { { {(1.0 + d) * (1.0 + d), -d * (1.0 + d)},
 			     {      -d * (1.0 + d),         d * d} } };
 	for (size_t i(0); i < 2; i++)
@@ -24,8 +24,8 @@ MeshElements::Rectangle::generate_stiffness_matrix(const std::vector<std::shared
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
 		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
-		double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
-		double_t hr = r1 - r0; double_t hz = z1 - z0; double_t d = r0 / hr;
+		double r0 = p0->r; double z0 = p0->z; double r1 = p3->r; double z1 = p3->z;
+		double hr = r1 - r0; double hz = z1 - z0; double d = r0 / hr;
 		generate_local_matrices(r0, hr, hz, d);
 		DenseMatrix M(4);
 		for (size_t i(0); i < 4; ++i)
@@ -50,8 +50,8 @@ MeshElements::Rectangle::generate_mass_matrix(const std::vector<std::shared_ptr<
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
 		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
-		double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
-		double_t hr = r1 - r0; double_t hz = z1 - z0; double_t d = r0 / hr;
+		double r0 = p0->r; double z0 = p0->z; double r1 = p3->r; double z1 = p3->z;
+		double hr = r1 - r0; double hz = z1 - z0; double d = r0 / hr;
 		generate_local_matrices(r0, hr, hz, d);
 		DenseMatrix M(4);
 		for (size_t i(0); i < 4; ++i)
@@ -76,8 +76,8 @@ MeshElements::Rectangle::generate_potential_matrix(const std::vector<std::shared
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
 		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
-		double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
-		double_t hr = r1 - r0; double_t hz = z1 - z0; double_t d = r0 / hr;
+		double r0 = p0->r; double z0 = p0->z; double r1 = p3->r; double z1 = p3->z;
+		double hr = r1 - r0; double hz = z1 - z0; double d = r0 / hr;
 		generate_local_matrices(r0, hr, hz, d);
 		DenseMatrix M(4);
 		for (size_t i(0); i < 4; ++i)
@@ -102,8 +102,8 @@ MeshElements::Rectangle::generate_C_matrix(const std::vector<std::shared_ptr<IPo
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
 		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
-		double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
-		double_t hr = r1 - r0; double_t hz = z1 - z0; double_t d = r0 / hr;
+		double r0 = p0->r; double z0 = p0->z; double r1 = p3->r; double z1 = p3->z;
+		double hr = r1 - r0; double hz = z1 - z0; double d = r0 / hr;
 		generate_local_matrices(r0, hr, hz, d);
 		DenseMatrix M(4);
 		for (size_t i(0); i < 4; ++i)
@@ -124,17 +124,17 @@ MeshElements::Rectangle::generate_C_matrix(const std::vector<std::shared_ptr<IPo
 
 auto
 MeshElements::Rectangle::generate_vector(const std::vector<std::shared_ptr<IPoint>>& points
-						 , double_t  t
+						 , double  t
 						 , std::variant<function2D, function3D> f) -> Vector {
 	decltype(auto) lgr = std::make_unique<FileLogger>();
 	try {
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
 		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
-		double_t r0 = p0->r; double_t z0 = p0->z; double_t r1 = p3->r; double_t z1 = p3->z;
-		double_t hr = r1 - r0; double_t hz = z1 - z0; double_t d = r0 / hr;
+		double r0 = p0->r; double z0 = p0->z; double r1 = p3->r; double z1 = p3->z;
+		double hr = r1 - r0; double hz = z1 - z0; double d = r0 / hr;
 		generate_local_matrices(r0, hr, hz, d);
 
-		std::vector<double_t> f_vals = {
+		std::vector<double> f_vals = {
 			std::get<function2D>(f)(r0, z0, t),
 			std::get<function2D>(f)(r1, z0, t),
 			std::get<function2D>(f)(r0, z1, t),

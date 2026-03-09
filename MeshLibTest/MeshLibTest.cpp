@@ -1,3 +1,4 @@
+#include "pch.h"
 #include "CppUnitTest.h"
 #include <MeshHeader.h>
 #include <MathematicalObjects.h>
@@ -13,7 +14,7 @@ namespace MeshLibTest {
 
 	TEST_CLASS(TestElements) {
 private:
-	double_t _accuracy = 1e-15;
+	double _accuracy = 1e-15;
 public:
 
 	TEST_METHOD(TestRectangleStiffnessMatrix) {
@@ -27,17 +28,17 @@ public:
 		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
 
 
-		double_t r0 = p0->r; double_t r1 = p3->r; double_t hr = r1 - r0;
-		double_t z0 = p0->z; double_t z1 = p3->z; double_t hz = z1 - z0;
+		double r0 = p0->r; double r1 = p3->r; double hr = r1 - r0;
+		double z0 = p0->z; double z1 = p3->z; double hz = z1 - z0;
 		
-		double_t kGr = (r0 + 0.5 * hr) / hr;
-		double_t kGz = 1.0 / hz;
-		double_t k1Mr = r0 * hr / 6.0; double_t k2Mr = hr * hr / 12.0;
-		double_t kMz = hz / 6.0;
+		double kGr = (r0 + 0.5 * hr) / hr;
+		double kGz = 1.0 / hz;
+		double k1Mr = r0 * hr / 6.0; double k2Mr = hr * hr / 12.0;
+		double kMz = hz / 6.0;
 		
-		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+		double mu(1.2566370614 * 1e-6); double sigma(0.005); double gamma(0.0);
 
-		std::vector<std::vector<double_t>> expected = { {0.0, 0.0, 0.0, 0.0},
+		std::vector<std::vector<double>> expected = { {0.0, 0.0, 0.0, 0.0},
 														{0.0, 0.0, 0.0, 0.0},
 														{0.0, 0.0, 0.0, 0.0},
 														{0.0, 0.0, 0.0, 0.0} };
@@ -103,13 +104,13 @@ public:
 		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
 
 
-		double_t r0 = p0->r; double_t r1 = p3->r; double_t hr = r1 - r0;
-		double_t z0 = p0->z; double_t z1 = p3->z; double_t hz = z1 - z0;
-		double_t k1Mr = r0 * hr / 6.0; double_t k2Mr = hr * hr / 12.0;
-		double_t kMz = hz / 6.0;
-		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+		double r0 = p0->r; double r1 = p3->r; double hr = r1 - r0;
+		double z0 = p0->z; double z1 = p3->z; double hz = z1 - z0;
+		double k1Mr = r0 * hr / 6.0; double k2Mr = hr * hr / 12.0;
+		double kMz = hz / 6.0;
+		double mu(1.2566370614 * 1e-6); double sigma(0.005); double gamma(0.0);
 		
-		std::vector<std::vector<double_t>> expected = { {0.0, 0.0, 0.0, 0.0},
+		std::vector<std::vector<double>> expected = { {0.0, 0.0, 0.0, 0.0},
 														{0.0, 0.0, 0.0, 0.0},
 														{0.0, 0.0, 0.0, 0.0},
 														{0.0, 0.0, 0.0, 0.0} };
@@ -174,14 +175,14 @@ public:
 		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
 
 
-		double_t r0 = p0->r; double_t r1 = p3->r; double_t hr = r1 - r0;
-		double_t z0 = p0->z; double_t z1 = p3->z; double_t hz = z1 - z0;
-		double_t d = r0 / hr;
-		double_t k1Mr = log(1.0 + 1.0 / d); double_t k2Mr = -d; double_t k3Mr = 0.5;
-		double_t kMz = hz / 6.0;
-		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+		double r0 = p0->r; double r1 = p3->r; double hr = r1 - r0;
+		double z0 = p0->z; double z1 = p3->z; double hz = z1 - z0;
+		double d = r0 / hr;
+		double k1Mr = log(1.0 + 1.0 / d); double k2Mr = -d; double k3Mr = 0.5;
+		double kMz = hz / 6.0;
+		double mu(1.2566370614 * 1e-6); double sigma(0.005); double gamma(0.0);
 
-		std::vector<std::vector<double_t>> expected = { {0.0, 0.0, 0.0, 0.0},
+		std::vector<std::vector<double>> expected = { {0.0, 0.0, 0.0, 0.0},
 														{0.0, 0.0, 0.0, 0.0},
 														{0.0, 0.0, 0.0, 0.0},
 														{0.0, 0.0, 0.0, 0.0} };
@@ -247,15 +248,15 @@ public:
 		decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
 
 
-		double_t r0 = p0->r; double_t r1 = p3->r; double_t hr = r1 - r0;
-		double_t z0 = p0->z; double_t z1 = p3->z; double_t hz = z1 - z0;
-		double_t d = r0 / hr;
-		double_t k1Mr = r0 * hr / 6.0; double_t k2Mr = hr * hr / 12.0;
-		double_t kMz = hz / 6.0;
-		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
-		double_t t = 0.0025055;
+		double r0 = p0->r; double r1 = p3->r; double hr = r1 - r0;
+		double z0 = p0->z; double z1 = p3->z; double hz = z1 - z0;
+		double d = r0 / hr;
+		double k1Mr = r0 * hr / 6.0; double k2Mr = hr * hr / 12.0;
+		double kMz = hz / 6.0;
+		double mu(1.2566370614 * 1e-6); double sigma(0.005); double gamma(0.0);
+		double t = 0.0025055;
 
-		std::vector<std::vector<double_t>> Mt = { {0.0, 0.0, 0.0, 0.0},
+		std::vector<std::vector<double>> Mt = { {0.0, 0.0, 0.0, 0.0},
 												  {0.0, 0.0, 0.0, 0.0},
 												  {0.0, 0.0, 0.0, 0.0},
 												  {0.0, 0.0, 0.0, 0.0} };
@@ -279,9 +280,9 @@ public:
 		Mt[3][1] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 1.0;
 		Mt[3][2] = (k1Mr * 1.0 + k2Mr * 1.0) * kMz * 2.0;
 		Mt[3][3] = (k1Mr * 2.0 + k2Mr * 3.0) * kMz * 2.0;
-		auto test_f = [](double_t r, double_t z, double_t t) -> double_t { return r * r + t * t - z; };
+		auto test_f = [](double r, double z, double t) -> double { return r * r + t * t - z; };
 
-		std::vector<double_t> expected = { 0.0, 0.0, 0.0, 0.0 };
+		std::vector<double> expected = { 0.0, 0.0, 0.0, 0.0 };
 		expected[0] = Mt[0][0] * test_f(r0, z0, t) + Mt[0][1] * test_f(r1, z0, t) + 
 					  Mt[0][2] * test_f(r0, z1, t) + Mt[0][3] * test_f(r1, z1, t);
 		expected[1] = Mt[1][0] * test_f(r0, z0, t) + Mt[1][1] * test_f(r1, z0, t) + 
@@ -328,35 +329,35 @@ public:
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
 		decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
 
-		double_t x0 = p0->x; double_t x1 = p7->x; double_t hx = x1 - x0;
-		double_t y0 = p0->y; double_t y1 = p7->y; double_t hy = y1 - y0;
-		double_t z0 = p0->z; double_t z1 = p7->z; double_t hz = z1 - z0;
+		double x0 = p0->x; double x1 = p7->x; double hx = x1 - x0;
+		double y0 = p0->y; double y1 = p7->y; double hy = y1 - y0;
+		double z0 = p0->z; double z1 = p7->z; double hz = z1 - z0;
 			
-		double_t kG11 = (hx * hy) / (6.0 * hz); double_t kG12 = (hx * hz) / (6.0 * hy);
-		double_t kG2 = -hz / 6.0;
-		double_t kG3 = hy / 6.0;
-		double_t kG51 = (hx * hy) / (6.0 * hz); double_t kG52 = (hy * hz) / (6.0 * hx);
-		double_t kG6 = -hx / 6.0;
-		double_t kG91 = (hx * hz) / (6.0 * hy); double_t kG92 = (hy * hz) / (6.0 * hx);
-		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+		double kG11 = (hx * hy) / (6.0 * hz); double kG12 = (hx * hz) / (6.0 * hy);
+		double kG2 = -hz / 6.0;
+		double kG3 = hy / 6.0;
+		double kG51 = (hx * hy) / (6.0 * hz); double kG52 = (hy * hz) / (6.0 * hx);
+		double kG6 = -hx / 6.0;
+		double kG91 = (hx * hz) / (6.0 * hy); double kG92 = (hy * hz) / (6.0 * hx);
+		double mu(1.2566370614 * 1e-6); double sigma(0.005); double gamma(0.0);
 
-		std::array<std::array<double_t, 4>, 4> G1 = { {{ 2.0,  1.0, -2.0, -1.0},
+		std::array<std::array<double, 4>, 4> G1 = { {{ 2.0,  1.0, -2.0, -1.0},
 													   { 1.0,  2.0, -1.0, -2.0},
 													   {-2.0, -1.0,  2.0,  1.0},
 													   {-1.0, -2.0,  1.0,  2.0}} };
 
-		std::array<std::array<double_t, 4>, 4> G2 = { {{ 2.0, -2.0,  1.0, -1.0},
+		std::array<std::array<double, 4>, 4> G2 = { {{ 2.0, -2.0,  1.0, -1.0},
 													   {-2.0,  2.0, -1.0,  1.0},
 													   { 1.0, -1.0,  2.0, -2.0},
 													   {-1.0,  1.0, -2.0,  2.0}} };
 
-		std::array<std::array<double_t, 4>, 4> G3 = { {{-2.0,  2.0, -1.0,  1.0},
+		std::array<std::array<double, 4>, 4> G3 = { {{-2.0,  2.0, -1.0,  1.0},
 													   {-1.0,  1.0, -2.0,  2.0},
 													   { 2.0, -2.0,  1.0, -1.0},
 													   { 1.0, -1.0,  2.0, -2.0}} };
 
 
-		std::vector<std::vector<double_t>> expected = { 
+		std::vector<std::vector<double>> expected = { 
 			{kG11 * G1[0][0] + kG12 * G2[0][0], kG11 * G1[0][1] + kG12 * G2[0][1], kG11 * G1[0][2] + kG12 * G2[0][2], kG11 * G1[0][3] + kG12 * G2[0][3],	 kG2 * G2[0][0], kG2 * G2[0][1], kG2 * G2[0][2], kG2 * G2[0][3],	kG3 * G3[0][0], kG3 * G3[0][1], kG3 * G3[0][2], kG3 * G3[0][3]},
 			{kG11 * G1[1][0] + kG12 * G2[1][0], kG11 * G1[1][1] + kG12 * G2[1][1], kG11 * G1[1][2] + kG12 * G2[1][2], kG11 * G1[1][3] + kG12 * G2[1][3],	 kG2 * G2[1][0], kG2 * G2[1][1], kG2 * G2[1][2], kG2 * G2[1][3],	kG3 * G3[1][0], kG3 * G3[1][1], kG3 * G3[1][2], kG3 * G3[1][3]},
 			{kG11 * G1[2][0] + kG12 * G2[2][0], kG11 * G1[2][1] + kG12 * G2[2][1], kG11 * G1[2][2] + kG12 * G2[2][2], kG11 * G1[2][3] + kG12 * G2[2][3],	 kG2 * G2[2][0], kG2 * G2[2][1], kG2 * G2[2][2], kG2 * G2[2][3],	kG3 * G3[2][0], kG3 * G3[2][1], kG3 * G3[2][2], kG3 * G3[2][3]},
@@ -418,13 +419,13 @@ public:
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
 		decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
 
-		double_t x0 = p0->x; double_t x1 = p7->x; double_t hx = x1 - x0;
-		double_t y0 = p0->y; double_t y1 = p7->y; double_t hy = y1 - y0;
-		double_t z0 = p0->z; double_t z1 = p7->z; double_t hz = z1 - z0;
-		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
-		double_t c = hx * hy * hz / 36.0;
+		double x0 = p0->x; double x1 = p7->x; double hx = x1 - x0;
+		double y0 = p0->y; double y1 = p7->y; double hy = y1 - y0;
+		double z0 = p0->z; double z1 = p7->z; double hz = z1 - z0;
+		double mu(1.2566370614 * 1e-6); double sigma(0.005); double gamma(0.0);
+		double c = hx * hy * hz / 36.0;
 
-		std::vector<std::vector<double_t>> expected = {
+		std::vector<std::vector<double>> expected = {
 					{4.0 * c, 2.0 * c, 2.0 * c, c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
 					{2.0 * c, 4.0 * c, c, 2.0 * c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
 					{2.0 * c, c, 4.0 * c, 2.0 * c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
@@ -487,7 +488,7 @@ public:
 			std::make_shared<PointXYZ>(-100.0,  200.0,  300.0),
 			std::make_shared<PointXYZ>(100.0,  200.0,  300.0),
 		};
-		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
+		double mu(1.2566370614 * 1e-6); double sigma(0.005); double gamma(0.0);
 		try {
 			MeshElements::Parallelepiped parap(mu, gamma, sigma);
 			//Assert::ExpectException<std::exception>(parap.generate_stiffness_matrix());
@@ -514,17 +515,17 @@ public:
 		decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
 		decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
 
-		double_t x0 = p0->x; double_t x1 = p7->x; double_t hx = x1 - x0;
-		double_t y0 = p0->y; double_t y1 = p7->y; double_t hy = y1 - y0;
-		double_t z0 = p0->z; double_t z1 = p7->z; double_t hz = z1 - z0;
+		double x0 = p0->x; double x1 = p7->x; double hx = x1 - x0;
+		double y0 = p0->y; double y1 = p7->y; double hy = y1 - y0;
+		double z0 = p0->z; double z1 = p7->z; double hz = z1 - z0;
 		
-		double_t xm = 0.5 * (x1 + x0); double_t ym = 0.5 * (y1 + y0); double_t zm = 0.5 * (z1 + z0);
+		double xm = 0.5 * (x1 + x0); double ym = 0.5 * (y1 + y0); double zm = 0.5 * (z1 + z0);
 		
-		double_t mu(1.2566370614 * 1e-6); double_t sigma(0.005); double_t gamma(0.0);
-		double_t c = hx * hy * hz / 36.0;
-		double_t t = 0.02056;
+		double mu(1.2566370614 * 1e-6); double sigma(0.005); double gamma(0.0);
+		double c = hx * hy * hz / 36.0;
+		double t = 0.02056;
 
-		std::vector<std::vector<double_t>> Mt = {
+		std::vector<std::vector<double>> Mt = {
 			{4.0 * c, 2.0 * c, 2.0 * c, c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
 			{2.0 * c, 4.0 * c, c, 2.0 * c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
 			{2.0 * c, c, 4.0 * c, 2.0 * c,	 0.0, 0.0, 0.0, 0.0,	0.0, 0.0, 0.0, 0.0},
@@ -542,11 +543,11 @@ public:
 			{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	2.0 * c, c, 4.0 * c, 2.0 * c},
 			{0.0, 0.0, 0.0, 0.0,	 0.0, 0.0, 0.0, 0.0,	c, 2.0 * c, 2.0 * c, 4.0 * c} };
 
-		auto test_f = [](double_t x, double_t y, double_t z, double_t t) -> MeshElements::vector3D { return MeshElements::vector3D{ y * z - t,
+		auto test_f = [](double x, double y, double z, double t) -> MeshElements::vector3D { return MeshElements::vector3D{ y * z - t,
 																										x * z + t * t,
 																										x / y * t + t};};
 
-		std::vector<double_t> vec_f = {
+		std::vector<double> vec_f = {
 			test_f(xm, y0, z0, t)[0],
 			test_f(xm, y1, z0, t)[0],
 			test_f(xm, y0, z1, t)[0],
@@ -563,10 +564,10 @@ public:
 			test_f(x1, y1, zm, t)[2],
 		};
 
-		std::vector<double_t> expected = { };
+		std::vector<double> expected = { };
 
 		for (size_t i(0); i < 12; ++i) {
-			double_t sum = 0.0;
+			double sum = 0.0;
 			for (size_t j(0); j < 12; ++j)
 				sum += Mt[i][j] * vec_f[j];
 			expected.push_back(sum);
@@ -599,7 +600,7 @@ public:
 		TEST_IGNORE()
 		END_TEST_METHOD_ATTRIBUTE()
 		TEST_METHOD(TestHexahedronStiffnessMatrix) {
-		std::vector<std::vector<double_t>> expected = { {},
+		std::vector<std::vector<double>> expected = { {},
 														{},
 														{},
 														{} };
@@ -618,7 +619,7 @@ public:
 		TEST_IGNORE()
 		END_TEST_METHOD_ATTRIBUTE()
 		TEST_METHOD(TestHexahedronMassMatrix) {
-		std::vector<std::vector<double_t>> expected = { {},
+		std::vector<std::vector<double>> expected = { {},
 														{},
 														{},
 														{} };
@@ -637,7 +638,7 @@ public:
 		TEST_IGNORE()
 		END_TEST_METHOD_ATTRIBUTE()
 		TEST_METHOD(TestHexahedronPotentialMatrix) {
-		std::vector<std::vector<double_t>> expected = { {},
+		std::vector<std::vector<double>> expected = { {},
 														{},
 														{},
 														{} };
@@ -656,7 +657,7 @@ public:
 		TEST_IGNORE()
 		END_TEST_METHOD_ATTRIBUTE()
 		TEST_METHOD(TestHexahedronVector) {
-		std::vector<std::vector<double_t>> expected = { {},
+		std::vector<std::vector<double>> expected = { {},
 														{},
 														{},
 														{} };
@@ -674,10 +675,10 @@ public:
 
 	TEST_CLASS(TestJacobi) {
 private:
-	double_t accuracy = 1e-8;
-	std::array<double_t, 8> x{0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0};
-	std::array<double_t, 8> y{1.0, 0.0, 5.0, 6.0, 1.0, 0.0, 5.0, 6.0};
-	std::array<double_t, 8> z{1.0, 0.0, 1.0, 0.0, 5.0, 6.0, 5.0, 6.0};
+	double accuracy = 1e-8;
+	std::array<double, 8> x{0.0, 5.0, 0.0, 5.0, 0.0, 5.0, 0.0, 5.0};
+	std::array<double, 8> y{1.0, 0.0, 5.0, 6.0, 1.0, 0.0, 5.0, 6.0};
+	std::array<double, 8> z{1.0, 0.0, 1.0, 0.0, 5.0, 6.0, 5.0, 6.0};
 public:
 
 	TEST_METHOD(GaussSolverTest) {
@@ -708,9 +709,9 @@ public:
 
 	TEST_METHOD(PointInsideTest) {
 		try {
-			double_t px = 3.0;
-			double_t py = 2.0;
-			double_t pz = 1.0;
+			double px = 3.0;
+			double py = 2.0;
+			double pz = 1.0;
 			decltype(auto) local_vars = find_eps_nu_khi(x, y, z, pz, py, pz);
 			for (const auto& var : local_vars)
 				if (abs(var) >= 1.0) {
@@ -730,9 +731,9 @@ public:
 	TEST_METHOD(PointOutsideTest) {
 		try {
 			uint8_t out_amount(0);
-			double_t px = 6.0;
-			double_t py = 2.0;
-			double_t pz = 6.0;
+			double px = 6.0;
+			double py = 2.0;
+			double pz = 6.0;
 			decltype(auto) local_vars = find_eps_nu_khi(x, y, z, pz, py, pz);
 			for (const auto& var : local_vars) if (abs(var) > 1.0) out_amount++;
 			if (out_amount == 0) {
@@ -753,10 +754,10 @@ public:
 
 	TEST_CLASS(CurveSplineTest) {
 	private:
-		double_t _accuracy;
+		double _accuracy;
 		std::vector<std::shared_ptr<IPoint>> _points;
-		std::vector<std::array<double_t, 3>> _expected_deriv;
-		std::vector<double_t> _expected_t;
+		std::vector<std::array<double, 3>> _expected_deriv;
+		std::vector<double> _expected_t;
 	public:
 		TEST_METHOD_INITIALIZE(TextFixUp) {
 			_accuracy = 1e-8;
@@ -883,7 +884,7 @@ public:
 	TEST_CLASS(CylindricalMeshLibTest)
 	{
 	private:
-		double_t accuracy = 1e-8;
+		double accuracy = 1e-8;
 		std::shared_ptr<IMeshBuffer> mesh_buffer;
 		std::shared_ptr<IMeshGenerator> mesh_generator;
 		std::shared_ptr<IMesh> mesh;
@@ -891,10 +892,10 @@ public:
 		
 		TEST_METHOD_INITIALIZE(TestFixUp)
 		{
-			std::vector<double_t> r{0.0, 3.0, 6.0, 10.0};
-			std::vector<double_t> z{0.0, 3.0, 6.0, 8.0};
-			std::vector<std::pair<size_t, double_t>> r_delims{ {2, 1.0}, {2, 1.0}, {3, 1.0} };
-			std::vector<std::pair<size_t, double_t>> z_delims{ {2, 1.0}, {2, 1.0}, {1, 1.0} };
+			std::vector<double> r{0.0, 3.0, 6.0, 10.0};
+			std::vector<double> z{0.0, 3.0, 6.0, 8.0};
+			std::vector<std::pair<size_t, double>> r_delims{ {2, 1.0}, {2, 1.0}, {3, 1.0} };
+			std::vector<std::pair<size_t, double>> z_delims{ {2, 1.0}, {2, 1.0}, {1, 1.0} };
 			size_t areas_amount = 1;
 			std::vector<field2D> areas{
 				{{0, 3, 0, 1}, {0.1, 0.2, 0.3}},
@@ -919,7 +920,7 @@ public:
 
 		TEST_METHOD(TestPoints)
 		{
-			std::vector<std::pair<double_t, double_t>> expected_points{
+			std::vector<std::pair<double, double>> expected_points{
 				{0.0, 0.0}, {1.5, 0.0}, {3.0, 0.0}, {4.5, 0.0}, {6.0, 0.0}, {6.0 + 4.0 / 3.0, 0.0}, {6.0 + 8.0 / 3.0, 0.0}, {10.0, 0.0},
 				{0.0, 1.5}, {1.5, 1.5}, {3.0, 1.5}, {4.5, 1.5}, {6.0, 1.5}, {6.0 + 4.0 / 3.0, 1.5}, {6.0 + 8.0 / 3.0, 1.5}, {10.0, 1.5},
 				{0.0, 3.0}, {1.5, 3.0}, {3.0, 3.0}, {4.5, 3.0}, {6.0, 3.0}, {6.0 + 4.0 / 3.0, 3.0}, {6.0 + 8.0 / 3.0, 3.0}, {10.0, 3.0},
@@ -973,11 +974,11 @@ public:
 		{
 			struct TestElement {
 				std::vector<size_t> indexes{};
-				double_t mu;
-				double_t sigma;
-				double_t gamma;
+				double mu;
+				double sigma;
+				double gamma;
 				TestElement(const std::vector<size_t>& ind,
-					double_t mu, double_t sigma, double_t gamma) {
+					double mu, double sigma, double gamma) {
 					indexes = ind;
 					this->mu = mu;
 					this->sigma = sigma;
@@ -1179,7 +1180,7 @@ public:
 	TEST_CLASS(SimpleCartesianMeshLibTest)
 	{
 	private:
-		double_t accuracy = 1e-8;
+		double accuracy = 1e-8;
 		std::shared_ptr<IMeshBuffer> mesh_buffer;
 		std::shared_ptr<IMeshGenerator> mesh_generator;
 		std::shared_ptr<IMesh> mesh;
@@ -1187,12 +1188,12 @@ public:
 
 		TEST_METHOD_INITIALIZE(TestFixUp)
 		{
-			std::vector<double_t> x{ 0.0, 2.0, 5.0 };
-			std::vector<double_t> y{ 0.0, 2.0, 5.0 };
-			std::vector<double_t> z{ 0.0, 2.0, 5.0 };
-			std::vector<std::pair<size_t, double_t>> x_delims{ {1, 1.0}, {1, 1.0} };
-			std::vector<std::pair<size_t, double_t>> y_delims{ {1, 1.0}, {1, 1.0} };
-			std::vector<std::pair<size_t, double_t>> z_delims{ {1, 1.0}, {1, 1.0} };
+			std::vector<double> x{ 0.0, 2.0, 5.0 };
+			std::vector<double> y{ 0.0, 2.0, 5.0 };
+			std::vector<double> z{ 0.0, 2.0, 5.0 };
+			std::vector<std::pair<size_t, double>> x_delims{ {1, 1.0}, {1, 1.0} };
+			std::vector<std::pair<size_t, double>> y_delims{ {1, 1.0}, {1, 1.0} };
+			std::vector<std::pair<size_t, double>> z_delims{ {1, 1.0}, {1, 1.0} };
 			size_t areas_amount = 1;
 			std::vector<field3D> areas{
 				{{0, 2, 0, 2, 0, 1}, {0.1, 0.2, 0.3}},
@@ -1219,7 +1220,7 @@ public:
 
 		TEST_METHOD(TestPoints)
 		{
-			std::vector<std::array<double_t, 3>> expected_points{
+			std::vector<std::array<double, 3>> expected_points{
 				{ 0.0, 0.0, 0.0 }, { 2.0, 0.0, 0.0 }, { 5.0, 0.0, 0.0 },
 				{ 0.0, 2.0, 0.0 }, { 2.0, 2.0, 0.0 }, { 5.0, 2.0, 0.0 },
 				{ 0.0, 5.0, 0.0 }, { 2.0, 5.0, 0.0 }, { 5.0, 5.0, 0.0 },
@@ -1287,11 +1288,11 @@ public:
 		{
 			struct TestElement {
 				std::vector<size_t> indexes{};
-				double_t mu;
-				double_t sigma;
-				double_t gamma;
+				double mu;
+				double sigma;
+				double gamma;
 				TestElement(const std::vector<size_t>& ind,
-					double_t mu, double_t gamma, double_t sigma) {
+					double mu, double gamma, double sigma) {
 					indexes = ind;
 					this->mu = mu;
 					this->sigma = sigma;
@@ -1524,7 +1525,7 @@ public:
 
 	TEST_CLASS(CurvedCartesianMeshLibTest) {
 	private:
-		double_t accuracy = 1e-8;
+		double accuracy = 1e-8;
 		std::shared_ptr<IMeshBuffer> mesh_buffer;
 		std::shared_ptr<IMeshGenerator> mesh_generator;
 		std::shared_ptr<IMesh> mesh;
@@ -1536,7 +1537,7 @@ public:
 			size_t additional_y = 5;
 			size_t additional_z = 3;
 
-			std::vector<std::array<double_t, 3>> points{
+			std::vector<std::array<double, 3>> points{
 				{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {2.0, 0.0, 0.0}, {3.0, 0.0, 0.0}, {4.0, 0.0, 0.0},
 				{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0}, {2.0, 1.0, 0.0}, {3.0, 1.0, 0.0}, {4.0, 1.0, 0.0},
 				{0.0, 2.0, 0.0}, {1.0, 2.0, 0.0}, {2.0, 2.0, 0.0}, {3.0, 2.0, 0.0}, {4.0, 2.0, 0.0},
@@ -1559,19 +1560,19 @@ public:
 			std::vector<field3D> areas{
 				{{0, 4, 0, 4, 0, 2}, {1.0, 1.0, 1.0}}
 			};
-			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+			std::vector<std::pair<size_t, double>> points_x_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+			std::vector<std::pair<size_t, double>> points_y_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+			std::vector<std::pair<size_t, double>> points_z_delimeters{
 				{1, 1.0},
 				{2, 1.0},
 			};
@@ -1603,7 +1604,7 @@ public:
 			size_t additional_y = 3;
 			size_t additional_z = 3;
 
-			std::vector<std::array<double_t, 3>> points{
+			std::vector<std::array<double, 3>> points{
 				{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {2.0, 0.0, 0.0},
 				{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0}, {2.0, 1.0, 0.0},
 				{0.0, 2.0, 0.0}, {1.0, 2.0, 0.0}, {2.0, 2.0, 0.0},
@@ -1618,7 +1619,7 @@ public:
 
 			};
 
-			//std::vector<std::array<double_t, 3>> points{
+			//std::vector<std::array<double, 3>> points{
 			//	{4.0, -1.0, 0.0}, {4.0, 0.0, 0.0}, {3.4641, 2.0, 0.0}, {2.0, 3.4641, 0.0}, {0.0, 4.0, 0.0}, {-1.0, 4.0, 0.0},
 			//	{6.0, -1.0, 0.0}, {6.0, 0.0, 0.0}, {5.1962, 3.0, 0.0}, {3.0, 5.1962, 0.0}, {0.0, 6.0, 0.0}, {-1.0, 6.0, 0.0},
 			//	
@@ -1632,15 +1633,15 @@ public:
 				{{0, 2, 0, 2, 0, 2}, {1.0, 1.0, 1.0}}
 			};
 
-			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+			std::vector<std::pair<size_t, double>> points_x_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+			std::vector<std::pair<size_t, double>> points_y_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+			std::vector<std::pair<size_t, double>> points_z_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 			};
@@ -1675,7 +1676,7 @@ public:
 			size_t additional_y = 2;
 			size_t additional_z = 2;
 
-			std::vector<std::array<double_t, 3>> points{
+			std::vector<std::array<double, 3>> points{
 				{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {2.0, 0.0, 0.0}, {3.0, 0.0, 0.0},
 				{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0}, {2.0, 1.0, 0.0}, {3.0, 1.0, 0.0},
 
@@ -1689,15 +1690,15 @@ public:
 				{{0, 3, 0, 1, 0, 1}, {1.0, 1.0, 1.0}}
 			};
 
-			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+			std::vector<std::pair<size_t, double>> points_x_delimeters{
 				{2, 1.0},
 				{2, 1.0},
 				{2, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+			std::vector<std::pair<size_t, double>> points_y_delimeters{
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+			std::vector<std::pair<size_t, double>> points_z_delimeters{
 				{1, 1.0},
 			};
 
@@ -1731,7 +1732,7 @@ public:
 			size_t additional_y = 4;
 			size_t additional_z = 2;
 
-			std::vector<std::array<double_t, 3>> points{
+			std::vector<std::array<double, 3>> points{
 				{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0},
 				{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0},
 				{0.0, 2.0, 0.0}, {1.0, 2.0, 0.0},
@@ -1748,15 +1749,15 @@ public:
 				{{0, 1, 0, 3, 0, 1}, {1.0, 1.0, 1.0}}
 			};
 
-			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+			std::vector<std::pair<size_t, double>> points_x_delimeters{
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+			std::vector<std::pair<size_t, double>> points_y_delimeters{
 				{2, 1.0},
 				{2, 1.0},
 				{2, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+			std::vector<std::pair<size_t, double>> points_z_delimeters{
 				{1, 1.0},
 			};
 
@@ -1791,7 +1792,7 @@ public:
 			size_t additional_y = 2;
 			size_t additional_z = 4;
 
-			std::vector<std::array<double_t, 3>> points{
+			std::vector<std::array<double, 3>> points{
 				{0.0, 0.0, 0.0}, {1.0, 0.0, 0.0},
 				{0.0, 1.0, 0.0}, {1.0, 1.0, 0.0},
 			
@@ -1810,13 +1811,13 @@ public:
 				{{0, 1, 0, 1, 0, 3}, {1.0, 1.0, 1.0}}
 			};
 
-			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+			std::vector<std::pair<size_t, double>> points_x_delimeters{
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+			std::vector<std::pair<size_t, double>> points_y_delimeters{
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+			std::vector<std::pair<size_t, double>> points_z_delimeters{
 				{2, 1.0},
 				{2, 1.0},
 				{2, 1.0}, 
@@ -1853,7 +1854,7 @@ public:
 			size_t additional_y = 8;
 			size_t additional_z = 3;
 
-			std::vector<std::array<double_t, 3>> points{
+			std::vector<std::array<double, 3>> points{
 				{-2.12132, 0.0, -2.12132}, {0.0, 0.0, -3.0}, {2.12132, 0.0, -2.12132},
 				{-2.12132, 1.0, -2.12132}, {0.0, 1.0, -3.0}, {2.12132, 1.0, -2.12132},
 				{-2.12132, 5.0, -2.12132}, {0.0, 5.0, -3.0}, {2.12132, 5.0, -2.12132},
@@ -1887,11 +1888,11 @@ public:
 				{{0, 2, 0, 5, 0, 2}, {1.0, 1.0, 1.0}}
 			};
 
-			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+			std::vector<std::pair<size_t, double>> points_x_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+			std::vector<std::pair<size_t, double>> points_y_delimeters{
 				{1, 1.0},
 				{2, 1.0},
 				{2, 1.0},
@@ -1900,7 +1901,7 @@ public:
 				{2, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+			std::vector<std::pair<size_t, double>> points_z_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 			};
@@ -1937,7 +1938,7 @@ public:
 			size_t additional_z = 3;
 		
 
-			std::vector<std::array<double_t, 3>> points{
+			std::vector<std::array<double, 3>> points{
 				{-1.0, 0.0, -1.0}, {-0.5, 0.0, -1.0}, {0.0, 0.0, -1.0}, {0.5, 0.0, -1.0}, {1.0, 0.0, -1.0},
 				{-1.0, 1.0, -1.0}, {-0.5, 1.0, -1.0}, {0.0, 1.0, -1.0}, {0.5, 1.0, -1.0}, {1.0, 1.0, -1.0},
 				{-1.0, 2.0, -1.0}, {-0.5, 2.0, -1.0}, {0.0, 2.0, -1.0}, {0.5, 2.0, -1.0}, {1.0, 2.0, -1.0},
@@ -1956,17 +1957,17 @@ public:
 				{{0, 4, 0, 2, 0, 2}, {1.0, 1.0, 1.0}}
 			};
 
-			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+			std::vector<std::pair<size_t, double>> points_x_delimeters{
 				{2, 1.0},
 				{3, 1.0},
 				{3, 1.0},
 				{2, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+			std::vector<std::pair<size_t, double>> points_y_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+			std::vector<std::pair<size_t, double>> points_z_delimeters{
 				{1, 1.0},
 				{2, 1.0},
 			};
@@ -2000,7 +2001,7 @@ public:
 			size_t additional_y = 2;
 			size_t additional_z = 2;
 
-			std::vector<std::array<double_t, 3>> points{
+			std::vector<std::array<double, 3>> points{
 				{-1.0, 4.0, 0.0}, {0.0, 4.0, 0.0}, {2.0, 3.4641, 0.0}, {3.4641, 2.0, 0.0}, {4.0, 0.0, 0.0}, {4.0, -1.0, 0.0},
 				{-1.0, 6.0, 0.0}, {0.0, 6.0, 0.0}, {3.0, 5.1962, 0.0}, {5.1962, 3.0, 0.0}, {6.0, 0.0, 0.0}, {6.0, -1.0, 0.0},
 				
@@ -2013,17 +2014,17 @@ public:
 				{{0, 5, 0, 1, 0, 1}, {1.0, 1.0, 1.0}}
 			};
 
-			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+			std::vector<std::pair<size_t, double>> points_x_delimeters{
 				{1, 1.0},
 				{3, 1.0},
 				{3, 1.0},
 				{3, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+			std::vector<std::pair<size_t, double>> points_y_delimeters{
 				{2, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+			std::vector<std::pair<size_t, double>> points_z_delimeters{
 				{2, 1.0},
 			};
 
@@ -2057,7 +2058,7 @@ public:
 			size_t additional_y = 5;
 			size_t additional_z = 8;
 
-			std::vector<std::array<double_t, 3>> points{
+			std::vector<std::array<double, 3>> points{
 				{-1.41421, -1.41421, 0.0}, {-0.3473,  -1.96962, 0.0}, {0.0, -2.0, 0.0}, {0.3473,  -1.96962, 0.0}, {1.41421, -1.41421, 0.0},
 				{-1.96962, -0.3473,  0.0}, {-0.70711, -0.70711, 0.0}, {0.0, -1.0, 0.0}, {0.70711, -0.70711, 0.0}, {1.96962, -0.3473,  0.0},
 				{-2.0,      0.0,     0.0}, {-1.0,      0.0,     0.0}, {0.0,  0.0, 0.0}, {1.0,      0.0,     0.0}, {2.0,      0.0,     0.0},
@@ -2112,19 +2113,19 @@ public:
 				{{0, 4, 0, 4, 0, 7}, {1.0, 1.0, 1.0}}
 			};
 
-			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+			std::vector<std::pair<size_t, double>> points_x_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+			std::vector<std::pair<size_t, double>> points_y_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+			std::vector<std::pair<size_t, double>> points_z_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 				{2, 1.0},
@@ -2165,7 +2166,7 @@ public:
 			size_t additional_y = 5;
 			size_t additional_z = 5;
 
-			std::vector<std::array<double_t, 3>> points{
+			std::vector<std::array<double, 3>> points{
 				{-10.0, -10.0, -10.0}, {-5.0, -10.0, -10.0}, {0.0, -10.0, -10.0}, {5.0, -10.0, -10.0}, {10.0, -10.0, -10.0},
 				{-10.0,  -5.0, -10.0}, {-5.0,  -5.0, -10.0}, {0.0,  -5.0, -10.0}, {5.0,  -5.0, -10.0}, {10.0,  -5.0, -10.0},
 				{-10.0,   0.0, -10.0}, {-5.0,   0.0, -10.0}, {0.0,   0.0, -10.0}, {5.0,   0.0, -10.0}, {10.0,   0.0, -10.0},
@@ -2202,19 +2203,19 @@ public:
 				{{0, 4, 0, 4, 0, 4}, {1.0, 1.0, 1.0}}
 			};
 
-			std::vector<std::pair<size_t, double_t>> points_x_delimeters{
+			std::vector<std::pair<size_t, double>> points_x_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_y_delimeters{
+			std::vector<std::pair<size_t, double>> points_y_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
 			};
-			std::vector<std::pair<size_t, double_t>> points_z_delimeters{
+			std::vector<std::pair<size_t, double>> points_z_delimeters{
 				{1, 1.0},
 				{1, 1.0},
 				{1, 1.0},
@@ -2254,4 +2255,5 @@ public:
 			Assert::Fail();
 		}
 	};
+
 }

@@ -1,39 +1,39 @@
 #include "pch.h"
 #include "Potential.h"
 
-auto Potential::get_at_2D(const double_t& x
-                        , const double_t& y
-                        , const double_t& z
-                        , const double_t& t) const -> vector3D {
+auto Potential::get_at_2D(const double& x
+                        , const double& y
+                        , const double& z
+                        , const double& t) const -> vector3D {
     return vector3D();
 }
 
-auto Potential::get_at_2D(const double_t& x
-                        , const double_t& y
-                        , const double_t& z
+auto Potential::get_at_2D(const double& x
+                        , const double& y
+                        , const double& z
                         , const size_t& time_index) const -> vector3D {
     return vector3D();
 }
 
-auto Potential::get_at_3D(const double_t& x
-                        , const double_t& y
-                        , const double_t& z
-                        , const double_t& t) const -> vector3D {
+auto Potential::get_at_3D(const double& x
+                        , const double& y
+                        , const double& z
+                        , const double& t) const -> vector3D {
     return vector3D();
 }
 
-auto Potential::get_at_3D(const double_t& x
-                        , const double_t& y
-                        , const double_t& z
+auto Potential::get_at_3D(const double& x
+                        , const double& y
+                        , const double& z
                         , const size_t& time_index) const -> vector3D {
     return vector3D();
 }
 
 auto
-Potential::get_at(double_t x
-                , double_t y
-                , double_t z
-                , double_t t) const -> vector3D {
+Potential::get_at(double x
+                , double y
+                , double z
+                , double t) const -> vector3D {
     vector3D sln{};
     try {
 
@@ -45,9 +45,9 @@ Potential::get_at(double_t x
 }
 
 auto 
-Potential::get_at(double_t x
-                , double_t y
-                , double_t z
+Potential::get_at(double x
+                , double y
+                , double z
                 , size_t time_index) const -> vector3D {
     vector3D sln{};
     try {

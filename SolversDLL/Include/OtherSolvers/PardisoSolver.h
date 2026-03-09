@@ -41,7 +41,7 @@ private:
 public:
 	PardisoSolver() { define_default_iparm(); }
 
-	PardisoSolver(const double_t& eps
+	PardisoSolver(const double& eps
 				, const uint32_t& max_iter) { 
 		this->_eps = eps; 
 		this->_max_iter = max_iter; 
@@ -51,7 +51,7 @@ public:
 	PardisoSolver(MKL_INT* iparam) { set_param(iparam); }
 	
 	PardisoSolver(MKL_INT* iparam
-				, const double_t& eps
+				, const double& eps
 				, const uint32_t& max_iter) { 
 		this->_eps = eps; 
 		this->_max_iter = max_iter; 
@@ -63,7 +63,7 @@ public:
 	auto solve(SparseMatrix& A
 			 , Vector& b) -> Vector override;
 
-	inline void change_eps(const double_t& eps) noexcept override { }
+	inline void change_eps(const double& eps) noexcept override { }
 	inline void change_max_iter(const uint32_t& max_iter) noexcept override { }
 	inline void set_param(MKL_INT* iparam) { for (MKL_INT i = 0; i < 64; ++i) { _iparm[i] = *iparam; iparam++; } };
 };

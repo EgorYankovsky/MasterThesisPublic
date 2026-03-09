@@ -101,7 +101,7 @@ void FEM::generate_matrix_Mrr(const SparseMatrix& template_matrix, SparseMatrix&
     }
 }
 
-void FEM::generate_vector(const double_t& t, Vector& generated) {
+void FEM::generate_vector(const double& t, Vector& generated) {
     decltype(auto) local_elements_size = _mesh->elements_indexes().size();
     for (size_t i(0); i < local_elements_size; ++i) {
         decltype(auto) local_element = _mesh->element_indexes(i);
@@ -114,7 +114,7 @@ void FEM::generate_vector(const double_t& t, Vector& generated) {
     }
 }
 
-auto FEM::generate_vector(double_t loop_radius, double_t J_value) -> Vector
+auto FEM::generate_vector(double loop_radius, double J_value) -> Vector
 {
     return Vector();
 }
@@ -124,7 +124,7 @@ void FEM::solve() {
     else solve_elliptical();
 }
 
-void FEM::commit_boundary_conditions(SparseMatrix& M, Vector& v, const double_t& t) {
+void FEM::commit_boundary_conditions(SparseMatrix& M, Vector& v, const double& t) {
     decltype(auto) borders = _mesh->borders();
     decltype(auto) points = _mesh->points();
     for (const auto& border : borders) {

@@ -6,7 +6,7 @@ class SOLVERS_API LULOS final : public ISparseMatrixSolver {
 private:
 	void jacobi_preconditioning(SparseMatrix&
 							  , Vector&
-							  , const std::vector<double_t>&);
+							  , const std::vector<double>&);
 
 	void partitial_lu(SparseMatrix& A);
 	
@@ -17,7 +17,7 @@ private:
 				, const Vector& b) -> Vector;
 public:
 	LULOS() {}
-	LULOS(const double_t& eps
+	LULOS(const double& eps
 		, const uint32_t& max_iter) { _eps = eps; _max_iter = max_iter; }
 	~LULOS() {}
 
