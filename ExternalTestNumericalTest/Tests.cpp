@@ -1,7 +1,37 @@
 #include "TestsHeader.h"
 
-#pragma region ScalarTests
+
 auto 
+Tests::get_solution_at_point(std::shared_ptr<ISpaceMesh> mesh
+						   , std::shared_ptr<INumericalMethod> num_test
+						   , std::shared_ptr<IPoint> point
+						   , const double& t) -> std::shared_ptr<IPoint> {
+
+	//decltype(auto) p_indexes = mesh->get_points_indexes(point);
+	decltype(auto) e_indexes = mesh->get_edges_indexes(point);
+	decltype(auto) sln = num_test->get_solution();
+	std::vector<double> q{};
+	std::vector<Edge> selected_edges{};
+	for (const auto& indx : e_indexes) q.push_back(sln[0](indx)); // Warning! Just first time layer.
+	for (const auto& indx : e_indexes) selected_edges.push_back(mesh->edge(indx));
+	std::vector<std::shared_ptr<IPoint>> selected_points
+	{
+		 mesh->point(selected_edges[0].p1_index),  mesh->point(selected_edges[0].p2_index),
+		 mesh->point(selected_edges[3].p1_index),  mesh->point(selected_edges[3].p2_index),
+		 mesh->point(selected_edges[8].p1_index),  mesh->point(selected_edges[8].p2_index),
+		 mesh->point(selected_edges[11].p1_index), mesh->point(selected_edges[11].p2_index),
+	};
+	decltype(auto) elem = mesh->get_element_at(point);
+	decltype(auto) ans = elem->count_vector(q, selected_points, point);
+	std::cout << std::scientific << std::setprecision(15) << ans[0] << " " << ans[1] << " " << ans[2] << std::endl;
+	return std::make_shared<PointXYZ>(ans[0], ans[1], ans[2]);
+}
+
+
+
+#pragma region ScalarTests
+
+auto
 Tests::scalar_test_buffer_generator(const double& gen_r_min, const double& gen_r_max
 							      , const size_t& delims_r
 							      , const double& gen_z_min, const double& gen_z_max

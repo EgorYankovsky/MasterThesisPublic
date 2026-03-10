@@ -85,13 +85,14 @@ test_vector_hexahed() {
 			{0.0, 0.5, 0.0}, {0.5, 0.5, 0.0}, {1.0, 0.5, 0.0},
 			{0.0, 1.0, 0.0}, {0.5, 1.0, 0.0}, {1.0, 1.0, 0.0},
 
-			{0.0, 0.0, 0.5}, {0.5, 0.0, 0.5}, {1.0, 0.0, 0.5},
-			{0.0, 0.5, 0.5}, {0.5, 0.5, 0.5}, {1.0, 0.5, 0.5},
-			{0.0, 1.0, 0.5}, {0.5, 1.0, 0.5}, {1.0, 1.0, 0.5},
+			{0.25, 0.25, 0.5}, {0.5, 0.25, 0.5}, {0.75, 0.25, 0.5},
+			{0.25, 0.5, 0.5}, {0.5, 0.5, 0.5}, {0.75, 0.5, 0.5},
+			{0.25, 0.75, 0.5}, {0.5, 0.75, 0.5}, {0.75, 0.75, 0.5},
 
 			{0.0, 0.0, 1.0}, {0.5, 0.0, 1.0}, {1.0, 0.0, 1.0},
 			{0.0, 0.5, 1.0}, {0.5, 0.5, 1.0}, {1.0, 0.5, 1.0},
 			{0.0, 1.0, 1.0}, {0.5, 1.0, 1.0}, {1.0, 1.0, 1.0},
+
 		},
 
 		1,
@@ -128,9 +129,9 @@ test_vector_hexahed() {
 	decltype(auto) mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(*mesh_buffer);
 	decltype(auto) mesh = mesh_generator->generate();
 
-	auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 2.0, 2.0, 2.0 }; });
+	auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, z, x }; });
 	
-	std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 2.0, 2.0, 2.0 }; }) };
+	std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, z, x }; }) };
 
 	// Time parameters
 	//auto initial_condition = [](double x, double y, double z, double t) -> vector3D { return vector3D{ 2.0, 2.0, 2.0 }; };
@@ -151,7 +152,13 @@ test_vector_hexahed() {
 	num_fem_solver.set_solver(slvr);
 	num_fem_solver.solve();
 	decltype(auto) sln = num_fem_solver.get_solution();
+	for (size_t ii(0); ii < sln[0].get_size(); ++ii)
+		std::cout << std::scientific << std::setprecision(15) << sln[0](ii) << std::endl;
 	
+	decltype(auto) pp = std::make_shared<PointXYZ>(0.42, 0.3, 0.65);
+	decltype(auto) ans = Tests::get_solution_at_point(mesh, 
+		std::make_shared<VectorFEM>(num_fem_solver), pp, 0.0);
+
 	size_t time_index(0);
 	if (sln.size() != times.size()) std::cout << "Full shit, maan" << std::endl;
 	for (const auto& v : sln) {

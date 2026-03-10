@@ -40,6 +40,13 @@ using function3D = std::function<vector3D(double, double, double, double)>;
 namespace Tests {
 	const std::string _test_output_path = "..\\Data\\Output\\EquationTests\\";
 
+	// Just test method. Should be implemented into direct task class.
+	[[maybe_unused]]
+	auto get_solution_at_point(std::shared_ptr<ISpaceMesh>
+							 , std::shared_ptr<INumericalMethod>
+							 , std::shared_ptr<IPoint>
+							 , const double&) -> std::shared_ptr<IPoint>;
+
 #pragma region ScalarTests
 
 	template <typename T>

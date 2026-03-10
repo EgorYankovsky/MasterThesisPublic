@@ -333,9 +333,9 @@ MeshElements::Hexahedron::count_vector(const std::vector<double>& q
 																	_x, _y, _z);
 
 	
-	double eps = p->x;
-	double eta = p->y;
-	double zeta = p->z;
+	double eps = locals[0];
+	double eta = locals[1];
+	double zeta = locals[2];
 
 	std::array<std::array<double, 3>, 3> J_1 =
 	{

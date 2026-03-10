@@ -94,7 +94,8 @@ BasisFunctions::q12h(const std::vector<double>& q
 	}
 	J::SetValues(_x, _y, _z);
 	
-	decltype(auto) inverse_Jacobian = coordinates_converter::Jacobian::find_inverse(eps, eta, zeta, _x, _y, _z);
+	throw std::exception("Not implemented");
+	//decltype(auto) inverse_Jacobian = coordinates_converter::Jacobian::find_inverse(eps, eta, zeta, _x, _y, _z);
 	vector ans{ 0.0, 0.0, 0.0 };
 
 	for (int i = 0; i < 12; ++i) {
@@ -102,9 +103,9 @@ BasisFunctions::q12h(const std::vector<double>& q
 		decltype(auto) phi = vector{ BasisFunction::get_at(i)[0](eps, eta, zeta),
 									 BasisFunction::get_at(i)[1](eps, eta, zeta),
 									 BasisFunction::get_at(i)[2](eps, eta, zeta) };
-		decltype(auto) psiVector = mv_multiplication(inverse_Jacobian, phi);
+		//decltype(auto) psiVector = mv_multiplication(inverse_Jacobian, phi);
 		decltype(auto) q_i = q[index];
-		ans[0] += q_i * psiVector[0]; ans[1] += q_i * psiVector[1]; ans[2] += q_i * psiVector[2];
+		//ans[0] += q_i * psiVector[0]; ans[1] += q_i * psiVector[1]; ans[2] += q_i * psiVector[2];
 	}
 
 	return ans;

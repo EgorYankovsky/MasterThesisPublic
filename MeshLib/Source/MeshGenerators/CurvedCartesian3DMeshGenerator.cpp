@@ -260,7 +260,8 @@ CurvedCartesian3DMeshGenerator::generate_borders() {
         for (size_t j(0); j < nx - 1; ++j) {
             decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
                 area_num++,
-                std::array<size_t, 4> {i* (2 * nx - 1) + j,
+                std::array<size_t, 4> {
+                i* (2 * nx - 1) + j,
                 i* (2 * nx - 1) + j + nx - 1,
                 i* (2 * nx - 1) + j + nx,
                 i* (2 * nx - 1) + j + nx + nx - 1});
@@ -272,13 +273,13 @@ CurvedCartesian3DMeshGenerator::generate_borders() {
         area_num = (nx - 1) * (ny - 1) * i;
         for (size_t j(0); j < nx - 1; ++j) {
             decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
-                area_num,
-                std::array<size_t, 4> {i* (rxy + nxny) + j,
+                area_num++,
+                std::array<size_t, 4> {
+                i* (rxy + nxny) + j,
                 i* (rxy + nxny) + j + rxy,
                 i* (rxy + nxny) + j + rxy + 1,
                 i* (rxy + nxny) + j + rxy + nxny});
             _mesh->_borders.push_back(brdr);
-            area_num += nx - 1;
         }
     }
     area_num = 0;
@@ -287,11 +288,13 @@ CurvedCartesian3DMeshGenerator::generate_borders() {
         area_num = (nx - 1) * (ny - 1) * i;
         for (size_t j(0); j < ny - 1; ++j) {
             decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
-                area_num++,
-                std::array<size_t, 4> {nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1),
+                area_num,
+                std::array<size_t, 4> {
+                nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1),
                 rxy + i * (rxy + nxny) + j * nx,
                 rxy + nx + i * (rxy + nxny) + j * nx,
                 rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1)});
+            area_num += nx - 1;
             _mesh->_borders.push_back(brdr);
         }
     }
@@ -301,22 +304,23 @@ CurvedCartesian3DMeshGenerator::generate_borders() {
         for (size_t j = 0; j < nx - 1; ++j) {
             decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
                 area_num++,
-                std::array<size_t, 4> {(nz - 1)* (rxy + nxny) + j + i * (2 * nx - 1),
+                std::array<size_t, 4> {
+                (nz - 1)* (rxy + nxny) + j + i * (2 * nx - 1),
                 (nz - 1)* (rxy + nxny) + nx - 1 + j + i * (2 * nx - 1),
                 (nz - 1)* (rxy + nxny) + nx + j + i * (2 * nx - 1),
                 (nz - 1)* (rxy + nxny) + nx + nx - 1 + j + i * (2 * nx - 1)});
             _mesh->_borders.push_back(brdr);
-
         }
 
-    area_num = nx - 1;
+    area_num = (nx - 1) * (ny - 2) + 1;
     // X1Z
     for (size_t i(0); i < nz - 1; ++i) {
-        area_num = i * (nx - 1) * (ny - 1) + nx - 2;
+        area_num = i * (nx - 1) * (ny - 1) + (nx - 1) * (ny - 2);
         for (size_t j(0); j < nx - 1; ++j) {
             decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
-                area_num,
-                std::array<size_t, 4> {(ny - 1)* nx + (ny - 1) * (nx - 1) + j + i * (rxy + nxny),
+                area_num++,
+                std::array<size_t, 4> {
+                (ny - 1)* nx + (ny - 1) * (nx - 1) + j + i * (rxy + nxny),
                 (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny - 1 + j + i * (rxy + nxny),
                 (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + i * (rxy + nxny),
                 (ny - 1)* nx + (ny - 1) * (nx - 1) + nxny + j + rxy + i * (rxy + nxny)});
@@ -325,21 +329,22 @@ CurvedCartesian3DMeshGenerator::generate_borders() {
             //rxy + nx + i * (rxy + nxny) + j * nx + nx - 1,
             //rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1});
             _mesh->_borders.push_back(brdr);
-            area_num += nx - 1;
         }
     }
 
-    area_num = (nx - 1) * (ny - 2) + 1;
+    area_num = nx - 1;
     // 1YZ
     for (size_t i(0); i < nz - 1; ++i) {
-        area_num = i * (nx - 1) * (ny - 1) + (nx - 1) * (ny - 2);
+        area_num = i * (nx - 1) * (ny - 1) + nx - 2;
         for (size_t j(0); j < ny - 1; ++j) {
             decltype(auto) brdr = std::make_shared<Border3D>(1, 1,
-                area_num++,
-                std::array<size_t, 4> {nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1,
+                area_num,
+                std::array<size_t, 4> {
+                nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1,
                 rxy + i * (rxy + nxny) + j * nx + nx - 1,
                 rxy + nx + i * (rxy + nxny) + j * nx + nx - 1,
                 rxy + nxny + nx - 1 + i * (rxy + nxny) + j * (2 * nx - 1) + nx - 1});
+            area_num += nx - 1;
 
             //std::array<size_t, 4> {(ny - 1)* nx + (ny - 1) * (nx - 1) + j + i * (rxy + nxny),
             //(ny - 1)* nx + (ny - 1) * (nx - 1) + nxny - 1 + j + i * (rxy + nxny),

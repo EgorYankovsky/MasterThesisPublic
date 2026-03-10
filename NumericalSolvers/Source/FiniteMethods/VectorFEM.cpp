@@ -253,17 +253,17 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
                 if (commited_edges.find(index) == commited_edges.end()) {
                     decltype(auto) boundary_element = areas[conv_border->element_index];
 
-                    decltype(auto) p11 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[5]].p1_index]);
-                    decltype(auto) p12 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[5]].p2_index]);
+                    decltype(auto) p11 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[4]].p1_index]);
+                    decltype(auto) p12 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[4]].p2_index]);
                     
-                    decltype(auto) p21 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[7]].p1_index]);
-                    decltype(auto) p22 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[7]].p2_index]);
+                    decltype(auto) p21 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[6]].p1_index]);
+                    decltype(auto) p22 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[6]].p2_index]);
                     
-                    decltype(auto) p31 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[6]].p1_index]);
-                    decltype(auto) p32 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[6]].p2_index]);
+                    decltype(auto) p31 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[5]].p1_index]);
+                    decltype(auto) p32 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[5]].p2_index]);
                     
-                    decltype(auto) p41 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[8]].p1_index]);
-                    decltype(auto) p42 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[8]].p2_index]);
+                    decltype(auto) p41 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[7]].p1_index]);
+                    decltype(auto) p42 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[7]].p2_index]);
                     
 
                     std::array<double, 8> _x { p11->x, p31->x,
@@ -282,9 +282,9 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
                                                  p22->z, p42->z };
 
 
-                    decltype(auto) it = std::find(boundary_element.begin() + 1, boundary_element.end(), index) - (boundary_element.begin() + 1);
+                    decltype(auto) it = std::find(boundary_element.begin(), boundary_element.end(), index) - (boundary_element.begin());
                     switcher(it);
-
+                    std::cout << it << std::endl;
                     vector3D w;
                     vector3D local_vars;
                     switch (it) {
@@ -294,14 +294,14 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
                     case 3: local_vars = { 0.0,  1.0,  1.0 }; w = { 1.0, 0.0, 0.0 }; break;
 
                     case 4: local_vars = { -1.0, 0.0, -1.0 }; w = { 0.0, 1.0, 0.0 }; break;
-                    case 5: local_vars = { 1.0, 0.0, -1.0 }; w = { 0.0, 1.0, 0.0 }; break;
+                    case 5: local_vars = {  1.0, 0.0, -1.0 }; w = { 0.0, 1.0, 0.0 }; break;
                     case 6: local_vars = { -1.0, 0.0,  1.0 }; w = { 0.0, 1.0, 0.0 }; break;
-                    case 7: local_vars = { 1.0, 0.0,  1.0 }; w = { 0.0, 1.0, 0.0 }; break;
+                    case 7: local_vars = {  1.0, 0.0,  1.0 }; w = { 0.0, 1.0, 0.0 }; break;
 
                     case 8:  local_vars = { -1.0, -1.0, 0.0 }; w = { 0.0, 0.0, 1.0 }; break;
-                    case 9:  local_vars = { 1.0, -1.0, 0.0 }; w = { 0.0, 0.0, 1.0 }; break;
+                    case 9:  local_vars = {  1.0, -1.0, 0.0 }; w = { 0.0, 0.0, 1.0 }; break;
                     case 10: local_vars = { -1.0,  1.0, 0.0 }; w = { 0.0, 0.0, 1.0 }; break;
-                    case 11: local_vars = { 1.0,  1.0, 0.0 }; w = { 0.0, 0.0, 1.0 }; break;
+                    case 11: local_vars = {  1.0,  1.0, 0.0 }; w = { 0.0, 0.0, 1.0 }; break;
                     default: throw new std::exception("You've lost.");
                     }
 
@@ -317,7 +317,7 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
                                                                          0.5 * (p1->y + p2->y),
                                                                          0.5 * (p1->z + p2->z) };
 
-
+                    J::SetValues(_x, _y, _z);
                     std::array<std::array <double, 3>, 3> Jt =
                     {
                         {
