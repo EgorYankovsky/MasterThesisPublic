@@ -103,3 +103,28 @@ auto
 CylindricalMesh::get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double {
 	throw std::exception("Not implemented");
 }
+
+auto 
+CylindricalMesh::get_element_at(std::shared_ptr<IPoint> pnt) const -> std::shared_ptr<MeshElements::IMeshElement> {
+	decltype(auto) flog = std::make_shared<FileLogger>();
+	try {
+		double r(0.0); double z(0.0);
+		decltype(auto) point_as_rz = std::dynamic_pointer_cast<PointRZ>(pnt);
+		decltype(auto) point_as_xyz = std::dynamic_pointer_cast<PointXYZ>(pnt);
+		if (point_as_rz) { r = point_as_rz->r; z = point_as_rz->z; }
+		else if (point_as_xyz) {
+			double x = point_as_xyz->x;
+			double y = point_as_xyz->y;
+			r = sqrt(x * x + y * y);
+			z = point_as_xyz->z;
+		}
+		else throw std::exception("NN point type");
+		decltype(auto) r_index = binary_search_interval(r, _r);
+		decltype(auto) z_index = binary_search_interval(z, _z);
+		decltype(auto) indx = z_index * (_r.size() - 1) + r_index;
+		return _elements[indx];
+	}
+	catch (const std::exception& ex) {
+		flog->write_alert_message(ex.what());
+	}
+}

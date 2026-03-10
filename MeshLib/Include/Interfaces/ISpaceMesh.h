@@ -59,4 +59,5 @@ public:
 	virtual auto get_points_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t>& = 0;
 	virtual auto get_edges_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t>& = 0;
 	virtual auto get_sigma_at(std::shared_ptr<IPoint>) const -> double = 0;
+	virtual auto get_element_at(std::shared_ptr<IPoint>) const -> std::shared_ptr<MeshElements::IMeshElement> = 0;
 };

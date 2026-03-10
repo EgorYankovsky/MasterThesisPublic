@@ -157,3 +157,20 @@ MeshElements::Rectangle::generate_vector(const std::vector<std::shared_ptr<IPoin
 		return Vector(4);
 	}
 }
+
+auto 
+MeshElements::Rectangle::count_scalar(const std::vector<double>& q
+									, const std::vector<std::shared_ptr<IPoint>>& points
+									, std::shared_ptr<IPoint> point) -> double {
+	
+	decltype(auto) p = std::dynamic_pointer_cast<PointRZ>(point);
+	decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(points[0]);
+	decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(points[3]);
+
+	decltype(auto) tau_r = (p->r - p0->r) / (p3->r - p0->r);
+	decltype(auto) tau_z = (p->z - p0->z) / (p3->z - p0->z);
+
+
+	return q[0] * w_(tau_r) * w_(tau_z) + q[1] * w(tau_r) * w_(tau_z) +
+		   q[2] * w_(tau_r) * w(tau_z) + q[3] * w(tau_r) * w(tau_z);
+}

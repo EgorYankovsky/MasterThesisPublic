@@ -112,3 +112,34 @@ auto
 CartesianMesh::get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double {
 	throw std::exception("Not implemented");
 }
+
+auto 
+CartesianMesh::get_element_at(std::shared_ptr<IPoint> pnt) const -> std::shared_ptr<MeshElements::IMeshElement> {
+
+	decltype(auto) flog = std::make_shared<FileLogger>();
+	try {
+		double x(0.0); double y(0.0); double z(0.0);
+		decltype(auto) point_as_rz = std::dynamic_pointer_cast<PointRZ>(pnt);
+		decltype(auto) point_as_xyz = std::dynamic_pointer_cast<PointXYZ>(pnt);
+		if (point_as_rz) { throw std::exception("Failed to convert point at CartesianMesh::get_edges_indexes."); }
+		else if (point_as_xyz) {
+			x = point_as_xyz->x;
+			y = point_as_xyz->y;
+			z = point_as_xyz->z;
+		}
+		else throw std::exception("NN point type");
+		decltype(auto) x_index = binary_search_interval(x, _x);
+		decltype(auto) y_index = binary_search_interval(y, _y);
+		decltype(auto) z_index = binary_search_interval(z, _z);
+
+		decltype(auto) nx = (_x.size() - 1);
+		decltype(auto) nxy = nx * (_y.size() - 1);
+
+		auto element_index = x_index + y_index * (_x.size() - 1) + z_index * nxy;
+
+		return _elements[element_index];
+	}
+	catch (const std::exception& ex) {
+		flog->write_alert_message(ex.what());
+	}
+}

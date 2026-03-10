@@ -1,3 +1,4 @@
+#include "pch.h"
 #include "Include/CoordinatesConverter.h"
 
 inline static double coordinates_converter::dxde(const double& var_eps, const double& nu, const double& khi, const cube& x) {

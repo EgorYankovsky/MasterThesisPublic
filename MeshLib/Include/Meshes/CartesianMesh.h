@@ -90,6 +90,7 @@ public:
 	auto get_points_indexes(std::shared_ptr<IPoint> pnt) const -> const std::vector<size_t> & override;
 	auto get_edges_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t> & override;
 	auto get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double override;
+	auto get_element_at(std::shared_ptr<IPoint>) const -> std::shared_ptr<MeshElements::IMeshElement>;
 
 	friend class IMeshGenerator;
 	friend class SimpleCartesian3DMeshGenerator;

@@ -110,3 +110,52 @@ CartesianHexahedronMesh::get_edges_indexes(std::shared_ptr<IPoint> pnt) const ->
 	}
 	throw std::exception("Out of elements range");
 }
+
+auto 
+CartesianHexahedronMesh::get_element_at(std::shared_ptr<IPoint> pnt) const -> std::shared_ptr<MeshElements::IMeshElement> {
+	decltype(auto) flog = std::make_shared<FileLogger>();
+	try {
+		decltype(auto) point_as_rz = std::dynamic_pointer_cast<PointRZ>(pnt);
+		decltype(auto) point_as_xyz = std::dynamic_pointer_cast<PointXYZ>(pnt);
+		if (point_as_rz) { throw std::exception("Failed to convert point at CartesianHexahedronMesh::get_edges_indexes."); }
+		else if (!point_as_rz && !point_as_xyz) throw std::exception("NN point type");
+
+		size_t i(0);
+		for (const auto& el : _elements_indexes) {
+
+			decltype(auto) p01 = std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[4]].p1_index]);
+			decltype(auto) p02 = std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[4]].p2_index]);
+			
+			decltype(auto) p11 = std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[6]].p1_index]);
+			decltype(auto) p12 = std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[6]].p2_index]);
+
+			decltype(auto) p21 = std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[5]].p1_index]);
+			decltype(auto) p22 = std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[5]].p2_index]);
+
+			decltype(auto) p31 = std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[7]].p1_index]);
+			decltype(auto) p32 = std::dynamic_pointer_cast<PointXYZ>(_points[_edges[el[7]].p2_index]);
+
+
+			std::array<double, 8> _x { p01->x, p21->x, p11->x, p31->x,
+									   p02->x, p22->x, p12->x, p32->x };
+			
+			std::array<double, 8> _y { p01->y, p21->y, p11->y, p31->y,
+									   p02->y, p22->y, p12->y, p32->y };
+			
+			std::array<double, 8> _z { p01->z, p21->z, p11->z, p31->z,
+									   p02->z, p22->z, p12->z, p32->z };
+
+			decltype(auto) locals = coordinates_converter::convert_from_xyz(point_as_xyz->x, 
+																			point_as_xyz->y, 
+																			point_as_xyz->z,
+																			_x, _y, _z);
+			if (abs(locals[0]) <= 1.0 && abs(locals[1]) <= 1.0 && abs(locals[2]) <= 1.0)
+				return _elements[i];
+			++i;
+		}
+
+	}
+	catch (const std::exception& ex) {
+		flog->write_alert_message(ex.what());
+	}
+}

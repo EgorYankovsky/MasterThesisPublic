@@ -51,6 +51,9 @@ namespace MeshElements {
 	using function3D = std::function<vector3D(double, double, double, double)>;
 
 	class IMeshElement {
+	protected:
+		auto w(const double& tau) -> double { return tau; }
+		auto w_(const double& tau) -> double { return 1.0 - tau; }
 	public:
 		~IMeshElement() = default;
 

@@ -5,6 +5,10 @@
 #include "Include/BasisFunctions.h"
 
 using J = JacobiMatrix;
+using vector = std::array<double, 3>;
+using matrix = std::array<std::array<double, 3>, 3>;
+using cube = std::array<double, 8>;
+
 
 namespace MeshElements {
 	class MESHES_API Hexahedron final : public IMeshElement {

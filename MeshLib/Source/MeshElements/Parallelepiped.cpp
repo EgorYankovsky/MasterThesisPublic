@@ -178,3 +178,24 @@ MeshElements::Parallelepiped::generate_vector(const std::vector<std::shared_ptr<
 		return Vector(12);
 	}
 }
+
+auto 
+MeshElements::Parallelepiped::count_vector(const std::vector<double>& q
+										 , const std::vector<std::shared_ptr<IPoint>>& points
+										 , std::shared_ptr<IPoint> point) -> std::array<double, 3> {
+	
+	decltype(auto) p = std::dynamic_pointer_cast<PointXYZ>(point);
+	decltype(auto) p0 = std::dynamic_pointer_cast<PointXYZ>(points[0]);
+	decltype(auto) p7 = std::dynamic_pointer_cast<PointXYZ>(points[7]);
+
+	decltype(auto) tau_x = (p->x - p0->x) / (p7->x - p0->x);
+	decltype(auto) tau_y = (p->y - p0->y) / (p7->y - p0->y);
+	decltype(auto) tau_z = (p->z - p0->z) / (p7->z - p0->z);
+
+	return std::array<double, 3> {q[0] * w_(tau_y)* w_(tau_z) + q[1] * w(tau_y) * w_(tau_z) +
+								  q[2] * w_(tau_y) * w(tau_z) + q[3] * w(tau_y) * w(tau_z),
+								  q[4] * w_(tau_x)* w_(tau_z) + q[5] * w(tau_x) * w_(tau_z) +
+								  q[6] * w_(tau_x) * w(tau_z) + q[7] * w(tau_x) * w(tau_z),
+								  q[8] * w_(tau_x)* w_(tau_y) + q[9] * w(tau_x) * w_(tau_y) +
+								  q[10] * w_(tau_x) * w(tau_y) + q[11] * w(tau_x) * w(tau_y)};	
+}
