@@ -171,6 +171,7 @@ test_vector_hexahed() {
 }
 
 int main() {
-	test_vector_hexahed();
+	Tests::hex_v_e_test_trigonometric_isoparametric_mesh();
+	//test_vector_hexahed();
 	return 0;
 }

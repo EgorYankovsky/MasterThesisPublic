@@ -1812,17 +1812,17 @@ Tests::vector_test_buffer_generator(const double& gen_x_min, const double& gen_x
 								  , const double& gen_z_min, const double& gen_z_max, const size_t& delims_z) -> std::shared_ptr<SimpleCartesian3DBuffer> {
 	decltype(auto) mesh_buffer = std::make_shared<SimpleCartesian3DBuffer>(
 		std::vector<double> {gen_x_min, gen_x_max},								// x
-		std::vector<std::pair<size_t, double>> { {delims_x, 1.0}, },				// x delim
+		std::vector<std::pair<size_t, double>> { {delims_x, 1.0}, },			// x delim
 		std::vector<double> {gen_y_min, gen_y_max},								// y
-		std::vector<std::pair<size_t, double>> { {delims_y, 1.0}, },				// y delim
+		std::vector<std::pair<size_t, double>> { {delims_y, 1.0}, },			// y delim
 		std::vector<double> {gen_z_min, gen_z_max},								// z
 		std::vector<std::pair<size_t, double>> { {delims_z, 1.0}},				// z delim
-		1,																			// unique areas amount
-		std::vector<field3D>{														// areas descript
+		1,																		// unique areas amount
+		std::vector<field3D>{													// areas descript
 			{{0, 1, 0, 1, 0, 1}, { 1.0, 1.0, 1.0 }}},
-		6,																			// unique borders amount
+		6,																		// unique borders amount
 		std::vector<std::array<size_t, 8>>{
-		std::array<size_t, 8>{ 1, 1, 0, 1, 0, 1, 0, 0 },							// borders descript
+		std::array<size_t, 8>{ 1, 1, 0, 1, 0, 1, 0, 0 },						// borders descript
 		std::array<size_t, 8>{ 1, 1, 0, 1, 0, 1, 1, 1 },
 		std::array<size_t, 8>{ 1, 1, 0, 1, 0, 0, 0, 1 },
 		std::array<size_t, 8>{ 1, 1, 0, 1, 1, 1, 0, 1 },
@@ -4995,6 +4995,586 @@ Tests::v_p_test_trigonometric_xyzt(const std::string& file_name) {
 		std::cout << "Test Tests::v_p_test_trigonometric_xyzt failed: " << std::endl;
 		std::cout << ex.what() << std::endl;
 	}
+}
+
+#pragma endregion
+
+
+#pragma region VectorHexahedronTests
+
+void 
+Tests::generate_random_points(std::vector<std::shared_ptr<PointXYZ>>& test_points
+							, const size_t& test_points_amount
+							, const std::vector<std::shared_ptr<PointXYZ>>& points) {
+	throw std::exception("Not implemented");
+}
+
+void 
+Tests::generate_random_points(std::vector<std::shared_ptr<PointXYZ>>& test_points
+							, std::vector<double>& times
+							, const size_t& test_points_amount
+							, const std::vector<std::shared_ptr<PointXYZ>>& points
+							, const double& t_min, const double& t_max) {
+	throw std::exception("Not implemented");
+}
+
+auto
+Tests::vector_test_buffer_generator(const std::vector<std::array<double, 3>>& points, 
+									const size_t& delims_x, const size_t& delims_y, const size_t& delims_z) -> std::shared_ptr<CurvedCartesian3DBuffer> {
+	decltype(auto) buff = std::make_shared<CurvedCartesian3DBuffer>(
+		surfaces_x, surfaces_y, surfaces_z,
+		points,
+		fields_amount,
+		fields,
+		std::vector<std::pair<size_t, double>> {{delims_x, 1.0}, {delims_x, 1.0}},
+		std::vector<std::pair<size_t, double>> {{delims_y, 1.0}, {delims_y, 1.0}},
+		std::vector<std::pair<size_t, double>> {{delims_z, 1.0}, {delims_z, 1.0}},
+		borders_amount,
+		borders);
+	return buff;
+}
+
+
+void 
+Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_iterations_amount
+						  , const std::vector<std::array<double, 3>>& points
+						  , const size_t& random_test_points_amount
+						  , std::shared_ptr<function3D> test_u, std::shared_ptr<function3D> right_side
+						  , std::shared_ptr<std::vector<function3D>> BI) {
+
+	size_t delims_x(1), delims_y(1), delims_z(1);
+
+	// Initialize matrix of absolute differences.
+	std::vector<std::vector<std::array<double, 3>>> abs_diffs(tests_iterations_amount);
+	for (size_t i(0); i < tests_iterations_amount; ++i) abs_diffs[i].resize(random_test_points_amount + 2);
+
+	std::vector<std::shared_ptr<PointXYZ>> test_points = {
+		std::make_shared<PointXYZ>(0.3125, 0.3125, 0.3625),
+		std::make_shared<PointXYZ>(0.625, 0.375, 0.525),
+		std::make_shared<PointXYZ>(0.3125, 0.6875, 0.8625),
+		std::make_shared<PointXYZ>(0.6875, 0.3125, 0.8625)
+	};
+	//generate_random_points(test_points, random_test_points_amount,
+	//	gen_x_min, gen_x_max,
+	//	gen_y_min, gen_y_max,
+	//	gen_z_min, gen_z_max);
+
+	// Set Solver.
+	decltype(auto) slvr = std::make_shared<PardisoSolver>();
+
+	output_stream << "Approximation tests." << std::endl;
+	for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
+		output_stream << "Delimeters x: " << delims_x << ". Delimeters y: " << delims_y << ". Delimeters z: " << delims_z << std::endl;
+
+		// Mesh generation.
+		decltype(auto) mesh_buffer = vector_test_buffer_generator(points
+			, delims_x, delims_y, delims_z);
+		decltype(auto) mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(*mesh_buffer);
+		decltype(auto) mesh = mesh_generator->generate();
+
+
+		// Add couple of mesh points to test points.
+		/*
+		if (points.size() == random_test_points_amount) {
+			std::random_device rd;
+			std::mt19937 gen_int(rd());
+			std::uniform_int_distribution<int> dist_ind(0, mesh->points().size() - 1);
+			decltype(auto) p1 = std::dynamic_pointer_cast<PointXYZ>(mesh->point(dist_ind(rd))); points.push_back(p1);
+			decltype(auto) p2 = std::dynamic_pointer_cast<PointXYZ>(mesh->point(dist_ind(rd))); points.push_back(p2);
+		}
+		*/
+
+		// Set numerical solver.
+		decltype(auto) num_fem_solver = VectorFEM::create(mesh
+			, right_side, BI
+			, nullptr_t(), nullptr_t());
+
+		num_fem_solver.set_solver(slvr);
+		num_fem_solver.solve();
+		decltype(auto) sln = num_fem_solver.get_solution();
+
+		for (size_t i(0); i < sln.size(); ++i) {
+			output_stream << "Solution index: " << i << std::endl;
+			for (size_t gg(0); gg < 120; ++gg) output_stream << "-"; output_stream << std::endl;
+			print_latex_template_line<std::string>(output_stream, "R", "Z", "t", "U", "Uh", "|U - Uh|", "|U - Uh|/U");
+			for (size_t j(0); j < test_points.size(); ++j) {
+				decltype(auto) ans = test_u->operator()(test_points[j]->x, test_points[j]->y, test_points[j]->z, 0.0);
+				decltype(auto) ans_numeric = get_solution_at_point(mesh
+					, std::make_shared<VectorFEM>(num_fem_solver)
+					, std::make_shared<PointXYZ>(test_points[j]->x, test_points[j]->y, test_points[j]->z)
+					, 0.0);
+				decltype(auto) conv_ans = std::dynamic_pointer_cast<PointXYZ>(ans_numeric);
+
+
+				/*
+				decltype(auto) edges_indexes = mesh->get_edges_indexes(test_points[j]);
+
+				std::vector<double> q{};
+				std::vector<Edge> selected_edges{ };
+				for (const auto& indx : edges_indexes) q.push_back(sln[i](indx));
+				for (const auto& indx : edges_indexes) selected_edges.push_back(mesh->edge(indx));
+
+				q = { q[0], q[3], q[8], q[11],
+					  q[1], q[2], q[9], q[10],
+					  q[4], q[5], q[6], q[7] };
+
+				std::vector<std::shared_ptr<IPoint>> selected_points
+				{
+					 mesh->point(selected_edges[0].p1_index),  mesh->point(selected_edges[0].p2_index),
+					 mesh->point(selected_edges[3].p1_index),  mesh->point(selected_edges[3].p2_index),
+					 mesh->point(selected_edges[8].p1_index),  mesh->point(selected_edges[8].p2_index),
+					 mesh->point(selected_edges[11].p1_index), mesh->point(selected_edges[11].p2_index),
+				};
+
+				decltype(auto) ans_numeric = BasisFunctions::q12(q, selected_points, points[j]->x, points[j]->y, points[j]->z);
+				*/
+				decltype(auto) abs_diff_curr = std::vector<double>
+				{
+					abs(ans[0] - conv_ans->x),
+					abs(ans[1] - conv_ans->y),
+					abs(ans[2] - conv_ans->z),
+				};
+
+				decltype(auto) rel_diff_curr = std::vector<double>
+				{
+					abs((ans[0] - conv_ans->x) / ans[0]),
+					abs((ans[1] - conv_ans->y) / ans[1]),
+					abs((ans[2] - conv_ans->z) / ans[2]),
+				};
+
+				print_latex_template_line<double>(output_stream,
+					test_points[j]->x, test_points[j]->y, test_points[j]->z, 0.0,
+					ans[0], ans[1], ans[2],
+					conv_ans->x, conv_ans->y, conv_ans->z,
+					abs_diff_curr[0], abs_diff_curr[1], abs_diff_curr[2],
+					rel_diff_curr[0], rel_diff_curr[1], rel_diff_curr[2]);
+
+				abs_diffs[test_iter][j][0] = abs_diff_curr[0];
+				abs_diffs[test_iter][j][1] = abs_diff_curr[1];
+				abs_diffs[test_iter][j][2] = abs_diff_curr[2];
+			}
+			output_stream << std::endl << std::endl;
+		}
+		delims_x *= 2; delims_y *= 2; delims_z *= 2;
+
+
+	}
+}
+
+
+void 
+Tests::hex_v_e_test_constant_default_mesh(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Immutable !!!
+		size_t random_test_points_amount = 4;
+
+		// (2) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; }) };
+
+		// (3) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+						   , default_points
+						   , random_test_points_amount
+						   , test_u, right_side
+						   , std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_e_test_constant_default_mesh failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::hex_v_e_test_linear_default_mesh(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Immutable !!!
+		size_t random_test_points_amount = 4;
+
+		// (2) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, z, x }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, z, x }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, z, x }; }) };
+
+		// (3) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, default_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_e_test_linear_default_mesh failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::hex_v_e_test_quadric_default_mesh(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Immutable !!!
+		size_t random_test_points_amount = 4;
+
+		// (2) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y*y, z*z, x*x }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y*y - 2, z*z - 2, x*x-2 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y * y, z * z, x * x }; }) };
+
+		// (3) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, default_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_e_test_quadric_default_mesh failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::hex_v_e_test_exponential_default_mesh(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Immutable !!!
+		size_t random_test_points_amount = 4;
+
+		// (2) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), exp(z), exp(x) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), exp(z), exp(x) }; }) };
+
+		// (3) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, default_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_e_test_exponential_default_mesh failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::hex_v_e_test_trigonometric_default_mesh(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Immutable !!!
+		size_t random_test_points_amount = 4;
+
+		// (2) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), sin(z), sin(x) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 2.0*sin(y), 2.0 * sin(z), 2.0 * sin(x) }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), sin(z), sin(x) }; }) };
+
+		// (3) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, default_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_e_test_trigonometric_default_mesh failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+
+
+
+void 
+Tests::hex_v_e_test_constant_isoparametric_mesh(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Immutable !!!
+		size_t random_test_points_amount = 4;
+
+		// (2) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; }) };
+
+		// (3) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, isoparametric_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_e_test_constant_default_mesh failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::hex_v_e_test_linear_isoparametric_mesh(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Immutable !!!
+		size_t random_test_points_amount = 4;
+
+		// (2) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, z, x }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, z, x }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y, z, x }; }) };
+
+		// (3) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, isoparametric_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_e_test_linear_default_mesh failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::hex_v_e_test_quadric_isoparametric_mesh(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Immutable !!!
+		size_t random_test_points_amount = 4;
+
+		// (2) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y * y, z * z, x * x }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y * y - 2, z * z - 2, x * x - 2 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ y * y, z * z, x * x }; }) };
+
+		// (3) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, isoparametric_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_e_test_quadric_default_mesh failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::hex_v_e_test_exponential_isoparametric_mesh(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Immutable !!!
+		size_t random_test_points_amount = 4;
+
+		// (2) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), exp(z), exp(x) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 0.0, 0.0, 0.0 }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ exp(y), exp(z), exp(x) }; }) };
+
+		// (3) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, isoparametric_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_e_test_exponential_default_mesh failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+
+}
+
+void 
+Tests::hex_v_e_test_trigonometric_isoparametric_mesh(const std::string& file_name) {
+	try {
+		// (0) Set test parameters.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Immutable !!!
+		size_t random_test_points_amount = 4;
+
+		// (2) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), sin(z), sin(x) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 2.0 * sin(y), 2.0 * sin(z), 2.0 * sin(x) }; });
+		std::vector<function3D> BI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D{ sin(y), sin(z), sin(x) }; }) };
+
+		// (3) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+
+		elliptic_test_engine(output_stream, tests_iterations_amount
+			, isoparametric_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(BI));
+
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_e_test_trigonometric_default_mesh failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+
+void Tests::hex_v_p_test_constant_default_mesh(const std::string& file_name) {
+
+}
+
+void Tests::hex_v_p_test_linear_default_mesh0(const std::string& file_name) {
+
+}
+
+void Tests::hex_v_p_test_linear_default_mesh1(const std::string& file_name) {
+
+}
+
+void Tests::hex_v_p_test_quadric_default_mesh0(const std::string& file_name){
+}
+
+void Tests::hex_v_p_test_quadric_default_mesh1(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_exponential_default_mesh0(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_exponential_default_mesh1(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_trigonometric_default_mesh0(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_trigonometric_default_mesh1(const std::string& file_name){ 
+}
+
+
+// Isoparametric mesh.
+
+void Tests::hex_v_p_test_constant_isoparametric_mesh(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_linear_isoparametric_mesh0(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_linear_isoparametric_mesh1(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_quadric_isoparametric_mesh0(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_quadric_isoparametric_mesh1(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_exponential_isoparametric_mesh0(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_exponential_isoparametric_mesh1(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_trigonometric_isoparametric_mesh0(const std::string& file_name){ 
+}
+
+void Tests::hex_v_p_test_trigonometric_isoparametric_mesh1(const std::string& file_name){ 
 }
 
 #pragma endregion

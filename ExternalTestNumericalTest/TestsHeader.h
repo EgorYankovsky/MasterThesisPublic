@@ -466,4 +466,165 @@ namespace Tests {
 	// A = (y + sin(t), z + sin(t), x + sin(t)); F = (y + sin(t) + cos(t), z + sin(t) + cos(t), x + sin(t) + cos(t))
 	void v_p_test_trigonometric_xyzt(const std::string& file_name = "VectorParabolicTrigonometricXYZT.txt");
 #pragma endregion
+
+
+
+
+#pragma region VectorHexahedronTests
+
+	const size_t surfaces_x = 3;
+	const size_t surfaces_y = 3;
+	const size_t surfaces_z = 3;
+
+	const std::vector<std::array<double, 3>> default_points = {
+		{ 0.0, 0.0, 0.0 }, { 0.5, 0.0, 0.0 }, { 1.0, 0.0, 0.0 },
+		{ 0.0, 0.5, 0.0 }, { 0.5, 0.5, 0.0 }, { 1.0, 0.5, 0.0 },
+		{ 0.0, 1.0, 0.0 }, { 0.5, 1.0, 0.0 }, { 1.0, 1.0, 0.0 },
+
+		{ 0.0, 0.0, 0.5 }, { 0.5, 0.0, 0.5 }, { 1.0, 0.0, 0.5 },
+		{ 0.0, 0.5, 0.5 }, { 0.5, 0.5, 0.5 }, { 1.0, 0.5, 0.5 },
+		{ 0.0, 1.0, 0.5 }, { 0.5, 1.0, 0.5 }, { 1.0, 1.0, 0.5 },
+
+		{ 0.0, 0.0, 1.0 }, { 0.5, 0.0, 1.0 }, { 1.0, 0.0, 1.0 },
+		{ 0.0, 0.5, 1.0 }, { 0.5, 0.5, 1.0 }, { 1.0, 0.5, 1.0 },
+		{ 0.0, 1.0, 1.0 }, { 0.5, 1.0, 1.0 }, { 1.0, 1.0, 1.0 } };
+
+	const std::vector<std::array<double, 3>> isoparametric_points = {
+		{ 0.0, 0.0, 0.2 }, { 0.5, 0.0, 0.1 }, { 1.0, 0.0, 0.0 },
+		{ 0.0, 0.5, 0.3 }, { 0.5, 0.5, 0.2 }, { 1.0, 0.5, 0.1 },
+		{ 0.0, 1.0, 0.4 }, { 0.5, 1.0, 0.3 }, { 1.0, 1.0, 0.2 },
+
+		{ 0.25, 0.25, 0.5 }, { 0.5, 0.25, 0.5 }, { 0.75, 0.25, 0.5 },
+		{ 0.25, 0.5,  0.5 }, { 0.5, 0.5,  0.6 }, { 0.75, 0.5,  0.5 },
+		{ 0.25, 0.75, 0.5 }, { 0.5, 0.75, 0.5 }, { 0.75, 0.75, 0.5 },
+
+		{ 0.0, 0.0, 1.0 }, { 0.5, 0.0, 1.1 }, { 1.0, 0.0, 1.2 },
+		{ 0.0, 0.5, 1.1 }, { 0.5, 0.5, 1.2 }, { 1.0, 0.5, 1.3 },
+		{ 0.0, 1.0, 1.2 }, { 0.5, 1.0, 1.3 }, { 1.0, 1.0, 1.4 } };
+
+	const size_t fields_amount = 1;
+
+	const std::vector<field3D> fields = {
+		{{ 0, 2, 0, 2, 0, 2 }, { 1.0, 1.0, 1.0 }} };
+
+	const size_t borders_amount = 6;
+	const std::vector<std::array<size_t, 8>> borders = {
+			{ 1, 1, 0, 2, 0, 2, 0, 0 },
+			{ 1, 1, 0, 2, 0, 2, 2, 2 },
+			{ 1, 1, 0, 2, 0, 0, 0, 2 },
+			{ 1, 1, 0, 2, 2, 2, 0, 2 },
+			{ 1, 1, 0, 0, 0, 2, 0, 2 },
+			{ 1, 1, 2, 2, 0, 2, 0, 2 } };
+
+	void generate_random_points(std::vector<std::shared_ptr<PointXYZ>>&
+							  , const size_t&
+							  , const std::vector<std::shared_ptr<PointXYZ>>&);
+
+	void generate_random_points(std::vector<std::shared_ptr<PointXYZ>>&
+							  , std::vector<double>& , const size_t&
+							  , const std::vector<std::shared_ptr<PointXYZ>>&
+							  , const double&, const double&);
+
+
+
+	auto vector_test_buffer_generator(const std::vector<std::array<double, 3>>&,
+									  const size_t&, const size_t&, const size_t&) -> std::shared_ptr<CurvedCartesian3DBuffer>;
+
+
+	void elliptic_test_engine(std::ostream&, const size_t&
+							, const std::vector<std::array<double, 3>>&	
+							, const size_t&
+							, std::shared_ptr<function3D>, std::shared_ptr<function3D>
+							, std::shared_ptr<std::vector<function3D>>);
+
+	void parabolic_test_engine(std::ostream&, const size_t&
+							 , std::shared_ptr<IMeshBuffer>
+							 , const size_t&
+							 , std::shared_ptr<function3D>, std::shared_ptr<function3D>
+							 , std::shared_ptr<std::vector<function3D>>
+							 , const double&, const double&, size_t&
+							 , std::shared_ptr<function3D>);
+
+
+
+	// Elliptic tests.
+	// Equation:
+	// rot(rot(A)) + A = F
+
+	// Default mesh.
+
+	// A = (3, 2, 1); F = (3, 2, 1).
+	void hex_v_e_test_constant_default_mesh(const std::string& file_name = "DefaultHexahedronVectorEllipticConstant.txt");
+	// A = (y, z, x); F = (y, z, x).
+	void hex_v_e_test_linear_default_mesh(const std::string& file_name = "DefaultHexahedronVectorEllipticLinearXYZ.txt");
+	// A = (y*y, z*z, x*x); F = (y*y-2, z*z-2, x*x-2).
+	void hex_v_e_test_quadric_default_mesh(const std::string& file_name = "DefaultHexahedronVectorEllipticQuadricXYZ.txt");
+	// A = (exp(y), exp(z), exp(x)); F = (0, 0, 0).
+	void hex_v_e_test_exponential_default_mesh(const std::string& file_name = "DefaultHexahedronVectorEllipticExponentialXYZ.txt");
+	// A = (sin(y), sin(z), sin(x)); F = (2*sin(y), 2*sin(z), 2*sin(x)).
+	void hex_v_e_test_trigonometric_default_mesh(const std::string& file_name = "DefaultHexahedronVectorEllipticTrigonometricXYZ.txt");
+
+
+	// Isoparametric mesh.
+
+	// A = (3, 2, 1); F = (3, 2, 1).
+	void hex_v_e_test_constant_isoparametric_mesh(const std::string& file_name = "IsoparametricHexahedronVectorEllipticConstant.txt");
+	// A = (y, z, x); F = (y, z, x).
+	void hex_v_e_test_linear_isoparametric_mesh(const std::string& file_name = "IsoparametricHexahedronVectorEllipticLinearXYZ.txt");
+	// A = (y*y, z*z, x*x); F = (y*y-2, z*z-2, x*x-2).
+	void hex_v_e_test_quadric_isoparametric_mesh(const std::string& file_name = "IsoparametricHexahedronVectorEllipticQuadricXYZ.txt");
+	// A = (exp(y), exp(z), exp(x)); F = (0, 0, 0).
+	void hex_v_e_test_exponential_isoparametric_mesh(const std::string& file_name = "IsoparametricHexahedronVectorEllipticExponentialXYZ.txt");
+	// A = (sin(y), sin(z), sin(x)); F = (2*sin(y), 2*sin(z), 2*sin(x)).
+	void hex_v_e_test_trigonometric_isoparametric_mesh(const std::string& file_name = "IsoparametricHexahedronVectorEllipticTrigonometricXYZ.txt");
+
+
+
+	// Parabolic tests.
+	// Equation:
+	// rot(rot(A)) + A + dA/dt = F
+
+	// Default mesh.
+
+	// A = (3, 2, 1); F = (3, 2, 1).
+	void hex_v_p_test_constant_default_mesh(const std::string& file_name = "DefaultHexahedronVectorParabolicConstant.txt");
+	// A = (y + t, z + t, x + t); F = (y + t + 1, z + t + 1, x + t + 1).
+	void hex_v_p_test_linear_default_mesh0(const std::string& file_name = "DefaultHexahedronVectorParabolicLinearXYZT.txt");
+	// A = (t, t, t); F = (t + 1, t + 1, t + 1).
+	void hex_v_p_test_linear_default_mesh1(const std::string& file_name = "DefaultHexahedronVectorParabolicLinearT.txt");
+	// A = (y + t*t, z + t*t, x + t*t); F = (y + t*t + 2t, z + t*t + 2t, x + t*t + 2t).
+	void hex_v_p_test_quadric_default_mesh0(const std::string& file_name = "DefaultHexahedronVectorParabolicQuadricXYZT.txt");
+	// A = (t*t, t*t, t*t); F = (t*t+2t, t*t+2t, t*t+2t).
+	void hex_v_p_test_quadric_default_mesh1(const std::string& file_name = "DefaultHexahedronVectorParabolicQuadricT.txt");
+	// A = (y + exp(t), z + exp(t), x + exp(t)); F = (y + 2exp(t), z + 2exp(t), x + 2exp(t)).
+	void hex_v_p_test_exponential_default_mesh0(const std::string& file_name = "DefaultHexahedronVectorParabolicExponentialXYZT.txt");
+	// A = (exp(t), exp(t), exp(t)); F = (2exp(t), 2exp(t), 2exp(t)).
+	void hex_v_p_test_exponential_default_mesh1(const std::string& file_name = "DefaultHexahedronVectorParabolicExponentialT.txt");
+	// A = (y + sin(t), z + sin(t), x + sin(t)); F = (y + sin(t) + cos(t), z + sin(t) + cos(t), x + sin(t) + cos(t)).
+	void hex_v_p_test_trigonometric_default_mesh0(const std::string& file_name = "DefaultHexahedronVectorParabolicTrigonometricXYZT.txt");
+	// A = (sin(t), sin(t), sin(t)); F = (sin(t) + cos(t), sin(t) + cos(t), sin(t) + cos(t)).
+	void hex_v_p_test_trigonometric_default_mesh1(const std::string& file_name = "DefaultHexahedronVectorParabolicTrigonometricT.txt");
+
+
+	// Isoparametric mesh.
+
+	// A = (3, 2, 1); F = (3, 2, 1).
+	void hex_v_p_test_constant_isoparametric_mesh(const std::string& file_name = "IsoparametricHexahedronVectorParabolicConstant.txt");
+	// A = (y + t, z + t, x + t); F = (y + t + 1, z + t + 1, x + t + 1).
+	void hex_v_p_test_linear_isoparametric_mesh0(const std::string& file_name = "IsoparametricHexahedronVectorParabolicLinearXYZT.txt");
+	// A = (t, t, t); F = (t + 1, t + 1, t + 1).
+	void hex_v_p_test_linear_isoparametric_mesh1(const std::string& file_name = "IsoparametricHexahedronVectorParabolicLinearT.txt");
+	// A = (y + t*t, z + t*t, x + t*t); F = (y + t*t + 2t, z + t*t + 2t, x + t*t + 2t).
+	void hex_v_p_test_quadric_isoparametric_mesh0(const std::string& file_name = "IsoparametricHexahedronVectorParabolicQuadricXYZT.txt");
+	// A = (t*t, t*t, t*t); F = (t*t+2t, t*t+2t, t*t+2t).
+	void hex_v_p_test_quadric_isoparametric_mesh1(const std::string& file_name = "IsoparametricHexahedronVectorParabolicQuadricT.txt");
+	// A = (y + exp(t), z + exp(t), x + exp(t)); F = (y + 2exp(t), z + 2exp(t), x + 2exp(t)).
+	void hex_v_p_test_exponential_isoparametric_mesh0(const std::string& file_name = "IsoparametricHexahedronVectorParabolicExponentialXYZT.txt");
+	// A = (exp(t), exp(t), exp(t)); F = (2exp(t), 2exp(t), 2exp(t)).
+	void hex_v_p_test_exponential_isoparametric_mesh1(const std::string& file_name = "IsoparametricHexahedronVectorParabolicExponentialT.txt");
+	// A = (y + sin(t), z + sin(t), x + sin(t)); F = (y + sin(t) + cos(t), z + sin(t) + cos(t), x + sin(t) + cos(t)).
+	void hex_v_p_test_trigonometric_isoparametric_mesh0(const std::string& file_name = "IsoparametricHexahedronVectorParabolicTrigonometricXYZT.txt");	
+	// A = (sin(t), sin(t), sin(t)); F = (sin(t) + cos(t), sin(t) + cos(t), sin(t) + cos(t)).
+	void hex_v_p_test_trigonometric_isoparametric_mesh1(const std::string& file_name = "IsoparametricHexahedronVectorParabolicTrigonometricT.txt");
+#pragma endregion
 };

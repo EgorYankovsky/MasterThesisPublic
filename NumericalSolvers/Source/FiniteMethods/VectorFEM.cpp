@@ -224,7 +224,7 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
     decltype(auto) areas = _mesh->elements_indexes();
 
     auto switcher = [](ptrdiff_t& num) {
-        std::cout << num << std::endl;
+        //std::cout << num << std::endl;
         if (num == 0) num = num;
         else if (num == 1) num = 4;
         else if (num == 2) num = 5;
@@ -249,7 +249,7 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
         switch (conv_border->border_type) {
         case 1:
             for (const auto& index : surface_indexes) {
-                std::cout << index << " ";
+                //std::cout << index << " ";
                 if (commited_edges.find(index) == commited_edges.end()) {
                     decltype(auto) boundary_element = areas[conv_border->element_index];
 
