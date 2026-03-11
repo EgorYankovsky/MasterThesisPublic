@@ -5392,8 +5392,6 @@ Tests::parabolic_test_engine(std::ostream& output_stream, const size_t& tests_it
 		}
 		output_stream << std::endl << std::endl << std::endl;
 	}
-
-
 }
 
 
@@ -5796,27 +5794,266 @@ Tests::hex_v_p_test_constant_default_mesh(const std::string& file_name) {
 	}
 }
 
-void Tests::hex_v_p_test_linear_default_mesh0(const std::string& file_name) {
+void 
+Tests::hex_v_p_test_linear_default_mesh0(const std::string& file_name) {
+	decltype(auto) flgr = std::make_unique<FileLogger>();
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set time mesh parameters.
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Immutable.
+		size_t random_test_points_amount = 4;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t, z + t, x + t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t + 1.0, z + t + 1.0, x + t + 1.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + t, z + t, x + t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t, z + t, x + t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, default_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_p_test_linear_default_mesh0 failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::hex_v_p_test_linear_default_mesh1(const std::string& file_name) {
+	decltype(auto) flgr = std::make_unique<FileLogger>();
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set time mesh parameters.
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Immutable.
+		size_t random_test_points_amount = 4;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t, t, t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t + 1.0, t + 1.0, t + 1.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { t, t, t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t, t, t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, default_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_p_test_linear_default_mesh0 failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::hex_v_p_test_quadric_default_mesh0(const std::string& file_name){
+	decltype(auto) flgr = std::make_unique<FileLogger>();
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set time mesh parameters.
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Immutable.
+		size_t random_test_points_amount = 4;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t, z + t * t, x + t * t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t + 2*t, z + t * t + 2*t, x + t * t + 2*t }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + t * t, z + t * t, x + t * t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + t * t, z + t * t, x + t * t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, default_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_p_test_linear_default_mesh0 failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
+}
+
+void 
+Tests::hex_v_p_test_quadric_default_mesh1(const std::string& file_name){ 
+	decltype(auto) flgr = std::make_unique<FileLogger>();
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set time mesh parameters.
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Immutable.
+		size_t random_test_points_amount = 4;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t * t, t * t, t * t }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t * t + 2 * t, t * t + 2 * t, t * t + 2 * t }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { t * t, t * t, t * t }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ t * t, t * t, t * t }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, default_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_p_test_linear_default_mesh0 failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 
 }
 
-void Tests::hex_v_p_test_linear_default_mesh1(const std::string& file_name) {
+void 
+Tests::hex_v_p_test_exponential_default_mesh0(const std::string& file_name){ 
+	decltype(auto) flgr = std::make_unique<FileLogger>();
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 4;
 
-}
+		// (1) Set time mesh parameters.
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
 
-void Tests::hex_v_p_test_quadric_default_mesh0(const std::string& file_name){
-}
+		// (2) Immutable.
+		size_t random_test_points_amount = 4;
 
-void Tests::hex_v_p_test_quadric_default_mesh1(const std::string& file_name){ 
-}
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), x + exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + 2*exp(t), z + 2*exp(t), x + 2*exp(t) }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + exp(t), z + exp(t), x + exp(t) }; }) };
 
-void Tests::hex_v_p_test_exponential_default_mesh0(const std::string& file_name){ 
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), x + exp(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, default_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_p_test_linear_default_mesh0 failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void Tests::hex_v_p_test_exponential_default_mesh1(const std::string& file_name){ 
 }
 
-void Tests::hex_v_p_test_trigonometric_default_mesh0(const std::string& file_name){ 
+void 
+Tests::hex_v_p_test_trigonometric_default_mesh0(const std::string& file_name){ 
+	decltype(auto) flgr = std::make_unique<FileLogger>();
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set time mesh parameters.
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Immutable.
+		size_t random_test_points_amount = 4;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), z + sin(t), x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t) + cos(t), z + sin(t) + cos(t), x + sin(t) + cos(t) }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + sin(t), z + sin(t), x + sin(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), z + sin(t), x + sin(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, default_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_p_test_linear_default_mesh0 failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void Tests::hex_v_p_test_trigonometric_default_mesh1(const std::string& file_name){ 
@@ -5840,13 +6077,93 @@ void Tests::hex_v_p_test_quadric_isoparametric_mesh0(const std::string& file_nam
 void Tests::hex_v_p_test_quadric_isoparametric_mesh1(const std::string& file_name){ 
 }
 
-void Tests::hex_v_p_test_exponential_isoparametric_mesh0(const std::string& file_name){ 
+void 
+Tests::hex_v_p_test_exponential_isoparametric_mesh0(const std::string& file_name){ 
+	decltype(auto) flgr = std::make_unique<FileLogger>();
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set time mesh parameters.
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Immutable.
+		size_t random_test_points_amount = 4;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), x + exp(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + 2 * exp(t), z + 2 * exp(t), x + 2 * exp(t) }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + exp(t), z + exp(t), x + exp(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + exp(t), z + exp(t), x + exp(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, isoparametric_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_p_test_linear_default_mesh0 failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void Tests::hex_v_p_test_exponential_isoparametric_mesh1(const std::string& file_name){ 
 }
 
-void Tests::hex_v_p_test_trigonometric_isoparametric_mesh0(const std::string& file_name){ 
+void 
+Tests::hex_v_p_test_trigonometric_isoparametric_mesh0(const std::string& file_name){ 
+	decltype(auto) flgr = std::make_unique<FileLogger>();
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set time mesh parameters.
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Immutable.
+		size_t random_test_points_amount = 4;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), z + sin(t), x + sin(t) }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t) + cos(t), z + sin(t) + cos(t), x + sin(t) + cos(t) }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { y + sin(t), z + sin(t), x + sin(t) }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ y + sin(t), z + sin(t), x + sin(t) }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		std::ostream& output_stream = fout;				// File
+		//std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, isoparametric_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::hex_v_p_test_linear_default_mesh0 failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void Tests::hex_v_p_test_trigonometric_isoparametric_mesh1(const std::string& file_name){ 

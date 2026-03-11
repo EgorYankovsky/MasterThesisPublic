@@ -474,9 +474,6 @@ namespace Tests {
 	void v_p_test_trigonometric_xyzt(const std::string& file_name = "VectorParabolicTrigonometricXYZT.txt");
 #pragma endregion
 
-
-
-
 #pragma region VectorHexahedronTests
 
 	const size_t surfaces_x = 3;
