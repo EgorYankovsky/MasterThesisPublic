@@ -23,8 +23,83 @@ Tests::get_solution_at_point(std::shared_ptr<ISpaceMesh> mesh
 	};
 	decltype(auto) elem = mesh->get_element_at(point);
 	decltype(auto) ans = elem->count_vector(q, selected_points, point);
-	std::cout << std::scientific << std::setprecision(15) << ans[0] << " " << ans[1] << " " << ans[2] << std::endl;
+	//std::cout << std::scientific << std::setprecision(15) << ans[0] << " " << ans[1] << " " << ans[2] << std::endl;
 	return std::make_shared<PointXYZ>(ans[0], ans[1], ans[2]);
+}
+
+auto 
+Tests::get_solution_at_point1(std::shared_ptr<ISpaceMesh> mesh
+						   , std::shared_ptr<TimeMesh> time_mesh
+						   , std::shared_ptr<INumericalMethod> num_test
+						   , std::shared_ptr<IPoint> point
+						   , const double& t) -> std::shared_ptr<IPoint> {
+
+	std::array<size_t, 3> sln_indexes = time_mesh->get_indexes(t);
+
+
+
+	//decltype(auto) p_indexes = mesh->get_points_indexes(point);
+	decltype(auto) e_indexes = mesh->get_edges_indexes(point);
+	decltype(auto) sln = num_test->get_solution();
+	//std::vector<double> q{};
+	std::vector<Edge> selected_edges{};
+	//for (const auto& indx : e_indexes) q.push_back(sln[0](indx)); // Warning! Just first time layer.
+	for (const auto& indx : e_indexes) selected_edges.push_back(mesh->edge(indx));
+	std::vector<std::shared_ptr<IPoint>> selected_points
+	{
+		 mesh->point(selected_edges[0].p1_index),  mesh->point(selected_edges[0].p2_index),
+		 mesh->point(selected_edges[3].p1_index),  mesh->point(selected_edges[3].p2_index),
+		 mesh->point(selected_edges[8].p1_index),  mesh->point(selected_edges[8].p2_index),
+		 mesh->point(selected_edges[11].p1_index), mesh->point(selected_edges[11].p2_index),
+	};
+
+	// Calculate u^j
+	std::vector<double> q{};
+	for (const auto& indx : e_indexes) q.push_back(sln[sln_indexes[2]](indx));
+	//q = { q[0], q[3], q[8], q[11],
+	//	  q[1], q[2], q[9], q[10],
+	//	  q[4], q[5], q[6], q[7] };
+	double t_j = time_mesh->times()[sln_indexes[2]];
+	decltype(auto) elem = mesh->get_element_at(point);
+	decltype(auto) ans_j = elem->count_vector(q, selected_points, point);
+
+
+	// Calculate u^{j - 1}
+	q = {};
+	sln_indexes = time_mesh->get_indexes(t);
+	for (const auto& indx : e_indexes) q.push_back(sln[sln_indexes[1]](indx));
+	//q = { q[0], q[3], q[8], q[11],
+	//	  q[1], q[2], q[9], q[10],
+	//	  q[4], q[5], q[6], q[7] };
+	double t_j_1 = time_mesh->times()[sln_indexes[1]];
+	decltype(auto) ans_j_1 = elem->count_vector(q, selected_points, point);
+
+
+	// Calculate u^{j - 2}
+	q = {};
+	sln_indexes = time_mesh->get_indexes(t);
+	for (const auto& indx : e_indexes) q.push_back(sln[sln_indexes[0]](indx));
+	//q = { q[0], q[3], q[8], q[11],
+	//	  q[1], q[2], q[9], q[10],
+	//	  q[4], q[5], q[6], q[7] };
+	double t_j_2 = time_mesh->times()[sln_indexes[0]];
+	decltype(auto) ans_j_2 = elem->count_vector(q, selected_points, point);
+
+	double eta2 =  ((t - t_j_1) * (t - t_j))   / ((t_j_1 - t_j_2) * (t_j - t_j_2));
+	double eta1 = -((t - t_j_2) * (t - t_j))   / ((t_j_1 - t_j_2) * (t_j - t_j_1));
+	double eta0 =  ((t - t_j_2) * (t - t_j_1)) / ((t_j - t_j_2)   * (t_j - t_j_1));
+
+
+
+	std::array<double, 3> num_sln
+	{
+		eta2 * ans_j_2[0] + eta1 * ans_j_1[0] + eta0 * ans_j[0],
+		eta2 * ans_j_2[1] + eta1 * ans_j_1[1] + eta0 * ans_j[1],
+		eta2 * ans_j_2[2] + eta1 * ans_j_1[2] + eta0 * ans_j[2],
+	};
+
+	std::cout << std::scientific << std::setprecision(15) << num_sln[0] << " " << num_sln[1] << " " << num_sln[2] << std::endl;
+	return std::make_shared<PointXYZ>(num_sln[0], num_sln[1], num_sln[2]);
 }
 
 
@@ -1991,8 +2066,6 @@ Tests::parabolic_test_engine(std::ostream& output_stream, const size_t& tests_it
 						   , std::shared_ptr<std::vector<function3D>> BI
 						   , const double& gen_t_min, const double& gen_t_max, size_t& delims_t
 						   , std::shared_ptr<function3D> initial_condition) {
-
-	//throw std::exception("Not implemented.");
 
 	// Initialize matrix of absolute differences.
 	std::vector<std::vector<std::array<double, 3>>> abs_diffs(tests_iterations_amount);
@@ -5161,6 +5234,168 @@ Tests::elliptic_test_engine(std::ostream& output_stream, const size_t& tests_ite
 	}
 }
 
+void
+Tests::generate_random_points(std::vector<double>& points_times
+							, const size_t& random_test_points_amount
+							, const double& t_min, const double& t_max) {
+	std::random_device rd;
+	std::mt19937 gen(rd());
+	std::uniform_real_distribution<double> dist_t(t_min, t_max);
+	for (size_t i(0); i < random_test_points_amount; ++i) points_times.push_back(dist_t(gen));
+}
+
+void 
+Tests::parabolic_test_engine(std::ostream& output_stream, const size_t& tests_iterations_amount
+						   , const std::vector<std::array<double, 3>>& points
+						   , const size_t& random_test_points_amount
+						   , std::shared_ptr<function3D> test_u
+						   , std::shared_ptr<function3D> right_side
+						   , std::shared_ptr<std::vector<function3D>> BI
+						   , const double& t_min, const double& t_max, size_t& delims_t
+						   , std::shared_ptr<function3D> initial_condition) {
+
+	size_t delims_x(4), delims_y(4), delims_z(4);
+
+
+	std::vector<std::vector<std::array<double, 3>>> abs_diffs(tests_iterations_amount);
+	for (size_t i(0); i < tests_iterations_amount; ++i) abs_diffs[i].resize(random_test_points_amount + 2);
+
+	// Generate random points.
+	std::vector<std::shared_ptr<PointXYZ>> test_points = {
+		std::make_shared<PointXYZ>(0.3125, 0.3125, 0.3625),
+		std::make_shared<PointXYZ>(0.625, 0.375, 0.525),
+		std::make_shared<PointXYZ>(0.3125, 0.6875, 0.8625),
+		std::make_shared<PointXYZ>(0.6875, 0.3125, 0.8625)
+	};
+	std::vector<double> points_times = {};
+	generate_random_points(points_times, tests_iterations_amount, t_min, t_max);
+
+	// Set time parameters.
+	decltype(auto) time_scheme = std::make_shared<ImplicitTimeScheme>(ImplicitTimeScheme::create(2));
+
+	// Set SLAE solver.
+	decltype(auto) slvr = std::make_shared<PardisoSolver>();
+
+	output_stream << "Approximation tests." << std::endl;
+	for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
+		output_stream << "Delimeters x: " << delims_x
+					  << ". Delimeters y: " << delims_y
+					  << ". Delimeters z: " << delims_z
+					  << ". Delimeters t:" << delims_t << std::endl;
+
+		decltype(auto) mesh_buffer = vector_test_buffer_generator(points, delims_x, delims_y, delims_z);
+
+		decltype(auto) mesh_generator = std::make_shared<CurvedCartesian3DMeshGenerator>(*mesh_buffer);
+		decltype(auto) mesh = mesh_generator->generate();
+
+		decltype(auto) time_buffer = time_buffer_generator(t_min, t_max, delims_t);
+		decltype(auto) time_generator = std::make_shared<TimeMeshGenerator>(*time_buffer);
+		decltype(auto) time_mesh = time_generator->generate();
+
+
+
+		decltype(auto) num_fem_solver = VectorFEM::create(
+			mesh
+			, right_side
+			, BI
+			, nullptr_t()
+			, nullptr_t()
+			, time_scheme
+			, initial_condition
+			, time_mesh);
+
+		num_fem_solver.set_solver(slvr);
+		num_fem_solver.solve();
+		decltype(auto) sln = num_fem_solver.get_solution();
+
+
+		for (size_t gg(0); gg < 120; ++gg) output_stream << "-"; output_stream << std::endl;
+		print_latex_template_line<std::string>(output_stream, "R", "Z", "t", "U", "Uh", "|U - Uh|", "|U - Uh|/U");
+		for (size_t pnt_indx(0); pnt_indx < test_points.size(); ++pnt_indx) {
+			// Find necessary solution indexes.
+			decltype(auto) ans = test_u->operator()(test_points[pnt_indx]->x, test_points[pnt_indx]->y, test_points[pnt_indx]->z, points_times[pnt_indx]);
+			std::array<size_t, 3> sln_indexes = time_mesh->get_indexes(points_times[pnt_indx]);
+			
+			decltype(auto) ans_numeric = get_solution_at_point1(mesh
+									   , time_mesh
+									   , std::make_shared<VectorFEM>(num_fem_solver)
+									   , std::make_shared<PointXYZ>(test_points[pnt_indx]->x, test_points[pnt_indx]->y, test_points[pnt_indx]->z)
+									   , points_times[pnt_indx]);
+			decltype(auto) conv_ans = std::dynamic_pointer_cast<PointXYZ>(ans_numeric);
+
+			
+			
+			
+			
+
+			std::array<double, 3> abs_diff_curr
+			{
+				abs(ans[0] - conv_ans->x),
+				abs(ans[1] - conv_ans->y),
+				abs(ans[2] - conv_ans->z),
+			};
+
+			std::array<double, 3> rel_diff_curr
+			{
+				abs((ans[0] - conv_ans->x) / ans[0]),
+				abs((ans[1] - conv_ans->y) / ans[1]),
+				abs((ans[2] - conv_ans->z) / ans[2]),
+			};
+
+			print_latex_template_line<double>(output_stream
+				, test_points[pnt_indx]->x, test_points[pnt_indx]->y, test_points[pnt_indx]->z
+				, points_times[pnt_indx]
+				, ans[0], ans[1], ans[2]
+				, conv_ans->x, conv_ans->y, conv_ans->z
+				, abs_diff_curr[0], abs_diff_curr[1], abs_diff_curr[2]
+				, rel_diff_curr[0], rel_diff_curr[1], rel_diff_curr[2]);
+
+			abs_diffs[test_iter][pnt_indx] = abs_diff_curr;
+
+		}
+		output_stream << std::endl << std::endl;
+		delims_t *= 2;
+	}
+
+	// Convergence test
+	output_stream << "Convergence tests." << std::endl;
+	for (size_t i(0); i < test_points.size(); ++i) {
+		output_stream << std::setprecision(8) << std::scientific <<
+			"X: " << test_points[i]->x << " Y: " << test_points[i]->y << " Z: " << test_points[i]->z << " t: " << 0.0 << std::endl;
+		for (size_t gg(0); gg < 60; ++gg) output_stream << "-"; output_stream << std::endl;
+		print_latex_template_line1<std::string, std::string>(output_stream, "k", "|U - Uh|", "D1 / D2", "Log(D1 / D2)");
+		for (size_t test_iter(0); test_iter < tests_iterations_amount; ++test_iter) {
+			if (test_iter == 0)
+				print_latex_template_line1<size_t, double>(output_stream, 1,
+					abs_diffs[test_iter][i][0], abs_diffs[test_iter][i][1], abs_diffs[test_iter][i][2],
+					0.0, 0.0, 0.0,
+					INFINITE, INFINITE, INFINITE);
+			else {
+				double kek0(0.0);
+				double kek1(0.0);
+				double kek2(0.0);
+				try {
+					kek0 = abs_diffs[test_iter - 1][i][0] / abs_diffs[test_iter][i][0];
+					kek1 = abs_diffs[test_iter - 1][i][1] / abs_diffs[test_iter][i][1];
+					kek2 = abs_diffs[test_iter - 1][i][2] / abs_diffs[test_iter][i][2];
+				}
+				catch (const std::exception&) {
+					kek0 = INFINITE;
+					kek1 = INFINITE;
+					kek2 = INFINITE;
+				}
+				print_latex_template_line1<size_t, double>(output_stream, pow(2, test_iter),
+					abs_diffs[test_iter][i][0], abs_diffs[test_iter][i][1], abs_diffs[test_iter][i][2],
+					kek0, kek1, kek2,
+					log2(kek0), log2(kek1), log2(kek2));
+			}
+		}
+		output_stream << std::endl << std::endl << std::endl;
+	}
+
+
+}
+
 
 void 
 Tests::hex_v_e_test_constant_default_mesh(const std::string& file_name) {
@@ -5517,8 +5752,48 @@ Tests::hex_v_e_test_trigonometric_isoparametric_mesh(const std::string& file_nam
 }
 
 
-void Tests::hex_v_p_test_constant_default_mesh(const std::string& file_name) {
 
+void 
+Tests::hex_v_p_test_constant_default_mesh(const std::string& file_name) {
+	decltype(auto) flgr = std::make_unique<FileLogger>();
+	try {
+		// (0) Set tests amount.
+		const size_t tests_iterations_amount = 4;
+
+		// (1) Set time mesh parameters.
+		const double gen_t_min = 0.0;	const double gen_t_max = 10.0; size_t delims_t = 4;
+
+		// (2) Immutable.
+		size_t random_test_points_amount = 4;
+
+		// (3) Set equation parameters
+		auto test_u = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+		auto right_side = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+		std::vector<function3D> bI = { ([](double x, double y, double z, double t) -> vector3D { return vector3D { 3.0, 2.0, 1.0 }; }) };
+
+		// (4) Set time parameters
+		auto initial_condition = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D { return vector3D{ 3.0, 2.0, 1.0 }; });
+
+		// (5) Set output stream.
+		decltype(auto) writing_path = _test_output_path + file_name;
+		std::ofstream fout(writing_path);
+		//std::ostream& output_stream = fout;				// File
+		std::ostream& output_stream = std::cout;		// Console
+
+		parabolic_test_engine(output_stream
+			, tests_iterations_amount
+			, default_points
+			, random_test_points_amount
+			, test_u, right_side
+			, std::make_shared<std::vector<function3D>>(bI)
+			, gen_t_min, gen_t_max, delims_t
+			, initial_condition);
+		fout.close();
+	}
+	catch (const std::exception& ex) {
+		std::cout << "Test Tests::v_p_test_constant failed: " << std::endl;
+		std::cout << ex.what() << std::endl;
+	}
 }
 
 void Tests::hex_v_p_test_linear_default_mesh0(const std::string& file_name) {

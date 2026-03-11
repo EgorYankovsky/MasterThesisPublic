@@ -47,6 +47,13 @@ namespace Tests {
 							 , std::shared_ptr<IPoint>
 							 , const double&) -> std::shared_ptr<IPoint>;
 
+	[[maybe_unused]]
+	auto get_solution_at_point1(std::shared_ptr<ISpaceMesh>
+							  , std::shared_ptr<TimeMesh>
+							  , std::shared_ptr<INumericalMethod>
+							  , std::shared_ptr<IPoint>
+							  , const double&) -> std::shared_ptr<IPoint>;
+
 #pragma region ScalarTests
 
 	template <typename T>
@@ -525,7 +532,9 @@ namespace Tests {
 							  , const std::vector<std::shared_ptr<PointXYZ>>&
 							  , const double&, const double&);
 
-
+	void generate_random_points(std::vector<double>&
+							  , const size_t&
+							  , const double&, const double&);
 
 	auto vector_test_buffer_generator(const std::vector<std::array<double, 3>>&,
 									  const size_t&, const size_t&, const size_t&) -> std::shared_ptr<CurvedCartesian3DBuffer>;
@@ -538,7 +547,7 @@ namespace Tests {
 							, std::shared_ptr<std::vector<function3D>>);
 
 	void parabolic_test_engine(std::ostream&, const size_t&
-							 , std::shared_ptr<IMeshBuffer>
+							 , const std::vector<std::array<double, 3>>&
 							 , const size_t&
 							 , std::shared_ptr<function3D>, std::shared_ptr<function3D>
 							 , std::shared_ptr<std::vector<function3D>>

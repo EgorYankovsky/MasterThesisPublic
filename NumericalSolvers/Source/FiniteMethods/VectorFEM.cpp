@@ -25,7 +25,8 @@ VectorFEM::solve_parabolic() {
             Vector b(edges.size());
             Vector bi(edges.size()); generate_vector(*current_time, bi);
             _time_scheme->apply(A, M, b, bi, _mesh, current_time, _solution.crbegin());
-            commit_boundary_conditions(A, b, *current_time);
+            //commit_boundary_conditions(A, b, *current_time);
+            commit_boundary_conditions_hex(A, b, *current_time);
             auto x = _solver->solve(A, b);
             _solution.push_back(x);
             current_time++;
@@ -284,7 +285,7 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
 
                     decltype(auto) it = std::find(boundary_element.begin(), boundary_element.end(), index) - (boundary_element.begin());
                     switcher(it);
-                    std::cout << it << std::endl;
+                    //std::cout << it << std::endl;
                     vector3D w;
                     vector3D local_vars;
                     switch (it) {
