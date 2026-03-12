@@ -247,24 +247,25 @@ void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 																			 0.5 * (p1->y + p2->y),
 																			 0.5 * (p1->z + p2->z) };
 
-						J::SetValues(_x, _y, _z);
+						//J::SetValues(_x, _y, _z);
+						J J(_x, _y, _z);
 						std::array<std::array <double, 3>, 3> Jt =
 						{
 							{
 								{
-									J::GetValueAtTransposed(0,0)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtTransposed(0,1)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtTransposed(0,2)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_transposed(0,0)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_transposed(0,1)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_transposed(0,2)(local_vars[0], local_vars[1], local_vars[2]),
 								},
 								{
-									J::GetValueAtTransposed(1,0)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtTransposed(1,1)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtTransposed(1,2)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_transposed(1,0)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_transposed(1,1)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_transposed(1,2)(local_vars[0], local_vars[1], local_vars[2]),
 								},
 								{
-									J::GetValueAtTransposed(2,0)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtTransposed(2,1)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtTransposed(2,2)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_transposed(2,0)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_transposed(2,1)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_transposed(2,2)(local_vars[0], local_vars[1], local_vars[2]),
 								}
 							}
 						};
@@ -273,19 +274,19 @@ void ImplicitTimeScheme::apply_initial_conditions(std::vector<Vector>& sltns
 						{
 							{
 								{
-									J::GetValueAtInverse(0,0)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtInverse(0,1)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtInverse(0,2)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_inverse(0,0)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_inverse(0,1)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_inverse(0,2)(local_vars[0], local_vars[1], local_vars[2]),
 								},
 								{
-									J::GetValueAtInverse(1,0)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtInverse(1,1)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtInverse(1,2)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_inverse(1,0)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_inverse(1,1)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_inverse(1,2)(local_vars[0], local_vars[1], local_vars[2]),
 								},
 								{
-									J::GetValueAtInverse(2,0)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtInverse(2,1)(local_vars[0], local_vars[1], local_vars[2]),
-									J::GetValueAtInverse(2,2)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_inverse(2,0)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_inverse(2,1)(local_vars[0], local_vars[1], local_vars[2]),
+									J.get_at_inverse(2,2)(local_vars[0], local_vars[1], local_vars[2]),
 								}
 							}
 						};

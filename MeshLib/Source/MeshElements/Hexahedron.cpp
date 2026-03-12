@@ -27,7 +27,8 @@ MeshElements::Hexahedron::generate_stiffness_matrix(const std::vector<std::share
 	std::array<double, 8> _z = {};
 
 	declare_locals(points, _x, _y, _z);
-	J::SetValues(_x, _y, _z);
+	J J(_x, _y, _z);
+	//J::SetValues(_x, _y, _z);
 
 	for (size_t i(0); i < _local_matrix_size; ++i) {
 		for (size_t j(0); j < _local_matrix_size; ++j) {
@@ -36,15 +37,15 @@ MeshElements::Hexahedron::generate_stiffness_matrix(const std::vector<std::share
 			auto rotPhi_j = BasisFunction::get_rot_at(j);
 
 			std::array < std::function<double(double, double, double)>, 3> v1{
-				J::GetValueAtTransposed(0, 0) * rotPhi_i[0] + J::GetValueAtTransposed(0, 1) * rotPhi_i[1] + J::GetValueAtTransposed(0, 2) * rotPhi_i[2],
-				J::GetValueAtTransposed(1, 0) * rotPhi_i[0] + J::GetValueAtTransposed(1, 1) * rotPhi_i[1] + J::GetValueAtTransposed(1, 2) * rotPhi_i[2],
-				J::GetValueAtTransposed(2, 0) * rotPhi_i[0] + J::GetValueAtTransposed(2, 1) * rotPhi_i[1] + J::GetValueAtTransposed(2, 2) * rotPhi_i[2],
+				J.get_at_transposed(0, 0) * rotPhi_i[0] + J.get_at_transposed(0, 1) * rotPhi_i[1] + J.get_at_transposed(0, 2) * rotPhi_i[2],
+				J.get_at_transposed(1, 0) * rotPhi_i[0] + J.get_at_transposed(1, 1) * rotPhi_i[1] + J.get_at_transposed(1, 2) * rotPhi_i[2],
+				J.get_at_transposed(2, 0) * rotPhi_i[0] + J.get_at_transposed(2, 1) * rotPhi_i[1] + J.get_at_transposed(2, 2) * rotPhi_i[2],
 			};
 
 			std::array < std::function<double(double, double, double)>, 3> v2{
-				J::GetValueAtTransposed(0, 0) * rotPhi_j[0] + J::GetValueAtTransposed(0, 1) * rotPhi_j[1] + J::GetValueAtTransposed(0, 2) * rotPhi_j[2],
-				J::GetValueAtTransposed(1, 0) * rotPhi_j[0] + J::GetValueAtTransposed(1, 1) * rotPhi_j[1] + J::GetValueAtTransposed(1, 2) * rotPhi_j[2],
-				J::GetValueAtTransposed(2, 0) * rotPhi_j[0] + J::GetValueAtTransposed(2, 1) * rotPhi_j[1] + J::GetValueAtTransposed(2, 2) * rotPhi_j[2],
+				J.get_at_transposed(0, 0) * rotPhi_j[0] + J.get_at_transposed(0, 1) * rotPhi_j[1] + J.get_at_transposed(0, 2) * rotPhi_j[2],
+				J.get_at_transposed(1, 0) * rotPhi_j[0] + J.get_at_transposed(1, 1) * rotPhi_j[1] + J.get_at_transposed(1, 2) * rotPhi_j[2],
+				J.get_at_transposed(2, 0) * rotPhi_j[0] + J.get_at_transposed(2, 1) * rotPhi_j[1] + J.get_at_transposed(2, 2) * rotPhi_j[2],
 			};
 
 			//for (size_t ii(0); ii < 3; ++ii) {
@@ -54,7 +55,7 @@ MeshElements::Hexahedron::generate_stiffness_matrix(const std::vector<std::share
 			//	}
 			//}
 
-			for (size_t k(0); k < 3; ++k) M(i, j) += _integ->Integrate((v1[k] * v2[k]) / J::GetDeterminant());
+			for (size_t k(0); k < 3; ++k) M(i, j) += _integ->Integrate((v1[k] * v2[k]) / J.det());
 			//M(i, j) /= _mu;
 		}
 
@@ -73,7 +74,8 @@ MeshElements::Hexahedron::generate_mass_matrix(const std::vector<std::shared_ptr
 	std::array<double, 8> _z = {};
 
 	declare_locals(points, _x, _y, _z);
-	J::SetValues(_x, _y, _z);
+	J J(_x, _y, _z);
+	//J::SetValues(_x, _y, _z);
 
 	for (size_t i(0); i < _local_matrix_size; ++i) {
 		for (size_t j(0); j < _local_matrix_size; ++j) {
@@ -82,9 +84,9 @@ MeshElements::Hexahedron::generate_mass_matrix(const std::vector<std::shared_ptr
 			//											    J::GetValueAtInverseNoDet(1, i / 4) * J::GetValueAtInverseNoDet(1, j / 4) +
 			//											    J::GetValueAtInverseNoDet(2, i / 4) * J::GetValueAtInverseNoDet(2, j / 4))) / J::GetDeterminant());
 			M(i, j) = /*_sigma * */_integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
-				(J::GetValueAtInverseNoDet(0, i / 4) * J::GetValueAtInverseNoDet(0, j / 4) +
-					J::GetValueAtInverseNoDet(1, i / 4) * J::GetValueAtInverseNoDet(1, j / 4) +
-					J::GetValueAtInverseNoDet(2, i / 4) * J::GetValueAtInverseNoDet(2, j / 4))) / J::GetDeterminant());
+				(J.get_at_inverse_no_det(0, i / 4) * J.get_at_inverse_no_det(0, j / 4) +
+				 J.get_at_inverse_no_det(1, i / 4) * J.get_at_inverse_no_det(1, j / 4) +
+				 J.get_at_inverse_no_det(2, i / 4) * J.get_at_inverse_no_det(2, j / 4))) / J.det());
 		}
 	}
 
@@ -117,15 +119,16 @@ MeshElements::Hexahedron::generate_C_matrix(const std::vector<std::shared_ptr<IP
 	std::array<double, 8> _z = {};
 
 	declare_locals(points, _x, _y, _z);
-	J::SetValues(_x, _y, _z);
+	//J::SetValues(_x, _y, _z);
+	J J(_x, _y, _z);
 
 	for (size_t i(0); i < _local_matrix_size; ++i) {
 		for (size_t j(0); j < _local_matrix_size; ++j) {
 			
 			M(i, j) = _integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
-				   (J::GetValueAtInverseNoDet(0, i / 4) * J::GetValueAtInverseNoDet(0, j / 4) +
-					J::GetValueAtInverseNoDet(1, i / 4) * J::GetValueAtInverseNoDet(1, j / 4) +
-					J::GetValueAtInverseNoDet(2, i / 4) * J::GetValueAtInverseNoDet(2, j / 4))) / J::GetDeterminant());
+				   (J.get_at_inverse_no_det(0, i / 4) * J.get_at_inverse_no_det(0, j / 4) +
+					J.get_at_inverse_no_det(1, i / 4) * J.get_at_inverse_no_det(1, j / 4) +
+					J.get_at_inverse_no_det(2, i / 4) * J.get_at_inverse_no_det(2, j / 4))) / J.det());
 
 			
 			//M(i, j) = _integ->Integrate(BasisFunction::getAt(i) * BasisFunction::getAt(j) * f);
@@ -149,7 +152,8 @@ MeshElements::Hexahedron::generate_vector(const std::vector<std::shared_ptr<IPoi
 	std::array<double, 8> _z = {};
 
 	declare_locals(points, _x, _y, _z);
-	J::SetValues(_x, _y, _z);
+	J J(_x, _y, _z);
+	//J::SetValues(_x, _y, _z);
 
 	decltype(auto) conv_func = std::get<function3D>(f);
 	auto C = generate_C_matrix(points);
@@ -222,19 +226,19 @@ MeshElements::Hexahedron::generate_vector(const std::vector<std::shared_ptr<IPoi
 		{
 			{
 				{
-					J::GetValueAtTransposed(0,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtTransposed(0,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtTransposed(0,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_transposed(0,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_transposed(0,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_transposed(0,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
 				},
 				{
-					J::GetValueAtTransposed(1,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtTransposed(1,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtTransposed(1,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_transposed(1,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_transposed(1,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_transposed(1,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
 				},
 				{
-					J::GetValueAtTransposed(2,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtTransposed(2,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtTransposed(2,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_transposed(2,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_transposed(2,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_transposed(2,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
 				}
 			}
 		};
@@ -243,19 +247,19 @@ MeshElements::Hexahedron::generate_vector(const std::vector<std::shared_ptr<IPoi
 		{
 			{
 				{
-					J::GetValueAtInverse(0,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtInverse(0,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtInverse(0,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_inverse(0,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_inverse(0,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_inverse(0,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
 				},
 				{
-					J::GetValueAtInverse(1,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtInverse(1,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtInverse(1,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_inverse(1,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_inverse(1,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_inverse(1,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
 				},
 				{
-					J::GetValueAtInverse(2,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtInverse(2,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
-					J::GetValueAtInverse(2,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_inverse(2,0)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_inverse(2,1)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
+					J.get_at_inverse(2,2)(local_vars[i][0], local_vars[i][1], local_vars[i][2]),
 				}
 			}
 		};
@@ -326,7 +330,8 @@ MeshElements::Hexahedron::count_vector(const std::vector<double>& q
 		++ind;
 	}
 
-	J::SetValues(_x, _y, _z);
+	//J::SetValues(_x, _y, _z);
+	J J(_x, _y, _z);
 	decltype(auto) locals = coordinates_converter::convert_from_xyz(p->x,
 																	p->y,
 																	p->z,
@@ -341,19 +346,19 @@ MeshElements::Hexahedron::count_vector(const std::vector<double>& q
 	{
 		{
 			{
-				J::GetValueAtInverse(0,0)(eps, eta, zeta),
-				J::GetValueAtInverse(0,1)(eps, eta, zeta),
-				J::GetValueAtInverse(0,2)(eps, eta, zeta),
+				J.get_at_inverse(0,0)(eps, eta, zeta),
+				J.get_at_inverse(0,1)(eps, eta, zeta),
+				J.get_at_inverse(0,2)(eps, eta, zeta),
 			},
 			{
-				J::GetValueAtInverse(1,0)(eps, eta, zeta),
-				J::GetValueAtInverse(1,1)(eps, eta, zeta),
-				J::GetValueAtInverse(1,2)(eps, eta, zeta),
+				J.get_at_inverse(1,0)(eps, eta, zeta),
+				J.get_at_inverse(1,1)(eps, eta, zeta),
+				J.get_at_inverse(1,2)(eps, eta, zeta),
 			},
 			{
-				J::GetValueAtInverse(2,0)(eps, eta, zeta),
-				J::GetValueAtInverse(2,1)(eps, eta, zeta),
-				J::GetValueAtInverse(2,2)(eps, eta, zeta),
+				J.get_at_inverse(2,0)(eps, eta, zeta),
+				J.get_at_inverse(2,1)(eps, eta, zeta),
+				J.get_at_inverse(2,2)(eps, eta, zeta),
 			}
 		}
 	};

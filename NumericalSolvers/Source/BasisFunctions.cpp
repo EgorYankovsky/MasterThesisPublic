@@ -92,7 +92,7 @@ BasisFunctions::q12h(const std::vector<double>& q
 		_z[ind] = conv_point->z;
 		++ind;
 	}
-	J::SetValues(_x, _y, _z);
+	//J::SetValues(_x, _y, _z);
 	
 	throw std::exception("Not implemented");
 	//decltype(auto) inverse_Jacobian = coordinates_converter::Jacobian::find_inverse(eps, eta, zeta, _x, _y, _z);
