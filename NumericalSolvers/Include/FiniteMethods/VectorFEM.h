@@ -63,7 +63,7 @@ private:
 	void generate_matrix_M(const SparseMatrix&, SparseMatrix&);
 	void generate_vector(const double&, Vector&);
 	
-	auto generate_vector() -> Vector;
+	//auto generate_vector() -> Vector;
 
 	void commit_boundary_conditions(SparseMatrix& M, Vector& v, const double& t) override;
 	void commit_boundary_conditions_hex(SparseMatrix& M, Vector& v, const double& t);

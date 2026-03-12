@@ -28,7 +28,6 @@ MeshElements::Hexahedron::generate_stiffness_matrix(const std::vector<std::share
 
 	declare_locals(points, _x, _y, _z);
 	J J(_x, _y, _z);
-	//J::SetValues(_x, _y, _z);
 
 	for (size_t i(0); i < _local_matrix_size; ++i) {
 		for (size_t j(0); j < _local_matrix_size; ++j) {
@@ -36,31 +35,20 @@ MeshElements::Hexahedron::generate_stiffness_matrix(const std::vector<std::share
 			auto rotPhi_i = BasisFunction::get_rot_at(i);
 			auto rotPhi_j = BasisFunction::get_rot_at(j);
 
-			std::array < std::function<double(double, double, double)>, 3> v1{
-				J.get_at_transposed(0, 0) * rotPhi_i[0] + J.get_at_transposed(0, 1) * rotPhi_i[1] + J.get_at_transposed(0, 2) * rotPhi_i[2],
-				J.get_at_transposed(1, 0) * rotPhi_i[0] + J.get_at_transposed(1, 1) * rotPhi_i[1] + J.get_at_transposed(1, 2) * rotPhi_i[2],
-				J.get_at_transposed(2, 0) * rotPhi_i[0] + J.get_at_transposed(2, 1) * rotPhi_i[1] + J.get_at_transposed(2, 2) * rotPhi_i[2],
+			std::array<std::function<double(double, double, double)>, 3> v1{
+				J(0, 0) * rotPhi_i[0] + J(1, 0) * rotPhi_i[1] + J(2, 0) * rotPhi_i[2],
+				J(0, 1) * rotPhi_i[0] + J(1, 1) * rotPhi_i[1] + J(2, 1) * rotPhi_i[2],
+				J(0, 2) * rotPhi_i[0] + J(1, 2) * rotPhi_i[1] + J(2, 2) * rotPhi_i[2],
 			};
-
-			std::array < std::function<double(double, double, double)>, 3> v2{
-				J.get_at_transposed(0, 0) * rotPhi_j[0] + J.get_at_transposed(0, 1) * rotPhi_j[1] + J.get_at_transposed(0, 2) * rotPhi_j[2],
-				J.get_at_transposed(1, 0) * rotPhi_j[0] + J.get_at_transposed(1, 1) * rotPhi_j[1] + J.get_at_transposed(1, 2) * rotPhi_j[2],
-				J.get_at_transposed(2, 0) * rotPhi_j[0] + J.get_at_transposed(2, 1) * rotPhi_j[1] + J.get_at_transposed(2, 2) * rotPhi_j[2],
+			
+			std::array<std::function<double(double, double, double)>, 3> v2{
+				J(0, 0) * rotPhi_j[0] + J(1, 0) * rotPhi_j[1] + J(2, 0) * rotPhi_j[2],
+				J(0, 1) * rotPhi_j[0] + J(1, 1) * rotPhi_j[1] + J(2, 1) * rotPhi_j[2],
+				J(0, 2) * rotPhi_j[0] + J(1, 2) * rotPhi_j[1] + J(2, 2) * rotPhi_j[2],
 			};
-
-			//for (size_t ii(0); ii < 3; ++ii) {
-			//	for (size_t jj(0); jj < 3; ++jj) {
-			//		v1[ii] = v1[ii] + J::GetValueAtTransposed(ii, jj) * rotPhi_i[jj];
-			//		v2[ii] = v2[ii] + J::GetValueAtTransposed(ii, jj) * rotPhi_j[jj];
-			//	}
-			//}
-
-			for (size_t k(0); k < 3; ++k) M(i, j) += _integ->Integrate((v1[k] * v2[k]) / J.det());
-			//M(i, j) /= _mu;
+			
+			M(i, j) = _integ->Integrate((v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]) / J.det());
 		}
-
-
-		//throw std::exception("Hexahedron::generate_stiffness_matrix not implemented.");
 	}
 	return M;
 }
@@ -75,33 +63,15 @@ MeshElements::Hexahedron::generate_mass_matrix(const std::vector<std::shared_ptr
 
 	declare_locals(points, _x, _y, _z);
 	J J(_x, _y, _z);
-	//J::SetValues(_x, _y, _z);
 
 	for (size_t i(0); i < _local_matrix_size; ++i) {
 		for (size_t j(0); j < _local_matrix_size; ++j) {
-			//			_values[i][j] = _koef * I::Gauss3((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
-			//											   (J::GetValueAtInverseNoDet(0, i / 4) * J::GetValueAtInverseNoDet(0, j / 4) +
-			//											    J::GetValueAtInverseNoDet(1, i / 4) * J::GetValueAtInverseNoDet(1, j / 4) +
-			//											    J::GetValueAtInverseNoDet(2, i / 4) * J::GetValueAtInverseNoDet(2, j / 4))) / J::GetDeterminant());
-			M(i, j) = /*_sigma * */_integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
+			M(i, j) = _integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
 				(J.get_at_inverse_no_det(0, i / 4) * J.get_at_inverse_no_det(0, j / 4) +
 				 J.get_at_inverse_no_det(1, i / 4) * J.get_at_inverse_no_det(1, j / 4) +
 				 J.get_at_inverse_no_det(2, i / 4) * J.get_at_inverse_no_det(2, j / 4))) / J.det());
 		}
-	}
-
-	/*
-	for (size_t i(0); i < _localMatrixSize; ++i) {
-		for (size_t j(0); j < _localMatrixSize; ++j) {
-			std::function<double(double, double, double)> f = [](double, double, double) { return 0.0; };
-			for (size_t k(0); k < 3; ++k)
-				f = f + J::GetValueAtInverse(k, i / 4) * J::GetValueAtInverse(k, j / 4);
-			M(i, j) = _sigma * _integ->Integrate(BasisFunction::getAt(i) * BasisFunction::getAt(j) * f);
-			//_values[i][j] = _koef * Integration::Gauss3(J::GetDeterminant() * BasisFunction::getAt(i) * 
-			//																  BasisFunction::getAt(j) * f);
-		}
-	}
-	*/
+	}  
 	return M;
 }
 

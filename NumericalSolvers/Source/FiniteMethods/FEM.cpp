@@ -44,7 +44,7 @@ void FEM::solve_elliptical() {
         SparseMatrix G; generate_matrix_G(A, G);
         SparseMatrix Mrr; generate_matrix_Mrr(A, Mrr);
         A = G + Mrr;
-        std::cout << std::endl;
+        //std::cout << std::endl;
         commit_boundary_conditions(A, b, 0.0);
         auto x = _solver->solve(A, b);
         _solution.push_back(x);

@@ -134,7 +134,7 @@ operator<<(SparseMatrix& big_matrix, std::pair<const DenseMatrix&, const std::ve
 	
 	
 	size_t ii(0);
-	size_t n = local_matrix.get_size();
+	//size_t n = local_matrix.get_size();
 	for (const auto& i : elems) {
 		size_t jj(0);
 		for (const auto& j : elems) {

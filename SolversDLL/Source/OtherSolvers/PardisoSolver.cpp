@@ -111,7 +111,7 @@ PardisoSolver::FromRSFToCSR_Real_2_Sym(long long int nb
 auto
 PardisoSolver::solve(SparseMatrix& A
 				   , Vector& b) -> Vector {
-	decltype(auto) clog = std::make_shared<ConsoleLogger>();
+	//decltype(auto) clog = std::make_shared<ConsoleLogger>();
 	int i;
 	auto max_threads = omp_get_max_threads();
 	mkl_set_num_threads(max_threads);
@@ -205,8 +205,8 @@ PardisoSolver::solve(SparseMatrix& A
 		x,			// 15
 		&error);	// 16
 
-	if (error != 0) clog->write_warning_message("PARDISO error status: " + error);
-	else clog->write_pass_message("PARDISO error status: " + error);
+	//if (error != 0) clog->write_warning_message("PARDISO error status: " + error);
+	//else clog->write_pass_message("PARDISO error status: " + error);
 	Vector ans(x, nb);
 
 	phase = -1;

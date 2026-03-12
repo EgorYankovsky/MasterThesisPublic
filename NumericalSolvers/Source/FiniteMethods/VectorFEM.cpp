@@ -1,7 +1,10 @@
 #include "pch.h"
 #include "Include\FiniteMethods\VectorFEM.h"
+#define BENCHMARKING
 
-#include <iomanip>
+#ifdef BENCHMARKING
+#include <chrono>
+#endif
 
 void 
 VectorFEM::solve_parabolic() {
@@ -18,8 +21,11 @@ VectorFEM::solve_parabolic() {
                                                 *_initial_conditions,
                                                 _mesh,
                                                 current_time);
-        SparseMatrix G; generate_matrix_G(TempM, G);
-        SparseMatrix M; generate_matrix_M(TempM, M);
+        
+        SparseMatrix G; std::thread t1(&VectorFEM::generate_matrix_G, this, std::ref(TempM), std::ref(G));
+        SparseMatrix M; std::thread t2(&VectorFEM::generate_matrix_M, this, std::ref(TempM), std::ref(M));        
+        t1.join(); t2.join();
+        
         while (current_time != _times->times().end()) {
             SparseMatrix A; A = G + M;
             Vector b(edges.size());
@@ -46,15 +52,75 @@ VectorFEM::solve_elliptical() {
         auto& edges = _mesh->edges();
 
         SparseMatrix A; A.generate_portrait(local_elements, edges.size());
+        
+#ifdef BENCHMARKING
+        decltype(auto) mv_generation_start = std::chrono::high_resolution_clock::now();
+#endif
+        
+#ifdef BENCHMARKING
+        decltype(auto) g_generation_start = std::chrono::high_resolution_clock::now();
+#endif
+
         SparseMatrix G; generate_matrix_G(A, G);
+
+#ifdef BENCHMARKING
+        decltype(auto) g_generation_end = std::chrono::high_resolution_clock::now();
+#endif
+
+#ifdef BENCHMARKING
+        decltype(auto) m_generation_start = std::chrono::high_resolution_clock::now();
+#endif
+
         SparseMatrix M; generate_matrix_M(A, M);
+        
+#ifdef BENCHMARKING
+        decltype(auto) m_generation_end = std::chrono::high_resolution_clock::now();
+#endif
+
+#ifdef BENCHMARKING
+        decltype(auto) b_generation_start = std::chrono::high_resolution_clock::now();
+#endif
         Vector b(edges.size()); generate_vector(0.0, b);
+
+#ifdef BENCHMARKING
+        decltype(auto) b_generation_end = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<double, std::milli> gen_g_elapsed = g_generation_end - g_generation_start;
+        std::chrono::duration<double, std::milli> gen_m_elapsed = m_generation_end - m_generation_start;
+        std::chrono::duration<double, std::milli> gen_b_elapsed = b_generation_end - b_generation_start;
+        std::cout << "Generation G time: **" << gen_g_elapsed.count() << "** ms\n";
+        std::cout << "Generation M time: **" << gen_m_elapsed.count() << "** ms\n";
+        std::cout << "Generation b time: **" << gen_b_elapsed.count() << "** ms\n";
+
+#endif
+
+        //SparseMatrix G; std::thread t1(&VectorFEM::generate_matrix_G, this, std::ref(A), std::ref(G));
+        //SparseMatrix M; std::thread t2(&VectorFEM::generate_matrix_M, this, std::ref(A), std::ref(M));
+        //Vector b(edges.size()); std::thread t3(&VectorFEM::generate_vector, this, 0.0, std::ref(b));
+        //t1.join(); t2.join(); t3.join();
+
+#ifdef BENCHMARKING
+        decltype(auto) mv_generation_end = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<double, std::milli> gen_elapsed = mv_generation_end - mv_generation_start;
+        std::cout << "Generation time: **" << gen_elapsed.count() << "** ms\n";
+#endif
+
         A = G + M;
 
         //commit_boundary_conditions(A, b, 0.0);
         commit_boundary_conditions_hex(A, b, 0.0);
+#ifdef BENCHMARKING
+        decltype(auto) slae_solving_start = std::chrono::high_resolution_clock::now();
+#endif
 
         auto x = _solver->solve(A, b);
+
+#ifdef BENCHMARKING
+        decltype(auto) slae_solving_end = std::chrono::high_resolution_clock::now();
+        std::chrono::duration<double, std::milli> slae_elapsed = slae_solving_end - slae_solving_start;
+        std::chrono::duration<double, std::milli> total_elapsed = slae_solving_end - mv_generation_start;
+        std::cout << "SLAE solving time: **" << slae_elapsed.count() << "** ms\n";
+        std::cout << "Total time: **" << total_elapsed.count() << "** ms\n";
+#endif
         _solution.push_back(x);
     }
     catch (std::runtime_error& rterr) {
@@ -67,7 +133,7 @@ VectorFEM::solve_elliptical() {
 
 void 
 VectorFEM::generate_matrix_G(const SparseMatrix& template_matrix
-                                , SparseMatrix& generated) {
+                                 , SparseMatrix& generated) {
     decltype(auto) local_elements_size = _mesh->elements_indexes().size();
     generated.copy_portrait(template_matrix);
     for (size_t i(0); i < local_elements_size; ++i) {
@@ -148,10 +214,10 @@ VectorFEM::generate_vector(const double& time
     }
 }
 
-auto 
-VectorFEM::generate_vector() -> Vector {
-    return Vector();
-}
+//auto 
+//VectorFEM::generate_vector() -> Vector {
+//    return Vector();
+//}
 
 void 
 VectorFEM::solve() {
@@ -386,7 +452,7 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
                     commit_boundary_condition(v, q, index);
                     symm(M, v, index);
                 }
-                std::cout << std::endl;
+                //std::cout << std::endl;
             }
             break;
         case 2:
