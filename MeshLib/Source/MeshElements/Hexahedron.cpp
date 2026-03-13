@@ -29,25 +29,72 @@ MeshElements::Hexahedron::generate_stiffness_matrix(const std::vector<std::share
 	declare_locals(points, _x, _y, _z);
 	J J(_x, _y, _z);
 
-	for (size_t i(0); i < _local_matrix_size; ++i) {
-		for (size_t j(0); j < _local_matrix_size; ++j) {
+	if (J.is_diagonal()) { // Parallelepiped logic.
+		double hx = _x[7] - _x[0]; double hy = _y[7] - _y[0]; double hz = _z[7] - _z[0];
 
-			auto rotPhi_i = BasisFunction::get_rot_at(i);
-			auto rotPhi_j = BasisFunction::get_rot_at(j);
+		double c = 2.0 / (3.0 * hx * hy * hz);
 
-			std::array<std::function<double(double, double, double)>, 3> v1{
-				J(0, 0) * rotPhi_i[0] + J(1, 0) * rotPhi_i[1] + J(2, 0) * rotPhi_i[2],
-				J(0, 1) * rotPhi_i[0] + J(1, 1) * rotPhi_i[1] + J(2, 1) * rotPhi_i[2],
-				J(0, 2) * rotPhi_i[0] + J(1, 2) * rotPhi_i[1] + J(2, 2) * rotPhi_i[2],
-			};
-			
-			std::array<std::function<double(double, double, double)>, 3> v2{
-				J(0, 0) * rotPhi_j[0] + J(1, 0) * rotPhi_j[1] + J(2, 0) * rotPhi_j[2],
-				J(0, 1) * rotPhi_j[0] + J(1, 1) * rotPhi_j[1] + J(2, 1) * rotPhi_j[2],
-				J(0, 2) * rotPhi_j[0] + J(1, 2) * rotPhi_j[1] + J(2, 2) * rotPhi_j[2],
-			};
-			
-			M(i, j) = _integ->Integrate((v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]) / J.det());
+		for (size_t i(0); i < 12; ++i)
+			for (size_t j(0); j < 12; ++j) {
+				
+				if (i / 4 == 0 && j / 4 == 0) {
+					M(i, j) = c * hy * hy * G1[i % 4][j % 4] + c * hz * hz * G2[i % 4][j % 4];
+					continue;
+				}
+				
+				else if (i / 4 == 1 && j / 4 == 1) {
+					M(i, j) = c * hx * hx * G1[i % 4][j % 4] + c * hz * hz * G2[i % 4][j % 4];
+					continue;
+				}
+				
+				else if (i / 4 == 2 && j / 4 == 2) {
+					M(i, j) = c * hx * hx * G1[i % 4][j % 4] + c * hy * hy * G2[i % 4][j % 4];
+					continue;
+				}
+				
+				else if ((i / 4 == 1 && j / 4 == 0) || (i / 4 == 0 && j / 4 == 1)) {
+					M(i, j) = -1.0 * c * hz * hz * G2[i % 4][j % 4];
+					continue;
+				}
+				
+				else if ((i / 4 == 2 && j / 4 == 1) || (i / 4 == 1 && j / 4 == 2)) {
+					M(i, j) = -1.0 * c * hx * hx * G1[i % 4][j % 4];
+					continue;
+				}
+				
+				else if (i / 4 == 0 && j / 4 == 2) {
+					M(i, j) = c * hy * hy * G3[i % 4][j % 4];
+					continue;
+				}
+				
+				else if (i / 4 == 2 && j / 4 == 0) {
+					M(i, j) = c * hy * hy * G3[j % 4][i % 4];
+					continue;
+				}
+				else throw std::exception("Out of range in Hexahedron::generate_stiffness_matrix.");
+			}
+	}
+	else {	// Default hexahedron logic.
+		for (size_t i(0); i < _local_matrix_size; ++i) {
+			for (size_t j(0); j < _local_matrix_size; ++j) {
+
+				auto rotPhi_i = BasisFunction::get_rot_at(i);
+				auto rotPhi_j = BasisFunction::get_rot_at(j);
+
+				std::array<std::function<double(double, double, double)>, 3> v1{
+					J(0, 0) * rotPhi_i[0] + J(1, 0) * rotPhi_i[1] + J(2, 0) * rotPhi_i[2],
+					J(0, 1) * rotPhi_i[0] + J(1, 1) * rotPhi_i[1] + J(2, 1) * rotPhi_i[2],
+					J(0, 2) * rotPhi_i[0] + J(1, 2) * rotPhi_i[1] + J(2, 2) * rotPhi_i[2],
+				};
+
+				std::array<std::function<double(double, double, double)>, 3> v2{
+					J(0, 0) * rotPhi_j[0] + J(1, 0) * rotPhi_j[1] + J(2, 0) * rotPhi_j[2],
+					J(0, 1) * rotPhi_j[0] + J(1, 1) * rotPhi_j[1] + J(2, 1) * rotPhi_j[2],
+					J(0, 2) * rotPhi_j[0] + J(1, 2) * rotPhi_j[1] + J(2, 2) * rotPhi_j[2],
+				};
+
+				M(i, j) = _integ->Integrate((v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]) / J.det());
+			}
 		}
 	}
 	return M;
@@ -64,14 +111,30 @@ MeshElements::Hexahedron::generate_mass_matrix(const std::vector<std::shared_ptr
 	declare_locals(points, _x, _y, _z);
 	J J(_x, _y, _z);
 
-	for (size_t i(0); i < _local_matrix_size; ++i) {
-		for (size_t j(0); j < _local_matrix_size; ++j) {
-			M(i, j) = _integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
-				(J.get_at_inverse_no_det(0, i / 4) * J.get_at_inverse_no_det(0, j / 4) +
-				 J.get_at_inverse_no_det(1, i / 4) * J.get_at_inverse_no_det(1, j / 4) +
-				 J.get_at_inverse_no_det(2, i / 4) * J.get_at_inverse_no_det(2, j / 4))) / J.det());
+	if (J.is_diagonal()) { // Parallelepiped logic.
+		double hx = _x[7] - _x[0]; double hy = _y[7] - _y[0]; double hz = _z[7] - _z[0];
+		double c = (hx * hy * hz) / 9.0;
+
+		for (size_t i(0); i < 12; ++i)
+			for (size_t j(0); j < 12; ++j) {
+				if (i / 4 == j / 4) {
+					if (i / 4 == 0)		 M(i, j) = c / (hx * hx) * D[i % 4][j % 4];
+					else if (i / 4 == 1) M(i, j) = c / (hy * hy) * D[i % 4][j % 4];
+					else if (i / 4 == 2) M(i, j) = c / (hz * hz) * D[i % 4][j % 4];
+				}
+				else M(i, j) = 0.0;
+			}
+	}
+	else {	// Hexahedron logic.
+		for (size_t i(0); i < _local_matrix_size; ++i) {
+			for (size_t j(0); j < _local_matrix_size; ++j) {
+				M(i, j) = _integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
+					(J.get_at_inverse_no_det(0, i / 4) * J.get_at_inverse_no_det(0, j / 4) +
+						J.get_at_inverse_no_det(1, i / 4) * J.get_at_inverse_no_det(1, j / 4) +
+						J.get_at_inverse_no_det(2, i / 4) * J.get_at_inverse_no_det(2, j / 4))) / J.det());
+			}
 		}
-	}  
+	}
 	return M;
 }
 
@@ -91,19 +154,34 @@ MeshElements::Hexahedron::generate_C_matrix(const std::vector<std::shared_ptr<IP
 	declare_locals(points, _x, _y, _z);
 	//J::SetValues(_x, _y, _z);
 	J J(_x, _y, _z);
+	if (J.is_diagonal()) {
+		double hx = _x[7] - _x[0]; double hy = _y[7] - _y[0]; double hz = _z[7] - _z[0];
+		double c = (hx * hy * hz) / 9.0;
 
-	for (size_t i(0); i < _local_matrix_size; ++i) {
-		for (size_t j(0); j < _local_matrix_size; ++j) {
-			
-			M(i, j) = _integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
-				   (J.get_at_inverse_no_det(0, i / 4) * J.get_at_inverse_no_det(0, j / 4) +
-					J.get_at_inverse_no_det(1, i / 4) * J.get_at_inverse_no_det(1, j / 4) +
-					J.get_at_inverse_no_det(2, i / 4) * J.get_at_inverse_no_det(2, j / 4))) / J.det());
+		for (size_t i(0); i < 12; ++i)
+			for (size_t j(0); j < 12; ++j) {
+				if (i / 4 == j / 4) {
+					if (i / 4 == 0)		 M(i, j) = c / (hx * hx) * D[i % 4][j % 4];
+					else if (i / 4 == 1) M(i, j) = c / (hy * hy) * D[i % 4][j % 4];
+					else if (i / 4 == 2) M(i, j) = c / (hz * hz) * D[i % 4][j % 4];
+				}
+				else M(i, j) = 0.0;
+			}
+	}
+	else {
+		for (size_t i(0); i < _local_matrix_size; ++i) {
+			for (size_t j(0); j < _local_matrix_size; ++j) {
 
-			
-			//M(i, j) = _integ->Integrate(BasisFunction::getAt(i) * BasisFunction::getAt(j) * f);
-			//_values[i][j] = _koef * Integration::Gauss3(J::GetDeterminant() * BasisFunction::getAt(i) * 
-			//																  BasisFunction::getAt(j) * f);
+				M(i, j) = _integ->Integrate((BasisFunction::getAt(i) * BasisFunction::getAt(j) *
+					(J.get_at_inverse_no_det(0, i / 4) * J.get_at_inverse_no_det(0, j / 4) +
+						J.get_at_inverse_no_det(1, i / 4) * J.get_at_inverse_no_det(1, j / 4) +
+						J.get_at_inverse_no_det(2, i / 4) * J.get_at_inverse_no_det(2, j / 4))) / J.det());
+
+
+				//M(i, j) = _integ->Integrate(BasisFunction::getAt(i) * BasisFunction::getAt(j) * f);
+				//_values[i][j] = _koef * Integration::Gauss3(J::GetDeterminant() * BasisFunction::getAt(i) * 
+				//																  BasisFunction::getAt(j) * f);
+			}
 		}
 	}
 	return M;

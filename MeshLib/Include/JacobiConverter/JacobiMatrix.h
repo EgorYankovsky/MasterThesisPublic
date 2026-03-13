@@ -78,29 +78,6 @@ public:
                , const std::array<double, 8>& y
                , const std::array<double, 8>& z) : _x(x), _y(y), _z(z) {};
     ~JacobiMatrix() {};
-    //static void SetValues(const std::array<double, 8>& x
-    //                    , const std::array<double, 8>& y
-    //                    , const std::array<double, 8>& z);
-    
-    /*
-    inline auto dxde(const double& eps, const double& eta, const double& zeta) -> double;
-    inline auto dyde(const double& eps, const double& eta, const double& zeta) -> double;
-    inline auto dzde(const double& eps, const double& eta, const double& zeta) -> double;
-
-    inline auto dxdn(const double& eps, const double& eta, const double& zeta) -> double;
-    inline auto dydn(const double& eps, const double& eta, const double& zeta) -> double;
-    inline auto dzdn(const double& eps, const double& eta, const double& zeta) -> double;
-
-    inline auto dxdc(const double& eps, const double& eta, const double& zeta) -> double;
-    inline auto dydc(const double& eps, const double& eta, const double& zeta) -> double;
-    inline auto dzdc(const double& eps, const double& eta, const double& zeta) -> double;
-    */
-
-    //static std::function<double(double, double, double)> const GetValueAt(size_t i, size_t j);
-    //static std::function<double(double, double, double)> const GetValueAtInverse(size_t i, size_t j);
-    //static std::function<double(double, double, double)> const GetValueAtInverseNoDet(size_t i, size_t j);
-    //static std::function<double(double, double, double)> const GetValueAtTransposed(size_t i, size_t j);
-    //static std::function<double(double, double, double)> const GetDeterminant();
 
     auto get_at(const size_t& i, const size_t& j)                  -> std::function<double(double, double, double)>;
     auto operator()(const size_t& i, const size_t& j)              -> std::function<double(double, double, double)>;
@@ -109,4 +86,5 @@ public:
     auto get_at_transposed(const size_t& i, const size_t& j)       -> std::function<double(double, double, double)>;
     auto det()                                                     -> std::function<double(double, double, double)>;
     auto det(const double& t0, const double& t1, const double& t2) -> double;
+    auto is_diagonal() const noexcept -> bool;
 };

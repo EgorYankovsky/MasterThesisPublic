@@ -140,3 +140,13 @@ JacobiMatrix::det(const double& t0, const double& t1, const double& t2) -> doubl
 		   dyde(t0, t1, t2) * dxdn(t0, t1, t2) * dzdc(t0, t1, t2) -
 		   dxde(t0, t1, t2) * dzdn(t0, t1, t2) * dydc(t0, t1, t2);
 }
+
+auto 
+JacobiMatrix::is_diagonal() const noexcept -> bool {
+	return abs(_y[1] - _y[0]) < 1e-16 && abs(_y[3] - _y[2]) < 1e-16 && abs(_y[5] - _y[4]) < 1e-16 && abs(_y[7] - _y[6]) < 1e-16 &&		// dy/de == 0
+		   abs(_z[1] - _z[0]) < 1e-16 && abs(_z[3] - _z[2]) < 1e-16 && abs(_z[5] - _z[4]) < 1e-16 && abs(_z[7] - _z[6]) < 1e-16 &&		// dz/de == 0
+		   abs(_x[2] - _x[0]) < 1e-16 && abs(_x[3] - _x[1]) < 1e-16 && abs(_x[6] - _x[4]) < 1e-16 && abs(_x[7] - _x[5]) < 1e-16 &&		// dx/dn == 0
+		   abs(_z[2] - _z[0]) < 1e-16 && abs(_z[3] - _z[1]) < 1e-16 && abs(_z[6] - _z[4]) < 1e-16 && abs(_z[7] - _z[5]) < 1e-16 &&		// dz/dn == 0
+		   abs(_x[4] - _x[0]) < 1e-16 && abs(_x[5] - _x[1]) < 1e-16 && abs(_x[6] - _x[2]) < 1e-16 && abs(_x[7] - _x[3]) < 1e-16 &&		// dx/dc == 0
+		   abs(_y[4] - _y[0]) < 1e-16 && abs(_y[5] - _y[1]) < 1e-16 && abs(_y[6] - _y[2]) < 1e-16 && abs(_y[7] - _y[3]) < 1e-16;		// dy/dc == 0
+}

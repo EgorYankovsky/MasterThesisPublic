@@ -19,6 +19,28 @@ namespace MeshElements {
 		double _sigma;
 		double _gamma;
 
+		const std::array<std::array<double, 4>, 4> G1 = { {{ 2.0,  1.0, -2.0, -1.0},
+														   { 1.0,  2.0, -1.0, -2.0},
+														   {-2.0, -1.0,  2.0,  1.0},
+														   {-1.0, -2.0,  1.0,  2.0}} };
+
+		const std::array<std::array<double, 4>, 4> G2 = { {{ 2.0, -2.0,  1.0, -1.0},
+														   {-2.0,  2.0, -1.0,  1.0},
+														   { 1.0, -1.0,  2.0, -2.0},
+														   {-1.0,  1.0, -2.0,  2.0}} };
+
+		const std::array<std::array<double, 4>, 4> G3 = { {{-2.0,  2.0, -1.0,  1.0},
+														   {-1.0,  1.0, -2.0,  2.0},
+														   { 2.0, -2.0,  1.0, -1.0},
+														   { 1.0, -1.0,  2.0, -2.0}} };
+
+		const std::array<std::array<double, 4>, 4> D = { {{4.0, 2.0, 2.0, 1.0},
+														  {2.0, 4.0, 1.0, 2.0},
+														  {2.0, 1.0, 4.0, 2.0},
+														  {1.0, 2.0, 2.0, 4.0}} };
+
+
+
 		void declare_locals(const std::vector<std::shared_ptr<IPoint>>&
 						  , std::array<double, 8>&
 						  , std::array<double, 8>&
