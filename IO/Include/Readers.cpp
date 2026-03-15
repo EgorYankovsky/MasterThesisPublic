@@ -35,9 +35,30 @@ DirectTaskBuffer::create(uint16_t amount_of_additional_layers, double electric_c
 
 auto 
 ReceiversBuffer::create(const std::vector<receiver>& receivers) -> ReceiversBuffer {
-    for (const auto& receiver : receivers) assert(("Receiver radius must be positive", receiver[3] > 0.0));
+    for (const auto& receiver : receivers) assert(("Receiver radius must be positive", receiver[2] > 0.0));
     return ReceiversBuffer(receivers);
 }
+
+auto 
+CurvedAnomalyFieldBuffer::create(size_t lines_x, size_t lines_y, size_t lines_z, 
+                                 const std::vector<std::array<double, 3>>& points, 
+                                 const std::vector<std::pair<size_t, double>>& delims_x, 
+                                 const std::vector<std::pair<size_t, double>>& delims_y, 
+                                 const std::vector<std::pair<size_t, double>>& delims_z, 
+                                 const size_t& areas_amount, const std::vector<area3D>& areas, 
+                                 const size_t& borders_amount, const std::vector<border3D>& borders) -> CurvedAnomalyFieldBuffer {
+    assert(("Lines multiplication isn't equal to points amount", lines_x * lines_y * lines_z == points.size()));
+    assert(("Lines x isn't correspond with delims_x", lines_x - 1 == delims_x.size()));
+    assert(("Lines y isn't correspond with delims_y", lines_y - 1 == delims_y.size()));
+    assert(("Lines z isn't correspond with delims_z", lines_z - 1 == delims_z.size()));
+    assert(("Areas amount isn't equal with areas.size", areas_amount == areas.size()));
+    assert(("Borders amount isn't equal with borders.size", borders_amount == borders.size()));
+    return CurvedAnomalyFieldBuffer(lines_x, lines_y, lines_z, points, 
+                                    delims_x, delims_y, delims_z, 
+                                    areas_amount, areas,
+                                    borders_amount, borders);
+}
+
 #pragma endregion
 
 #pragma region Readers
@@ -123,9 +144,38 @@ IO::read_curved_anomaly_field(const std::string& path) -> CurvedAnomalyFieldBuff
                 for (size_t j(i); j < content_lines.size() - 1; ++j)
                     std::swap(content_lines[j], content_lines[j + 1]);
                 content_lines.pop_back();
+                --i;
             }
 
-        throw std::exception("Not implemented.");
+        decltype(auto) data_iter = content_lines.begin();
+
+        size_t lines_x = std::stoull(*data_iter); data_iter++;
+        size_t lines_y = std::stoull(*data_iter); data_iter++;
+        size_t lines_z = std::stoull(*data_iter); data_iter++;
+
+        std::vector<point> points{}; set_points(data_iter, data_iter + lines_y * lines_z, points);
+
+        std::vector<std::pair<size_t, double>> delims_x{}; set_axis_parameters(delims_x, data_iter);
+        std::vector<std::pair<size_t, double>> delims_y{}; set_axis_parameters(delims_y, data_iter);
+        std::vector<std::pair<size_t, double>> delims_z{}; set_axis_parameters(delims_z, data_iter);
+
+        // Set areas information.
+        size_t areas_amount = std::stoull(*data_iter); data_iter++;
+        std::vector<area3D> areas{}; auto end_areas = data_iter + areas_amount;
+        while (data_iter != end_areas) areas.push_back(set_area3D(data_iter));
+
+        // Set borders information.
+        size_t borders_amount = std::stoull(*data_iter); data_iter++;
+        std::vector<border3D> borders{}; auto end_borders = data_iter + borders_amount;
+        while (data_iter != end_borders) borders.push_back(set_border3D(data_iter));
+        
+        decltype(auto) buff = CurvedAnomalyFieldBuffer::create(lines_x, lines_y, lines_z, points,
+                                                               delims_x, delims_y, delims_z, 
+                                                               areas_amount, areas,
+                                                               borders_amount, borders);
+
+        fin.close();
+        return buff;
     }
     catch (const std::exception&) {
         read_logger->write_alert_message("Unexpected failure during reading area info file.");

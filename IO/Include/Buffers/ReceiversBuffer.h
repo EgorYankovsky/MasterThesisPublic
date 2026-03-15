@@ -9,10 +9,9 @@
 /*
 * [0] -> x
 * [1] -> y
-* [2] -> z
-* [3] -> radius
+* [2] -> radius
 */
-using receiver = std::array<double, 4>;
+using receiver = std::array<double, 3>;
 
 class IO_API ReceiversBuffer {
 private:
