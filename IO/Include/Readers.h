@@ -1,18 +1,25 @@
 #pragma once
 #include <string>
+#include <regex>
+#include <filesystem>
+
+#include <iostream>
 
 #include "IOImport.h"
 #include "Include/Buffers.h"
 
 namespace IO {
+	
+	std::filesystem::path exePath = std::filesystem::current_path().parent_path();
+	std::filesystem::path solutionDir = exePath.parent_path().parent_path();
 
-	const std::string _default_entire_field_path = "";
+	const std::string _default_entire_field_path = "\\Data\\Input\\InitialParameters\\Test2DMesh.txt";
 	const std::string _default_curved_anomaly_field_path = "";
 	const std::string _default_default_anomaly_field_path = "";
-	const std::string _default_time_path = "";
-	const std::string _default_direct_task_path = "";
+	const std::string _default_time_path = "\\Data\\Input\\TimeMesh.txt";
+	const std::string _default_direct_task_path = "\\Data\\Input\\DirectTaskInfo.txt";
 	const std::string _default_inverse_task_path = "";
-	const std::string _default_receivers_path = "";
+	const std::string _default_receivers_path = "\\Data\\Input\\Receivers.txt";
 
 	namespace {
 		const double kmu0 = 1.256637061 * 1e-6;
@@ -67,23 +74,23 @@ namespace IO {
 	}
 
 	IO_API auto read_entire_field(const std::string&) -> EntireFieldBuffer;
-	IO_API auto read_entire_field() -> EntireFieldBuffer { return read_entire_field(_default_entire_field_path); };
+	inline IO_API auto read_entire_field() -> EntireFieldBuffer { return read_entire_field(exePath.string() + _default_entire_field_path); };
 	
-	IO_API auto read_default_anomaly_field(const std::string&) { throw std::exception("Not implemented"); }
-	IO_API auto read_default_anomaly_field() { throw std::exception("Not implemented"); }
+	inline IO_API auto read_default_anomaly_field(const std::string&) { throw std::exception("Not implemented"); }
+	inline IO_API auto read_default_anomaly_field() { throw std::exception("Not implemented"); }
 	
 	IO_API auto read_curved_anomaly_field(const std::string&) -> CurvedAnomalyFieldBuffer;
-	IO_API auto read_curved_anomaly_field() -> CurvedAnomalyFieldBuffer { return read_curved_anomaly_field(_default_curved_anomaly_field_path); }
+	inline IO_API auto read_curved_anomaly_field() -> CurvedAnomalyFieldBuffer { return read_curved_anomaly_field(exePath.string() + _default_curved_anomaly_field_path); }
 	
 	IO_API auto read_time(const std::string&) -> TimeBuffer;
-	IO_API auto read_time() -> TimeBuffer { return read_time(_default_time_path); }
+	inline IO_API auto read_time() -> TimeBuffer { return read_time(exePath.string() + _default_time_path); }
 	
 	IO_API auto read_direct_task_info(const std::string&) -> DirectTaskBuffer;
-	IO_API auto read_direct_task_info() -> DirectTaskBuffer { return read_direct_task_info(_default_direct_task_path); }
+	inline IO_API auto read_direct_task_info() -> DirectTaskBuffer { return read_direct_task_info(exePath.string() + _default_direct_task_path); }
 	
 	IO_API auto read_inverse_task_info(const std::string&) -> InverseTaskBuffer;
-	IO_API auto read_inverse_task_info() -> InverseTaskBuffer { return read_inverse_task_info(_default_inverse_task_path); }
+	inline IO_API auto read_inverse_task_info() -> InverseTaskBuffer { return read_inverse_task_info(exePath.string() + _default_inverse_task_path); }
 	
 	IO_API auto read_receivers(const std::string&) -> ReceiversBuffer;
-	IO_API auto read_receivers() -> ReceiversBuffer { return read_receivers(_default_receivers_path); }
+	inline IO_API auto read_receivers() -> ReceiversBuffer { return read_receivers(exePath.string() + _default_receivers_path); }
 }

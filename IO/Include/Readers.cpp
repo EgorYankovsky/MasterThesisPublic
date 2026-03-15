@@ -1,24 +1,26 @@
 #include "pch.h"
 #include "Include/Readers.h"
 
+#include <iostream>
+
 #pragma region BuffersConstructors
 auto 
 EntireFieldBuffer::create(const std::vector<double>& r, const std::vector<std::pair<size_t, double>>& delims_r
 						, const std::vector<double>& z, const std::vector<std::pair<size_t, double>>& delims_z
 						, const size_t& areas_amount, const std::vector<area2D>& areas
 						, const size_t& borders_amount, const std::vector<border2D>& borders) -> EntireFieldBuffer {
-    assert(("r.size not equal to delims_r.size() - 1", r.size() - 1 != delims_r.size()));
-    assert(("z.size not equal to delims_z.size() - 1", z.size() - 1 != delims_z.size()));
-    assert(("areas_amount not equal to areas.size", areas_amount != areas.size()));
-    assert(("borders_amount not equal to borders.size", borders_amount != borders.size()));
+    assert(("r.size not equal to delims_r.size() - 1", r.size() - 1 == delims_r.size()));
+    assert(("z.size not equal to delims_z.size() - 1", z.size() - 1 == delims_z.size()));
+    assert(("areas_amount not equal to areas.size", areas_amount == areas.size()));
+    assert(("borders_amount not equal to borders.size", borders_amount == borders.size()));
 	return EntireFieldBuffer(r, delims_r, z, delims_z, areas, borders);
 }
 
 auto 
 TimeBuffer::create(const std::vector<double>& t, const std::vector<delimeters_info>& delims_t
                  , const TimeScheme& time_scheme, const int8_t& time_basis) -> TimeBuffer {
-    assert(("t.size not equal to delims_t.size() - 1", t.size() - 1 != delims_t.size()));
-    assert(("time basis should be 1, 2 or 3", t > 0 && t <= 3));
+    assert(("t.size not equal to delims_t.size() - 1", t.size() - 1 == delims_t.size()));
+    assert(("time basis should be 1, 2 or 3", 0 < time_basis && time_basis <= 3));
     return TimeBuffer(t, delims_t, time_scheme, time_basis);
 }
 
@@ -68,20 +70,20 @@ IO::read_entire_field(const std::string& path) -> EntireFieldBuffer {
         // Set axis information.
         std::vector<double_t> nodes_r;
         std::vector<delimeters_info> delims_r;
-        set_axis_parameters(nodes_r, delims_r, content_lines[2], content_lines[3]);
+        set_axis_parameters(nodes_r, delims_r, content_lines[0], content_lines[1]);
         std::vector<double_t> nodes_z;
         std::vector<delimeters_info> delims_z;
-        set_axis_parameters(nodes_z, delims_z, content_lines[4], content_lines[5]);
+        set_axis_parameters(nodes_z, delims_z, content_lines[2], content_lines[3]);
 
         // Set areas information.
-        size_t areas_amount = std::stoull(content_lines[6]);
+        size_t areas_amount = std::stoull(content_lines[4]);
         std::vector<area2D> areas;
-        for (size_t i(0); i < areas_amount; ++i) areas.push_back(set_area2D(content_lines[7 + i]));
+        for (size_t i(0); i < areas_amount; ++i) areas.push_back(set_area2D(content_lines[5 + i]));
 
         // Set borders information.
-        size_t borders_amount = std::stoull(content_lines[7 + areas_amount]);
+        size_t borders_amount = std::stoull(content_lines[5 + areas_amount]);
         std::vector<border2D> borders;
-        for (size_t i(0); i < borders_amount; ++i) borders.push_back(set_border2D(content_lines[7 + areas_amount + 1 + i]));
+        for (size_t i(0); i < borders_amount; ++i) borders.push_back(set_border2D(content_lines[5 + areas_amount + 1 + i]));
 
         // Create buffer.
         decltype(auto) buffer = EntireFieldBuffer::create(nodes_r, delims_r, nodes_z, delims_z,
@@ -178,7 +180,6 @@ IO::read_time(const std::string& path) -> TimeBuffer {
 auto 
 IO::read_direct_task_info(const std::string& path) -> DirectTaskBuffer {
     std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
-    read_logger->write_default_message("Started reading equation info file.");
     try {
         if (!std::filesystem::exists(path)) throw std::invalid_argument("Can't find file " + path);
         std::ifstream fin(path);
@@ -193,12 +194,12 @@ IO::read_direct_task_info(const std::string& path) -> DirectTaskBuffer {
             if (std::regex_search(content_line, match, inline_pattern)) content_line = match[1];
         }
         EquationType et;
-        if (content_lines[0] == "elliptical") et = EquationType::Elliptic;
-        else if (content_lines[0] == "parabolic") et = EquationType::Parabolic;
+        if (content_lines[3] == "Elliptic") et = EquationType::Elliptic;
+        else if (content_lines[3] == "Parabolic") et = EquationType::Parabolic;
         else throw std::runtime_error("Unexpected equation type: " + content_lines[0]);
-        uint32_t lamt = std::stoul(content_lines[1]);
-        double_t density = std::stod(content_lines[2]);
-        double_t radius = std::stod(content_lines[3]);
+        uint32_t lamt = std::stoul(content_lines[0]);
+        double_t density = std::stod(content_lines[1]);
+        double_t radius = std::stod(content_lines[2]);
         decltype(auto) buffer = DirectTaskBuffer::create(lamt, density, radius, et);
         fin.close();
         return buffer;
