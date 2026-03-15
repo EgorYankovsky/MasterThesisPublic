@@ -1,0 +1,36 @@
+#pragma once
+
+#include <vector>
+#include <array>
+
+#include "IOImport.h"
+
+enum TimeScheme {
+	Explicit ,
+	Implicit,
+	Krank_Nicholson
+};
+
+class IO_API TimeBuffer {
+private:
+	std::vector<double> _t;
+	std::vector<std::pair<size_t, double>> _delims_t;
+
+	TimeScheme _time_scheme;
+	int8_t _time_basis;
+	
+	TimeBuffer(const std::vector<double>& t, const std::vector<std::pair<size_t, double>>& delims_t
+			 , const TimeScheme& time_scheme, const int8_t& time_basis) :
+				_t(t), _delims_t(delims_t), _time_scheme(time_scheme), _time_basis(time_basis) {}
+
+public:
+	~TimeBuffer() {};
+	static auto create(const std::vector<double>& t, const std::vector<std::pair<size_t, double>>& delims_t
+					 , const TimeScheme& time_scheme, const int8_t& time_basis) -> TimeBuffer;
+
+	inline auto t() const noexcept -> std::vector<double> { return _t; }
+	auto delims_t() const noexcept -> std::vector<std::pair<size_t, double>> { return _delims_t; }
+
+	auto time_scheme() const noexcept -> TimeScheme { return _time_scheme; }
+	auto time_basis() const noexcept -> int8_t { return _time_basis; }
+};
