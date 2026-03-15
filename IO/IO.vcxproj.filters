@@ -33,9 +33,6 @@
     <ClInclude Include="IOImport.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Include\Buffers\AnomalyFieldBuffer.h">
-      <Filter>Файлы заголовков\Buffers</Filter>
-    </ClInclude>
     <ClInclude Include="Include\Buffers\DirectTaskBuffer.h">
       <Filter>Файлы заголовков\Buffers</Filter>
     </ClInclude>
@@ -54,12 +51,21 @@
     <ClInclude Include="Include\Buffers.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="Include\Buffers\CurvedAnomalyFieldBuffer.h">
+      <Filter>Файлы заголовков\Buffers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Buffers\DefaultAnomalyFieldBuffer.h">
+      <Filter>Файлы заголовков\Buffers</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="pch.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="Include\Readers.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>

@@ -5,21 +5,85 @@
 #include "Include/Buffers.h"
 
 namespace IO {
-	auto read_entire_field();
-	auto read_entire_field(const std::string&);
 
-	auto read_anomaly_field();
-	auto read_anomaly_field(const std::string&);
+	const std::string _default_entire_field_path = "";
+	const std::string _default_curved_anomaly_field_path = "";
+	const std::string _default_default_anomaly_field_path = "";
+	const std::string _default_time_path = "";
+	const std::string _default_direct_task_path = "";
+	const std::string _default_inverse_task_path = "";
+	const std::string _default_receivers_path = "";
 
-	auto read_time();
-	auto read_time(const std::string&);
+	namespace {
+		const double kmu0 = 1.256637061 * 1e-6;
 
-	auto read_direct_task_info();
-	auto read_direct_task_info(const std::string&);
+		void 
+			set_axis_parameters(std::vector<double_t>& nodes_axis, std::vector<delimeters_info>& nodes_axis_infos,
+				std::string& message_for_nodes, std::string& message_for_infos) {
 
-	auto read_inverse_task_info();
-	auto read_inverse_task_info(const std::string&);
+			std::regex inline_template_1(R"(-\d+(\.\d+)|\d+(\.\d+)?)");
+			auto begin = std::sregex_iterator(message_for_nodes.begin(), message_for_nodes.end(), inline_template_1);
+			auto end = std::sregex_iterator();
+			for (std::sregex_iterator i = begin; i != end; ++i) nodes_axis.push_back(std::stod((*i).str()));
 
-	auto read_receivers();
-	auto read_receivers(const std::string&);
+			std::regex inline_template_2(R"((\d+)\s(\d+(\.\d+)?))");
+			begin = std::sregex_iterator(message_for_infos.begin(), message_for_infos.end(), inline_template_2);
+			end = std::sregex_iterator();
+			for (std::sregex_iterator i = begin; i != end; ++i)
+				nodes_axis_infos.emplace_back(std::stoull((*i)[1].str()), std::stod((*i)[2].str()));
+		}
+		
+		auto 
+		set_area2D(const std::string& message) -> area2D {
+			std::regex line_regex(R"((\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s(mu0|\d+\.\d+?)\s(\d+\.\d+?)\s(\d+\.\d+?))");
+			std::smatch match;
+			std::regex_search(message, match, line_regex);
+			std::array<size_t, 4> arr = { std::stoull(match[1].str()), std::stoull(match[2].str()),
+										  std::stoull(match[3].str()), std::stoull(match[4].str()) };	
+			return area2D{ arr, match[5].str() == "mu0" ? kmu0 : std::stod(match[5].str()),
+						   std::stod(match[6].str()), std::stod(match[7].str() + match.suffix().str()) };
+
+		}
+
+		auto 
+		set_border2D(const std::string& message) -> border2D {
+			std::regex line_regex(R"((\d+)\s(\d+)\s(\d+)\s(\d+)\s(\d+)\s(\d+))");
+			std::smatch match;
+			std::regex_search(message, match, line_regex);
+			std::array<size_t, 4> arr = { std::stoull(match[3].str()), std::stoull(match[4].str()),
+										  std::stoull(match[5].str()), std::stoull(match[6].str()) };
+			return border2D{ std::stoull(match[1].str()), std::stoull(match[2].str()), arr[0], arr[1], arr[2], arr[3] };
+		}
+
+		auto 
+		set_receiver(const std::string& content) -> receiver {
+			std::vector<double_t> values;
+			std::regex inline_template_1(R"(\d+(\.\d+)?)");
+			auto begin = std::sregex_iterator(content.begin(), content.end(), inline_template_1);
+			auto end = std::sregex_iterator();
+			for (std::sregex_iterator i = begin; i != end; ++i) values.push_back(std::stod((*i).str()));
+			return receiver { values[0], values[1], values[2] };
+		}
+	}
+
+	IO_API auto read_entire_field(const std::string&) -> EntireFieldBuffer;
+	IO_API auto read_entire_field() -> EntireFieldBuffer { return read_entire_field(_default_entire_field_path); };
+	
+	IO_API auto read_default_anomaly_field(const std::string&) { throw std::exception("Not implemented"); }
+	IO_API auto read_default_anomaly_field() { throw std::exception("Not implemented"); }
+	
+	IO_API auto read_curved_anomaly_field(const std::string&) -> CurvedAnomalyFieldBuffer;
+	IO_API auto read_curved_anomaly_field() -> CurvedAnomalyFieldBuffer { return read_curved_anomaly_field(_default_curved_anomaly_field_path); }
+	
+	IO_API auto read_time(const std::string&) -> TimeBuffer;
+	IO_API auto read_time() -> TimeBuffer { return read_time(_default_time_path); }
+	
+	IO_API auto read_direct_task_info(const std::string&) -> DirectTaskBuffer;
+	IO_API auto read_direct_task_info() -> DirectTaskBuffer { return read_direct_task_info(_default_direct_task_path); }
+	
+	IO_API auto read_inverse_task_info(const std::string&) -> InverseTaskBuffer;
+	IO_API auto read_inverse_task_info() -> InverseTaskBuffer { return read_inverse_task_info(_default_inverse_task_path); }
+	
+	IO_API auto read_receivers(const std::string&) -> ReceiversBuffer;
+	IO_API auto read_receivers() -> ReceiversBuffer { return read_receivers(_default_receivers_path); }
 }

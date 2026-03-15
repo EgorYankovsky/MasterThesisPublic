@@ -1,0 +1,291 @@
+#include "pch.h"
+#include "Include/Readers.h"
+
+#pragma region BuffersConstructors
+auto 
+EntireFieldBuffer::create(const std::vector<double>& r, const std::vector<std::pair<size_t, double>>& delims_r
+						, const std::vector<double>& z, const std::vector<std::pair<size_t, double>>& delims_z
+						, const size_t& areas_amount, const std::vector<area2D>& areas
+						, const size_t& borders_amount, const std::vector<border2D>& borders) -> EntireFieldBuffer {
+    assert(("r.size not equal to delims_r.size() - 1", r.size() - 1 != delims_r.size()));
+    assert(("z.size not equal to delims_z.size() - 1", z.size() - 1 != delims_z.size()));
+    assert(("areas_amount not equal to areas.size", areas_amount != areas.size()));
+    assert(("borders_amount not equal to borders.size", borders_amount != borders.size()));
+	return EntireFieldBuffer(r, delims_r, z, delims_z, areas, borders);
+}
+
+auto 
+TimeBuffer::create(const std::vector<double>& t, const std::vector<delimeters_info>& delims_t
+                 , const TimeScheme& time_scheme, const int8_t& time_basis) -> TimeBuffer {
+    assert(("t.size not equal to delims_t.size() - 1", t.size() - 1 != delims_t.size()));
+    assert(("time basis should be 1, 2 or 3", t > 0 && t <= 3));
+    return TimeBuffer(t, delims_t, time_scheme, time_basis);
+}
+
+auto 
+DirectTaskBuffer::create(uint16_t amount_of_additional_layers, double electric_current_density
+                       , double induction_loop_radius, const EquationType& equation_type) -> DirectTaskBuffer {
+    assert(("amount of additional layers must be non-negative", amount_of_additional_layers >= 0));
+    assert(("electric current density must be positive", electric_current_density > 0.0));
+    assert(("induction loop radius must be positive", induction_loop_radius > 0.0));
+    return DirectTaskBuffer(amount_of_additional_layers, electric_current_density, induction_loop_radius, equation_type);
+}
+
+auto 
+ReceiversBuffer::create(const std::vector<receiver>& receivers) -> ReceiversBuffer {
+    for (const auto& receiver : receivers) assert(("Receiver radius must be positive", receiver[3] > 0.0));
+    return ReceiversBuffer(receivers);
+}
+#pragma endregion
+
+#pragma region Readers
+auto 
+IO::read_entire_field(const std::string& path) -> EntireFieldBuffer {
+    decltype(auto) read_logger = std::make_unique<FileLogger>();
+    try {
+        // Check file extinction.
+        if (!std::filesystem::exists(path)) throw std::runtime_error("Can't find file " + path);
+        std::ifstream fin(path);
+        if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
+
+        // Read file and select necessary data.
+        std::stringstream segment(std::string((std::istreambuf_iterator<char>(fin)), (std::istreambuf_iterator<char>())));
+        std::vector<std::string> content_lines;
+        std::string templ;
+        while (std::getline(segment, templ, '\n')) content_lines.push_back(templ);
+        for (auto& content_line : content_lines) {
+            std::regex inline_pattern(R"(\[.*\]\s*(.*))");
+            std::smatch match;
+            if (std::regex_search(content_line, match, inline_pattern)) content_line = match[1];
+        }
+        for (size_t i(0); i < content_lines.size(); ++i)
+            if (content_lines[i].size() == 0) {
+                for (size_t j(i); j < content_lines.size() - 1; ++j)
+                    std::swap(content_lines[j], content_lines[j + 1]);
+                content_lines.pop_back();
+            }
+
+        // Set axis information.
+        std::vector<double_t> nodes_r;
+        std::vector<delimeters_info> delims_r;
+        set_axis_parameters(nodes_r, delims_r, content_lines[2], content_lines[3]);
+        std::vector<double_t> nodes_z;
+        std::vector<delimeters_info> delims_z;
+        set_axis_parameters(nodes_z, delims_z, content_lines[4], content_lines[5]);
+
+        // Set areas information.
+        size_t areas_amount = std::stoull(content_lines[6]);
+        std::vector<area2D> areas;
+        for (size_t i(0); i < areas_amount; ++i) areas.push_back(set_area2D(content_lines[7 + i]));
+
+        // Set borders information.
+        size_t borders_amount = std::stoull(content_lines[7 + areas_amount]);
+        std::vector<border2D> borders;
+        for (size_t i(0); i < borders_amount; ++i) borders.push_back(set_border2D(content_lines[7 + areas_amount + 1 + i]));
+
+        // Create buffer.
+        decltype(auto) buffer = EntireFieldBuffer::create(nodes_r, delims_r, nodes_z, delims_z,
+            areas_amount, areas, borders_amount, borders);            
+        fin.close();
+        return buffer;
+    }
+    catch (const std::runtime_error& rterr) {
+        read_logger->write_alert_message(std::string("Runtime error during reading area info file. ") + rterr.what());
+    }
+    catch (const std::exception&) {
+        read_logger->write_alert_message("Unexpected failure during reading area info file.");
+    }
+}
+
+auto 
+IO::read_curved_anomaly_field(const std::string& path) -> CurvedAnomalyFieldBuffer {
+    decltype(auto) read_logger = std::make_unique<FileLogger>();
+    try {
+        // Check file extinction.
+        if (!std::filesystem::exists(path)) throw std::runtime_error("Can't find file " + path);
+        std::ifstream fin(path);
+        if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
+
+        // Read file and select necessary data.
+        std::stringstream segment(std::string((std::istreambuf_iterator<char>(fin)), (std::istreambuf_iterator<char>())));
+        std::vector<std::string> content_lines;
+        std::string templ;
+        while (std::getline(segment, templ, '\n')) content_lines.push_back(templ);
+        for (auto& content_line : content_lines) {
+            std::regex inline_pattern(R"(\[.*\]\s*(.*))");
+            std::smatch match;
+            if (std::regex_search(content_line, match, inline_pattern)) content_line = match[1];
+        }
+        for (size_t i(0); i < content_lines.size(); ++i)
+            if (content_lines[i].size() == 0) {
+                for (size_t j(i); j < content_lines.size() - 1; ++j)
+                    std::swap(content_lines[j], content_lines[j + 1]);
+                content_lines.pop_back();
+            }
+
+        throw std::exception("Not implemented.");
+    }
+    catch (const std::exception&) {
+        read_logger->write_alert_message("Unexpected failure during reading area info file.");
+    }
+}
+
+auto 
+IO::read_time(const std::string& path) -> TimeBuffer {
+    std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
+    try {
+        if (!std::filesystem::exists(path)) throw std::runtime_error("Can't find file " + path);
+        std::ifstream fin(path);
+        if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
+
+        std::stringstream segment(std::string((std::istreambuf_iterator<char>(fin)), (std::istreambuf_iterator<char>())));
+        std::vector<std::string> content_lines;
+        std::string templ;
+        while (std::getline(segment, templ, '\n')) content_lines.push_back(templ);
+        for (auto& content_line : content_lines) {
+            std::regex inline_pattern(R"(\[.*\]\s*(.*))");
+            std::smatch match;
+            if (std::regex_search(content_line, match, inline_pattern)) content_line = match[1];
+        }
+        std::vector<double_t> t;
+        std::regex inline_template_1(R"(\d+(\.\d+)?)");
+        auto begin = std::sregex_iterator(content_lines[0].begin(), content_lines[0].end(), inline_template_1);
+        auto end = std::sregex_iterator();
+        for (std::sregex_iterator i = begin; i != end; ++i) t.push_back(std::stod((*i).str()));
+        std::vector<delimeters_info> infos;
+        std::regex inline_template_2(R"((\d+)\s(\d+(\.\d+)?))");
+        begin = std::sregex_iterator(content_lines[1].begin(), content_lines[1].end(), inline_template_2);
+        end = std::sregex_iterator();
+        for (std::sregex_iterator i = begin; i != end; ++i)
+            infos.emplace_back(std::stoull((*i)[1].str()), std::stod((*i)[2].str()));
+        TimeScheme ts;
+        if (content_lines[2] == "Explicit") ts = TimeScheme::Explicit;
+        else if (content_lines[2] == "Implicit") ts = TimeScheme::Implicit;
+        else if (content_lines[2] == "Krank_Nicholson") ts = TimeScheme::Krank_Nicholson;
+        int16_t basis(std::stoi(content_lines[3]));
+        decltype(auto) buffer = TimeBuffer::create(t, infos, ts, basis);
+        fin.close();
+        return buffer;
+    }
+    catch (const std::runtime_error& rterr) {
+        read_logger->write_alert_message(std::string("Runtime error during reading time info file. ") + rterr.what());
+    }
+    catch (const std::exception&) {
+        read_logger->write_alert_message("Unexpected failure during reading time info file.");
+    }
+}
+
+auto 
+IO::read_direct_task_info(const std::string& path) -> DirectTaskBuffer {
+    std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
+    read_logger->write_default_message("Started reading equation info file.");
+    try {
+        if (!std::filesystem::exists(path)) throw std::invalid_argument("Can't find file " + path);
+        std::ifstream fin(path);
+        if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
+        std::stringstream segment(std::string((std::istreambuf_iterator<char>(fin)), (std::istreambuf_iterator<char>())));
+        std::vector<std::string> content_lines;
+        std::string templ;
+        while (std::getline(segment, templ, '\n')) content_lines.push_back(templ);
+        for (auto& content_line : content_lines) {
+            std::regex inline_pattern(R"(\[.*\]\s*(.*))");
+            std::smatch match;
+            if (std::regex_search(content_line, match, inline_pattern)) content_line = match[1];
+        }
+        EquationType et;
+        if (content_lines[0] == "elliptical") et = EquationType::Elliptic;
+        else if (content_lines[0] == "parabolic") et = EquationType::Parabolic;
+        else throw std::runtime_error("Unexpected equation type: " + content_lines[0]);
+        uint32_t lamt = std::stoul(content_lines[1]);
+        double_t density = std::stod(content_lines[2]);
+        double_t radius = std::stod(content_lines[3]);
+        decltype(auto) buffer = DirectTaskBuffer::create(lamt, density, radius, et);
+        fin.close();
+        return buffer;
+    }
+    catch (const std::invalid_argument& iaerr) {
+        read_logger->write_alert_message(std::string("Invalid argument at EquationInfoReader::read. ") + iaerr.what());
+    }
+    catch (const std::runtime_error& rterr) {
+        read_logger->write_alert_message(std::string("Runtime error during reading equation info file. ") + rterr.what());
+    }
+    catch (const std::exception&) {
+        read_logger->write_alert_message("Unexpected failure during reading equation info file.");
+    }
+}
+
+auto 
+IO::read_inverse_task_info(const std::string& path) -> InverseTaskBuffer {
+    std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
+    read_logger->write_default_message("Started reading equation info file.");
+    try {
+        if (!std::filesystem::exists(path)) throw std::invalid_argument("Can't find file " + path);
+        std::ifstream fin(path);
+        if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
+        std::stringstream segment(std::string((std::istreambuf_iterator<char>(fin)), (std::istreambuf_iterator<char>())));
+        std::vector<std::string> content_lines;
+        std::string templ;
+        while (std::getline(segment, templ, '\n')) content_lines.push_back(templ);
+        for (auto& content_line : content_lines) {
+            std::regex inline_pattern(R"(\[.*\]\s*(.*))");
+            std::smatch match;
+            if (std::regex_search(content_line, match, inline_pattern)) content_line = match[1];
+        }
+        throw std::exception("Not implemented.");
+        //InverseTaskType tt = InverseTaskType::NotDeclared;
+        //if (content_lines[0] == "geometry") tt = InverseTaskType::Geometry;
+        //else if (content_lines[0] == "physical") tt = InverseTaskType::Physical;
+        //else throw std::runtime_error("Unexpected equation type: " + content_lines[0]);
+        //std::vector<double_t> pp{}; set_parameters(pp, content_lines[1]);
+        //std::vector<double_t> gp{}; set_parameters(gp, content_lines[2]);
+        //buffer = InverseTaskInfoBuffer(tt, pp, gp);
+        //fin.close();
+    }
+    catch (const std::invalid_argument& iaerr) {
+        read_logger->write_alert_message(std::string("Invalid argument at EquationInfoReader::read. ") + iaerr.what());
+    }
+    catch (const std::runtime_error& rterr) {
+        read_logger->write_alert_message(std::string("Runtime error during reading equation info file. ") + rterr.what());
+    }
+    catch (const std::exception&) {
+        read_logger->write_alert_message("Unexpected failure during reading equation info file.");
+    }
+}
+
+auto 
+IO::read_receivers(const std::string& path) -> ReceiversBuffer {
+    std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
+    try {
+        if (!std::filesystem::exists(path)) throw std::invalid_argument("Can't find file " + path);
+        std::ifstream fin(path);
+        if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
+        std::stringstream segment(std::string((std::istreambuf_iterator<char>(fin)), (std::istreambuf_iterator<char>())));
+        std::vector<std::string> content_lines;
+        std::string templ;
+        while (std::getline(segment, templ, '\n')) content_lines.push_back(templ);
+        for (auto& content_line : content_lines) {
+            std::regex inline_pattern(R"(\[.*\]\s*(.*))");
+            std::smatch match;
+            if (std::regex_search(content_line, match, inline_pattern)) content_line = match[1];
+        }
+        size_t receivers_amount = std::stoull(content_lines[0]);
+        std::vector<receiver> receivs{};
+        for (size_t i(0); i < receivers_amount; ++i) {
+            if (content_lines[1 + i] == "") receivers_amount++;
+            else receivs.push_back(set_receiver(content_lines[1 + i]));
+        }
+        decltype(auto) buffer = ReceiversBuffer::create(receivs);
+        fin.close();
+        return buffer;
+    }
+    catch (const std::invalid_argument& iaerr) {
+        read_logger->write_alert_message(std::string("Invalid argument at EquationInfoReader::read. ") + iaerr.what());
+    }
+    catch (const std::runtime_error& rterr) {
+        read_logger->write_alert_message(std::string("Runtime error during reading equation info file. ") + rterr.what());
+    }
+    catch (const std::exception&) {
+        read_logger->write_alert_message("Unexpected failure during reading equation info file.");
+    }
+}
+#pragma endregion

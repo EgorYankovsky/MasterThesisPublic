@@ -22,15 +22,14 @@ using area3D = std::tuple<std::array<size_t, 6>, double, double, double>;
 /*
 * [0] -> border type
 * [1] -> formula num
-* [2] -> element index
-* [3] -> px0
-* [4] -> pxk
-* [5] -> py0
-* [6] -> pyk
-* [7] -> pz0
-* [8] -> pzk
+* [2] -> px0
+* [3] -> pxk
+* [4] -> py0
+* [5] -> pyk
+* [6] -> pz0
+* [7] -> pzk
 */
-using border3D = std::array<size_t, 9>;
+using border3D = std::array<size_t, 8>;
 
 /*
 * [0] -> x

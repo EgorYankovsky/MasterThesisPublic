@@ -22,7 +22,7 @@ private:
 
 public:
     ~ReceiversBuffer() {};
-    static auto create(const std::vector<receiver> receivers) -> ReceiversBuffer;
+    static auto create(const std::vector<receiver>& receivers) -> ReceiversBuffer;
     inline auto receivers() const noexcept -> std::vector<receiver> { return _receivers; }
     inline auto receivers_amount() const noexcept -> size_t { return _receivers.size(); }
 };
