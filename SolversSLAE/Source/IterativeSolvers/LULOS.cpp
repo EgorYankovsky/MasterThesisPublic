@@ -133,7 +133,7 @@ LULOS::solve(SparseMatrix& A
     decltype(auto) time_s = std::to_string(std::chrono::duration_cast<std::chrono::seconds>(end_time - start_time).count());
     clog->write_pass_message("LULOS computation finished.");
 #ifdef _DEBUG
-    clog->write_default_message("Total iterations : " + iter);
+    clog->write_default_message("Total iterations : " + std::to_string(iter));
     clog->write_default_message("Residual : " + std::to_string(res));
     clog->write_default_message("Time spent (s): " + time_s);
 #endif

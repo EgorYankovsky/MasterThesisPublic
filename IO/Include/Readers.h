@@ -10,17 +10,14 @@
 
 namespace IO {
 	
-	std::filesystem::path exePath = std::filesystem::current_path().parent_path();
-	std::filesystem::path solutionDir = exePath.parent_path().parent_path();
-
-	const std::string _default_entire_field_path = "\\Data\\Input\\InitialParameters\\Test2DMesh.txt";
-	const std::string _default_curved_anomaly_field_path = "\\Data\\Input\\InitialParameters\\Anomalies\\TestCurved3DMesh.txt";
+	const std::string _default_entire_field_path = "Data\\Input\\InitialParameters\\Test2DMesh.txt";
+	const std::string _default_curved_anomaly_field_path = "Data\\Input\\InitialParameters\\Anomalies\\TestCurved3DMesh.txt";
 	const std::string _default_default_anomaly_field_path = "";
-	const std::string _default_time_path = "\\Data\\Input\\TimeMesh.txt";
-	const std::string _default_direct_task_path = "\\Data\\Input\\DirectTaskInfo.txt";
-	const std::string _default_inverse_task_path = "\\Data\\Input\\GeometryInverseTaskInfo.txt";
-	const std::string _default_physics_inverse_task_path = "\\Data\\Input\\PhysicsInverseTaskInfo.txt";
-	const std::string _default_receivers_path = "\\Data\\Input\\Receivers.txt";
+	const std::string _default_time_path = "Data\\Input\\TimeMesh.txt";
+	const std::string _default_direct_task_path = "Data\\Input\\DirectTaskInfo.txt";
+	const std::string _default_inverse_task_path = "Data\\Input\\GeometryInverseTaskInfo.txt";
+	const std::string _default_physics_inverse_task_path = "Data\\Input\\PhysicsInverseTaskInfo.txt";
+	const std::string _default_receivers_path = "Data\\Input\\Receivers.txt";
 
 	namespace {
 		constexpr double kmu0 = 1.256637061 * 1e-6;
@@ -153,25 +150,25 @@ namespace IO {
 	}
 
 	IO_API auto read_entire_field(const std::string&) -> EntireFieldVM;
-	inline IO_API auto read_entire_field() -> EntireFieldVM { return read_entire_field(exePath.string() + _default_entire_field_path); };
+	inline IO_API auto read_entire_field() -> EntireFieldVM { return read_entire_field(_default_entire_field_path); };
 	
 	inline IO_API auto read_default_anomaly_field(const std::string&) { throw std::exception("Not implemented"); }
 	inline IO_API auto read_default_anomaly_field() { throw std::exception("Not implemented"); }
 	
 	IO_API auto read_curved_anomaly_field(const std::string&) -> CurvedAnomalyFieldVM;
-	inline IO_API auto read_curved_anomaly_field() -> CurvedAnomalyFieldVM { return read_curved_anomaly_field(exePath.string() + _default_curved_anomaly_field_path); }
+	inline IO_API auto read_curved_anomaly_field() -> CurvedAnomalyFieldVM { return read_curved_anomaly_field(_default_curved_anomaly_field_path); }
 	
 	IO_API auto read_time(const std::string&) -> TimeMeshVM;
-	inline IO_API auto read_time() -> TimeMeshVM { return read_time(exePath.string() + _default_time_path); }
+	inline IO_API auto read_time() -> TimeMeshVM { return read_time(_default_time_path); }
 	
 	IO_API auto read_direct_task_info(const std::string&) -> DirectTaskVM;
-	inline IO_API auto read_direct_task_info() -> DirectTaskVM { return read_direct_task_info(exePath.string() + _default_direct_task_path); }
+	inline IO_API auto read_direct_task_info() -> DirectTaskVM { return read_direct_task_info(_default_direct_task_path); }
 	
 	[[maybe_unused]]
 	IO_API auto read_inverse_task_info(const std::string&) -> InverseTaskVM;
 	[[maybe_unused]]
-	inline IO_API auto read_inverse_task_info() -> InverseTaskVM { return read_inverse_task_info(exePath.string() + _default_inverse_task_path); }
+	inline IO_API auto read_inverse_task_info() -> InverseTaskVM { return read_inverse_task_info(_default_inverse_task_path); }
 	
 	IO_API auto read_receivers(const std::string&) -> ReceiversVM;
-	inline IO_API auto read_receivers() -> ReceiversVM { return read_receivers(exePath.string() + _default_receivers_path); }
+	inline IO_API auto read_receivers() -> ReceiversVM { return read_receivers(_default_receivers_path); }
 }

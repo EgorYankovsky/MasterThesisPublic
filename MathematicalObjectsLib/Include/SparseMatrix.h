@@ -30,8 +30,8 @@ public:
                        const std::vector<size_t>& jg) -> SparseMatrix;
 
     SparseMatrix() :
-        _al({}), _au({}), _di({}), _ig({}), _jg({}), 
-        _size(0), _is_portrait_generated(false) { };
+        _size(0), _is_portrait_generated(false),
+        _al({}), _au({}), _di({}), _ig({}), _jg({}) { };
 
     // Better to use fabric as pattern.
     SparseMatrix(const std::vector<double>& al,
@@ -39,7 +39,7 @@ public:
         const std::vector<double>& di,
         const std::vector<size_t>& ig,
         const std::vector<size_t>& jg) :
-        _al(al), _au(au), _di(di), _ig(ig), _jg(jg), _size(di.size()) {
+        _size(di.size()), _al(al), _au(au), _di(di), _ig(ig), _jg(jg) {
         _is_portrait_generated = check_portrait();
     };
 

@@ -105,7 +105,7 @@ CholeskyLOS::solve(SparseMatrix& A
     }
     decltype(auto) res = r.norma() / b.norma();
     clog->write_pass_message("CholeskyLOS computation finished.");
-    clog->write_default_message("Total iterations : " + index);
+    clog->write_default_message("Total iterations : " + std::to_string(index));
     clog->write_default_message("Residual : " + std::to_string(res));
     return x;
 }
