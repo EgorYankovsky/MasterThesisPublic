@@ -47,3 +47,11 @@ NumericalSolversTestNew.cpp
 **/100
 **/Receivers.txt
 **/TestTests.txt
+
+**/ExternalTestNumericalTest/**
+**/MastersThesis/**
+**/MathematicalObjectsLibTest/**
+**/MeshLibTest/**
+**/SolverLibTestNew/**
+**/SpecialTestPARDISO/**
+**/TEstSpline/**
