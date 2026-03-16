@@ -79,7 +79,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(SolutionDir)TasksDLL;$(SolutionDir)SolversDLL;$(SolutionDir)NumericalSolvers;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)MeshLib;$(SolutionDir)LoggerLib;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)Tasks;$(SolutionDir)SolversSLAE;$(SolutionDir)NumericalSolvers;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)Meshes;$(SolutionDir)LoggerLib;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
     <IncludePath>$(SolutionDir)TasksDLL;$(SolutionDir)SolversDLL;$(SolutionDir)NumericalSolvers;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)MeshLib;$(SolutionDir)LoggerLib;$(IncludePath)</IncludePath>
@@ -157,16 +157,16 @@
     <ProjectReference Include="..\MathematicalObjectsLib\MathematicalObjectsLib.vcxproj">
       <Project>{cf99e66d-258d-4eba-992a-480089c2de74}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\MeshLib\MeshLib.vcxproj">
+    <ProjectReference Include="..\Meshes\MeshLib.vcxproj">
       <Project>{28978bf9-1ad5-4310-9df5-bbd518740d4b}</Project>
     </ProjectReference>
     <ProjectReference Include="..\NumericalSolvers\NumericalSolvers.vcxproj">
       <Project>{000ea487-a93f-44cf-9a8e-97b4a6331a94}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\SolversDLL\SolversDLL.vcxproj">
+    <ProjectReference Include="..\SolversSLAE\SolversDLL.vcxproj">
       <Project>{c560b223-8395-4f01-b38c-b0434a013921}</Project>
     </ProjectReference>
-    <ProjectReference Include="..\TasksDLL\TasksDLL.vcxproj">
+    <ProjectReference Include="..\Tasks\TasksDLL.vcxproj">
       <Project>{e5089bf2-2290-424c-a9dd-5369f2c65f5a}</Project>
     </ProjectReference>
   </ItemGroup>

@@ -25,6 +25,7 @@
     <RootNamespace>MeshLibTest</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
     <ProjectSubType>NativeUnitTestProject</ProjectSubType>
+    <ProjectName>MeshesTest</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
@@ -170,12 +171,6 @@
     </ProjectReference>
     <ProjectReference Include="..\MathematicalObjectsLib\MathematicalObjectsLib.vcxproj">
       <Project>{cf99e66d-258d-4eba-992a-480089c2de74}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\MeshLib\MeshLib.vcxproj">
-      <Project>{28978bf9-1ad5-4310-9df5-bbd518740d4b}</Project>
-    </ProjectReference>
-    <ProjectReference Include="..\SolversDLL\SolversDLL.vcxproj">
-      <Project>{c560b223-8395-4f01-b38c-b0434a013921}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
