@@ -38,7 +38,7 @@ using border3D = std::array<size_t, 8>;
 */
 using point = std::array<double, 3>;
 
-class IO_API CurvedAnomalyFieldBuffer {
+class IO_API CurvedAnomalyFieldVM {
 private:
     size_t _lines_x;
     size_t _lines_y;
@@ -57,26 +57,26 @@ private:
     size_t _borders_amount;
     std::vector<border3D> _borders;
 
-    CurvedAnomalyFieldBuffer(size_t lines_x, size_t lines_y, size_t lines_z,
-                             const std::vector<std::array<double, 3>>& points,
-                             const std::vector<std::pair<size_t, double>>& delims_x,
-                             const std::vector<std::pair<size_t, double>>& delims_y,
-                             const std::vector<std::pair<size_t, double>>& delims_z,
-                             const size_t& areas_amount, const std::vector<area3D>& areas,
-                             const size_t& borders_amount, const std::vector<border3D>& borders) :
+    CurvedAnomalyFieldVM(size_t lines_x, size_t lines_y, size_t lines_z,
+                         const std::vector<std::array<double, 3>>& points,
+                         const std::vector<std::pair<size_t, double>>& delims_x,
+                         const std::vector<std::pair<size_t, double>>& delims_y,
+                         const std::vector<std::pair<size_t, double>>& delims_z,
+                         const size_t& areas_amount, const std::vector<area3D>& areas,
+                         const size_t& borders_amount, const std::vector<border3D>& borders) :
         _lines_x(lines_x), _lines_y(lines_y), _lines_z(lines_z), _points(points),
         _delims_x(delims_x), _delims_y(delims_y), _delims_z(delims_z),
         _areas_amount(areas_amount), _areas(areas), _borders_amount(borders_amount), _borders(borders) {}
 
 public:
-    ~CurvedAnomalyFieldBuffer() {};
+    ~CurvedAnomalyFieldVM() {};
     static auto create(size_t lines_x, size_t lines_y, size_t lines_z,
                        const std::vector<std::array<double, 3>>& points,
                        const std::vector<std::pair<size_t, double>>& delims_x,
                        const std::vector<std::pair<size_t, double>>& delims_y,
                        const std::vector<std::pair<size_t, double>>& delims_z,
                        const size_t& areas_amount, const std::vector<area3D>& areas,
-                       const size_t& borders_amount, const std::vector<border3D>& borders) -> CurvedAnomalyFieldBuffer;
+                       const size_t& borders_amount, const std::vector<border3D>& borders) -> CurvedAnomalyFieldVM;
 
     inline auto lines_x() const noexcept -> size_t { return _lines_x; }
     inline auto lines_y() const noexcept -> size_t { return _lines_y; }

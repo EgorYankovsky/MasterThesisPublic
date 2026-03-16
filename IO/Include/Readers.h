@@ -6,7 +6,7 @@
 #include <iostream>
 
 #include "IOImport.h"
-#include "Include/Buffers.h"
+#include "Include/ViewModels.h"
 
 namespace IO {
 	
@@ -151,24 +151,26 @@ namespace IO {
 		}
 	}
 
-	IO_API auto read_entire_field(const std::string&) -> EntireFieldBuffer;
-	inline IO_API auto read_entire_field() -> EntireFieldBuffer { return read_entire_field(exePath.string() + _default_entire_field_path); };
+	IO_API auto read_entire_field(const std::string&) -> EntireFieldVM;
+	inline IO_API auto read_entire_field() -> EntireFieldVM { return read_entire_field(exePath.string() + _default_entire_field_path); };
 	
 	inline IO_API auto read_default_anomaly_field(const std::string&) { throw std::exception("Not implemented"); }
 	inline IO_API auto read_default_anomaly_field() { throw std::exception("Not implemented"); }
 	
-	IO_API auto read_curved_anomaly_field(const std::string&) -> CurvedAnomalyFieldBuffer;
-	inline IO_API auto read_curved_anomaly_field() -> CurvedAnomalyFieldBuffer { return read_curved_anomaly_field(exePath.string() + _default_curved_anomaly_field_path); }
+	IO_API auto read_curved_anomaly_field(const std::string&) -> CurvedAnomalyFieldVM;
+	inline IO_API auto read_curved_anomaly_field() -> CurvedAnomalyFieldVM { return read_curved_anomaly_field(exePath.string() + _default_curved_anomaly_field_path); }
 	
-	IO_API auto read_time(const std::string&) -> TimeBuffer;
-	inline IO_API auto read_time() -> TimeBuffer { return read_time(exePath.string() + _default_time_path); }
+	IO_API auto read_time(const std::string&) -> TimeMeshVM;
+	inline IO_API auto read_time() -> TimeMeshVM { return read_time(exePath.string() + _default_time_path); }
 	
-	IO_API auto read_direct_task_info(const std::string&) -> DirectTaskBuffer;
-	inline IO_API auto read_direct_task_info() -> DirectTaskBuffer { return read_direct_task_info(exePath.string() + _default_direct_task_path); }
+	IO_API auto read_direct_task_info(const std::string&) -> DirectTaskVM;
+	inline IO_API auto read_direct_task_info() -> DirectTaskVM { return read_direct_task_info(exePath.string() + _default_direct_task_path); }
 	
-	IO_API auto read_inverse_task_info(const std::string&) -> InverseTaskBuffer;
-	inline IO_API auto read_inverse_task_info() -> InverseTaskBuffer { return read_inverse_task_info(exePath.string() + _default_inverse_task_path); }
+	[[maybe_unused]]
+	IO_API auto read_inverse_task_info(const std::string&) -> InverseTaskVM;
+	[[maybe_unused]]
+	inline IO_API auto read_inverse_task_info() -> InverseTaskVM { return read_inverse_task_info(exePath.string() + _default_inverse_task_path); }
 	
-	IO_API auto read_receivers(const std::string&) -> ReceiversBuffer;
-	inline IO_API auto read_receivers() -> ReceiversBuffer { return read_receivers(exePath.string() + _default_receivers_path); }
+	IO_API auto read_receivers(const std::string&) -> ReceiversVM;
+	inline IO_API auto read_receivers() -> ReceiversVM { return read_receivers(exePath.string() + _default_receivers_path); }
 }

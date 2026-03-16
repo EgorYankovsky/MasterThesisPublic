@@ -31,7 +31,7 @@ using area3D = std::tuple<std::array<size_t, 6>, double, double, double>;
 */
 using border3D = std::array<size_t, 8>;
 
-class IO_API DefaultAnomalyFieldBuffer {
+class IO_API DefaultAnomalyFieldVM {
 private:
     std::vector<double> _nodes_x;
     std::vector<std::pair<size_t, double>> _delims_x;
@@ -48,7 +48,7 @@ private:
     size_t _borders_amount;
     std::vector<border3D> _borders;
 
-    DefaultAnomalyFieldBuffer(const std::vector<double>& nodes_x, const std::vector<std::pair<size_t, double>>& delims_x,
+    DefaultAnomalyFieldVM(const std::vector<double>& nodes_x, const std::vector<std::pair<size_t, double>>& delims_x,
                               const std::vector<double>& nodes_y, const std::vector<std::pair<size_t, double>>& delims_y,
                               const std::vector<double>& nodes_z, const std::vector<std::pair<size_t, double>>& delims_z,
                               const size_t& areas_amount, const std::vector<area3D>& areas,
@@ -58,12 +58,12 @@ private:
         _borders_amount(borders_amount), _borders(borders) {}
 
 public:
-    ~DefaultAnomalyFieldBuffer() {};
+    ~DefaultAnomalyFieldVM() {};
     static auto create(const std::vector<double>& nodes_x, const std::vector<std::pair<size_t, double>>& delims_x,
                        const std::vector<double>& nodes_y, const std::vector<std::pair<size_t, double>>& delims_y,
                        const std::vector<double>& nodes_z, const std::vector<std::pair<size_t, double>>& delims_z,
                        const size_t& areas_amount, const std::vector<area3D>& areas,
-                       const size_t& borders_amount, const std::vector<border3D>& borders) -> DefaultAnomalyFieldBuffer;
+                       const size_t& borders_amount, const std::vector<border3D>& borders) -> DefaultAnomalyFieldVM;
 
     inline auto nodes_x() const noexcept -> std::vector<double> { return _nodes_x; }
     inline auto delims_x() const noexcept -> std::vector<std::pair<size_t, double>> { return _delims_x; }

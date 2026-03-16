@@ -13,15 +13,15 @@
 */
 using receiver = std::array<double, 3>;
 
-class IO_API ReceiversBuffer {
+class IO_API ReceiversVM {
 private:
     std::vector<receiver> _receivers;
 
-    ReceiversBuffer(const std::vector<receiver>& receivers) : _receivers(receivers) {}
+    ReceiversVM(const std::vector<receiver>& receivers) : _receivers(receivers) {}
 
 public:
-    ~ReceiversBuffer() {};
-    static auto create(const std::vector<receiver>& receivers) -> ReceiversBuffer;
+    ~ReceiversVM() {};
+    static auto create(const std::vector<receiver>& receivers) -> ReceiversVM;
     inline auto receivers() const noexcept -> std::vector<receiver> { return _receivers; }
     inline auto receivers_amount() const noexcept -> size_t { return _receivers.size(); }
 };

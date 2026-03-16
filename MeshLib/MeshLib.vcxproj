@@ -188,8 +188,6 @@
     <ClInclude Include="Include\MeshPrimitives\Borders.h" />
     <ClInclude Include="Include\MeshPrimitives\Edge.h" />
     <ClInclude Include="Include\MeshPrimitives\Points.h" />
-    <ClInclude Include="Include\MeshReaders.h" />
-    <ClInclude Include="Include\MeshWriters.h" />
     <ClInclude Include="Include\Splines\CurveSpline.h" />
     <ClInclude Include="Include\Splines\IParametricSpline.h" />
     <ClInclude Include="Include\Splines\ISurfaceSpline.h" />
@@ -223,8 +221,6 @@
     <ClCompile Include="Source\MeshGenerators\SimpleCartesian3DMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshGenerators\SimpleCylindrical2DMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshGenerators\TimeMeshGenerator.cpp" />
-    <ClCompile Include="Source\MeshReaders.cpp" />
-    <ClCompile Include="Source\MeshWriters.cpp" />
     <ClCompile Include="Source\Splines\CurveSpline.cpp" />
     <ClCompile Include="Source\Splines\ThinPlateSpline.cpp" />
   </ItemGroup>

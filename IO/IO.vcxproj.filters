@@ -13,8 +13,8 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="Файлы заголовков\Buffers">
-      <UniqueIdentifier>{451fc229-934b-4608-b693-7b1f95fc32ba}</UniqueIdentifier>
+    <Filter Include="Файлы заголовков\ViewModels">
+      <UniqueIdentifier>{f83fe8aa-7b1c-4cc6-8f12-7ac5c91df621}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -33,39 +33,39 @@
     <ClInclude Include="IOImport.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Include\Buffers\DirectTaskBuffer.h">
-      <Filter>Файлы заголовков\Buffers</Filter>
+    <ClInclude Include="Include\ViewModels\CurvedAnomalyFieldVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
     </ClInclude>
-    <ClInclude Include="Include\Buffers\EntireFieldBuffer.h">
-      <Filter>Файлы заголовков\Buffers</Filter>
+    <ClInclude Include="Include\ViewModels\DefaultAnomalyFieldVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
     </ClInclude>
-    <ClInclude Include="Include\Buffers\InverseTaskBuffer.h">
-      <Filter>Файлы заголовков\Buffers</Filter>
+    <ClInclude Include="Include\ViewModels\DirectTaskVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
     </ClInclude>
-    <ClInclude Include="Include\Buffers\ReceiversBuffer.h">
-      <Filter>Файлы заголовков\Buffers</Filter>
+    <ClInclude Include="Include\ViewModels\EntireFieldVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
     </ClInclude>
-    <ClInclude Include="Include\Buffers\TimeBuffer.h">
-      <Filter>Файлы заголовков\Buffers</Filter>
+    <ClInclude Include="Include\ViewModels\InverseTaskVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
     </ClInclude>
-    <ClInclude Include="Include\Buffers.h">
+    <ClInclude Include="Include\ViewModels\ReceiversVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ViewModels\TimeMeshVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ViewModels.h">
       <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\Buffers\CurvedAnomalyFieldBuffer.h">
-      <Filter>Файлы заголовков\Buffers</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\Buffers\DefaultAnomalyFieldBuffer.h">
-      <Filter>Файлы заголовков\Buffers</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="Include\Readers.cpp">
+    <ClCompile Include="pch.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="pch.cpp">
+    <ClCompile Include="Source\Readers.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>

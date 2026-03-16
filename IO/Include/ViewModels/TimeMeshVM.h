@@ -17,7 +17,7 @@ enum TimeScheme {
 	Krank_Nicholson
 };
 
-class IO_API TimeBuffer {
+class IO_API TimeMeshVM {
 private:
 	std::vector<double> _t;
 	std::vector<delimeters_info> _delims_t;
@@ -25,14 +25,14 @@ private:
 	TimeScheme _time_scheme;
 	int8_t _time_basis;
 	
-	TimeBuffer(const std::vector<double>& t, const std::vector<delimeters_info>& delims_t
+	TimeMeshVM(const std::vector<double>& t, const std::vector<delimeters_info>& delims_t
 			 , const TimeScheme& time_scheme, const int8_t& time_basis) :
 				_t(t), _delims_t(delims_t), _time_scheme(time_scheme), _time_basis(time_basis) {}
 
 public:
-	~TimeBuffer() {};
+	~TimeMeshVM() {};
 	static auto create(const std::vector<double>& t, const std::vector<delimeters_info>& delims_t
-					 , const TimeScheme& time_scheme, const int8_t& time_basis) -> TimeBuffer;
+					 , const TimeScheme& time_scheme, const int8_t& time_basis) -> TimeMeshVM;
 
 	inline auto t() const noexcept -> std::vector<double> { return _t; }
 	auto delims_t() const noexcept -> std::vector<delimeters_info> { return _delims_t; }

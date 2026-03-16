@@ -148,23 +148,23 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="framework.h" />
-    <ClInclude Include="Include\Buffers.h" />
-    <ClInclude Include="Include\Buffers\CurvedAnomalyFieldBuffer.h" />
-    <ClInclude Include="Include\Buffers\DefaultAnomalyFieldBuffer.h" />
-    <ClInclude Include="Include\Buffers\DirectTaskBuffer.h" />
-    <ClInclude Include="Include\Buffers\EntireFieldBuffer.h" />
-    <ClInclude Include="Include\Buffers\InverseTaskBuffer.h" />
-    <ClInclude Include="Include\Buffers\ReceiversBuffer.h" />
-    <ClInclude Include="Include\Buffers\TimeBuffer.h" />
     <ClInclude Include="Include\Readers.h" />
+    <ClInclude Include="Include\ViewModels.h" />
+    <ClInclude Include="Include\ViewModels\CurvedAnomalyFieldVM.h" />
+    <ClInclude Include="Include\ViewModels\DefaultAnomalyFieldVM.h" />
+    <ClInclude Include="Include\ViewModels\DirectTaskVM.h" />
+    <ClInclude Include="Include\ViewModels\EntireFieldVM.h" />
+    <ClInclude Include="Include\ViewModels\InverseTaskVM.h" />
+    <ClInclude Include="Include\ViewModels\ReceiversVM.h" />
+    <ClInclude Include="Include\ViewModels\TimeMeshVM.h" />
     <ClInclude Include="Include\Writers.h" />
     <ClInclude Include="IOImport.h" />
     <ClInclude Include="pch.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp" />
-    <ClCompile Include="Include\Readers.cpp" />
     <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Source\Readers.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\LoggerLib\LoggerLib.vcxproj">

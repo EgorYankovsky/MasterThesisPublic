@@ -31,8 +31,6 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TEstSpline", "TEstSpline\TE
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "IO", "IO\IO.vcxproj", "{CBEF9A11-AAC2-43B8-A55B-40305EAA25CC}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "IOTest", "IOTest\IOTest.vcxproj", "{5FAA7728-EFCA-40BE-ACBC-F85B42BB41BF}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -153,14 +151,6 @@ Global
 		{CBEF9A11-AAC2-43B8-A55B-40305EAA25CC}.Release|x64.Build.0 = Release|x64
 		{CBEF9A11-AAC2-43B8-A55B-40305EAA25CC}.Release|x86.ActiveCfg = Release|Win32
 		{CBEF9A11-AAC2-43B8-A55B-40305EAA25CC}.Release|x86.Build.0 = Release|Win32
-		{5FAA7728-EFCA-40BE-ACBC-F85B42BB41BF}.Debug|x64.ActiveCfg = Debug|x64
-		{5FAA7728-EFCA-40BE-ACBC-F85B42BB41BF}.Debug|x64.Build.0 = Debug|x64
-		{5FAA7728-EFCA-40BE-ACBC-F85B42BB41BF}.Debug|x86.ActiveCfg = Debug|Win32
-		{5FAA7728-EFCA-40BE-ACBC-F85B42BB41BF}.Debug|x86.Build.0 = Debug|Win32
-		{5FAA7728-EFCA-40BE-ACBC-F85B42BB41BF}.Release|x64.ActiveCfg = Release|x64
-		{5FAA7728-EFCA-40BE-ACBC-F85B42BB41BF}.Release|x64.Build.0 = Release|x64
-		{5FAA7728-EFCA-40BE-ACBC-F85B42BB41BF}.Release|x86.ActiveCfg = Release|Win32
-		{5FAA7728-EFCA-40BE-ACBC-F85B42BB41BF}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -13,52 +13,37 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
-    <Filter Include="Файлы заголовков\TasksBuffers">
-      <UniqueIdentifier>{071cc019-670e-4351-a66b-f481974acb2a}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Файлы заголовков\DirectTasks">
-      <UniqueIdentifier>{81c0e5a5-d082-4e12-b58f-24002066bb5f}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Исходные файлы\DirectTasks">
-      <UniqueIdentifier>{3e321dc3-60c1-4416-b6ff-e3551f437f95}</UniqueIdentifier>
+    <Filter Include="Файлы заголовков\TaskBuffers">
+      <UniqueIdentifier>{d37e144d-3fcc-4931-bab8-6e102dd03139}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Include\TasksBuffers\DirectTaskBuffer.h">
-      <Filter>Файлы заголовков\TasksBuffers</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\TasksBuffers\InverseTaskBuffer.h">
-      <Filter>Файлы заголовков\TasksBuffers</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\TasksInfoReader.h">
+    <ClInclude Include="TasksImport.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="TasksImport.h">
+    <ClInclude Include="TasksHeader.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\InverseTask.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\DirectTask.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
     <ClInclude Include="Include\TasksBuffers.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="Include\TasksBuffers\DirectTaskBuffer.h">
+      <Filter>Файлы заголовков\TaskBuffers</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\TasksBuffers\InverseTaskBuffer.h">
+      <Filter>Файлы заголовков\TaskBuffers</Filter>
+    </ClInclude>
     <ClInclude Include="Include\TasksBuffers\ReceiversBuffer.h">
-      <Filter>Файлы заголовков\TasksBuffers</Filter>
-    </ClInclude>
-    <ClInclude Include="TasksHeader.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\DirectTasks\DirectTask.h">
-      <Filter>Файлы заголовков\DirectTasks</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\DirectTasks\ProtoDirectTask.h">
-      <Filter>Файлы заголовков\DirectTasks</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\IDirectTask.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\InverseTask.h">
-      <Filter>Файлы заголовков</Filter>
+      <Filter>Файлы заголовков\TaskBuffers</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -68,16 +53,10 @@
     <ClCompile Include="pch.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="Source\TasksInfoReader.cpp">
+    <ClCompile Include="Source\InverseTask.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="Source\DirectTasks\DirectTask.cpp">
-      <Filter>Исходные файлы\DirectTasks</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\DirectTasks\ProtoDirectTask.cpp">
-      <Filter>Исходные файлы\DirectTasks</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\InverseTask.cpp">
+    <ClCompile Include="Source\DirectTask.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>

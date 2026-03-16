@@ -7,7 +7,6 @@
 #include "Include/MeshElements/Hexahedron.h"
 #include "Include/MeshElements/Parallelepiped.h"
 #include "Include/MeshElements/Rectangle.h"
-#include "Include/MeshReaders.h"
 
 
 #include "Include/Splines/ThinPlateSpline.h"

@@ -1,3 +1,4 @@
 #pragma once
 
-#include "Include/TasksInfoReader.h"
+#include "Include/DirectTask.h"
+#include "Include/InverseTask.h"

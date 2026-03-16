@@ -1,59 +1,57 @@
 #include "pch.h"
 #include "Include/Readers.h"
 
-#include <iostream>
-
-#pragma region BuffersConstructors
+#pragma region VMsConstructors
 auto 
-EntireFieldBuffer::create(const std::vector<double>& r, const std::vector<std::pair<size_t, double>>& delims_r
+EntireFieldVM::create(const std::vector<double>& r, const std::vector<std::pair<size_t, double>>& delims_r
 						, const std::vector<double>& z, const std::vector<std::pair<size_t, double>>& delims_z
 						, const size_t& areas_amount, const std::vector<area2D>& areas
-						, const size_t& borders_amount, const std::vector<border2D>& borders) -> EntireFieldBuffer {
+						, const size_t& borders_amount, const std::vector<border2D>& borders) -> EntireFieldVM {
     assert(("r.size not equal to delims_r.size() - 1", r.size() - 1 == delims_r.size()));
     assert(("z.size not equal to delims_z.size() - 1", z.size() - 1 == delims_z.size()));
     assert(("areas_amount not equal to areas.size", areas_amount == areas.size()));
     assert(("borders_amount not equal to borders.size", borders_amount == borders.size()));
-	return EntireFieldBuffer(r, delims_r, z, delims_z, areas, borders);
+	return EntireFieldVM(r, delims_r, z, delims_z, areas, borders);
 }
 
 auto 
-TimeBuffer::create(const std::vector<double>& t, const std::vector<delimeters_info>& delims_t
-                 , const TimeScheme& time_scheme, const int8_t& time_basis) -> TimeBuffer {
+TimeMeshVM::create(const std::vector<double>& t, const std::vector<delimeters_info>& delims_t
+                 , const TimeScheme& time_scheme, const int8_t& time_basis) -> TimeMeshVM {
     assert(("t.size not equal to delims_t.size() - 1", t.size() - 1 == delims_t.size()));
     assert(("time basis should be 1, 2 or 3", 0 < time_basis && time_basis <= 3));
-    return TimeBuffer(t, delims_t, time_scheme, time_basis);
+    return TimeMeshVM(t, delims_t, time_scheme, time_basis);
 }
 
 auto 
-DirectTaskBuffer::create(uint16_t amount_of_additional_layers, double electric_current_density
-                       , double induction_loop_radius, const EquationType& equation_type) -> DirectTaskBuffer {
+DirectTaskVM::create(uint16_t amount_of_additional_layers, double electric_current_density
+                       , double induction_loop_radius, const EquationType& equation_type) -> DirectTaskVM {
     assert(("amount of additional layers must be non-negative", amount_of_additional_layers >= 0));
     assert(("electric current density must be positive", electric_current_density > 0.0));
     assert(("induction loop radius must be positive", induction_loop_radius > 0.0));
-    return DirectTaskBuffer(amount_of_additional_layers, electric_current_density, induction_loop_radius, equation_type);
+    return DirectTaskVM(amount_of_additional_layers, electric_current_density, induction_loop_radius, equation_type);
 }
 
 auto 
-ReceiversBuffer::create(const std::vector<receiver>& receivers) -> ReceiversBuffer {
+ReceiversVM::create(const std::vector<receiver>& receivers) -> ReceiversVM {
     for (const auto& receiver : receivers) assert(("Receiver radius must be positive", receiver[2] > 0.0));
-    return ReceiversBuffer(receivers);
+    return ReceiversVM(receivers);
 }
 
 auto 
-CurvedAnomalyFieldBuffer::create(size_t lines_x, size_t lines_y, size_t lines_z, 
+CurvedAnomalyFieldVM::create(size_t lines_x, size_t lines_y, size_t lines_z, 
                                  const std::vector<std::array<double, 3>>& points, 
                                  const std::vector<std::pair<size_t, double>>& delims_x, 
                                  const std::vector<std::pair<size_t, double>>& delims_y, 
                                  const std::vector<std::pair<size_t, double>>& delims_z, 
                                  const size_t& areas_amount, const std::vector<area3D>& areas, 
-                                 const size_t& borders_amount, const std::vector<border3D>& borders) -> CurvedAnomalyFieldBuffer {
+                                 const size_t& borders_amount, const std::vector<border3D>& borders) -> CurvedAnomalyFieldVM {
     assert(("Lines multiplication isn't equal to points amount", lines_x * lines_y * lines_z == points.size()));
     assert(("Lines x isn't correspond with delims_x", lines_x - 1 == delims_x.size()));
     assert(("Lines y isn't correspond with delims_y", lines_y - 1 == delims_y.size()));
     assert(("Lines z isn't correspond with delims_z", lines_z - 1 == delims_z.size()));
     assert(("Areas amount isn't equal with areas.size", areas_amount == areas.size()));
     assert(("Borders amount isn't equal with borders.size", borders_amount == borders.size()));
-    return CurvedAnomalyFieldBuffer(lines_x, lines_y, lines_z, points, 
+    return CurvedAnomalyFieldVM(lines_x, lines_y, lines_z, points, 
                                     delims_x, delims_y, delims_z, 
                                     areas_amount, areas,
                                     borders_amount, borders);
@@ -61,21 +59,17 @@ CurvedAnomalyFieldBuffer::create(size_t lines_x, size_t lines_y, size_t lines_z,
 
 
 auto 
-InverseTaskBuffer::create(const InverseTaskType& task_type
-                        , double physical_parameter
-                        , const std::vector<size_t>& geometric_parameters) -> InverseTaskBuffer {
-    assert(("Incorrect input data for inverse task.", 
-        task_type == InverseTaskType::Geometry && physical_parameter == -DBL_MAX ||
-        task_type == InverseTaskType::Physical && physical_parameter > 0.0));
-    
-    return InverseTaskBuffer(task_type, physical_parameter, geometric_parameters);
+InverseTaskVM::create(const std::string& task_type
+                    , double physical_parameter
+                    , const std::vector<size_t>& geometric_parameters) -> InverseTaskVM {
+    return InverseTaskVM(task_type, physical_parameter, geometric_parameters);
 }
 
 #pragma endregion
 
 #pragma region Readers
 auto 
-IO::read_entire_field(const std::string& path) -> EntireFieldBuffer {
+IO::read_entire_field(const std::string& path) -> EntireFieldVM {
     decltype(auto) read_logger = std::make_unique<FileLogger>();
     try {
         // Check file extinction.
@@ -118,11 +112,11 @@ IO::read_entire_field(const std::string& path) -> EntireFieldBuffer {
         std::vector<border2D> borders;
         for (size_t i(0); i < borders_amount; ++i) borders.push_back(set_border2D(content_lines[5 + areas_amount + 1 + i]));
 
-        // Create buffer.
-        decltype(auto) buffer = EntireFieldBuffer::create(nodes_r, delims_r, nodes_z, delims_z,
+        // Create VM.
+        decltype(auto) VM = EntireFieldVM::create(nodes_r, delims_r, nodes_z, delims_z,
             areas_amount, areas, borders_amount, borders);            
         fin.close();
-        return buffer;
+        return VM;
     }
     catch (const std::runtime_error& rterr) {
         read_logger->write_alert_message(std::string("Runtime error during reading area info file. ") + rterr.what());
@@ -133,7 +127,7 @@ IO::read_entire_field(const std::string& path) -> EntireFieldBuffer {
 }
 
 auto 
-IO::read_curved_anomaly_field(const std::string& path) -> CurvedAnomalyFieldBuffer {
+IO::read_curved_anomaly_field(const std::string& path) -> CurvedAnomalyFieldVM {
     decltype(auto) read_logger = std::make_unique<FileLogger>();
     try {
         // Check file extinction.
@@ -181,7 +175,7 @@ IO::read_curved_anomaly_field(const std::string& path) -> CurvedAnomalyFieldBuff
         std::vector<border3D> borders{}; auto end_borders = data_iter + borders_amount;
         while (data_iter != end_borders) borders.push_back(set_border3D(data_iter));
         
-        decltype(auto) buff = CurvedAnomalyFieldBuffer::create(lines_x, lines_y, lines_z, points,
+        decltype(auto) buff = CurvedAnomalyFieldVM::create(lines_x, lines_y, lines_z, points,
                                                                delims_x, delims_y, delims_z, 
                                                                areas_amount, areas,
                                                                borders_amount, borders);
@@ -195,7 +189,7 @@ IO::read_curved_anomaly_field(const std::string& path) -> CurvedAnomalyFieldBuff
 }
 
 auto 
-IO::read_time(const std::string& path) -> TimeBuffer {
+IO::read_time(const std::string& path) -> TimeMeshVM {
     std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
     try {
         if (!std::filesystem::exists(path)) throw std::runtime_error("Can't find file " + path);
@@ -227,9 +221,9 @@ IO::read_time(const std::string& path) -> TimeBuffer {
         else if (content_lines[2] == "Implicit") ts = TimeScheme::Implicit;
         else if (content_lines[2] == "Krank_Nicholson") ts = TimeScheme::Krank_Nicholson;
         int16_t basis(std::stoi(content_lines[3]));
-        decltype(auto) buffer = TimeBuffer::create(t, infos, ts, basis);
+        decltype(auto) VM = TimeMeshVM::create(t, infos, ts, basis);
         fin.close();
-        return buffer;
+        return VM;
     }
     catch (const std::runtime_error& rterr) {
         read_logger->write_alert_message(std::string("Runtime error during reading time info file. ") + rterr.what());
@@ -240,7 +234,7 @@ IO::read_time(const std::string& path) -> TimeBuffer {
 }
 
 auto 
-IO::read_direct_task_info(const std::string& path) -> DirectTaskBuffer {
+IO::read_direct_task_info(const std::string& path) -> DirectTaskVM {
     std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
     try {
         if (!std::filesystem::exists(path)) throw std::invalid_argument("Can't find file " + path);
@@ -262,9 +256,9 @@ IO::read_direct_task_info(const std::string& path) -> DirectTaskBuffer {
         uint32_t lamt = std::stoul(content_lines[0]);
         double_t density = std::stod(content_lines[1]);
         double_t radius = std::stod(content_lines[2]);
-        decltype(auto) buffer = DirectTaskBuffer::create(lamt, density, radius, et);
+        decltype(auto) VM = DirectTaskVM::create(lamt, density, radius, et);
         fin.close();
-        return buffer;
+        return VM;
     }
     catch (const std::invalid_argument& iaerr) {
         read_logger->write_alert_message(std::string("Invalid argument at EquationInfoReader::read. ") + iaerr.what());
@@ -278,7 +272,7 @@ IO::read_direct_task_info(const std::string& path) -> DirectTaskBuffer {
 }
 
 auto 
-IO::read_inverse_task_info(const std::string& path) -> InverseTaskBuffer {
+IO::read_inverse_task_info(const std::string& path) -> InverseTaskVM {
     std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
     read_logger->write_default_message("Started reading equation info file.");
     try {
@@ -296,26 +290,13 @@ IO::read_inverse_task_info(const std::string& path) -> InverseTaskBuffer {
         }
         
         decltype(auto) iter = content_lines.begin();
-        InverseTaskType tt;
-        if (*iter == "geometry") tt = InverseTaskType::Geometry;
-        else if (*iter == "physics") tt = InverseTaskType::Physical;
-        else throw std::runtime_error("Unexpected equation type: " + *iter);
-        iter++;
+        decltype(auto) task_type = *iter++;
         double phys = -DBL_MAX;
         std::vector<size_t> geom{};
-        if (tt == InverseTaskType::Geometry) {
-            decltype(auto) aa = set_geometry_parameters(iter);
-            geom = aa;
-        }
-        else {
-            decltype(auto) aa = set_physics_parameters(iter);
-            phys = aa.first;
-            geom = aa.second;
-        }
-
-        decltype(auto) buffer = InverseTaskBuffer::create(tt, phys, geom);
+        decltype(auto) aa = set_geometry_parameters(iter);
+        decltype(auto) VM = InverseTaskVM::create(task_type, phys, geom);
         fin.close();
-        return buffer;
+        return VM;
     }
     catch (const std::invalid_argument& iaerr) {
         read_logger->write_alert_message(std::string("Invalid argument at EquationInfoReader::read. ") + iaerr.what());
@@ -329,7 +310,7 @@ IO::read_inverse_task_info(const std::string& path) -> InverseTaskBuffer {
 }
 
 auto 
-IO::read_receivers(const std::string& path) -> ReceiversBuffer {
+IO::read_receivers(const std::string& path) -> ReceiversVM {
     std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
     try {
         if (!std::filesystem::exists(path)) throw std::invalid_argument("Can't find file " + path);
@@ -350,9 +331,9 @@ IO::read_receivers(const std::string& path) -> ReceiversBuffer {
             if (content_lines[1 + i] == "") receivers_amount++;
             else receivs.push_back(set_receiver(content_lines[1 + i]));
         }
-        decltype(auto) buffer = ReceiversBuffer::create(receivs);
+        decltype(auto) VM = ReceiversVM::create(receivs);
         fin.close();
-        return buffer;
+        return VM;
     }
     catch (const std::invalid_argument& iaerr) {
         read_logger->write_alert_message(std::string("Invalid argument at EquationInfoReader::read. ") + iaerr.what());
