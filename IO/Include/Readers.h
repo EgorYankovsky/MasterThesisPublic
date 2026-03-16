@@ -18,7 +18,8 @@ namespace IO {
 	const std::string _default_default_anomaly_field_path = "";
 	const std::string _default_time_path = "\\Data\\Input\\TimeMesh.txt";
 	const std::string _default_direct_task_path = "\\Data\\Input\\DirectTaskInfo.txt";
-	const std::string _default_inverse_task_path = "";
+	const std::string _default_inverse_task_path = "\\Data\\Input\\GeometryInverseTaskInfo.txt";
+	const std::string _default_physics_inverse_task_path = "\\Data\\Input\\PhysicsInverseTaskInfo.txt";
 	const std::string _default_receivers_path = "\\Data\\Input\\Receivers.txt";
 
 	namespace {
@@ -126,6 +127,27 @@ namespace IO {
 			iter++;
 			return border3D{ std::stoull(match[1].str()), std::stoull(match[2].str()), 
 										 arr[0], arr[1], arr[2], arr[3], arr[4], arr[5] };
+		}
+	
+		auto
+		set_geometry_parameters(std::vector<std::string>::iterator& iter) -> std::vector<size_t> {
+			std::regex line_regex(R"((\d+)\s(\d+)\s(\d+)\s(\d+)\s(\d+)\s(\d+))");
+			std::smatch match;
+			std::regex_search(*iter, match, line_regex);
+			iter++;
+			return std::vector<size_t> {std::stoull(match[1]), std::stoull(match[2]), std::stoull(match[3])
+									  , std::stoull(match[4]), std::stoull(match[5]), std::stoull(match[6])};
+		}
+	
+		auto
+		set_physics_parameters(std::vector<std::string>::iterator& iter) -> std::pair<double, std::vector<size_t>> {
+			std::regex line_regex(R"((\d+)\s(\d+)\s(\d+)\s(\d+)\s(\d+)\s(\d+)\s(\d+\.\d+?))");
+			std::smatch match;
+			std::regex_search(*iter, match, line_regex);
+			iter++;
+			return std::pair<double, std::vector<size_t>> { std::stod(match[7])
+														, { std::stoull(match[1]), std::stoull(match[2]), std::stoull(match[3])
+														  , std::stoull(match[4]), std::stoull(match[5]), std::stoull(match[6]) }};
 		}
 	}
 

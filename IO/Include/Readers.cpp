@@ -59,6 +59,18 @@ CurvedAnomalyFieldBuffer::create(size_t lines_x, size_t lines_y, size_t lines_z,
                                     borders_amount, borders);
 }
 
+
+auto 
+InverseTaskBuffer::create(const InverseTaskType& task_type
+                        , double physical_parameter
+                        , const std::vector<size_t>& geometric_parameters) -> InverseTaskBuffer {
+    assert(("Incorrect input data for inverse task.", 
+        task_type == InverseTaskType::Geometry && physical_parameter == -DBL_MAX ||
+        task_type == InverseTaskType::Physical && physical_parameter > 0.0));
+    
+    return InverseTaskBuffer(task_type, physical_parameter, geometric_parameters);
+}
+
 #pragma endregion
 
 #pragma region Readers
@@ -282,15 +294,28 @@ IO::read_inverse_task_info(const std::string& path) -> InverseTaskBuffer {
             std::smatch match;
             if (std::regex_search(content_line, match, inline_pattern)) content_line = match[1];
         }
-        throw std::exception("Not implemented.");
-        //InverseTaskType tt = InverseTaskType::NotDeclared;
-        //if (content_lines[0] == "geometry") tt = InverseTaskType::Geometry;
-        //else if (content_lines[0] == "physical") tt = InverseTaskType::Physical;
-        //else throw std::runtime_error("Unexpected equation type: " + content_lines[0]);
-        //std::vector<double_t> pp{}; set_parameters(pp, content_lines[1]);
-        //std::vector<double_t> gp{}; set_parameters(gp, content_lines[2]);
-        //buffer = InverseTaskInfoBuffer(tt, pp, gp);
-        //fin.close();
+        
+        decltype(auto) iter = content_lines.begin();
+        InverseTaskType tt;
+        if (*iter == "geometry") tt = InverseTaskType::Geometry;
+        else if (*iter == "physics") tt = InverseTaskType::Physical;
+        else throw std::runtime_error("Unexpected equation type: " + *iter);
+        iter++;
+        double phys = -DBL_MAX;
+        std::vector<size_t> geom{};
+        if (tt == InverseTaskType::Geometry) {
+            decltype(auto) aa = set_geometry_parameters(iter);
+            geom = aa;
+        }
+        else {
+            decltype(auto) aa = set_physics_parameters(iter);
+            phys = aa.first;
+            geom = aa.second;
+        }
+
+        decltype(auto) buffer = InverseTaskBuffer::create(tt, phys, geom);
+        fin.close();
+        return buffer;
     }
     catch (const std::invalid_argument& iaerr) {
         read_logger->write_alert_message(std::string("Invalid argument at EquationInfoReader::read. ") + iaerr.what());
