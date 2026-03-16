@@ -16,7 +16,7 @@ EntireFieldVM::create(const std::vector<double>& r, const std::vector<std::pair<
 
 auto 
 TimeMeshVM::create(const std::vector<double>& t, const std::vector<delimeters_info>& delims_t
-                 , const TimeScheme& time_scheme, const int8_t& time_basis) -> TimeMeshVM {
+                 , const std::string& time_scheme, const int8_t& time_basis) -> TimeMeshVM {
     assert(("t.size not equal to delims_t.size() - 1", t.size() - 1 == delims_t.size()));
     assert(("time basis should be 1, 2 or 3", 0 < time_basis && time_basis <= 3));
     return TimeMeshVM(t, delims_t, time_scheme, time_basis);
@@ -43,7 +43,7 @@ CurvedAnomalyFieldVM::create(size_t lines_x, size_t lines_y, size_t lines_z,
                                  const std::vector<std::pair<size_t, double>>& delims_x, 
                                  const std::vector<std::pair<size_t, double>>& delims_y, 
                                  const std::vector<std::pair<size_t, double>>& delims_z, 
-                                 const size_t& areas_amount, const std::vector<area3D>& areas, 
+                                 const size_t& areas_amount, const std::vector<std::tuple<std::array<size_t, 6>, double, double, double>>& areas,
                                  const size_t& borders_amount, const std::vector<border3D>& borders) -> CurvedAnomalyFieldVM {
     assert(("Lines multiplication isn't equal to points amount", lines_x * lines_y * lines_z == points.size()));
     assert(("Lines x isn't correspond with delims_x", lines_x - 1 == delims_x.size()));
@@ -167,7 +167,7 @@ IO::read_curved_anomaly_field(const std::string& path) -> CurvedAnomalyFieldVM {
 
         // Set areas information.
         size_t areas_amount = std::stoull(*data_iter); data_iter++;
-        std::vector<area3D> areas{}; auto end_areas = data_iter + areas_amount;
+        std::vector<std::tuple<std::array<size_t, 6>, double, double, double>> areas{}; auto end_areas = data_iter + areas_amount;
         while (data_iter != end_areas) areas.push_back(set_area3D(data_iter));
 
         // Set borders information.
@@ -216,12 +216,9 @@ IO::read_time(const std::string& path) -> TimeMeshVM {
         end = std::sregex_iterator();
         for (std::sregex_iterator i = begin; i != end; ++i)
             infos.emplace_back(std::stoull((*i)[1].str()), std::stod((*i)[2].str()));
-        TimeScheme ts;
-        if (content_lines[2] == "Explicit") ts = TimeScheme::Explicit;
-        else if (content_lines[2] == "Implicit") ts = TimeScheme::Implicit;
-        else if (content_lines[2] == "Krank_Nicholson") ts = TimeScheme::Krank_Nicholson;
+        std::string time_scheme = content_lines[2];
         int16_t basis(std::stoi(content_lines[3]));
-        decltype(auto) VM = TimeMeshVM::create(t, infos, ts, basis);
+        decltype(auto) VM = TimeMeshVM::create(t, infos, time_scheme, basis);
         fin.close();
         return VM;
     }

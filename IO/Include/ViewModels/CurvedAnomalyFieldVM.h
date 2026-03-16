@@ -17,7 +17,7 @@
 * [2] -> gamma
 * [3] -> sigma
 */
-using area3D = std::tuple<std::array<size_t, 6>, double, double, double>;
+//using area3D = std::tuple<std::array<size_t, 6>, double, double, double>;
 
 /*
 * [0] -> border type
@@ -52,7 +52,7 @@ private:
     std::vector<std::pair<size_t, double>> _delims_z;
 
     size_t _areas_amount;
-    std::vector<area3D> _areas;
+    std::vector<std::tuple<std::array<size_t, 6>, double, double, double>> _areas;
 
     size_t _borders_amount;
     std::vector<border3D> _borders;
@@ -62,7 +62,7 @@ private:
                          const std::vector<std::pair<size_t, double>>& delims_x,
                          const std::vector<std::pair<size_t, double>>& delims_y,
                          const std::vector<std::pair<size_t, double>>& delims_z,
-                         const size_t& areas_amount, const std::vector<area3D>& areas,
+                         const size_t& areas_amount, const std::vector<std::tuple<std::array<size_t, 6>, double, double, double>>& areas,
                          const size_t& borders_amount, const std::vector<border3D>& borders) :
         _lines_x(lines_x), _lines_y(lines_y), _lines_z(lines_z), _points(points),
         _delims_x(delims_x), _delims_y(delims_y), _delims_z(delims_z),
@@ -75,7 +75,7 @@ public:
                        const std::vector<std::pair<size_t, double>>& delims_x,
                        const std::vector<std::pair<size_t, double>>& delims_y,
                        const std::vector<std::pair<size_t, double>>& delims_z,
-                       const size_t& areas_amount, const std::vector<area3D>& areas,
+                       const size_t& areas_amount, const std::vector<std::tuple<std::array<size_t, 6>, double, double, double>>& areas,
                        const size_t& borders_amount, const std::vector<border3D>& borders) -> CurvedAnomalyFieldVM;
 
     inline auto lines_x() const noexcept -> size_t { return _lines_x; }
@@ -89,7 +89,7 @@ public:
     inline auto delims_z() const noexcept -> std::vector<std::pair<size_t, double>> { return _delims_z; }
 
     inline auto areas_amount() const noexcept -> size_t { return _areas_amount; }
-    inline auto areas() const noexcept -> std::vector<area3D> { return _areas; }
+    inline auto areas() const noexcept -> std::vector<std::tuple<std::array<size_t, 6>, double, double, double>> { return _areas; }
 
     inline auto borders_amount() const noexcept -> size_t { return _borders_amount; }
     inline auto borders() const noexcept -> std::vector<border3D> { return _borders; }

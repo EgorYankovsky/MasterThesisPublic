@@ -104,7 +104,7 @@ namespace IO {
 		}
 	
 		auto 
-		set_area3D(std::vector<std::string>::iterator& iter) -> area3D {
+		set_area3D(std::vector<std::string>::iterator& iter) -> std::tuple<std::array<size_t, 6>, double, double, double> {
 			std::regex line_regex(R"((\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s(mu0|\d+\.\d+?)\s(\d+\.\d+?)\s(\d+\.\d+?))");
 			std::smatch match;
 			std::regex_search(*iter, match, line_regex);
@@ -112,7 +112,8 @@ namespace IO {
 										  std::stoull(match[3].str()), std::stoull(match[4].str()),
 										  std::stoull(match[5].str()), std::stoull(match[6].str()) };
 			iter++;
-			return area3D{ arr, match[7].str() == "mu0" ? kmu0 : std::stod(match[7].str()),
+			return std::tuple<std::array<size_t, 6>, double, double, double>
+						 { arr, match[7].str() == "mu0" ? kmu0 : std::stod(match[7].str()),
 						   std::stod(match[8].str()), std::stod(match[9].str()) };
 		}
 		
