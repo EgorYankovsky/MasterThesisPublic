@@ -5,7 +5,47 @@ auto Potential::get_at_2D(const double& x
                         , const double& y
                         , const double& z
                         , const double& t) const -> vector3D {
-    return vector3D();
+    std::array<size_t, 3> sln_indexes = _time_mesh->get_indexes(t);
+    decltype(auto) point = std::make_shared<PointRZ>(sqrt(x*x + y*y), z);
+    decltype(auto) points_indexes = _mesh->get_points_indexes(point);
+
+    std::vector<std::shared_ptr<IPoint>> selected_points{};
+    for (const auto& indx : points_indexes) selected_points.push_back(_mesh->point(indx));
+    
+    // Calculate u^j
+    std::vector<double> q{};
+    for (const auto& indx : points_indexes) q.push_back(_A[sln_indexes[2]](indx));
+    double t_j = _time_mesh->times()[sln_indexes[2]];
+    decltype(auto) elem = _mesh->get_element_at(point);
+    decltype(auto) ans_numeric_j = elem->count_scalar(q, selected_points, point);
+    
+    // Calculate u^{j-1}
+    q = {};
+    for (const auto& indx : points_indexes) q.push_back(_A[sln_indexes[1]](indx));
+    double t_j_1 = _time_mesh->times()[sln_indexes[1]];
+    decltype(auto) ans_numeric_j_1 = elem->count_scalar(q, selected_points, point);
+    
+    // Calculate u^{j - 2}
+    q = {};
+    sln_indexes = _time_mesh->get_indexes(t);
+    for (const auto& indx : points_indexes) q.push_back(_A[sln_indexes[0]](indx));
+    double t_j_2 = _time_mesh->times()[sln_indexes[0]];
+    decltype(auto) ans_numeric_j_2 = elem->count_scalar(q, selected_points, point);
+
+
+    double eta2 = ((t - t_j_1) * (t - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_2));
+    double eta1 = -((t - t_j_2) * (t - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_1));
+    double eta0 = ((t - t_j_2) * (t - t_j_1)) / ((t_j - t_j_2) * (t_j - t_j_1));
+    
+    double num_sln = eta2 * ans_numeric_j_2 + eta1 * ans_numeric_j_1 + eta0 * ans_numeric_j;
+
+    std::array<double, 3> num_sln_v
+    {
+        -1.0 * num_sln * y / sqrt(x * x + y + y),
+               num_sln * x / sqrt(x * x + y + y),
+        0.0,
+    };
+    return num_sln_v;
 }
 
 auto Potential::get_at_3D(const double& x
