@@ -152,6 +152,11 @@
   <ItemGroup>
     <ClInclude Include="Include\DirectTask.h" />
     <ClInclude Include="Include\InverseTask.h" />
+    <ClInclude Include="Include\ISolutionInterpreter.h" />
+    <ClInclude Include="Include\SolutionInterpreters.h" />
+    <ClInclude Include="Include\SolutionInterpreters\ElectricField.h" />
+    <ClInclude Include="Include\SolutionInterpreters\EMF.h" />
+    <ClInclude Include="Include\SolutionInterpreters\Potential.h" />
     <ClInclude Include="Include\TasksBuffers.h" />
     <ClInclude Include="Include\TasksBuffers\DirectTaskBuffer.h" />
     <ClInclude Include="Include\TasksBuffers\InverseTaskBuffer.h" />
@@ -170,6 +175,9 @@
     </ClCompile>
     <ClCompile Include="Source\DirectTask.cpp" />
     <ClCompile Include="Source\InverseTask.cpp" />
+    <ClCompile Include="Source\SolutionInterpreters\ElectricField.cpp" />
+    <ClCompile Include="Source\SolutionInterpreters\EMF.cpp" />
+    <ClCompile Include="Source\SolutionInterpreters\Potential.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\IO\IO.vcxproj">

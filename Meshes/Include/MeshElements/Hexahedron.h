@@ -14,7 +14,7 @@ namespace MeshElements {
 	class MESHES_API Hexahedron final : public IMeshElement {
 	private:
 		size_t _local_matrix_size = 12;
-		std::shared_ptr<INumericalIntegration> _integ = std::make_shared<Gauss2>();
+		std::shared_ptr<INumericalIntegration> _integ = std::make_shared<Gauss3>();
 		double _mu;
 		double _sigma;
 		double _gamma;
