@@ -9,7 +9,7 @@
 #include "Include/ViewModels.h"
 
 namespace IO {
-	
+
 	const std::string _default_entire_field_path = "Data\\Input\\InitialParameters\\Test2DMesh.txt";
 	const std::string _default_curved_anomaly_field_path = "Data\\Input\\InitialParameters\\Anomalies\\TestCurved3DMesh.txt";
 	const std::string _default_default_anomaly_field_path = "";

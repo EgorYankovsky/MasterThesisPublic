@@ -15,8 +15,6 @@ private:
 	std::shared_ptr<INumericalMethod> _entire_field;
 	std::vector<std::shared_ptr<INumericalMethod>> _anomaly_fields;
 
-	std::vector<receiver> _receivers;
-
 	DirectTask(std::shared_ptr<INumericalMethod> entire_field
 		, std::vector<std::shared_ptr<INumericalMethod>> anomaly_fields) :
 		_entire_field(entire_field), _anomaly_fields(anomaly_fields) { }

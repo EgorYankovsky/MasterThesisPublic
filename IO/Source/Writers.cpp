@@ -127,7 +127,7 @@ IO::write_weghts(std::shared_ptr<INumericalMethod> method, const std::string& pa
 }
 
 void 
-IO::write_measures(const std::vector<std::array<double, 4>>& measures,
+IO::write_measures(const std::vector<std::vector<std::array<double, 4>>>& measures,
 				   const std::string& path) {
 	decltype(auto) log = std::make_shared<FileLogger>();
 	try {
@@ -139,12 +139,22 @@ IO::write_measures(const std::vector<std::array<double, 4>>& measures,
 		if (!std::filesystem::is_regular_file(write_path))
 			throw std::runtime_error("It must be file as parameter for output");
 
-		std::ofstream fout(write_path);
-		fout << "[X-comp Y-comp Z-comp Module]\n";
-		for (const auto& measure : measures)
-			fout << std::scientific << std::setprecision(15) << measure[0] << " "
-				<< measure[1] << " " << measure[2] << " " << measure[3] << std::endl;
-		fout.close();
+		std::ofstream fout;
+		// For each receiver.
+		for (size_t i(0); i < measures[0].size(); ++i) {
+			write_path.append("receiver" + std::to_string(i) + ".txt");
+			fout.open(write_path);
+			fout << "[X-comp Y-comp Z-comp Module]\n";
+
+			// For each time.
+			for (size_t j(0); j < measures.size(); ++j) {
+				fout << std::scientific << std::setprecision(15) << measures[j][i][0] << " "
+					 << measures[j][i][1] << " " << measures[j][i][2] 
+					 << " " << measures[j][i][3] << std::endl;
+			}
+			fout.close();
+			write_path.remove_filename();
+		} 
 	}
 	catch (const std::exception& ex) {
 		log->write_alert_message("Failed to write measures. " + std::string(ex.what()));
