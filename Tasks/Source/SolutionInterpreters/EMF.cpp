@@ -43,8 +43,8 @@ EMF::get_at_2D(const double& x
 
     std::array<double, 3> num_sln_v
     {
-        -1.0 * num_sln * y / sqrt(x * x + y + y),
-               num_sln * x / sqrt(x * x + y + y),
+        -2.0 * M_PI * radius * num_sln * y / sqrt(x * x + y + y),
+         2.0 * M_PI * radius * num_sln * x / sqrt(x * x + y + y),
         0.0,
     };
     return num_sln_v;
@@ -100,9 +100,9 @@ EMF::get_at_3D(const double& x
 
     std::array<double, 3> num_sln
     {
-        -1.0 * radius * (c2 * ans_j_2[0] + c1 * ans_j_1[0] + c0 * ans_j[0]),
-        -1.0 * radius * (c2 * ans_j_2[1] + c1 * ans_j_1[1] + c0 * ans_j[1]),
-        -1.0 * radius * (c2 * ans_j_2[2] + c1 * ans_j_1[2] + c0 * ans_j[2]),
+        -2.0 * M_PI * radius * (c2 * ans_j_2[0] + c1 * ans_j_1[0] + c0 * ans_j[0]),
+        -2.0 * M_PI * radius * (c2 * ans_j_2[1] + c1 * ans_j_1[1] + c0 * ans_j[1]),
+        -2.0 * M_PI * radius * (c2 * ans_j_2[2] + c1 * ans_j_1[2] + c0 * ans_j[2]),
     };
     return num_sln;
 }
