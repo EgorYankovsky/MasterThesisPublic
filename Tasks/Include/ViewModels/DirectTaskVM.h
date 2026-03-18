@@ -2,14 +2,14 @@
 
 #include <vector>
 
-#include "IOImport.h"
+#include "TasksImport.h"
 
 enum EquationType {
     Parabolic,
     Elliptic
 };
 
-class IO_API DirectTaskVM {
+class TASKS_API DirectTaskVM {
 private:
     uint16_t _amount_of_additional_layers;
     double _electric_current_density;

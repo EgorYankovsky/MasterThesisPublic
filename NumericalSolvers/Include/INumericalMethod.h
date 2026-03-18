@@ -21,4 +21,6 @@ public:
 	virtual void set_time_scheme(std::shared_ptr<ITimeScheme>) = 0;
 	virtual void solve() = 0;
 	virtual auto get_solution() const -> const std::vector<Vector>& = 0;
+	virtual auto get_space_mesh() const -> std::shared_ptr<ISpaceMesh> = 0;
+	virtual auto get_time_mesh() const -> std::shared_ptr<TimeMesh> = 0;
 };

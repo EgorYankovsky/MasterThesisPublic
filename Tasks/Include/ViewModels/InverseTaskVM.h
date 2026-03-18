@@ -2,9 +2,9 @@
 
 #include <vector>
 #include <string>
-#include "IOImport.h"
+#include "TasksImport.h"
 
-class IO_API InverseTaskVM {
+class TASKS_API InverseTaskVM {
 private:
     std::string _task_type;
     double _physical_parameter;

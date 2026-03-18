@@ -3,7 +3,7 @@
 #include <vector>
 #include <array>
 
-#include "IOImport.h"
+#include "TasksImport.h"
 
 /*
 * [0] =>
@@ -33,7 +33,7 @@ using border2D = std::array<size_t, 6>;
 */
 using delimeters_info = std::pair<size_t, double>;
 
-class IO_API EntireFieldVM {
+class TASKS_API EntireFieldVM {
 private:
 	std::vector<double> _r;
 	std::vector<delimeters_info> _delims_r;

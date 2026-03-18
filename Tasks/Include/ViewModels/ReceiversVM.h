@@ -3,7 +3,7 @@
 #include <vector>
 #include <array>
 
-#include "IOImport.h"
+#include "TasksImport.h"
 
 
 /*
@@ -13,7 +13,7 @@
 */
 using receiver = std::array<double, 3>;
 
-class IO_API ReceiversVM {
+class TASKS_API ReceiversVM {
 private:
     std::vector<receiver> _receivers;
 

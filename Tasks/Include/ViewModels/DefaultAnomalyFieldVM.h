@@ -3,7 +3,7 @@
 #include <vector>
 #include <array>
 
-#include "IOImport.h"
+#include "TasksImport.h"
 
 /*
 * [0] =>
@@ -31,7 +31,7 @@
 */
 using border3D = std::array<size_t, 8>;
 
-class IO_API DefaultAnomalyFieldVM {
+class TASKS_API DefaultAnomalyFieldVM {
 private:
     std::vector<double> _nodes_x;
     std::vector<std::pair<size_t, double>> _delims_x;

@@ -135,5 +135,8 @@ public:
 	inline void set_solver(std::shared_ptr<ISparseMatrixSolver> solver) override { _solver = solver; }
 	inline void set_time_scheme(std::shared_ptr<ITimeScheme> time_scheme) override { _time_scheme = time_scheme; }
 	void solve() override;
-	auto get_solution() const -> const std::vector<Vector> & override;
+	auto get_solution() const -> const std::vector<Vector>& override;
+
+	inline auto get_space_mesh() const -> std::shared_ptr<ISpaceMesh> override { return _mesh; }
+	inline auto get_time_mesh() const -> std::shared_ptr<TimeMesh> override { return _time_mesh; }
 };

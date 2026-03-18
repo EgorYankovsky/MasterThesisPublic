@@ -16,7 +16,7 @@ VectorFEM::solve_parabolic() {
         SparseMatrix TempM; TempM.generate_portrait(local_elements, edges.size());
         //Vector b(edges.size());
         //decltype(auto) current_time = _times->begin();
-        decltype(auto) current_time = _times->times().begin();
+        decltype(auto) current_time = _time_mesh->times().begin();
         _time_scheme->apply_initial_conditions(_solution,
                                                 *_initial_conditions,
                                                 _mesh,
@@ -26,7 +26,7 @@ VectorFEM::solve_parabolic() {
         SparseMatrix M; std::thread t2(&VectorFEM::generate_matrix_M, this, std::ref(TempM), std::ref(M));        
         t1.join(); t2.join();
         
-        while (current_time != _times->times().end()) {
+        while (current_time != _time_mesh->times().end()) {
             SparseMatrix A; A = G + M;
             Vector b(edges.size());
             Vector bi(edges.size()); generate_vector(*current_time, bi);

@@ -44,6 +44,7 @@
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>Intel C++ Compiler 2025</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
+    <UseInteloneMKL>Sequential</UseInteloneMKL>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
@@ -74,7 +75,7 @@
     <IncludePath>$(SolutionDir)LoggerLib;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <IncludePath>$(SolutionDir)LoggerLib;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)Meshes;$(SolutionDir)NumericalSolvers;$(SolutionDir)Tasks;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)SolversSLAE;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -149,14 +150,6 @@
   <ItemGroup>
     <ClInclude Include="framework.h" />
     <ClInclude Include="Include\Readers.h" />
-    <ClInclude Include="Include\ViewModels.h" />
-    <ClInclude Include="Include\ViewModels\CurvedAnomalyFieldVM.h" />
-    <ClInclude Include="Include\ViewModels\DefaultAnomalyFieldVM.h" />
-    <ClInclude Include="Include\ViewModels\DirectTaskVM.h" />
-    <ClInclude Include="Include\ViewModels\EntireFieldVM.h" />
-    <ClInclude Include="Include\ViewModels\InverseTaskVM.h" />
-    <ClInclude Include="Include\ViewModels\ReceiversVM.h" />
-    <ClInclude Include="Include\ViewModels\TimeMeshVM.h" />
     <ClInclude Include="Include\Writers.h" />
     <ClInclude Include="IOImport.h" />
     <ClInclude Include="pch.h" />
@@ -165,10 +158,26 @@
     <ClCompile Include="dllmain.cpp" />
     <ClCompile Include="pch.cpp" />
     <ClCompile Include="Source\Readers.cpp" />
+    <ClCompile Include="Source\Writers.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\LoggerLib\LoggerLib.vcxproj">
       <Project>{0a10ed5b-4fe7-4201-a3a4-fec8ed98e389}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\MathematicalObjectsLib\MathematicalObjectsLib.vcxproj">
+      <Project>{cf99e66d-258d-4eba-992a-480089c2de74}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Meshes\MeshLib.vcxproj">
+      <Project>{28978bf9-1ad5-4310-9df5-bbd518740d4b}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\NumericalSolvers\NumericalSolvers.vcxproj">
+      <Project>{000ea487-a93f-44cf-9a8e-97b4a6331a94}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\SolversSLAE\SolversDLL.vcxproj">
+      <Project>{c560b223-8395-4f01-b38c-b0434a013921}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\Tasks\TasksDLL.vcxproj">
+      <Project>{e5089bf2-2290-424c-a9dd-5369f2c65f5a}</Project>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

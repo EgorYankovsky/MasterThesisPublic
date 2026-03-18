@@ -1,6 +1,10 @@
 #pragma once
 
+#include <cmath>
+
 #include <FiniteMethods.h>
+
+#include "Include/SolutionInterpreters.h"
 #include "Include/ViewModels.h"
 #include "Include/TasksBuffers.h"
 #include "TasksImport.h"
@@ -12,19 +16,60 @@ private:
 	std::vector<std::shared_ptr<INumericalMethod>> _anomaly_fields;
 
 	std::vector<receiver> _receivers;
+
+	DirectTask(std::shared_ptr<INumericalMethod> entire_field
+		, std::vector<std::shared_ptr<INumericalMethod>> anomaly_fields) :
+		_entire_field(entire_field), _anomaly_fields(anomaly_fields) { }
+
 public:
 	
 	static auto create(const DirectTaskVM& direct_task_VM
 					 , const EntireFieldVM& entire_field_synthetic_VM
-					 , const CurvedAnomalyFieldVM& anomaly_synthetic_VM
+					 , const std::vector<CurvedAnomalyFieldVM>& anomaly_VMs
 					 , const TimeMeshVM& time_VM
 					 , const ReceiversVM& receivers_VM
-					 , const CurvedAnomalyFieldVM& anomaly_initial_VM) -> DirectTask {
-		decltype(auto) log = std::make_unique<ConsoleLogger>();
+					 , std::shared_ptr<ISparseMatrixSolver> slae_solver) -> DirectTask {
 
+		decltype(auto) clog = std::make_unique<ConsoleLogger>();
+
+#pragma region WTF_WhAt_iS_It
+		// ! Nothing of this shouldn't be in physics.
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r + t * exp(t); });
+		auto test_e = std::make_shared<function2D>([](double r, double z, double t) -> double { return 1.0 * ((1.0 + t) * exp(t)); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -3.0 + ((1.0 + t) * exp(t)); });
+		std::vector<function2D> BI = { ([](double r, double z, double t) -> double { return r * r + t * exp(t); }) };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r + t * exp(t); });
+
+		auto test_A = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D {
+			return vector3D{ y + t * exp(t),
+							 z + log(1.0 + t),
+							 x - t };
+			});
+		auto test_E = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D {
+			return vector3D{ -1.0 * exp(t) * (1.0 + t),
+							 -1.0 / (1.0 + t),
+							 1.0 };
+			});
+		auto right_side_V = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D {
+			return vector3D{ y + (2.0 * t + 1.0) * exp(t),
+							 z + log(1.0 + t) + 1.0 / (1.0 + t),
+							 x - t - 1.0 };
+			});
+		std::vector<function3D> vBI = { ([](double x, double y, double z, double t) -> vector3D {
+			return vector3D{ y + t * exp(t),
+							 z + log(1.0 + t),
+							 x - t  };
+		}) };
+		auto initial_condition_v = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D {
+			return vector3D{ y + t * exp(t),
+							 z + log(1.0 + t),
+							 x - t };
+			});
+#pragma endregion
+
+		// Funny fields reconfiguration.
 		std::vector<field2D> fields{};
 		decltype(auto) fieldsVM = entire_field_synthetic_VM.areas();
-		
 		for (const auto& field : fieldsVM) {
 			const auto [indexes, mu, gamma, sigma] = field;
 			fields.push_back({ indexes, std::array<double, 3> {mu, gamma, sigma }});
@@ -38,21 +83,52 @@ public:
 		decltype(auto) entire_mesh_generator = SimpleCylindrical2DMeshGenerator(entire_buffer);
 		decltype(auto) entire_mesh = entire_mesh_generator.generate();
 
-		
-		
-		//DirectTask task;
-		//task._receivers = {}; task._receivers.resize(receivers_info.receivers_amount()); 
-		//std::copy(receivers_info.receivers().begin(), receivers_info.receivers().end(), task._receivers.begin());
-		//task._anomaly_fields = {}; task._anomaly_fields.resize(direct_task_info.amount_of_additional_layers());
-		//
-		//
-		//// Entire field numerical solver generation.
-		//decltype(auto) entire_field_mesh_buffer = IO::read_cylindrical_mesh();
-		//decltype(auto) entire_field_mesh_generator = std::make_shared<SimpleCylindrical2DMeshGenerator>(entire_field_mesh_buffer);
-		//decltype(auto) entire_field_mesh = entire_field_mesh_generator->generate();
-		//
-		//
-		return DirectTask();
+		decltype(auto) time_buffer = TimeBuffer::create(time_VM.t(), time_VM.delims_t(), time_VM.time_scheme(), time_VM.time_basis());
+		decltype(auto) time_generator = std::make_shared<TimeMeshGenerator>(time_buffer);
+		decltype(auto) time_mesh = time_generator->generate();
+
+
+		// Time scheme must declare automatically.
+		decltype(auto) ts = std::make_shared<ImplicitTimeScheme>(ImplicitTimeScheme::create(time_VM.time_basis()));
+
+		decltype(auto) ef = std::make_shared<FEM>(FEM::create(
+			  entire_mesh
+			, right_side
+			, std::make_shared< std::vector<function2D>>(BI)
+			, nullptr_t()
+			, nullptr_t()
+			, ts
+			, initial_condition
+			, time_mesh));
+
+		std::vector<std::shared_ptr<INumericalMethod>> anoms{};
+		for (const auto& anomaly_VM : anomaly_VMs) {
+			std::vector<field3D> fields{};
+			decltype(auto) anom_fieldsVM = anomaly_VM.areas();
+			for (const auto& field : anom_fieldsVM) {
+				const auto [indexes, mu, gamma, sigma] = field;
+				fields.push_back({ indexes, std::array<double, 3> {mu, gamma, sigma } });
+			}
+
+			CurvedCartesian3DBuffer buff(anomaly_VM.lines_x(), anomaly_VM.lines_y(), anomaly_VM.lines_z(),
+										 anomaly_VM.points(), anomaly_VM.areas_amount(), fields,
+										 anomaly_VM.delims_x(), anomaly_VM.delims_y(), anomaly_VM.delims_z(),
+										 anomaly_VM.borders_amount(), anomaly_VM.borders());
+			decltype(auto) anomaly_mesh_generator = CurvedCartesian3DMeshGenerator(buff);
+			decltype(auto) anom_mesh = anomaly_mesh_generator.generate();
+
+
+			anoms.push_back(std::make_shared<VectorFEM>(VectorFEM::create(
+				anom_mesh
+				, right_side_V
+				, std::make_shared< std::vector<function3D>>(vBI)
+				, nullptr_t()
+				, nullptr_t()
+				, ts
+				, initial_condition_v
+				, time_mesh)));
+		}
+		return DirectTask(ef, anoms);
 	};
 
 	void solve();
@@ -60,31 +136,13 @@ public:
 	auto get_A_at(const double&
 				, const double&
 				, const double&
-				, const double&) const -> vector3D { throw std::exception("Not implemented"); }
-
-	auto get_A_at(const double&
-				, const double&
-				, const double&
-				, const size_t&) const -> vector3D { throw std::exception("Not implemented"); }
+				, const double&) const -> vector3D;
 
 	auto get_E_at(const double&
 				, const double&
 				, const double&
-				, const double&) const -> vector3D { throw std::exception("Not implemented"); }
+				, const double&) const -> vector3D;
 
-	auto get_E_at(const double&
-				, const double&
-				, const double&
-				, const size_t&) const -> vector3D { throw std::exception("Not implemented"); }
-
-	auto get_EMF_at(const double&
-				  , const double&
-				  , const double&
-				  , const double&) const -> vector3D{ throw std::exception("Not implemented"); }
-
-	auto get_EMF_at(const double&
-				  , const double&
-				  , const double&
-				  , const size_t&) const -> vector3D { throw std::exception("Not implemented"); }
-
+	auto get_EMF_at(const receiver&
+				  , const double&) const -> vector3D;
 };

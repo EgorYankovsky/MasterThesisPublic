@@ -4,7 +4,7 @@
 #include <string>
 #include <array>
 
-#include "IOImport.h"
+#include "TasksImport.h"
 
 /*
 * first -> delimeters amount
@@ -12,7 +12,7 @@
 */
 using delimeters_info = std::pair<size_t, double>;
 
-class IO_API TimeMeshVM {
+class TASKS_API TimeMeshVM {
 private:
 	std::vector<double> _t;
 	std::vector<delimeters_info> _delims_t;

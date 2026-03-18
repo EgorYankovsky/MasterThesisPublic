@@ -72,11 +72,10 @@ auto
 IO::read_entire_field(const std::string& path) -> EntireFieldVM {
     decltype(auto) read_logger = std::make_unique<FileLogger>();
     try {
-        decltype(auto) absolute_path = SOLUTION_DIR + path;
-
+        decltype(auto) read_path = SOLUTION_DIR + path;
         // Check file extinction.
-        if (!std::filesystem::exists(absolute_path)) throw std::runtime_error("Can't find file " + absolute_path);
-        std::ifstream fin(absolute_path);
+        if (!std::filesystem::exists(read_path)) throw std::runtime_error("Can't find file " + read_path);
+        std::ifstream fin(read_path);
         if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
 
         // Read file and select necessary data.
@@ -133,10 +132,11 @@ auto
 IO::read_curved_anomaly_field(const std::string& path) -> CurvedAnomalyFieldVM {
     decltype(auto) read_logger = std::make_unique<FileLogger>();
     try {
-        decltype(auto) absolute_path = SOLUTION_DIR + path;
+        decltype(auto) read_path = SOLUTION_DIR + path;
+
         // Check file extinction.
-        if (!std::filesystem::exists(absolute_path)) throw std::runtime_error("Can't find file " + absolute_path);
-        std::ifstream fin(absolute_path);
+        if (!std::filesystem::exists(read_path)) throw std::runtime_error("Can't find file " + read_path);
+        std::ifstream fin(read_path);
         if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
 
         // Read file and select necessary data.
@@ -196,9 +196,10 @@ auto
 IO::read_time(const std::string& path) -> TimeMeshVM {
     std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
     try {
-        decltype(auto) absolute_path = SOLUTION_DIR + path;
-        if (!std::filesystem::exists(absolute_path)) throw std::runtime_error("Can't find file " + absolute_path);
-        std::ifstream fin(absolute_path);
+        decltype(auto) read_path = SOLUTION_DIR + path;
+
+        if (!std::filesystem::exists(read_path)) throw std::runtime_error("Can't find file " + read_path);
+        std::ifstream fin(read_path);
         if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
 
         std::stringstream segment(std::string((std::istreambuf_iterator<char>(fin)), (std::istreambuf_iterator<char>())));
@@ -239,9 +240,10 @@ auto
 IO::read_direct_task_info(const std::string& path) -> DirectTaskVM {
     std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
     try {
-        decltype(auto) absolute_path = SOLUTION_DIR + path;
-        if (!std::filesystem::exists(absolute_path)) throw std::invalid_argument("Can't find file " + absolute_path);
-        std::ifstream fin(absolute_path);
+        decltype(auto) read_path = SOLUTION_DIR + path;
+
+        if (!std::filesystem::exists(read_path)) throw std::invalid_argument("Can't find file " + read_path);
+        std::ifstream fin(read_path);
         if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
         std::stringstream segment(std::string((std::istreambuf_iterator<char>(fin)), (std::istreambuf_iterator<char>())));
         std::vector<std::string> content_lines;
@@ -278,9 +280,10 @@ auto
 IO::read_inverse_task_info(const std::string& path) -> InverseTaskVM {
     std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
     try {
-        decltype(auto) absolute_path = SOLUTION_DIR + path;
-        if (!std::filesystem::exists(absolute_path)) throw std::invalid_argument("Can't find file " + absolute_path);
-        std::ifstream fin(absolute_path);
+        decltype(auto) read_path = SOLUTION_DIR + path;
+
+        if (!std::filesystem::exists(read_path)) throw std::invalid_argument("Can't find file " + read_path);
+        std::ifstream fin(read_path);
         if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
         std::stringstream segment(std::string((std::istreambuf_iterator<char>(fin)), (std::istreambuf_iterator<char>())));
         std::vector<std::string> content_lines;
@@ -314,9 +317,11 @@ auto
 IO::read_receivers(const std::string& path) -> ReceiversVM {
     std::unique_ptr<FileLogger> read_logger = std::make_unique<FileLogger>();
     try {
-        decltype(auto) absolute_path = SOLUTION_DIR + path;
-        if (!std::filesystem::exists(absolute_path)) throw std::invalid_argument("Can't find file " + absolute_path);
-        std::ifstream fin(absolute_path);
+        decltype(auto) read_path = SOLUTION_DIR + path;
+
+
+        if (!std::filesystem::exists(read_path)) throw std::invalid_argument("Can't find file " + read_path);
+        std::ifstream fin(read_path);
         if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
         std::stringstream segment(std::string((std::istreambuf_iterator<char>(fin)), (std::istreambuf_iterator<char>())));
         std::vector<std::string> content_lines;

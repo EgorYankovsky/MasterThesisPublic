@@ -3,7 +3,7 @@
 #include <vector>
 #include <array>
 
-#include "IOImport.h"
+#include "TasksImport.h"
 
 /*
 * [0] =>
@@ -38,7 +38,7 @@ using border3D = std::array<size_t, 8>;
 */
 using point = std::array<double, 3>;
 
-class IO_API CurvedAnomalyFieldVM {
+class TASKS_API CurvedAnomalyFieldVM {
 private:
     size_t _lines_x;
     size_t _lines_y;

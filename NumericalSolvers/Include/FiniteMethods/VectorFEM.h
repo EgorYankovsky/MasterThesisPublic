@@ -18,7 +18,7 @@ private:
 
 	// Time mesh tools
 	//std::shared_ptr<std::vector<double>> _times;
-	std::shared_ptr<TimeMesh> _times;
+	std::shared_ptr<TimeMesh> _time_mesh;
 	std::shared_ptr<ITimeScheme> _time_scheme;
 
 	// Space mesh tools
@@ -53,7 +53,7 @@ private:
 			, _boundary_conditions_III(boundary_conditions_III)
 			, _time_scheme(time_scheme)
 			, _initial_conditions(initial_conditions)
-			, _times(times) { }
+			, _time_mesh(times) { }
 
 
 	void solve_parabolic() override;
@@ -131,4 +131,6 @@ public:
 
 	void solve() override;
 	auto get_solution() const -> const std::vector<Vector>& override;
+	inline auto get_space_mesh() const -> std::shared_ptr<ISpaceMesh> override { return _mesh; }
+	inline auto get_time_mesh() const -> std::shared_ptr<TimeMesh> override { return _time_mesh; }
 };
