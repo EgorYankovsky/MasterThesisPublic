@@ -141,11 +141,11 @@ public:
     }
 
     friend inline void commit_boundary_condition(SparseMatrix& M, const size_t& index) { 
-        //M._di[index] *= 10e20;
-        for (size_t j(M._ig[index]); j < M._ig[index + 1]; ++j) M._al[j] = 0;
-        M._di[index] = 1.0;
-        for (size_t j = 0; j < M._jg.size(); ++j)
-            if (M._jg[j] == index) M._au[j] = 0;
+        M._di[index] *= 10e20;
+        //for (size_t j(M._ig[index]); j < M._ig[index + 1]; ++j) M._al[j] = 0;
+        //M._di[index] = 1.0;
+        //for (size_t j = 0; j < M._jg.size(); ++j)
+        //    if (M._jg[j] == index) M._au[j] = 0;
     }
 
     // It was at this moment he knew, He f*cked up

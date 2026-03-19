@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Имя файла с данными (предполагается, что файл лежит в той же папке)
-filename = '..\\Data\\Output\\TestMeasures\\receiver2.txt'
+filename = '..\\Data\\Output\\TestMeasures\\receiver0.txt'
 
 # Чтение данных: пропускаем первую строку с заголовком
 data = np.loadtxt(filename, skiprows=1)
@@ -24,8 +24,7 @@ axs[0, 0].set_title('Компонента X')
 axs[0, 0].set_xlabel('Время')
 axs[0, 0].set_ylabel('X')
 axs[0, 0].set_xscale('log')  # для модуля можно использовать обычный логарифм, но оставим symlog для единообразия
-axs[0, 0].set_yscale('log')  # для модуля можно использовать обычный логарифм, но оставим symlog для единообразия
-axs[0, 0].set_yscale('symlog')  # логарифмическая шкала с учётом знака
+axs[0, 0].set_yscale('log')  # логарифмическая шкала с учётом знака
 axs[0, 0].grid(True, which='both', linestyle='--', alpha=0.7)
 
 # Подграфик для Y
@@ -35,7 +34,6 @@ axs[0, 1].set_xlabel('Время')
 axs[0, 1].set_ylabel('Y')
 axs[0, 1].set_xscale('log')  # для модуля можно использовать обычный логарифм, но оставим symlog для единообразия
 axs[0, 1].set_yscale('log')  # для модуля можно использовать обычный логарифм, но оставим symlog для единообразия
-axs[0, 1].set_yscale('symlog')
 axs[0, 1].grid(True, which='both', linestyle='--', alpha=0.7)
 
 # Подграфик для Z
@@ -45,7 +43,6 @@ axs[1, 0].set_xlabel('Время')
 axs[1, 0].set_ylabel('Z')
 axs[1, 0].set_xscale('log')  # для модуля можно использовать обычный логарифм, но оставим symlog для единообразия
 axs[1, 0].set_yscale('log')  # для модуля можно использовать обычный логарифм, но оставим symlog для единообразия
-axs[1, 0].set_yscale('symlog')
 axs[1, 0].grid(True, which='both', linestyle='--', alpha=0.7)
 
 # Подграфик для модуля
@@ -55,7 +52,6 @@ axs[1, 1].set_xlabel('Время')
 axs[1, 1].set_ylabel('Module')
 axs[1, 1].set_xscale('log')  # для модуля можно использовать обычный логарифм, но оставим symlog для единообразия
 axs[1, 1].set_yscale('log')  # для модуля можно использовать обычный логарифм, но оставим symlog для единообразия
-axs[1, 1].set_yscale('symlog')
 axs[1, 1].grid(True, which='both', linestyle='--', alpha=0.7)
 
 plt.tight_layout()

@@ -45,8 +45,8 @@ public:
     friend auto operator*(const double, const Vector&) -> Vector;
 
     friend inline void commit_boundary_condition(Vector& v, const double& func_v, const size_t& index) { 
-        //v._values[index] += func_v*10e20; 
-        v._values[index] = func_v; 
+        v._values[index] += func_v*10e20; 
+        //v._values[index] = func_v; 
     }
 
     // It was at this moment he knew, He f*cked up

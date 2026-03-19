@@ -1,4 +1,4 @@
-[Time nodes] 0.0 5.0
-[Info about delimiters above time] 75 1.202
+[Time nodes] 0.0 1.0
+[Info about delimiters above time] 75 1.1735
 [Explicit/Implicit/Krank_Nicholson Scheme] Implicit
 [Time basis: 1 / 2 / 3] 2

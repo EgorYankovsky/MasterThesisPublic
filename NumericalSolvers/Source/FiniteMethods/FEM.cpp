@@ -6,21 +6,34 @@ void FEM::solve_parabolic() {
     try {
         auto& local_elements = _mesh->elements_indexes();
         auto& points = _mesh->points();
-        SparseMatrix TempM; TempM.generate_portrait(local_elements, points.size());
-        //Vector b(points.size());
-        //decltype(auto) current_time = _times->begin();
         decltype(auto) current_time = _time_mesh->times().begin();
-        _time_scheme->apply_initial_conditions(_solution,
-                                               *_initial_conditions,
-                                               _mesh,
-                                               current_time);
+        SparseMatrix TempM; TempM.generate_portrait(local_elements, points.size());
         SparseMatrix G; generate_matrix_G(TempM, G);
         SparseMatrix Mrr; generate_matrix_Mrr(TempM, Mrr);
+
+        // Apply initial conditions.
+        {
+            SparseMatrix A_init; A_init = G + Mrr;
+            Vector b_init(points.size()); generate_vector(b_init);
+            commit_boundary_conditions(A_init, b_init, *current_time);
+            decltype(auto) init_sln = _solver->solve(A_init, b_init);
+            for (size_t i(0); i < _time_mesh->time_basis(); ++i) {
+                _solution.push_back(init_sln);
+                current_time++;
+            }
+        }
+        //Vector b(points.size());
+        //decltype(auto) current_time = _times->begin();
+        //_time_scheme->apply_initial_conditions(_solution,
+        //                                       *_initial_conditions,
+        //                                       _mesh,
+        //                                       current_time);
+
         SparseMatrix M; generate_matrix_M(TempM, M);
         while (current_time != _time_mesh->times().end()) {
             SparseMatrix A; A = G + Mrr;
             Vector b(points.size());
-            Vector bi(points.size()); generate_vector(*current_time, bi);
+            Vector bi(points.size()); //generate_vector(*current_time, bi);
             _time_scheme->apply(A, M, b, bi, _mesh, current_time, _solution.crbegin());
             commit_boundary_conditions(A, b, *current_time);
             auto x = _solver->solve(A, b);
@@ -81,7 +94,8 @@ void FEM::generate_matrix_M(const SparseMatrix& template_matrix, SparseMatrix& g
         for (const auto& v : local_element) selected_points.push_back(_mesh->point(v));
         decltype(auto) elements_kek = std::dynamic_pointer_cast<CylindricalMesh>(_mesh)->elements();
         decltype(auto) element = elements_kek[i];
-        decltype(auto) local_matrix = element->sigma() * element->generate_mass_matrix(selected_points);
+        decltype(auto) local_matrix = element->gamma() * element->generate_mass_matrix(selected_points);
+        //decltype(auto) local_matrix = element->sigma() * element->generate_mass_matrix(selected_points);
         generated << std::pair<const DenseMatrix&, const std::vector<size_t>&>(local_matrix, local_element);
     }
 }
@@ -114,9 +128,21 @@ void FEM::generate_vector(const double& t, Vector& generated) {
     }
 }
 
-auto FEM::generate_vector(double loop_radius, double J_value) -> Vector
-{
-    return Vector();
+void 
+FEM::generate_vector(Vector& b) {
+    decltype(auto) indexes = _mesh->get_points_indexes(std::make_shared<PointRZ>(_radius, 0.0));
+    
+    decltype(auto) p0 = std::dynamic_pointer_cast<PointRZ>(_mesh->point(indexes[0]));
+    decltype(auto) p3 = std::dynamic_pointer_cast<PointRZ>(_mesh->point(indexes[3]));
+    
+    double r0 = p0->r; double z0 = p0->z;
+    double r1 = p3->r; double z1 = p3->z;
+    double dr = r1 - r0; double dz = z1 - z0;
+
+    b(indexes[0]) = _J * (r1 - _radius) / (dr) * (z1) / (dz);
+    b(indexes[1]) = _J * (_radius - r0) / (dr) * (z1) / (dz);
+    b(indexes[2]) = _J * (r1 - _radius) / (dr) * (-z0) / (dz);
+    b(indexes[3]) = _J * (_radius - r0) / (dr) * (-z0) / (dz);
 }
 
 void FEM::solve() {
@@ -141,8 +167,8 @@ void FEM::commit_boundary_conditions(SparseMatrix& M, Vector& v, const double& t
 
             commit_boundary_condition(v, f1v, conv_border->p1_index);
             commit_boundary_condition(v, f2v, conv_border->p2_index);
-            symm(M, v, conv_border->p1_index);
-            symm(M, v, conv_border->p2_index);
+            //symm(M, v, conv_border->p1_index);
+            //symm(M, v, conv_border->p2_index);
             //M._di[border.edge_points.first] *= 10e+20;
             //v._values[border.edge_points.first] += Functions::BoundaryI(points[border.edge_points.first].r,
             //    points[border.edge_points.first].z,

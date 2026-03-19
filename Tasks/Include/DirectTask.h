@@ -42,11 +42,11 @@ public:
 		// std::vector<function2D> BI = { ([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); }) };
 		// auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); });
 		
-		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); });
+		//auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); });
 		//auto test_e = std::make_shared<function2D>([](double r, double z, double t) -> double { return -1.0 * ((3.0 + 2.0 * r * r * t) * exp(-1.0 * t * t)); });
-		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -1.0 * ((3.0 + 2.0 * r * r * t) * exp(-1.0 * t * t)); });
-		std::vector<function2D> BI = { ([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); }) };
-		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); });
+		//auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -1.0 * ((3.0 + 2.0 * r * r * t) * exp(-1.0 * t * t)); });
+		std::vector<function2D> BI = { ([](double r, double z, double t) -> double { return 0.0; }) };
+		//auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); });
 
 		auto test_A = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D {
 			return vector3D{ y + t * exp(t),
@@ -101,12 +101,14 @@ public:
 
 		decltype(auto) ef = std::make_shared<FEM>(FEM::create(
 			  entire_mesh
-			, right_side
+			, direct_task_VM.electric_current_density()
+			, direct_task_VM.induction_loop_radius()
+			, nullptr
 			, std::make_shared< std::vector<function2D>>(BI)
 			, nullptr_t()
 			, nullptr_t()
 			, ts
-			, initial_condition
+			, nullptr
 			, time_mesh));
 
 		std::vector<std::shared_ptr<INumericalMethod>> anoms{};
