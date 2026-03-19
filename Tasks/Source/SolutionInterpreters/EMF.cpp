@@ -1,7 +1,6 @@
 #include "pch.h"
 #include "Include/SolutionInterpreters/EMF.h"
 
-
 auto 
 EMF::get_at_2D(const double& x
 				  , const double& y
@@ -39,12 +38,12 @@ EMF::get_at_2D(const double& x
     double c1 = -(2.0 * t - t_j - t_j_2) / ((t_j_1 - t_j_2) * (t_j - t_j_1));
     double c0 = (2.0 * t - t_j_1 - t_j_2) / ((t_j - t_j_2) * (t_j - t_j_1));
 
-    double num_sln = -1.0 * radius * (c2 * ans_numeric_j_2 + c1 * ans_numeric_j_1 + c0 * ans_numeric_j);
+    double num_sln = -2.0 * M_PI * radius * (c2 * ans_numeric_j_2 + c1 * ans_numeric_j_1 + c0 * ans_numeric_j);
 
     std::array<double, 3> num_sln_v
     {
-        -2.0 * M_PI * radius * num_sln * y / sqrt(x * x + y + y),
-         2.0 * M_PI * radius * num_sln * x / sqrt(x * x + y + y),
+        -1.0 * num_sln * y / sqrt(x * x + y + y),
+         1.0 * num_sln * x / sqrt(x * x + y + y),
         0.0,
     };
     return num_sln_v;

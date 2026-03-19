@@ -14,8 +14,8 @@ private:
 
 	std::vector<receiver> _receivers;
 
-	std::vector<std::vector<std::array<double, 4>>> _synthetic_measures;
-	std::vector<std::array<double, 4>> _measures;
+	std::vector<std::vector<std::array<double, 5>>> _synthetic_measures;
+	std::vector<std::array<double, 5>> _measures;
 
 public:
 	InverseTask(const InverseTaskVM&
@@ -28,7 +28,7 @@ public:
 						  , const TimeMeshVM& time_VM
 						  , const ReceiversVM& receivers_VM);
 
-	inline auto synthetic_measures() -> const std::vector<std::vector<std::array<double, 4>>>& { return _synthetic_measures; }
+	inline auto synthetic_measures() -> const std::vector<std::vector<std::array<double, 5>>>& { return _synthetic_measures; }
 
 	void solve(const DirectTaskVM&
 			 , const EntireFieldVM&

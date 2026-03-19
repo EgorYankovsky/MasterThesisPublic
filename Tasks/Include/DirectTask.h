@@ -15,9 +15,13 @@ private:
 	std::shared_ptr<INumericalMethod> _entire_field;
 	std::vector<std::shared_ptr<INumericalMethod>> _anomaly_fields;
 
+	std::vector<receiver> _receivers{};
+
 	DirectTask(std::shared_ptr<INumericalMethod> entire_field
-		, std::vector<std::shared_ptr<INumericalMethod>> anomaly_fields) :
-		_entire_field(entire_field), _anomaly_fields(anomaly_fields) { }
+		, std::vector<std::shared_ptr<INumericalMethod>> anomaly_fields
+		, const std::vector<receiver>& receivers) :
+		_entire_field(entire_field), _anomaly_fields(anomaly_fields),
+		_receivers(receivers) { }
 
 public:
 	
@@ -32,11 +36,17 @@ public:
 
 #pragma region WTF_WhAt_iS_It
 		// ! Nothing of this shouldn't be in physics.
-		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r + t * exp(t); });
-		auto test_e = std::make_shared<function2D>([](double r, double z, double t) -> double { return 1.0 * ((1.0 + t) * exp(t)); });
-		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -3.0 + ((1.0 + t) * exp(t)); });
-		std::vector<function2D> BI = { ([](double r, double z, double t) -> double { return r * r + t * exp(t); }) };
-		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r + t * exp(t); });
+		// auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); });
+		// auto test_e = std::make_shared<function2D>([](double r, double z, double t) -> double { return -1.0 * ((3.0 + 2.0 * r * r * t) * exp(-1.0 * t * t)); });
+		// auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -1.0 * ((3.0 + 2.0 * t) * exp(-1.0 * t * t)); });
+		// std::vector<function2D> BI = { ([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); }) };
+		// auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); });
+		
+		auto test_u = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); });
+		//auto test_e = std::make_shared<function2D>([](double r, double z, double t) -> double { return -1.0 * ((3.0 + 2.0 * r * r * t) * exp(-1.0 * t * t)); });
+		auto right_side = std::make_shared<function2D>([](double r, double z, double t) -> double { return -1.0 * ((3.0 + 2.0 * r * r * t) * exp(-1.0 * t * t)); });
+		std::vector<function2D> BI = { ([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); }) };
+		auto initial_condition = std::make_shared<function2D>([](double r, double z, double t) -> double { return r * r * exp(-1.0 * t * t); });
 
 		auto test_A = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D {
 			return vector3D{ y + t * exp(t),
@@ -126,10 +136,12 @@ public:
 				, initial_condition_v
 				, time_mesh)));
 		}
-		return DirectTask(ef, anoms);
+		return DirectTask(ef, anoms, receivers_VM.receivers());
 	};
 
 	void solve();
+
+	auto get_measures() -> std::vector<std::vector<std::array<double, 5>>>;
 
 	auto get_A_at(const double&
 				, const double&

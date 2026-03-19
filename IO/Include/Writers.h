@@ -17,6 +17,6 @@ namespace IO {
 	
 	IO_API void write_weghts(std::shared_ptr<INumericalMethod>, const std::string&);
 	
-	IO_API void write_measures(const std::vector<std::vector<std::array<double, 4>>>&, 
+	IO_API void write_measures(const std::vector<std::vector<std::array<double, 5>>>&, 
 							   const std::string&);
 }

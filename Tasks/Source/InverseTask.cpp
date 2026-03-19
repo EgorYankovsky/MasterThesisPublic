@@ -18,21 +18,7 @@ InverseTask::generate_synthetic(const DirectTaskVM& direct_task_VM
 		slvr));
 
 	_synthetic_solution->solve();
-
-	decltype(auto) times = time_VM.t();
-	_synthetic_measures.resize(times.size());
-	for (size_t i(0); i < times.size(); ++i) {
-		_synthetic_measures[i].resize(_receivers.size());
-		size_t j(0);
-		for (const auto& receiver : _receivers) {
-			decltype(auto) emf = _synthetic_solution->get_EMF_at(receiver, times[i]);
-			_synthetic_measures[i][j][0] = emf[0];
-			_synthetic_measures[i][j][1] = emf[1];
-			_synthetic_measures[i][j][2] = emf[2];
-			_synthetic_measures[i][j][3] = sqrt(emf[0]* emf[0] + emf[1] * emf[1] + emf[2] * emf[2]);
-			j++;
-		}
-	}
+	_synthetic_measures = _synthetic_solution->get_measures();
 }
 
 
