@@ -144,13 +144,13 @@ IO::write_measures(const std::vector<std::vector<std::array<double, 5>>>& measur
 		for (size_t i(0); i < measures[0].size(); ++i) {
 			write_path.append("receiver" + std::to_string(i) + ".txt");
 			fout.open(write_path);
-			fout << "[Time X-comp Y-comp Z-comp Module]\n";
+			fout << "[Time |X-comp| |Y-comp| |Z-comp| Module]\n";
 
 			// For each time.
 			for (size_t j(0); j < measures.size(); ++j) {
 				fout << std::scientific << std::setprecision(15) << measures[j][i][0] << " "
-					 << measures[j][i][1] << " " << measures[j][i][2] 
-					 << " " << measures[j][i][3] << " " << measures[j][i][4] << std::endl;
+					 << abs(measures[j][i][1]) << " " << abs(measures[j][i][2]) 
+					 << " " << abs(measures[j][i][3]) << " " << abs(measures[j][i][4]) << std::endl;
 			}
 			fout.close();
 			write_path.remove_filename();

@@ -55,3 +55,4 @@ NumericalSolversTestNew.cpp
 **/SolverLibTestNew/**
 **/SpecialTestPARDISO/**
 **/TEstSpline/**
+**/Data/Output/TestMeasures/receiver*.txt

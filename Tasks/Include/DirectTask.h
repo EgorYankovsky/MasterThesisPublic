@@ -17,6 +17,63 @@ private:
 
 	std::vector<receiver> _receivers{};
 
+	auto get_potential_at(const double&
+						, const double&
+						, const double&
+						, const double&) const -> vector3D;
+
+	auto get_potential_entire_field_at(const double&
+									 , const double&
+									 , const double&
+									 , const double&) const -> vector3D;
+
+	auto get_potential_anomaly_field_at(const double&
+									  , const double&
+									  , const double&
+									  , const double&
+									  , const size_t&) const -> vector3D;
+
+	auto get_potential_anomaly_fields_at(const double&
+									   , const double&
+									   , const double&
+									   , const double&) const -> vector3D;
+
+	auto get_electric_field_at(const double&
+							 , const double&
+							 , const double&
+							 , const double&) const -> vector3D;
+
+	auto get_electric_field_entire_field_at(const double&
+										  , const double&
+										  , const double&
+										  , const double&) const -> vector3D;
+
+	auto get_electric_field_anomaly_field_at(const double&
+										   , const double&
+										   , const double&
+										   , const double&
+										   , const size_t&) const -> vector3D;
+
+	auto get_electric_field_anomaly_fields_at(const double&
+											, const double&
+											, const double&
+											, const double&) const -> vector3D;
+
+	auto get_EMF_at(const receiver&
+				  , const double&) const -> vector3D;
+
+
+	auto get_EMF_entire_field_at(const receiver&
+							   , const double&) const -> vector3D;
+
+	auto get_EMF_anomaly_field_at(const receiver&
+								, const double&
+								, const size_t&) const -> vector3D;
+
+	auto get_EMF_anomaly_fields_at(const receiver&
+								 , const double&) const -> vector3D;
+
+
 	DirectTask(std::shared_ptr<INumericalMethod> entire_field
 		, std::vector<std::shared_ptr<INumericalMethod>> anomaly_fields
 		, const std::vector<receiver>& receivers) :
@@ -144,17 +201,6 @@ public:
 	void solve();
 
 	auto get_measures() -> std::vector<std::vector<std::array<double, 5>>>;
-
-	auto get_A_at(const double&
-				, const double&
-				, const double&
-				, const double&) const -> vector3D;
-
-	auto get_E_at(const double&
-				, const double&
-				, const double&
-				, const double&) const -> vector3D;
-
-	auto get_EMF_at(const receiver&
-				  , const double&) const -> vector3D;
+	auto get_entire_field_measures() -> std::vector<std::vector<std::array<double, 5>>>;
+	auto get_anomaly_field_measures() -> std::vector<std::vector<std::array<double, 5>>>;
 };

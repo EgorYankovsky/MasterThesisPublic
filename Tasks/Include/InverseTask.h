@@ -14,8 +14,13 @@ private:
 
 	std::vector<receiver> _receivers;
 
-	std::vector<std::vector<std::array<double, 5>>> _synthetic_measures;
-	std::vector<std::array<double, 5>> _measures;
+	std::vector<std::vector<std::array<double, 5>>> _total_synthetic_measures;
+	std::vector<std::vector<std::array<double, 5>>> _entire_field_synthetic_measures;
+	std::vector<std::vector<std::array<double, 5>>> _anomaly_field_synthetic_measures;
+	
+	std::vector<std::vector<std::array<double, 5>>> _total_measures;
+	std::vector<std::vector<std::array<double, 5>>> _entire_field_measures;
+	std::vector<std::vector<std::array<double, 5>>> _anomaly_field_measures;
 
 public:
 	InverseTask(const InverseTaskVM&
@@ -28,7 +33,9 @@ public:
 						  , const TimeMeshVM& time_VM
 						  , const ReceiversVM& receivers_VM);
 
-	inline auto synthetic_measures() -> const std::vector<std::vector<std::array<double, 5>>>& { return _synthetic_measures; }
+	inline auto total_synthetic_measures() -> const std::vector<std::vector<std::array<double, 5>>>& { return _total_synthetic_measures; }
+	inline auto entire_field_synthetic_measures() -> const std::vector<std::vector<std::array<double, 5>>>& { return _entire_field_synthetic_measures; }
+	inline auto anomaly_field_synthetic_measures(/*anomaly index here*/) -> const std::vector<std::vector<std::array<double, 5>>>& { return _anomaly_field_synthetic_measures; }
 
 	void solve(const DirectTaskVM&
 			 , const EntireFieldVM&

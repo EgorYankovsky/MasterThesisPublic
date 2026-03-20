@@ -17,7 +17,7 @@ int main() {
                                   , time_mesh_vm
                                   , receivers_vm);
 
-    decltype(auto) synthetic_measures = inverse_task.synthetic_measures();
+    decltype(auto) synthetic_measures = inverse_task.entire_field_synthetic_measures();
     IO::write_measures(synthetic_measures, "Data\\Output\\TestMeasures\\");
 
     return 0;
