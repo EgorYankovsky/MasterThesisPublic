@@ -162,6 +162,7 @@
     <ClInclude Include="Include\TasksBuffers\InverseTaskBuffer.h" />
     <ClInclude Include="Include\TasksBuffers\ReceiversBuffer.h" />
     <ClInclude Include="Include\ViewModels.h" />
+    <ClInclude Include="Include\ViewModels\AnomalyVM.h" />
     <ClInclude Include="Include\ViewModels\CurvedAnomalyFieldVM.h" />
     <ClInclude Include="Include\ViewModels\DefaultAnomalyFieldVM.h" />
     <ClInclude Include="Include\ViewModels\DirectTaskVM.h" />

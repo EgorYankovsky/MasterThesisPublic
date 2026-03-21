@@ -65,6 +65,20 @@ InverseTaskVM::create(const std::string& task_type
     return InverseTaskVM(task_type, physical_parameter, geometric_parameters);
 }
 
+auto 
+AnomalyVM::create(const size_t& lines_x, const size_t& lines_y, const size_t& lines_z
+                , const std::vector<std::array<double, 3>>& points
+                , const std::vector<std::pair<size_t, double>>& delims_x
+                , const std::vector<std::pair<size_t, double>>& delims_y
+                , const std::vector<std::pair<size_t, double>>& delims_z
+                , const std::array<double, 3>& physical_parameters) -> AnomalyVM {
+    assert(("Lines x should be on 1 less than delims_x", lines_x == delims_x.size() - 1));
+    assert(("Lines y should be on 1 less than delims_y", lines_y == delims_y.size() - 1));
+    assert(("Lines z should be on 1 less than delims_z", lines_z == delims_z.size() - 1));
+    return AnomalyVM(lines_x, lines_y, lines_z, 
+                     points, delims_x, delims_y, delims_z, 
+                     physical_parameters);
+}
 #pragma endregion
 
 #pragma region Readers
@@ -351,5 +365,66 @@ IO::read_receivers(const std::string& path) -> ReceiversVM {
     catch (const std::exception&) {
         read_logger->write_alert_message("Unexpected failure during reading equation info file.");
     }
+}
+
+auto 
+IO::read_anomaly(const std::string& path) -> AnomalyVM {    
+    decltype(auto) read_logger = std::make_unique<FileLogger>();
+    try {
+        decltype(auto) read_path = SOLUTION_DIR + path;
+
+        // Check file extinction.
+        if (!std::filesystem::exists(read_path)) throw std::runtime_error("Can't find file " + read_path);
+        std::ifstream fin(read_path);
+        if (!fin.is_open()) throw std::runtime_error("File isn't opened.");
+
+        // Read file and select necessary data.
+        std::stringstream segment(std::string((std::istreambuf_iterator<char>(fin)), (std::istreambuf_iterator<char>())));
+        std::vector<std::string> content_lines;
+        std::string templ;
+        while (std::getline(segment, templ, '\n')) content_lines.push_back(templ);
+        for (auto& content_line : content_lines) {
+            std::regex inline_pattern(R"(\[.*\]\s*(.*))");
+            std::smatch match;
+            if (std::regex_search(content_line, match, inline_pattern)) content_line = match[1];
+        }
+        for (size_t i(0); i < content_lines.size(); ++i)
+            if (content_lines[i].size() == 0) {
+                for (size_t j(i); j < content_lines.size() - 1; ++j)
+                    std::swap(content_lines[j], content_lines[j + 1]);
+                content_lines.pop_back();
+                --i;
+            }
+
+        decltype(auto) data_iter = content_lines.begin();
+
+        size_t lines_x = std::stoull(*data_iter); data_iter++;
+        size_t lines_y = std::stoull(*data_iter); data_iter++;
+        size_t lines_z = std::stoull(*data_iter); data_iter++;
+
+        std::vector<point> points{}; set_points(data_iter, data_iter + lines_y * lines_z, points);
+
+        std::vector<std::pair<size_t, double>> delims_x{}; set_axis_parameters(delims_x, data_iter);
+        std::vector<std::pair<size_t, double>> delims_y{}; set_axis_parameters(delims_y, data_iter);
+        std::vector<std::pair<size_t, double>> delims_z{}; set_axis_parameters(delims_z, data_iter);
+
+        decltype(auto) p_params = set_physics_data(data_iter);
+
+        return AnomalyVM::create(lines_x, lines_y, lines_z,
+                                 points, delims_x, delims_y, delims_z,
+                                 p_params);
+    }
+    catch (const std::invalid_argument& iaerr) {
+        read_logger->write_alert_message(std::string("Invalid argument at EquationInfoReader::read. ") + iaerr.what());
+    }
+    catch (const std::runtime_error& rterr) {
+        read_logger->write_alert_message(std::string("Runtime error during reading equation info file. ") + rterr.what());
+    }
+    catch (const std::exception&) {
+        read_logger->write_alert_message("Unexpected failure during reading equation info file.");
+    }
+
+
+    return ;
 }
 #pragma endregion

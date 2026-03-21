@@ -93,6 +93,9 @@
     <ClInclude Include="Include\ViewModels\TimeMeshVM.h">
       <Filter>Файлы заголовков\ViewModels</Filter>
     </ClInclude>
+    <ClInclude Include="Include\ViewModels\AnomalyVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">

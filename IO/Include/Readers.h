@@ -19,6 +19,8 @@ namespace IO {
 	const std::string _default_physics_inverse_task_path = "Data\\Input\\PhysicsInverseTaskInfo.txt";
 	const std::string _default_receivers_path = "Data\\Input\\Receivers.txt";
 
+	const std::string _test_anomaly = "Data\\Input\\SyntheticParameters\\Anomalies\\AnomalyTest.txt";
+
 	namespace {
 		constexpr double kmu0 = 1.256637061 * 1e-6;
 
@@ -84,8 +86,8 @@ namespace IO {
 		set_points(std::vector<std::string>::iterator& begin
 				 , const std::vector<std::string>::iterator& end
 				 , std::vector<point>& points) {
-			std::regex pattern(R"(\s*(\d+\.\d+\s\d+\.\d+\s\d+\.\d+)\s*)");
-			std::regex pattern1(R"((\d+\.\d+)\s(\d+\.\d+)\s(\d+\.\d+))");
+			std::regex pattern(R"(\s*(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?\s*))");
+			std::regex pattern1(R"((-?\d+(?:\.\d+)?)\s(-?\d+(?:\.\d+)?)\s(-?\d+(?:\.\d+)?))");
 			while (begin != end) {
 				std::vector<std::string> lines{};
 				auto begin0 = std::sregex_iterator((*begin).begin(), (*begin).end(), pattern);
@@ -138,6 +140,17 @@ namespace IO {
 		}
 	
 		auto
+		set_physics_data(std::vector<std::string>::iterator& iter) -> std::array<double, 3> {
+			std::regex line_regex(R"((mu0|\d+\.\d+?)\s(\d+\.\d+?)\s(\d+\.\d+?))");
+			std::smatch match;
+			std::regex_search(*iter, match, line_regex);
+			std::array<double, 3> arr = { match[1].str() == "mu0" ? kmu0 : std::stod(match[1].str()), 
+										  std::stod(match[2].str()), std::stod(match[3].str())};
+			iter++;
+			return arr;
+		}
+
+		auto
 		set_physics_parameters(std::vector<std::string>::iterator& iter) -> std::pair<double, std::vector<size_t>> {
 			std::regex line_regex(R"((\d+)\s(\d+)\s(\d+)\s(\d+)\s(\d+)\s(\d+)\s(\d+\.\d+?))");
 			std::smatch match;
@@ -171,4 +184,6 @@ namespace IO {
 	
 	IO_API auto read_receivers(const std::string&) -> ReceiversVM;
 	inline IO_API auto read_receivers() -> ReceiversVM { return read_receivers(_default_receivers_path); }
+
+	IO_API auto read_anomaly(const std::string&) -> AnomalyVM;
 }

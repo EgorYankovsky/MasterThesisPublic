@@ -7,3 +7,4 @@
 #include "Include/ViewModels/InverseTaskVM.h"
 #include "Include/ViewModels/ReceiversVM.h"
 #include "Include/ViewModels/TimeMeshVM.h"
+#include "Include/ViewModels/AnomalyVM.h"

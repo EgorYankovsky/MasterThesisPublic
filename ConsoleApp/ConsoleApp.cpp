@@ -1,6 +1,7 @@
 ﻿#include "Header.h"
 
 int main() {
+    
     // Read input data.
     decltype(auto) inverse_task_vm = IO::read_inverse_task_info();
     decltype(auto) direct_task_vm = IO::read_direct_task_info();
