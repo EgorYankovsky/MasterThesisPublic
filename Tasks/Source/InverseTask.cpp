@@ -19,6 +19,7 @@ InverseTask::generate_synthetic(const DirectTaskVM& direct_task_VM
 
 	_synthetic_solution->solve();
 	_entire_field_synthetic_measures = _synthetic_solution->get_measures();
+	_anomaly_field_synthetic_measures = _synthetic_solution->get_anomaly_field_measures();
 }
 
 

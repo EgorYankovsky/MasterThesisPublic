@@ -52,7 +52,7 @@
     <PlatformToolset>Intel C++ Compiler 2025</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
-    <UseInteloneMKL>Sequential</UseInteloneMKL>
+    <UseInteloneMKL>Parallel</UseInteloneMKL>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -76,7 +76,7 @@
     <IncludePath>$(SolutionDir)SolversSLAE;$(SolutionDir)Meshes;$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>$(SolutionDir)SolversDLL;$(SolutionDir)MeshLib;$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)SolversSLAE;$(SolutionDir)Meshes;$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>

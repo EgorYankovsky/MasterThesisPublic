@@ -128,4 +128,8 @@ public:
 
 	inline auto get_space_mesh() const -> std::shared_ptr<ISpaceMesh> override { return _mesh; }
 	inline auto get_time_mesh() const -> std::shared_ptr<TimeMesh> override { return _time_mesh; }
+
+	void set_right_side(std::variant<function2D, function3D>) {
+		throw std::exception("Not implemented.");
+	}
 };

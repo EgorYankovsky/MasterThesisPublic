@@ -4,6 +4,7 @@
 #include <array>
 #include <vector>
 #include <string>
+#include <thread>
 
 #include <TasksHeader.h>
 #include <Include/Readers.h>

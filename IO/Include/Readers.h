@@ -104,9 +104,8 @@ namespace IO {
 	
 		auto 
 		set_area3D(std::vector<std::string>::iterator& iter) -> std::tuple<std::array<size_t, 6>, double, double, double> {
-			std::regex line_regex(R"((\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s(mu0|\d+\.\d+?)\s(\d+\.\d+?)\s(\d+\.\d+?))");
-			std::smatch match;
-			std::regex_search(*iter, match, line_regex);
+			std::regex line_regex(R"((\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s*(\d+)\s+(mu0|\d+\.\d+)\s+(\d+\.\d+)\s+(\d+\.\d+)\s*)");
+			std::smatch match; std::regex_search(*iter, match, line_regex);
 			std::array<size_t, 6> arr = { std::stoull(match[1].str()), std::stoull(match[2].str()),
 										  std::stoull(match[3].str()), std::stoull(match[4].str()),
 										  std::stoull(match[5].str()), std::stoull(match[6].str()) };
@@ -186,4 +185,6 @@ namespace IO {
 	inline IO_API auto read_receivers() -> ReceiversVM { return read_receivers(_default_receivers_path); }
 
 	IO_API auto read_anomaly(const std::string&) -> AnomalyVM;
+
+	IO_API auto convert_to_curved_anomaly_vm(const EntireFieldVM&, const AnomalyVM&) -> CurvedAnomalyFieldVM;
 }

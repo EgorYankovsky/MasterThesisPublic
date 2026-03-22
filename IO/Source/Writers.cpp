@@ -6,9 +6,7 @@ IO::write_mesh(std::shared_ptr<ISpaceMesh> mesh, const std::string& path) {
 	decltype(auto) log = std::make_shared<FileLogger>();
 	try {
 		std::filesystem::path write_path = SOLUTION_DIR + path;
-		
-		if (!std::filesystem::exists(write_path))
-			throw std::runtime_error("Can't find path");
+		if (!std::filesystem::exists(write_path)) throw std::runtime_error("Can't find path");
 
 		if (!std::filesystem::is_directory(write_path))
 			throw std::runtime_error("It must directory be as parameter for output");

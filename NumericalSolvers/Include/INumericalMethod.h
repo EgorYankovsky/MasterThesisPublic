@@ -23,4 +23,6 @@ public:
 	virtual auto get_solution() const -> const std::vector<Vector>& = 0;
 	virtual auto get_space_mesh() const -> std::shared_ptr<ISpaceMesh> = 0;
 	virtual auto get_time_mesh() const -> std::shared_ptr<TimeMesh> = 0;
+
+	virtual void set_right_side(std::variant<function2D, function3D>) = 0;
 };

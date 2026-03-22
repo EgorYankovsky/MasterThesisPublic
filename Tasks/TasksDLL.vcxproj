@@ -53,7 +53,7 @@
     <PlatformToolset>Intel C++ Compiler 2025</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
-    <UseInteloneMKL>Sequential</UseInteloneMKL>
+    <UseInteloneMKL>Parallel</UseInteloneMKL>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -77,7 +77,7 @@
     <IncludePath>$(SolutionDir)IO;$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)SolversSLAE;$(SolutionDir)Meshes;$(SolutionDir)NumericalSolvers;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)SolversDLL;$(SolutionDir)MeshLib;$(SolutionDir)NumericalSolvers;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)SolversSLAE;$(SolutionDir)Meshes;$(SolutionDir)NumericalSolvers;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -139,7 +139,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>..\TasksDLL;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\Tasks;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <Optimization>MaxSpeed</Optimization>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
     </ClCompile>

@@ -142,7 +142,7 @@ PardisoSolver::solve(SparseMatrix& A
 	MKL_INT* perm = NULL;
 	MKL_INT nrhs = 1;
 
-	MKL_INT msglvl = 0;
+	MKL_INT msglvl = 1;
 #ifdef _DEBUG
 	msglvl = 1;
 #endif

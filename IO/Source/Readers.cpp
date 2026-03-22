@@ -423,8 +423,45 @@ IO::read_anomaly(const std::string& path) -> AnomalyVM {
     catch (const std::exception&) {
         read_logger->write_alert_message("Unexpected failure during reading equation info file.");
     }
-
-
     return ;
 }
 #pragma endregion
+
+auto 
+IO::convert_to_curved_anomaly_vm(const EntireFieldVM& ef_vm, const AnomalyVM& a_vm) -> CurvedAnomalyFieldVM {
+    double x_min = -1.0 * ef_vm.r().back() / sqrt(2.0); double x_max = ef_vm.r().back() / sqrt(2.0);
+    double y_min = -1.0 * ef_vm.r().back() / sqrt(2.0); double y_max = ef_vm.r().back() / sqrt(2.0);
+    double z_min = ef_vm.z().front(); double z_max = ef_vm.z().back();
+
+    decltype(auto) anomaly_points_xy_amount = a_vm.lines_x() * a_vm.lines_y();
+    decltype(auto) anomaly_points_xz_amount = a_vm.lines_x() * a_vm.lines_z();
+    decltype(auto) anomaly_points_yz_amount = a_vm.lines_y() * a_vm.lines_z();
+
+    double anomaly_z_min(DBL_MAX); double anomaly_z_max(-DBL_MAX);
+    assert(("Impossible to divide points amount on xy surface.", a_vm.points().size() % anomaly_points_xy_amount == 0));
+    decltype(auto) xy_lines_amount = a_vm.points().size() / anomaly_points_xy_amount;
+
+    // Find min and max z values.
+    for (auto it = a_vm.points().begin(); it != a_vm.points().begin() + anomaly_points_xy_amount; it++)
+        if (anomaly_z_min > (*it)[2]) anomaly_z_min = (*it)[2];
+    for (auto it = a_vm.points().begin() + (xy_lines_amount - 1) * anomaly_points_xy_amount; it != a_vm.points().end(); it++)
+        if (anomaly_z_max < (*it)[2]) anomaly_z_max = (*it)[2];
+    
+    // Check that anomaly lays inside one field and return it's indexes.
+    std::pair<size_t, size_t> field_indexes;
+    for (auto it = ef_vm.z().begin(); it != ef_vm.z().end() - 1; it++) {
+        if (((*it < anomaly_z_min) && (anomaly_z_min < *(it + 1))) ^
+            ((*it < anomaly_z_max) && (anomaly_z_max < *(it + 1))))
+            throw std::exception("Anomaly not lays inside only one field");
+
+        if (*it < anomaly_z_min && anomaly_z_max < *(it + 1)) {
+            field_indexes.first = it - ef_vm.z().begin();
+            field_indexes.second = it - ef_vm.z().begin() + 1;
+            break;
+        }
+    }
+
+
+
+
+}

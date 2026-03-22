@@ -3,10 +3,14 @@
 
 auto 
 EMF::get_at_2D(const double& x
-				  , const double& y
-				  , const double& z
-				  , const double& radius
-				  , const double& t) const -> vector3D {
+		     , const double& y
+		     , const double& z
+		     , const double& radius
+		     , const double& t) const -> vector3D {
+
+    if (sqrt(x * x + y * y) < 0.01) return vector3D{ 0.0, 0.0, 0.0 };
+
+
     std::array<size_t, 3> sln_indexes = _time_mesh->get_indexes(t);
     decltype(auto) point = std::make_shared<PointRZ>(sqrt(x * x + y * y), z);
     decltype(auto) points_indexes = _mesh->get_points_indexes(point);

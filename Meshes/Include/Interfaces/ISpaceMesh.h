@@ -3,14 +3,24 @@
 #include "../MeshBuffers.h"
 #include "IMeshElement.h"
 
+#include <iostream>
+
 using writable_field = std::vector<std::pair<std::vector<size_t>, std::array<double, 3>>>;
 
 static auto
 binary_search_interval(const double& value
 					 , const std::vector<double>& array) -> size_t {
+	if (abs((value - array.front()) / array.front()) <= 1e-10)  return 0;
+	if (abs((value - array.back()) / array.back()) <= 1e-10) return array.size() - 2;
+	
 	if (value < array.front() ||
-		array.back() < value) throw std::exception("Value out of array values");
-
+		array.back() < value) {
+		std::cout << value << std::endl;
+		std::cout << value - array.front() << std::endl;
+		std::cout << array.front() << std::endl;
+		std::cout << array.back() << std::endl;
+		throw std::exception("Value out of array values");
+	}
 	decltype(auto) max_iters = array.size();
 	size_t iter(0);
 	size_t l = 0, r = max_iters - 1, c = l + (r - l) / 2;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include <mkl.h>
+#include "mkl.h"
 
 #include "SolversImport.h"
 #include "../ISparseMatrixSolver.h"

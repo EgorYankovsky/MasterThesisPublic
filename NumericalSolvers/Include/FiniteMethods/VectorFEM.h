@@ -23,6 +23,7 @@ private:
 
 	// Space mesh tools
 	std::shared_ptr<ISpaceMesh> _mesh;
+	std::shared_ptr<ISpaceMesh> _previous_mesh;
 
 	// Solvution tools
 	std::shared_ptr<ISparseMatrixSolver> _solver;
@@ -55,6 +56,25 @@ private:
 			, _initial_conditions(initial_conditions)
 			, _time_mesh(times) { }
 
+	VectorFEM(std::shared_ptr<ISpaceMesh> mesh
+			, std::shared_ptr<const function3D> right_side
+			, std::shared_ptr<const std::vector<function3D>> boundary_conditions_I
+			, std::shared_ptr<const std::vector<function3D>> boundary_conditions_II
+			, std::shared_ptr<const std::vector<function3D>> boundary_conditions_III
+			, std::shared_ptr<ITimeScheme> time_scheme
+			, std::shared_ptr<const function3D> initial_conditions
+			, std::shared_ptr<TimeMesh> times
+			, std::shared_ptr<ISpaceMesh> previous_mesh) :
+			  _mesh(mesh)
+			, _right_side(right_side)
+			, _boundary_conditions_I(boundary_conditions_I)
+			, _boundary_conditions_II(boundary_conditions_II)
+			, _boundary_conditions_III(boundary_conditions_III)
+			, _time_scheme(time_scheme)
+			, _initial_conditions(initial_conditions)
+			, _time_mesh(times)
+			, _previous_mesh(previous_mesh) { }
+
 
 	void solve_parabolic() override;
 	void solve_elliptical() override;
@@ -80,28 +100,6 @@ public:
 		return VectorFEM();
 	}
 
-
-	//static auto create(const std::shared_ptr<IMesh>& mesh
-	//				 , std::shared_ptr<const function3D> right_side
-	//				 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_I
-	//				 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_II
-	//				 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_III
-	//				 , std::shared_ptr<ITimeScheme> time_scheme = nullptr_t()
-	//				 , std::shared_ptr<const function3D> initial_condition = nullptr_t()
-	//				 , std::shared_ptr<std::vector<double>> times = nullptr_t()) -> NUMERICAL_SOLVERS_API VectorFEM {
-	//	// Shall I check that mesh is correct?
-	//	// if something gg then return empty object
-	//	if (false) return VectorFEM();
-	//	return VectorFEM(mesh
-	//				   , right_side
-	//				   , boundary_conditions_I
-	//				   , boundary_conditions_II
-	//				   , boundary_conditions_III
-	//				   , time_scheme
-	//				   , initial_condition
-	//				   , times);
-	//}
-
 	static auto create(const std::shared_ptr<ISpaceMesh>& mesh
 					 , std::shared_ptr<const function3D> right_side
 					 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_I
@@ -123,6 +121,30 @@ public:
 					   , times);
 	}
 
+	// Multiple field constructor.
+	static auto create(const std::shared_ptr<ISpaceMesh>& mesh
+					 , std::shared_ptr<const function3D> right_side
+					 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_I
+					 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_II
+					 , std::shared_ptr<const std::vector<function3D>> boundary_conditions_III
+					 , std::shared_ptr<ITimeScheme> time_scheme = nullptr_t()
+					 , std::shared_ptr<const function3D> initial_condition = nullptr_t()
+					 , std::shared_ptr<TimeMesh> times = nullptr_t()
+					 , std::shared_ptr<ISpaceMesh> previous_mesh = nullptr_t()) -> NUMERICAL_SOLVERS_API VectorFEM {
+		// Shall I check that mesh is correct?
+		// if something gg then return empty object
+		if (false) return VectorFEM();
+		return VectorFEM(mesh
+					   , right_side
+					   , boundary_conditions_I
+					   , boundary_conditions_II
+					   , boundary_conditions_III
+					   , time_scheme
+					   , initial_condition
+					   , times
+					   , previous_mesh);
+	}
+
 
 	~VectorFEM() {}
 
@@ -133,4 +155,9 @@ public:
 	auto get_solution() const -> const std::vector<Vector>& override;
 	inline auto get_space_mesh() const -> std::shared_ptr<ISpaceMesh> override { return _mesh; }
 	inline auto get_time_mesh() const -> std::shared_ptr<TimeMesh> override { return _time_mesh; }
+
+	void set_right_side(std::variant<function2D,function3D> f) {
+		auto conv_f = std::get<function3D>(f);
+		_right_side = std::make_shared<const function3D>(conv_f);
+	}
 };

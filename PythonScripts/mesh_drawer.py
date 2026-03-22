@@ -6,7 +6,6 @@ points_debug_path = "..\\Data\\Output\\Meshes\\Default\\points.txt"
 edges_debug_path = "..\\Data\\Output\\Meshes\\Default\\edges.txt"
 borders_debug_path = "..\\Data\\Output\\Meshes\\Default\\borders.txt"
 
-
 class Point():
     def __init__(self, x : float, y : float, z:float):
         self.x = x
@@ -31,7 +30,12 @@ def read_points(source_path : str):
     lines = f.readlines()
     lines.pop(0)
     for line in lines:
-        data = line.split(" ")
+        data = line.split(" ") 
+        try:
+            while True:
+                data.remove('')
+        except:
+            pass
         points_arr.append(Point(float(data[0]), float(data[1]), float(data[2])))
         if float(data[0]) > _bmax: _bmax = float(data[0])
         if float(data[0]) < _bmin: _bmin = float(data[0])

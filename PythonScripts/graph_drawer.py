@@ -2,7 +2,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Имя файла с данными (предполагается, что файл лежит в той же папке)
-filename = '..\\Data\\Output\\TestMeasures\\receiver0.txt'
+filename = '..\\Data\\Output\\TestAnomalyMeasures\\receiver6.txt'
 
 # Чтение данных: пропускаем первую строку с заголовком
 data = np.loadtxt(filename, skiprows=1)

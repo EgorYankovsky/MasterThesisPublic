@@ -189,6 +189,9 @@
     <ClInclude Include="Include\CoordinatesConverter.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="Include\Splines\LineSpline.h">
+      <Filter>Файлы заголовков\Splines</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -253,6 +256,9 @@
     </ClCompile>
     <ClCompile Include="Source\CoordinatesConverter.cpp">
       <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Splines\LineSpline.cpp">
+      <Filter>Исходные файлы\Splines</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

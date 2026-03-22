@@ -53,7 +53,7 @@
     <PlatformToolset>Intel C++ Compiler 2025</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
-    <UseInteloneMKL>Sequential</UseInteloneMKL>
+    <UseInteloneMKL>Parallel</UseInteloneMKL>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -77,7 +77,7 @@
     <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)SolversSLAE;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)SolversDLL;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(SolutionDir)SolversSLAE;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -139,7 +139,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
       <LanguageStandard>stdcpp17</LanguageStandard>
-      <AdditionalIncludeDirectories>..\MeshLib;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\Meshes;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PGOUsePreTrainedModel>true</PGOUsePreTrainedModel>
       <LoopUnrolling>
       </LoopUnrolling>
@@ -192,6 +192,7 @@
     <ClInclude Include="Include\Splines\CurveSpline.h" />
     <ClInclude Include="Include\Splines\IParametricSpline.h" />
     <ClInclude Include="Include\Splines\ISurfaceSpline.h" />
+    <ClInclude Include="Include\Splines\LineSpline.h" />
     <ClInclude Include="Include\Splines\ThinPlateSpline.h" />
     <ClInclude Include="MeshHeader.h" />
     <ClInclude Include="MeshImport.h" />
@@ -223,6 +224,7 @@
     <ClCompile Include="Source\MeshGenerators\SimpleCylindrical2DMeshGenerator.cpp" />
     <ClCompile Include="Source\MeshGenerators\TimeMeshGenerator.cpp" />
     <ClCompile Include="Source\Splines\CurveSpline.cpp" />
+    <ClCompile Include="Source\Splines\LineSpline.cpp" />
     <ClCompile Include="Source\Splines\ThinPlateSpline.cpp" />
   </ItemGroup>
   <ItemGroup>

@@ -101,7 +101,38 @@ CylindricalMesh::get_points_indexes(std::shared_ptr<IPoint> pnt) const -> const 
 
 auto
 CylindricalMesh::get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double {
-	throw std::exception("Not implemented");
+	decltype(auto) flog = std::make_shared<FileLogger>();
+	try {
+		double r(0.0); double z(0.0);
+		decltype(auto) point_as_rz = std::dynamic_pointer_cast<PointRZ>(pnt);
+		decltype(auto) point_as_xyz = std::dynamic_pointer_cast<PointXYZ>(pnt);
+		if (point_as_rz) { r = point_as_rz->r; z = point_as_rz->z; }
+		else if (point_as_xyz) {
+			double x = point_as_xyz->x;
+			double y = point_as_xyz->y;
+			r = sqrt(x * x + y * y);
+			z = point_as_xyz->z;
+		}
+
+		size_t elem_index(0);
+		for (const auto& area : _immutable_elements_indexes) {
+			decltype(auto) r0 = _r[_immutable_r_indexes[area[0]]]; decltype(auto) z0 = _z[_immutable_z_indexes[area[2]]];
+			decltype(auto) r3 = _r[_immutable_r_indexes[area[1]]]; decltype(auto) z3 = _z[_immutable_z_indexes[area[3]]];
+
+			if (r0 <= r && r <= r3 &&
+				z0 <= z && z <= z3)
+				//return _immutable_elements[elem_index]->gamma();	// ??
+				return _immutable_elements[elem_index]->sigma();	// ??
+
+			elem_index++;
+		}
+		std::cout << r << " " << z << std::endl;
+		throw std::exception("Out of range.");
+	}
+	catch (const std::exception& ex) {
+			flog->write_alert_message(ex.what());
+		}
+	
 }
 
 auto 

@@ -75,8 +75,8 @@ private:
 
 
 	DirectTask(std::shared_ptr<INumericalMethod> entire_field
-		, std::vector<std::shared_ptr<INumericalMethod>> anomaly_fields
-		, const std::vector<receiver>& receivers) :
+			 , std::vector<std::shared_ptr<INumericalMethod>> anomaly_fields
+			 , const std::vector<receiver>& receivers) :
 		_entire_field(entire_field), _anomaly_fields(anomaly_fields),
 		_receivers(receivers) { }
 
@@ -120,10 +120,15 @@ public:
 							 z + log(1.0 + t) + 1.0 / (1.0 + t),
 							 x - t - 1.0 };
 			});
+		//std::vector<function3D> vBI = { ([](double x, double y, double z, double t) -> vector3D {
+		//	return vector3D{ y + t * exp(t),
+		//					 z + log(1.0 + t),
+		//					 x - t  };
+		//}) };
 		std::vector<function3D> vBI = { ([](double x, double y, double z, double t) -> vector3D {
-			return vector3D{ y + t * exp(t),
-							 z + log(1.0 + t),
-							 x - t  };
+			return vector3D{ 0.0,
+							 0.0,
+							 0.0  };
 		}) };
 		auto initial_condition_v = std::make_shared<function3D>([](double x, double y, double z, double t) -> vector3D {
 			return vector3D{ y + t * exp(t),
@@ -161,7 +166,7 @@ public:
 			, direct_task_VM.electric_current_density()
 			, direct_task_VM.induction_loop_radius()
 			, nullptr
-			, std::make_shared< std::vector<function2D>>(BI)
+			, std::make_shared<std::vector<function2D>>(BI)
 			, nullptr_t()
 			, nullptr_t()
 			, ts
@@ -187,18 +192,24 @@ public:
 
 			anoms.push_back(std::make_shared<VectorFEM>(VectorFEM::create(
 				anom_mesh
-				, right_side_V
+				, nullptr
 				, std::make_shared< std::vector<function3D>>(vBI)
 				, nullptr_t()
 				, nullptr_t()
 				, ts
 				, initial_condition_v
-				, time_mesh)));
+				, time_mesh
+				, entire_mesh)));
 		}
 		return DirectTask(ef, anoms, receivers_VM.receivers());
 	};
 
 	void solve();
+	void solve(const EntireFieldVM& entire_field_synthetic_VM
+			 , const std::vector<CurvedAnomalyFieldVM>& anomaly_VMs
+			 , const TimeMeshVM& time_VM
+			 , const ReceiversVM& receivers_VM
+			 , std::shared_ptr<ISparseMatrixSolver> slae_solver);
 
 	auto get_measures() -> std::vector<std::vector<std::array<double, 5>>>;
 	auto get_entire_field_measures() -> std::vector<std::vector<std::array<double, 5>>>;

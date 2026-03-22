@@ -51,9 +51,14 @@ auto ElectricField::get_at_3D(const double& x
                             , const double& y
                             , const double& z
                             , const double& t) const -> vector3D {
+    if (sqrt(x * x + y * y) < 0.01)
+        return vector3D{ 0.0, 0.0, 0.0 };
+
+
     std::array<size_t, 3> sln_indexes = _time_mesh->get_indexes(t);
     decltype(auto) point = std::make_shared<PointXYZ>(x, y, z);
-    decltype(auto) e_indexes = _mesh->get_edges_indexes(point);
+    decltype(auto) elem = _mesh->get_element_at(point);             // ! Linear search.
+    decltype(auto) e_indexes = _mesh->get_edges_indexes(point);     // ! Linear search.
     std::vector<Edge> selected_edges{};
     for (const auto& indx : e_indexes) selected_edges.push_back(_mesh->edge(indx));
     std::vector<std::shared_ptr<IPoint>> selected_points
@@ -68,31 +73,27 @@ auto ElectricField::get_at_3D(const double& x
     std::vector<double> q{};
     for (const auto& indx : e_indexes) q.push_back(_solution->at(sln_indexes[2])(indx));
     double t_j = _time_mesh->times()[sln_indexes[2]];
-    decltype(auto) elem = _mesh->get_element_at(point);
-    decltype(auto) ans_j = elem->count_vector(q, selected_points, point);
+    decltype(auto) ans_j = elem->count_vector(q, selected_points, point);   // Too much time ?
 
     // u^{j-1}
     q = {};
     sln_indexes = _time_mesh->get_indexes(t);
     for (const auto& indx : e_indexes) q.push_back(_solution->at(sln_indexes[1])(indx));
     double t_j_1 = _time_mesh->times()[sln_indexes[1]];
-    decltype(auto) ans_j_1 = elem->count_vector(q, selected_points, point);
+    decltype(auto) ans_j_1 = elem->count_vector(q, selected_points, point);   // Too much time;
 
     // u^{j-2}
     q = {};
     sln_indexes = _time_mesh->get_indexes(t);
     for (const auto& indx : e_indexes) q.push_back(_solution->at(sln_indexes[0])(indx));
     double t_j_2 = _time_mesh->times()[sln_indexes[0]];
-    decltype(auto) ans_j_2 = elem->count_vector(q, selected_points, point);
+    decltype(auto) ans_j_2 = elem->count_vector(q, selected_points, point);   // Too much time;
 
     // Coeffs.
     double c2 = (2.0 * t - t_j - t_j_1) / ((t_j_1 - t_j_2) * (t_j - t_j_2));
     double c1 = -(2.0 * t - t_j - t_j_2) / ((t_j_1 - t_j_2) * (t_j - t_j_1));
     double c0 = (2.0 * t - t_j_1 - t_j_2) / ((t_j - t_j_2) * (t_j - t_j_1));
-    //double eta2 = ((t - t_j_1) * (t - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_2));
-    //double eta1 = -((t - t_j_2) * (t - t_j)) / ((t_j_1 - t_j_2) * (t_j - t_j_1));
-    //double eta0 = ((t - t_j_2) * (t - t_j_1)) / ((t_j - t_j_2) * (t_j - t_j_1));
-
+    
     std::array<double, 3> num_sln
     {
         -1.0 * (c2 * ans_j_2[0] + c1 * ans_j_1[0] + c0 * ans_j[0]),

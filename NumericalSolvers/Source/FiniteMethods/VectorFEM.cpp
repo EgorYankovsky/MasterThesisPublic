@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Include\FiniteMethods\VectorFEM.h"
+#include "Include\MeshElements\Hexahedron.h"
 #define BENCHMARKING
 
 #ifdef BENCHMARKING
@@ -10,22 +11,28 @@ void
 VectorFEM::solve_parabolic() {
     decltype(auto) lgr = std::make_unique<FileLogger>();
     try {
+        decltype(auto) current_time = _time_mesh->times().begin();
         auto& local_elements = _mesh->elements_indexes();
         auto& points = _mesh->points();
         auto& edges = _mesh->edges();
         SparseMatrix TempM; TempM.generate_portrait(local_elements, edges.size());
+        Vector zeroed(edges.size());
         //Vector b(edges.size());
         //decltype(auto) current_time = _times->begin();
-        decltype(auto) current_time = _time_mesh->times().begin();
-        _time_scheme->apply_initial_conditions(_solution,
-                                                *_initial_conditions,
-                                                _mesh,
-                                                current_time);
+        for (size_t i(0); i < _time_mesh->time_basis(); ++i) {
+            _solution.push_back(zeroed);
+            current_time++;
+        }
         
+        //_time_scheme->apply_initial_conditions(_solution,
+        //                                        *_initial_conditions,
+        //                                        _mesh,
+        //                                        current_time);
+
         SparseMatrix G; std::thread t1(&VectorFEM::generate_matrix_G, this, std::ref(TempM), std::ref(G));
         SparseMatrix M; std::thread t2(&VectorFEM::generate_matrix_M, this, std::ref(TempM), std::ref(M));        
         t1.join(); t2.join();
-        
+        std::cout << "Generated matrices" << std::endl;
         while (current_time != _time_mesh->times().end()) {
             SparseMatrix A; A = G + M;
             Vector b(edges.size());
@@ -35,6 +42,7 @@ VectorFEM::solve_parabolic() {
             commit_boundary_conditions_hex(A, b, *current_time);
             auto x = _solver->solve(A, b);
             _solution.push_back(x);
+            std::cout << "Solved at " << *current_time << std::endl;
             current_time++;
         }
     }
@@ -93,10 +101,12 @@ VectorFEM::solve_elliptical() {
 
 #endif
 
-        //SparseMatrix G; std::thread t1(&VectorFEM::generate_matrix_G, this, std::ref(A), std::ref(G));
-        //SparseMatrix M; std::thread t2(&VectorFEM::generate_matrix_M, this, std::ref(A), std::ref(M));
-        //Vector b(edges.size()); std::thread t3(&VectorFEM::generate_vector, this, 0.0, std::ref(b));
-        //t1.join(); t2.join(); t3.join();
+#ifndef BENCHMARKING
+        SparseMatrix G; std::thread t1(&VectorFEM::generate_matrix_G, this, std::ref(A), std::ref(G));
+        SparseMatrix M; std::thread t2(&VectorFEM::generate_matrix_M, this, std::ref(A), std::ref(M));
+        Vector b(edges.size()); std::thread t3(&VectorFEM::generate_vector, this, 0.0, std::ref(b));
+        t1.join(); t2.join(); t3.join();
+#endif
 
 #ifdef BENCHMARKING
         decltype(auto) mv_generation_end = std::chrono::high_resolution_clock::now();
@@ -192,6 +202,7 @@ VectorFEM::generate_vector(const double& time
                               , Vector& generated) {
     decltype(auto) local_elements_size = _mesh->elements_indexes().size();
     for (size_t i(0); i < local_elements_size; ++i) {
+        if (i % 100 == 0) std::cout << i << std::endl;
         decltype(auto) local_element = _mesh->element_indexes(i);
         std::vector<size_t> local_points_indexes{
             _mesh->edge(local_element[0]).p1_index, _mesh->edge(local_element[0]).p2_index,
@@ -200,11 +211,20 @@ VectorFEM::generate_vector(const double& time
             _mesh->edge(local_element[11]).p1_index, _mesh->edge(local_element[11]).p2_index };
         std::vector<std::shared_ptr<IPoint>> selected_points;
         for (const auto& v : local_points_indexes) selected_points.push_back(_mesh->point(v));
-        //decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianMesh>(_mesh)->elements();
-        decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianHexahedronMesh>(_mesh)->elements();
-        decltype(auto) element = elements_kek[i];
-        decltype(auto) sigma = element->sigma();
-        decltype(auto) local_vector = element->generate_vector(selected_points, time, *_right_side);
+        decltype(auto) element = _mesh->element(i);
+        decltype(auto) sigma_curr = element->sigma();
+        double center_x(0.0); double center_y(0.0); double center_z(0.0);
+        for (const auto& pnt : selected_points) {
+            decltype(auto) conv_point = std::dynamic_pointer_cast<PointXYZ>(pnt);
+            center_x += conv_point->x;
+            center_y += conv_point->y;
+            center_z += conv_point->z;
+        }
+        center_x /= 8.0; center_y /= 8.0; center_z /= 8.0;
+        decltype(auto) middle_point = std::make_shared<PointXYZ>(center_x, center_y, center_z);
+        decltype(auto) sigma_prev = _previous_mesh->get_sigma_at(middle_point);
+        if (abs(sigma_curr - sigma_prev) < 1e-16) continue;
+        decltype(auto) local_vector = (sigma_curr - sigma_prev) * element->generate_vector(selected_points, time, *_right_side);
         std::vector<size_t> converted_local_element = {
             local_element[0], local_element[3], local_element[8],
             local_element[11],local_element[1], local_element[2],
@@ -318,8 +338,9 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
             for (const auto& index : surface_indexes) {
                 //std::cout << index << " ";
                 if (commited_edges.find(index) == commited_edges.end()) {
-                    decltype(auto) boundary_element = areas[conv_border->element_index];
 
+                    decltype(auto) boundary_element = areas[conv_border->element_index];
+                    /*
                     decltype(auto) p11 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[4]].p1_index]);
                     decltype(auto) p12 = std::dynamic_pointer_cast<PointXYZ>(points[edges[boundary_element[4]].p2_index]);
                     
@@ -446,11 +467,14 @@ VectorFEM::commit_boundary_conditions_hex(SparseMatrix& M
 
                     double b = b1[0] * tau[0] + b1[1] * tau[1] + b1[2] * tau[2];
 
-                    commited_edges.insert(index);
                     double q = a / b;
+                    */
+                    commited_edges.insert(index);
+
+                    double q = 0.0;
                     commit_boundary_condition(M, index);
                     commit_boundary_condition(v, q, index);
-                    symm(M, v, index);
+                    //symm(M, v, index);
                 }
                 //std::cout << std::endl;
             }
