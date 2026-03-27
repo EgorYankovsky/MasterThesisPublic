@@ -54,6 +54,7 @@
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
     <UseInteloneMKL>Parallel</UseInteloneMKL>
+    <EnableMKLOpenMPOffloadToGPU>false</EnableMKLOpenMPOffloadToGPU>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -143,8 +144,10 @@
       <PGOUsePreTrainedModel>true</PGOUsePreTrainedModel>
       <LoopUnrolling>
       </LoopUnrolling>
-      <Optimization>MaxSpeed</Optimization>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <OpenMP>GenerateParallelCode</OpenMP>
+      <OpenMPSupport>true</OpenMPSupport>
+      <Optimization>MaxSpeed</Optimization>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -155,11 +158,13 @@
   <ItemGroup>
     <ClInclude Include="Include\BasisFunctions.h" />
     <ClInclude Include="Include\CoordinatesConverter.h" />
+    <ClInclude Include="Include\EquationRightSides\ElectricFieldRightSide.h" />
     <ClInclude Include="Include\Integrations.h" />
     <ClInclude Include="Include\Integrations\Gauss2.h" />
     <ClInclude Include="Include\Integrations\Gauss3.h" />
     <ClInclude Include="Include\Integrations\Gauss4.h" />
     <ClInclude Include="Include\Integrations\Gauss5.h" />
+    <ClInclude Include="Include\Interfaces\IEquationRightSide.h" />
     <ClInclude Include="Include\Interfaces\IMeshBuffer.h" />
     <ClInclude Include="Include\Interfaces\IMeshElement.h" />
     <ClInclude Include="Include\Interfaces\IMeshGenerator.h" />
@@ -189,6 +194,7 @@
     <ClInclude Include="Include\MeshPrimitives\Borders.h" />
     <ClInclude Include="Include\MeshPrimitives\Edge.h" />
     <ClInclude Include="Include\MeshPrimitives\Points.h" />
+    <ClInclude Include="Include\RightSides.h" />
     <ClInclude Include="Include\Splines\CurveSpline.h" />
     <ClInclude Include="Include\Splines\IParametricSpline.h" />
     <ClInclude Include="Include\Splines\ISurfaceSpline.h" />
@@ -207,6 +213,7 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="Source\CoordinatesConverter.cpp" />
+    <ClCompile Include="Source\EquationRightSides\ElectricFieldRightSide.cpp" />
     <ClCompile Include="Source\Integrations\Gauss2.cpp" />
     <ClCompile Include="Source\Integrations\Gauss3.cpp" />
     <ClCompile Include="Source\Integrations\Gauss4.cpp" />

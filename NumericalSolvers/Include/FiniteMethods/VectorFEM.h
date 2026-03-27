@@ -10,6 +10,7 @@ private:
 
 	// Equation parameters
 	std::shared_ptr<const function3D> _right_side;
+	std::shared_ptr<IEquationRightSide> _right_side_new;
 	std::shared_ptr<const function3D> _initial_conditions;
 	std::shared_ptr<const std::vector<function3D>> _boundary_conditions_I;
 	std::shared_ptr<const std::vector<function3D>> _boundary_conditions_II;
@@ -159,5 +160,9 @@ public:
 	void set_right_side(std::variant<function2D,function3D> f) {
 		auto conv_f = std::get<function3D>(f);
 		_right_side = std::make_shared<const function3D>(conv_f);
+	}
+
+	void set_right_side(std::shared_ptr<IEquationRightSide> right_side) override {
+		_right_side_new = right_side;
 	}
 };

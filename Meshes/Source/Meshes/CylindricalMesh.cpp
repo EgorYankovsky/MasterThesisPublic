@@ -99,6 +99,23 @@ CylindricalMesh::get_points_indexes(std::shared_ptr<IPoint> pnt) const -> const 
 	}
 }
 
+auto 
+CylindricalMesh::get_points_indexes(const double& x, const double& y, const double& z) const -> const std::vector<size_t>&  {
+	decltype(auto) flog = std::make_shared<FileLogger>();
+	try {
+		double r(sqrt(x * x + y * y)); double z(0.0);
+		decltype(auto) r_index = binary_search_interval(r, _r);
+		decltype(auto) z_index = binary_search_interval(z, _z);
+		decltype(auto) indx = z_index * (_r.size() - 1) + r_index;
+		return _elements_indexes[indx];
+	}
+	catch (const std::exception& ex) {
+		flog->write_alert_message(ex.what());
+	}
+}
+
+
+
 auto
 CylindricalMesh::get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double {
 	decltype(auto) flog = std::make_shared<FileLogger>();
@@ -133,6 +150,31 @@ CylindricalMesh::get_sigma_at(std::shared_ptr<IPoint> pnt) const -> double {
 			flog->write_alert_message(ex.what());
 		}
 	
+}
+
+auto 
+CylindricalMesh::get_sigma_at(const double& x, const double& y, const double& z) const -> double {
+	decltype(auto) flog = std::make_shared<FileLogger>();
+	try {
+		double r = sqrt(x * x + y * y);
+		size_t elem_index(0);
+		for (const auto& area : _immutable_elements_indexes) {
+			decltype(auto) r0 = _r[_immutable_r_indexes[area[0]]]; decltype(auto) z0 = _z[_immutable_z_indexes[area[2]]];
+			decltype(auto) r3 = _r[_immutable_r_indexes[area[1]]]; decltype(auto) z3 = _z[_immutable_z_indexes[area[3]]];
+
+			if (r0 <= r && r <= r3 &&
+				z0 <= z && z <= z3)
+				//return _immutable_elements[elem_index]->gamma();	// ??
+				return _immutable_elements[elem_index]->sigma();	// ??
+
+			elem_index++;
+		}
+		std::cout << r << " " << z << std::endl;
+		throw std::exception("Out of range.");
+	}
+	catch (const std::exception& ex) {
+		flog->write_alert_message(ex.what());
+	}
 }
 
 auto 

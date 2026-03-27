@@ -11,11 +11,13 @@
 #include <sstream>
 #include <regex>
 #include <cmath>
+#include <chrono>
 
 #include <Solvers.h>
 #include <MathematicalObjects.h>
 #include <MeshHeader.h>
 #include <LoggersHeader.h>
 #include <FiniteMethods.h>
+#include "Include/RightSides.h"
 
 #endif

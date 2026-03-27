@@ -2,9 +2,12 @@ import matplotlib.pyplot as plt
 import sys
 import os
 
-points_debug_path = "..\\Data\\Output\\Meshes\\Default\\points.txt"
-edges_debug_path = "..\\Data\\Output\\Meshes\\Default\\edges.txt"
-borders_debug_path = "..\\Data\\Output\\Meshes\\Default\\borders.txt"
+#points_debug_path = "..\\Data\\Output\\Meshes\\Default\\points.txt"
+#edges_debug_path = "..\\Data\\Output\\Meshes\\Default\\edges.txt"
+#borders_debug_path = "..\\Data\\Output\\Meshes\\Default\\borders.txt"
+points_debug_path = "..\\Data\\Output\\TestMeshA\\points.txt"
+edges_debug_path = "..\\Data\\Output\\TestMeshA\\edges.txt"
+borders_debug_path = "..\\Data\\Output\\TestMeshA\\borders.txt"
 
 class Point():
     def __init__(self, x : float, y : float, z:float):

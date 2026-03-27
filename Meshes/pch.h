@@ -14,6 +14,9 @@
 #include <numeric>
 #include <set>
 #include <map>
+#include <omp.h>
+#include <chrono>
+#include <iostream>
 
 // For IO-operations.
 

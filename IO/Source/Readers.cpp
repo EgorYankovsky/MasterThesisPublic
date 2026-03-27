@@ -423,7 +423,9 @@ IO::read_anomaly(const std::string& path) -> AnomalyVM {
     catch (const std::exception&) {
         read_logger->write_alert_message("Unexpected failure during reading equation info file.");
     }
-    return ;
+    return AnomalyVM::create({}, {}, {},
+        {}, {}, {}, {},
+        {});
 }
 #pragma endregion
 

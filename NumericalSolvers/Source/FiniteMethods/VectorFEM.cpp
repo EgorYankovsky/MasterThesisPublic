@@ -15,6 +15,7 @@ VectorFEM::solve_parabolic() {
         auto& local_elements = _mesh->elements_indexes();
         auto& points = _mesh->points();
         auto& edges = _mesh->edges();
+
         SparseMatrix TempM; TempM.generate_portrait(local_elements, edges.size());
         Vector zeroed(edges.size());
         //Vector b(edges.size());
@@ -29,18 +30,52 @@ VectorFEM::solve_parabolic() {
         //                                        _mesh,
         //                                        current_time);
 
-        SparseMatrix G; std::thread t1(&VectorFEM::generate_matrix_G, this, std::ref(TempM), std::ref(G));
-        SparseMatrix M; std::thread t2(&VectorFEM::generate_matrix_M, this, std::ref(TempM), std::ref(M));        
-        t1.join(); t2.join();
+        auto m_start = std::chrono::high_resolution_clock::now();
+        SparseMatrix G; generate_matrix_G(TempM, G);
+        auto g_end = std::chrono::high_resolution_clock::now();
+        //SparseMatrix G; std::thread t1(&VectorFEM::generate_matrix_G, this, TempM, std::ref(G));
+        SparseMatrix M; generate_matrix_M(TempM, M);
+        //SparseMatrix M; std::thread t2 (&VectorFEM::generate_matrix_M, this, TempM, std::ref(M));
+        //t1.join(); t2.join();
+        auto m_end = std::chrono::high_resolution_clock::now();
+
+        auto gen_m_elapsed = std::chrono::duration_cast<std::chrono::seconds>(m_end - m_start).count();
+        auto gen_mm_elapsed = std::chrono::duration_cast<std::chrono::seconds>(m_end - g_end).count();
+        auto gen_g_elapsed = std::chrono::duration_cast<std::chrono::seconds>(g_end - m_start).count();
+        std::cout << "Generation matrices time: **" << gen_m_elapsed << "** s\n";
+        std::cout << "Generation M time: **" << gen_mm_elapsed << "** s\n";
+        std::cout << "Generation G time: **" << gen_g_elapsed << "** s\n";
+
+        // SparseMatrix G; std::thread t1(&VectorFEM::generate_matrix_G, this, std::ref(TempM), std::ref(G));
+        // SparseMatrix M; std::thread t2(&VectorFEM::generate_matrix_M, this, std::ref(TempM), std::ref(M));        
+        // t1.join(); t2.join();
         std::cout << "Generated matrices" << std::endl;
         while (current_time != _time_mesh->times().end()) {
-            SparseMatrix A; A = G + M;
+            //SparseMatrix A; A = G + M;
+            SparseMatrix A; A = G;
             Vector b(edges.size());
+            auto v_start = std::chrono::high_resolution_clock::now();
             Vector bi(edges.size()); generate_vector(*current_time, bi);
+            //for (size_t ind(0); ind < bi.get_size(); ++ind)
+            //    if (isnan(bi(ind)))
+            //        std::cout << ind << std::endl;
+            auto v_end = std::chrono::high_resolution_clock::now();
+            auto gen_v_elapsed = std::chrono::duration_cast<std::chrono::seconds>(v_end - v_start).count();
+            std::cout << "Generation vector time: **" << gen_v_elapsed << "** ms\n";
             _time_scheme->apply(A, M, b, bi, _mesh, current_time, _solution.crbegin());
             //commit_boundary_conditions(A, b, *current_time);
             commit_boundary_conditions_hex(A, b, *current_time);
+
+            //for (size_t ind(0); ind < b.get_size(); ++ind)
+            //    if (isnan(b(ind)))
+            //        std::cout << ind << std::endl;
+
             auto x = _solver->solve(A, b);
+
+            //for (size_t ind(0); ind < x.get_size(); ++ind)
+            //    if (isnan(x(ind)))
+            //        std::cout << ind << std::endl;
+
             _solution.push_back(x);
             std::cout << "Solved at " << *current_time << std::endl;
             current_time++;
@@ -144,8 +179,44 @@ VectorFEM::solve_elliptical() {
 void 
 VectorFEM::generate_matrix_G(const SparseMatrix& template_matrix
                                  , SparseMatrix& generated) {
-    decltype(auto) local_elements_size = _mesh->elements_indexes().size();
+    long long local_elements_size = _mesh->elements_indexes().size();
     generated.copy_portrait(template_matrix);
+    /*
+    SparseMatrix global_buffer; global_buffer.copy_portrait(template_matrix);
+    
+#pragma omp parallel 
+    {
+        SparseMatrix local_buffer; local_buffer.copy_portrait(template_matrix);
+#pragma omp for 
+        for (long long i(0); i < local_elements_size; ++i) {
+            decltype(auto) local_element = _mesh->element_indexes(i);
+            std::vector<size_t> local_points_indexes{
+                _mesh->edge(local_element[0]).p1_index, _mesh->edge(local_element[0]).p2_index,
+                _mesh->edge(local_element[3]).p1_index, _mesh->edge(local_element[3]).p2_index,
+                _mesh->edge(local_element[8]).p1_index, _mesh->edge(local_element[8]).p2_index,
+                _mesh->edge(local_element[11]).p1_index, _mesh->edge(local_element[11]).p2_index };
+            std::vector<std::shared_ptr<IPoint>> selected_points;
+            for (const auto& v : local_points_indexes) selected_points.push_back(_mesh->point(v));
+            decltype(auto) element = _mesh->element(i);
+            decltype(auto) mu = element->mu();
+            decltype(auto) local_matrix = (1.0 / mu) * element->generate_stiffness_matrix(selected_points);
+            std::vector<size_t> converted_local_element = {
+                local_element[0], local_element[3], local_element[8],
+                local_element[11],local_element[1], local_element[2],
+                local_element[9], local_element[10], local_element[4],
+                local_element[5], local_element[6], local_element[7] };
+
+            local_buffer << std::pair<const DenseMatrix&, const std::vector<size_t>&>(local_matrix, converted_local_element);
+
+        }
+#pragma omp critical
+        global_buffer = global_buffer + local_buffer;
+    }
+    generated.copy(global_buffer);
+    */
+       
+    
+//#pragma omp parallel for num_threads(7)
     for (size_t i(0); i < local_elements_size; ++i) {
         decltype(auto) local_element = _mesh->element_indexes(i);
         std::vector<size_t> local_points_indexes { 
@@ -155,9 +226,7 @@ VectorFEM::generate_matrix_G(const SparseMatrix& template_matrix
             _mesh->edge(local_element[11]).p1_index, _mesh->edge(local_element[11]).p2_index};
         std::vector<std::shared_ptr<IPoint>> selected_points;
         for (const auto& v : local_points_indexes) selected_points.push_back(_mesh->point(v));
-        //decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianMesh>(_mesh)->elements();
-        decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianHexahedronMesh>(_mesh)->elements();
-        decltype(auto) element = elements_kek[i];
+        decltype(auto) element = _mesh->element(i);
         decltype(auto) mu = element->mu();
         decltype(auto) local_matrix = (1.0 / mu) * element->generate_stiffness_matrix(selected_points);
         std::vector<size_t> converted_local_element = { 
@@ -165,17 +234,65 @@ VectorFEM::generate_matrix_G(const SparseMatrix& template_matrix
             local_element[11],local_element[1], local_element[2],
             local_element[9], local_element[10], local_element[4],
             local_element[5], local_element[6], local_element[7] };
+//#pragma omp critical
         generated << std::pair<const DenseMatrix&, const std::vector<size_t>&>(local_matrix, converted_local_element);
+        
     }
+    
 }
 
 void 
 VectorFEM::generate_matrix_M(const SparseMatrix& template_matrix
                                 , SparseMatrix& generated) {
-    decltype(auto) local_elements_size = _mesh->elements_indexes().size();
+    
+    long long local_elements_size = _mesh->elements_indexes().size();
+    
+    /*
     generated.copy_portrait(template_matrix);
+    SparseMatrix global_buffer; global_buffer.copy_portrait(template_matrix);
+#pragma omp parallel
+    {
+        SparseMatrix local_buffer; local_buffer.copy_portrait(template_matrix);
+
+#pragma omp for
+        for (long long i(0); i < local_elements_size; ++i) {
+
+            decltype(auto) local_element = _mesh->element_indexes(i);
+            decltype(auto) element = _mesh->element(i);
+            std::vector<size_t> local_points_indexes{
+                _mesh->edge(local_element[0]).p1_index, _mesh->edge(local_element[0]).p2_index,
+                _mesh->edge(local_element[3]).p1_index, _mesh->edge(local_element[3]).p2_index,
+                _mesh->edge(local_element[8]).p1_index, _mesh->edge(local_element[8]).p2_index,
+                _mesh->edge(local_element[11]).p1_index, _mesh->edge(local_element[11]).p2_index };
+            std::vector<std::shared_ptr<IPoint>> selected_points;
+            for (const auto& v : local_points_indexes) selected_points.push_back(_mesh->point(v));
+            double sigma = element->sigma();
+            DenseMatrix local_matrix = sigma * element->generate_mass_matrix(selected_points);
+            std::vector<size_t> converted_local_element = {
+                local_element[0], local_element[3], local_element[8],
+                local_element[11],local_element[1], local_element[2],
+                local_element[9], local_element[10], local_element[4],
+                local_element[5], local_element[6], local_element[7] };
+
+            local_buffer << std::pair<const DenseMatrix&, const std::vector<size_t>&>(local_matrix, converted_local_element);
+
+        }
+
+#pragma omp critical
+        global_buffer = global_buffer + local_buffer;
+    }
+
+    generated.copy(global_buffer);
+    */
+
+
+    
+    generated.copy_portrait(template_matrix);
+//#pragma omp parallel for num_thread(7)
     for (size_t i(0); i < local_elements_size; ++i) {
+        
         decltype(auto) local_element = _mesh->element_indexes(i);
+        decltype(auto) element = _mesh->element(i);
         std::vector<size_t> local_points_indexes{
             _mesh->edge(local_element[0]).p1_index, _mesh->edge(local_element[0]).p2_index,
             _mesh->edge(local_element[3]).p1_index, _mesh->edge(local_element[3]).p2_index,
@@ -183,26 +300,27 @@ VectorFEM::generate_matrix_M(const SparseMatrix& template_matrix
             _mesh->edge(local_element[11]).p1_index, _mesh->edge(local_element[11]).p2_index };
         std::vector<std::shared_ptr<IPoint>> selected_points;
         for (const auto& v : local_points_indexes) selected_points.push_back(_mesh->point(v));
-        //decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianMesh>(_mesh)->elements();
-        decltype(auto) elements_kek = std::dynamic_pointer_cast<CartesianHexahedronMesh>(_mesh)->elements();
-        decltype(auto) element = elements_kek[i];
-        decltype(auto) sigma = element->sigma();
-        decltype(auto) local_matrix = sigma * element->generate_mass_matrix(selected_points);
+        double sigma = element->sigma();
+        DenseMatrix local_matrix = sigma * element->generate_mass_matrix(selected_points);
         std::vector<size_t> converted_local_element = {
             local_element[0], local_element[3], local_element[8],
             local_element[11],local_element[1], local_element[2],
             local_element[9], local_element[10], local_element[4],
             local_element[5], local_element[6], local_element[7] };
+//#pragma omp critical
         generated << std::pair<const DenseMatrix&, const std::vector<size_t>&>(local_matrix, converted_local_element);
     }
+    
 }
+
 
 void 
 VectorFEM::generate_vector(const double& time
                               , Vector& generated) {
     decltype(auto) local_elements_size = _mesh->elements_indexes().size();
+    size_t commited_elems(0);
     for (size_t i(0); i < local_elements_size; ++i) {
-        if (i % 100 == 0) std::cout << i << std::endl;
+       //if (i % 100 == 0) std::cout << i << std::endl;
         decltype(auto) local_element = _mesh->element_indexes(i);
         std::vector<size_t> local_points_indexes{
             _mesh->edge(local_element[0]).p1_index, _mesh->edge(local_element[0]).p2_index,
@@ -224,7 +342,17 @@ VectorFEM::generate_vector(const double& time
         decltype(auto) middle_point = std::make_shared<PointXYZ>(center_x, center_y, center_z);
         decltype(auto) sigma_prev = _previous_mesh->get_sigma_at(middle_point);
         if (abs(sigma_curr - sigma_prev) < 1e-16) continue;
-        decltype(auto) local_vector = (sigma_curr - sigma_prev) * element->generate_vector(selected_points, time, *_right_side);
+        commited_elems++;
+        
+        //auto lv_start = std::chrono::high_resolution_clock::now();
+
+        //decltype(auto) local_vector = (sigma_curr - sigma_prev) * element->generate_vector(selected_points, time, *_right_side);
+        decltype(auto) local_vector = (sigma_curr - sigma_prev) * element->generate_vector(selected_points, time, _right_side_new);
+        
+        //auto lv_end = std::chrono::high_resolution_clock::now();
+        //auto gen_lv_elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(lv_end - lv_start).count();
+        //std::cout << "generation lv time: **" << gen_lv_elapsed << "** s\n";
+        
         std::vector<size_t> converted_local_element = {
             local_element[0], local_element[3], local_element[8],
             local_element[11],local_element[1], local_element[2],
@@ -232,7 +360,166 @@ VectorFEM::generate_vector(const double& time
             local_element[5], local_element[6], local_element[7] };
         generated << std::pair<const Vector&, const std::vector<size_t>&>(local_vector, converted_local_element);
     }
+    std::cout << "Elements commited: " << commited_elems << std::endl;
 }
+
+
+/*
+void 
+VectorFEM::generate_vector(const double& time
+                              , Vector& generated) {
+    size_t local_elements_size = _mesh->elements_indexes().size();
+    size_t vector_size = generated.get_size();
+    std::vector<double> global_buffer(vector_size, 0.0);
+    auto max_threads = omp_get_max_threads();
+    
+#pragma omp parallel 
+    {
+        std::vector<double> local_buffer(vector_size, 0.0); 
+        auto a = omp_get_num_threads();
+#pragma omp single
+        std::cout << a << std::endl;
+#pragma omp for
+        for (size_t i(0); i < local_elements_size; ++i) {
+            if (omp_get_thread_num() == 0 && i % 100 == 0) std::cout << i << std::endl;
+            decltype(auto) local_element = _mesh->element_indexes(i);
+            decltype(auto) element = _mesh->element(i);
+            decltype(auto) sigma_curr = element->sigma();
+
+            std::array<size_t, 8> local_points_indexes{
+                _mesh->edge(local_element[0]).p1_index, _mesh->edge(local_element[0]).p2_index,
+                _mesh->edge(local_element[3]).p1_index, _mesh->edge(local_element[3]).p2_index,
+                _mesh->edge(local_element[8]).p1_index, _mesh->edge(local_element[8]).p2_index,
+                _mesh->edge(local_element[11]).p1_index, _mesh->edge(local_element[11]).p2_index };
+            std::vector<std::shared_ptr<IPoint>> selected_points;
+            for (const auto& v : local_points_indexes) selected_points.push_back(_mesh->point(v));
+            double center_x(0.0); double center_y(0.0); double center_z(0.0);
+            for (const auto& pnt : selected_points) {
+                decltype(auto) conv_point = std::dynamic_pointer_cast<PointXYZ>(pnt);
+                center_x += conv_point->x;
+                center_y += conv_point->y;
+                center_z += conv_point->z;
+            } center_x /= 8.0; center_y /= 8.0; center_z /= 8.0;
+            decltype(auto) sigma_prev = _previous_mesh->get_sigma_at(center_x, center_y, center_z);
+            
+            if (abs(sigma_curr - sigma_prev) < 1e-16) continue;
+            auto local_vector = (sigma_curr - sigma_prev) * element->generate_vector(selected_points, time, *_right_side);
+            std::array<size_t, 12> converted_local_element = {
+                local_element[0], local_element[3], local_element[8],
+                local_element[11],local_element[1], local_element[2],
+                local_element[9], local_element[10], local_element[4],
+                local_element[5], local_element[6], local_element[7] };
+
+            for (size_t j(0); j < local_vector.get_size(); ++j)
+                local_buffer[converted_local_element[j]] += local_vector(j);
+        }
+#pragma omp critical
+        for (size_t j(0); j < vector_size; ++j)
+            global_buffer[j] += local_buffer[j];
+    }
+
+    for (size_t i(0); i < generated.get_size(); ++i)
+        generated.set_at(i, global_buffer[i]);
+}
+*/
+
+/*
+void 
+VectorFEM::generate_vector(const double& time
+                              , Vector& generated) {
+    size_t local_elements_size = _mesh->elements_indexes().size();
+    size_t vector_size = generated.get_size();
+    std::vector<double> global_buffer(vector_size, 0.0);
+    auto max_threads = omp_get_max_threads();
+    
+    auto s_start = std::chrono::high_resolution_clock::now();
+    // Select all non-null elems.
+    std::vector<std::vector<size_t>> non_null_elems_indx{};
+    std::vector<std::shared_ptr<MeshElements::IMeshElement>> non_null_elems{};
+    for (size_t i(0); i < local_elements_size; ++i) {
+        decltype(auto) local_element = _mesh->element_indexes(i);
+        decltype(auto) element = _mesh->element(i);
+        decltype(auto) sigma_curr = element->sigma();
+
+        std::array<size_t, 8> local_points_indexes{
+            _mesh->edge(local_element[0]).p1_index, _mesh->edge(local_element[0]).p2_index,
+            _mesh->edge(local_element[3]).p1_index, _mesh->edge(local_element[3]).p2_index,
+            _mesh->edge(local_element[8]).p1_index, _mesh->edge(local_element[8]).p2_index,
+            _mesh->edge(local_element[11]).p1_index, _mesh->edge(local_element[11]).p2_index };
+        std::vector<std::shared_ptr<IPoint>> selected_points;
+        for (const auto& v : local_points_indexes) selected_points.push_back(_mesh->point(v));
+        double center_x(0.0); double center_y(0.0); double center_z(0.0);
+        for (const auto& pnt : selected_points) {
+            decltype(auto) conv_point = std::dynamic_pointer_cast<PointXYZ>(pnt);
+            center_x += conv_point->x;
+            center_y += conv_point->y;
+            center_z += conv_point->z;
+        } center_x /= 8.0; center_y /= 8.0; center_z /= 8.0;
+        decltype(auto) sigma_prev = _previous_mesh->get_sigma_at(center_x, center_y, center_z);
+
+        if (abs(sigma_curr - sigma_prev) < 1e-16) continue;
+        non_null_elems_indx.push_back(local_element);
+        non_null_elems.push_back(element);
+    }
+    auto s_end = std::chrono::high_resolution_clock::now();
+    auto selection_elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(s_end - s_start).count();
+    std::cout << "declaration time: **" << selection_elapsed << "** s\n";
+
+
+#pragma omp parallel 
+    {
+        std::vector<double> local_buffer(vector_size, 0.0); 
+        auto a = omp_get_num_threads();
+#pragma omp single
+        std::cout << a << std::endl;
+#pragma omp for
+        for (size_t i(0); i < non_null_elems_indx.size(); ++i) {
+            //if (omp_get_thread_num() == 0 && i % 100 == 0) std::cout << i << std::endl;
+            decltype(auto) local_element = non_null_elems_indx[i];
+            decltype(auto) element = non_null_elems[i];
+            decltype(auto) sigma_curr = element->sigma();
+
+            std::array<size_t, 8> local_points_indexes{
+                _mesh->edge(local_element[0]).p1_index, _mesh->edge(local_element[0]).p2_index,
+                _mesh->edge(local_element[3]).p1_index, _mesh->edge(local_element[3]).p2_index,
+                _mesh->edge(local_element[8]).p1_index, _mesh->edge(local_element[8]).p2_index,
+                _mesh->edge(local_element[11]).p1_index, _mesh->edge(local_element[11]).p2_index };
+            std::vector<std::shared_ptr<IPoint>> selected_points;
+            for (const auto& v : local_points_indexes) selected_points.push_back(_mesh->point(v));
+            double center_x(0.0); double center_y(0.0); double center_z(0.0);
+            for (const auto& pnt : selected_points) {
+                decltype(auto) conv_point = std::dynamic_pointer_cast<PointXYZ>(pnt);
+                center_x += conv_point->x;
+                center_y += conv_point->y;
+                center_z += conv_point->z;
+            } center_x /= 8.0; center_y /= 8.0; center_z /= 8.0;
+            decltype(auto) sigma_prev = _previous_mesh->get_sigma_at(center_x, center_y, center_z);
+            
+            //if (abs(sigma_curr - sigma_prev) < 1e-16) continue;
+            auto local_vector = (sigma_curr - sigma_prev) * element->generate_vector(selected_points, time, *_right_side);
+            std::array<size_t, 12> converted_local_element = {
+                local_element[0], local_element[3], local_element[8],
+                local_element[11],local_element[1], local_element[2],
+                local_element[9], local_element[10], local_element[4],
+                local_element[5], local_element[6], local_element[7] };
+
+            for (size_t j(0); j < local_vector.get_size(); ++j)
+                local_buffer[converted_local_element[j]] += local_vector(j);
+        }
+#pragma omp critical
+        for (size_t j(0); j < vector_size; ++j)
+            global_buffer[j] += local_buffer[j];
+    }
+
+    for (size_t i(0); i < generated.get_size(); ++i)
+        generated.set_at(i, global_buffer[i]);
+    auto g_end = std::chrono::high_resolution_clock::now();
+    auto generation_elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(g_end - s_end).count();
+    std::cout << "generation time: **" << generation_elapsed << "** s\n";
+
+
+}
+*/
 
 //auto 
 //VectorFEM::generate_vector() -> Vector {

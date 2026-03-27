@@ -2,21 +2,23 @@ import numpy as np
 import matplotlib.pyplot as plt
 
 # Имя файла с данными (предполагается, что файл лежит в той же папке)
-filename = '..\\Data\\Output\\TestAnomalyMeasures\\receiver6.txt'
+#filename = '..\\Data\\Output\\TestMeasures\\receiver5.txt'
+#filename = '..\\Data\\Output\\TestAnomalyMeasures\\receiver2.txt'
+filename = 'C:\\Users\\USER\\Desktop\\Measures\\Entire_50_ICPX_03\\receiver2.txt'
 
 # Чтение данных: пропускаем первую строку с заголовком
 data = np.loadtxt(filename, skiprows=1)
 
 # Разделение столбцов
-time = data[:, 0]
-x = data[:, 1]
-y = data[:, 2]
-z = data[:, 3]
-module = data[:, 4]
+time = data[3:, 0]
+x = data[3:, 1]
+y = data[3:, 2]
+z = data[3:, 3]
+module = data[3:, 4]
 
 # Создание фигуры с 4 подграфиками (2 строки, 2 столбца)
 fig, axs = plt.subplots(2, 2, figsize=(12, 10))
-fig.suptitle('Графики компонент и модуля', fontsize=16)
+#fig.suptitle('Графики компонент и модуля', fontsize=16)
 
 # Подграфик для X
 axs[0, 0].plot(time, x, 'b-', linewidth=2)

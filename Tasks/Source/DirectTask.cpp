@@ -8,11 +8,20 @@ DirectTask::solve() {
 	_entire_field->solve();
 	//return;
 	std::cout << "Solved entire" << std::endl;
+
+
+	auto q = _entire_field->get_solution();
+
+	auto f = std::make_shared<ElectricFieldRightSide>(std::make_shared<std::vector<Vector>>(q),
+													  _entire_field->get_space_mesh(),
+													  _entire_field->get_time_mesh());
 	for (const auto& anom : _anomaly_fields) {
 		
-		auto f = [this](double x, double y, double z, double t) -> vector3D {
-			return get_electric_field_entire_field_at(x, y, z, t);
-			};
+
+		//auto f = [this](double x, double y, double z, double t) -> vector3D {
+		//	return get_electric_field_entire_field_at(x, y, z, t);
+		//	};
+
 		anom->set_right_side(f);
 		anom->set_solver(slvr);
 		anom->solve();
@@ -158,8 +167,8 @@ DirectTask::get_electric_field_entire_field_at(const double& x
 											 , const double& z
 											 , const double& t) const -> vector3D {
 	decltype(auto) E = ElectricField::create(std::make_shared<std::vector<Vector>>(_entire_field->get_solution()),
-		_entire_field->get_space_mesh(),
-		_entire_field->get_time_mesh());
+																				   _entire_field->get_space_mesh(),
+																				   _entire_field->get_time_mesh());
 	decltype(auto) ans = E.get_at(x, y, z, t);
 	return ans;
 }
@@ -213,7 +222,7 @@ DirectTask::get_EMF_anomaly_field_at(const receiver& rec
 																		   _anomaly_fields[anomaly_index]->get_space_mesh(),
 																		   _anomaly_fields[anomaly_index]->get_time_mesh());
 	
-	decltype(auto) ans = EMF.get_at(rec[0], rec[1], 0.0, rec[2], t);
+	decltype(auto) ans = EMF.get_at(rec[0], rec[1], -1e-4, rec[2], t);
 	return ans;
 }
 

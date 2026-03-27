@@ -16,8 +16,12 @@ InverseTask::generate_synthetic(const DirectTaskVM& direct_task_VM
 		time_VM, 
 		receivers_VM, 
 		slvr));
-
+	auto syn_start = std::chrono::high_resolution_clock::now();
 	_synthetic_solution->solve();
+	auto syn_end = std::chrono::high_resolution_clock::now();
+	auto gen_s_elapsed = std::chrono::duration_cast<std::chrono::milliseconds>(syn_end - syn_start).count();
+	std::cout << "Generation synthetic time: **" << gen_s_elapsed << "** ms\n";
+
 	_entire_field_synthetic_measures = _synthetic_solution->get_measures();
 	_anomaly_field_synthetic_measures = _synthetic_solution->get_anomaly_field_measures();
 }

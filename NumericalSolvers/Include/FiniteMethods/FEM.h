@@ -132,4 +132,8 @@ public:
 	void set_right_side(std::variant<function2D, function3D>) {
 		throw std::exception("Not implemented.");
 	}
+
+	void set_right_side(std::shared_ptr<IEquationRightSide>) override {
+		throw std::exception("Not implemented.");
+	}
 };
