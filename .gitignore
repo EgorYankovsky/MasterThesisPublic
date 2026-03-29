@@ -56,3 +56,4 @@ NumericalSolversTestNew.cpp
 **/SpecialTestPARDISO/**
 **/TEstSpline/**
 **/Data/Output/TestMeasures/receiver*.txt
+**/obj/**

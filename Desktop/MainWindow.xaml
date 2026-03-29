@@ -3,11 +3,16 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:glWpf="clr-namespace:OpenTK.Wpf;assembly=GLWpfControl"
+        xmlns:viewModel="clr-namespace:Desktop.ViewModels"
+        xmlns:view="clr-namespace:Desktop.Views"
         xmlns:local="clr-namespace:Desktop"
         mc:Ignorable="d"
         Title="MainWindow" Height="900" Width="1600">
         
+    <Window.DataContext>
+        <viewModel:MainViewModel/>
+    </Window.DataContext>
+
     <Border Background="#76316D">
         <Grid ShowGridLines="True">
             <Grid.RowDefinitions>
@@ -23,10 +28,14 @@
 
             <Border Grid.Row="0" Grid.Column="1" Background="#47165B">
                 <StackPanel Orientation="Horizontal">
-                    <Button x:Name="b0" Style="{StaticResource HorizontalButtonStyle}" Content="Input"/>
-                    <Button x:Name="b1" Style="{StaticResource HorizontalButtonStyle}" Content="Graphics"/>
-                    <Button x:Name="b2" Style="{StaticResource HorizontalButtonStyle}" Content="Field"/>
-                    <Button x:Name="b3" Style="{StaticResource HorizontalButtonStyle}" Content="Anomaly"/>
+                    <Button x:Name="b0" Style="{StaticResource HorizontalButtonStyle}" Content="Input"
+                            Command="{Binding InputViewCommand}"/>
+                    <Button x:Name="b1" Style="{StaticResource HorizontalButtonStyle}" Content="Graphics"
+                            Command="{Binding EmptyViewCommand}"/>
+                    <Button x:Name="b2" Style="{StaticResource HorizontalButtonStyle}" Content="Field"
+                            Command="{Binding EmptyViewCommand}"/>
+                    <Button x:Name="b3" Style="{StaticResource HorizontalButtonStyle}" Content="Anomaly"
+                            Command="{Binding EmptyViewCommand}"/>
                 </StackPanel>
             </Border>
 
@@ -40,8 +49,8 @@
 
             <ContentControl Grid.Row="1"
                             Grid.Column="1"
-                            Margin="10">
-                <glWpf:GLWpfControl x:Name="glControl" Ready="glControl_Ready" Render="glControl_Render"/>
+                            Margin="10"
+                            Content="{Binding CurrentView}">
             </ContentControl>
         </Grid>
     </Border>

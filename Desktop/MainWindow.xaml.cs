@@ -17,8 +17,6 @@ using OpenTK.Wpf;
 using OpenTK.Windowing.Desktop;
 using OpenTK.Windowing.GraphicsLibraryFramework;
 
-using YourNamespaceHere;
-
 namespace Desktop;
 
 /// <summary>
@@ -39,7 +37,7 @@ public partial class MainWindow : System.Windows.Window
         };
 
         // 2. Запуск контрола с этими настройками
-        glControl.Start(settings);
+        //glControl.Start(settings);
 
     }
 
