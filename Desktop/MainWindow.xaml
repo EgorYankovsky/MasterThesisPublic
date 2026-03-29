@@ -1,0 +1,48 @@
+﻿<Window x:Class="Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:glWpf="clr-namespace:OpenTK.Wpf;assembly=GLWpfControl"
+        xmlns:local="clr-namespace:Desktop"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="900" Width="1600">
+        
+    <Border Background="#76316D">
+        <Grid ShowGridLines="True">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="10*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="10*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Row="0" Grid.Column="0" Background="#47165B"/>
+
+            <Border Grid.Row="0" Grid.Column="1" Background="#47165B">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="b0" Style="{StaticResource HorizontalButtonStyle}" Content="Input"/>
+                    <Button x:Name="b1" Style="{StaticResource HorizontalButtonStyle}" Content="Graphics"/>
+                    <Button x:Name="b2" Style="{StaticResource HorizontalButtonStyle}" Content="Field"/>
+                    <Button x:Name="b3" Style="{StaticResource HorizontalButtonStyle}" Content="Anomaly"/>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Grid.Column="0" Background="#5D2A65">
+                <StackPanel>
+                    <Button x:Name="vb1" Style="{StaticResource VerticalButtonStyle}" Content="Kok1"/>
+                    <Button x:Name="vb2" Style="{StaticResource VerticalButtonStyle}" Content="Kok2"/>
+                    <Button x:Name="vb3" Style="{StaticResource VerticalButtonStyle}" Content="Kok3"/>
+                </StackPanel>
+            </Border>
+
+            <ContentControl Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="10">
+                <glWpf:GLWpfControl x:Name="glControl" Ready="glControl_Ready" Render="glControl_Render"/>
+            </ContentControl>
+        </Grid>
+    </Border>
+</Window>
