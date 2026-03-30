@@ -14,44 +14,40 @@
     </Window.DataContext>
 
     <Border Background="#76316D">
-        <Grid ShowGridLines="True">
+        <Grid Name="MainGrid" ShowGridLines="True">
+            
+            <!--Grid defenition.-->
             <Grid.RowDefinitions>
                 <RowDefinition/>
                 <RowDefinition Height="10*"/>
             </Grid.RowDefinitions>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>
-                <ColumnDefinition Width="10*"/>
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Row="0" Grid.Column="0" Background="#47165B"/>
 
-            <Border Grid.Row="0" Grid.Column="1" Background="#47165B">
+            <!--Upper menu.-->
+            <Border Grid.Row="0" Grid.Column="0" Background="#47165B">
                 <StackPanel Orientation="Horizontal">
                     <Button x:Name="b0" Style="{StaticResource HorizontalButtonStyle}" Content="Input"
                             Command="{Binding InputViewCommand}"/>
                     <Button x:Name="b1" Style="{StaticResource HorizontalButtonStyle}" Content="Graphics"
-                            Command="{Binding EmptyViewCommand}"/>
+                            Command="{Binding GraphicsViewCommand}"/>
                     <Button x:Name="b2" Style="{StaticResource HorizontalButtonStyle}" Content="Field"
-                            Command="{Binding EmptyViewCommand}"/>
+                            Command="{Binding FieldViewCommand}"/>
                     <Button x:Name="b3" Style="{StaticResource HorizontalButtonStyle}" Content="Anomaly"
-                            Command="{Binding EmptyViewCommand}"/>
+                            Command="{Binding AnomalyViewCommand}"/>
                 </StackPanel>
             </Border>
 
-            <Border Grid.Row="1" Grid.Column="0" Background="#5D2A65">
-                <StackPanel>
-                    <Button x:Name="vb1" Style="{StaticResource VerticalButtonStyle}" Content="Kok1"/>
-                    <Button x:Name="vb2" Style="{StaticResource VerticalButtonStyle}" Content="Kok2"/>
-                    <Button x:Name="vb3" Style="{StaticResource VerticalButtonStyle}" Content="Kok3"/>
-                </StackPanel>
-            </Border>
 
+            <!--Main content.-->
             <ContentControl Grid.Row="1"
-                            Grid.Column="1"
+                            Grid.Column="0"
                             Margin="10"
                             Content="{Binding CurrentView}">
             </ContentControl>
+
         </Grid>
     </Border>
 </Window>

@@ -7,6 +7,23 @@
     xmlns:local="clr-namespace:Desktop.ViewModels"
     mc:Ignorable="d"
     d:DesignHeight="450" d:DesignWidth="800">
-    
-        <glWpf:GLWpfControl x:Name="glControl" Ready="glControl_Ready" Render="glControl_Render"/>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="10*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0" Grid.Column="0" Background="#5D2A65">
+            <StackPanel>
+                <Button x:Name="vb1" Style="{StaticResource VerticalButtonStyle}" Content="Synthetic"/>
+                <Button x:Name="vb2" Style="{StaticResource VerticalButtonStyle}" Content="Initial"/>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+
 </UserControl>

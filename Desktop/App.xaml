@@ -22,12 +22,24 @@
                 <Setter Property="Margin" Value="20"/>
             </Style>
 
-            <DataTemplate DataType="{x:Type viewModel:InputViewModel}">
-                <view:InputView/>
+            <DataTemplate DataType="{x:Type viewModel:AnomalyViewModel}">
+                <view:AnomalyView/>
             </DataTemplate>
 
             <DataTemplate DataType="{x:Type viewModel:EmptyViewModel}">
                 <view:EmptyView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModel:InputViewModel}">
+                <view:InputView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModel:FieldViewModel}">
+                <view:FieldView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModel:GraphicsViewModel}">
+                <view:GraphicsView/>
             </DataTemplate>
 
         </ResourceDictionary>
