@@ -1,15 +1,11 @@
 using Desktop.Core;
-using Desktop.Views;
 
 namespace Desktop.ViewModels;
 
 public class MainViewModel : ObservableObject
 {
-
     public RelayCommand AnomalyViewCommand { get; set; }
-    
-    public RelayCommand EmptyViewCommand { get; set; }
-    
+        
     public RelayCommand InputViewCommand { get; set; }
 
     public RelayCommand GraphicsViewCommand { get; set; }
@@ -18,8 +14,6 @@ public class MainViewModel : ObservableObject
 
 
     public AnomalyViewModel AnomalyVM { get; set; }
-
-    public EmptyViewModel EmptyVM { get; set; }
 
     public FieldViewModel FieldVM { get; set; }
 
@@ -42,7 +36,6 @@ public class MainViewModel : ObservableObject
     public MainViewModel()
     {
         AnomalyVM = new AnomalyViewModel();
-        EmptyVM = new EmptyViewModel();
         FieldVM = new FieldViewModel();
         GraphicsVM = new GraphicsViewModel();
         InputVM = new InputViewModel();
@@ -52,11 +45,6 @@ public class MainViewModel : ObservableObject
         AnomalyViewCommand = new RelayCommand(o =>
         {
             CurrentView = AnomalyVM;
-        });
-
-        EmptyViewCommand = new RelayCommand(o =>
-        {
-            CurrentView = EmptyVM;
         });
 
         FieldViewCommand = new RelayCommand(o =>

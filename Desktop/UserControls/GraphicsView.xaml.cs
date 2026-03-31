@@ -6,11 +6,11 @@ using OpenTK.Windowing.Desktop;
 using OpenTK.Windowing.GraphicsLibraryFramework;
 
 
-namespace Desktop.Views;
+namespace Desktop.UserControls;
 
-public partial class InputView : System.Windows.Controls.UserControl
+public partial class GraphicsView : System.Windows.Controls.UserControl
 {
-    public InputView()
+    public GraphicsView()
     {
         InitializeComponent();
     }

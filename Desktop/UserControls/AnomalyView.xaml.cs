@@ -1,15 +1,3 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-
-
 using OpenTK.Graphics.OpenGL;
 //using OpenTK.Graphics.OpenGL4;
 using OpenTK.Windowing.Common;
@@ -17,18 +5,14 @@ using OpenTK.Wpf;
 using OpenTK.Windowing.Desktop;
 using OpenTK.Windowing.GraphicsLibraryFramework;
 
-namespace Desktop;
+namespace Desktop.UserControls;
 
-/// <summary>
-/// Interaction logic for MainWindow.xaml
-/// </summary>
-public partial class MainWindow : System.Windows.Window
+public partial class AnomalyView : System.Windows.Controls.UserControl
 {
-    public MainWindow()
+    public AnomalyView()
     {
         InitializeComponent();
 
-        // 1. Настройки контекста OpenGL (например, версия 3.3)
         var settings = new GLWpfControlSettings
         {
             MajorVersion = 3,
@@ -37,7 +21,7 @@ public partial class MainWindow : System.Windows.Window
         };
 
         // 2. Запуск контрола с этими настройками
-        //glControl.Start(settings);
+        glControl.Start(settings);
 
     }
 
