@@ -5,8 +5,13 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:glWpf="clr-namespace:OpenTK.Wpf;assembly=GLWpfControl"
     xmlns:local="clr-namespace:Desktop.ViewModels"
+    xmlns:localInput="clr-namespace:Desktop.ViewModels.InputViewModels"
     mc:Ignorable="d"
     d:DesignHeight="450" d:DesignWidth="800">
+
+<UserControl.DataContext>
+    <localInput:SyntheticInputViewModel/>
+</UserControl.DataContext>
 
 <ScrollViewer>
     <Grid ShowGridLines="True">
@@ -29,8 +34,8 @@
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="2*"/>
             <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
             <!--File uploading.-->
@@ -44,21 +49,76 @@
             </StackPanel>
             
             <TextBlock Grid.Row="1" Grid.Column="1" 
-                   Style="{StaticResource InputTextBlockStyle}">Entire field information</TextBlock>
+                       Style="{StaticResource InputTextBlockStyle}">Entire field information</TextBlock>
+
 
             <!--Entire field information-->
             <TextBlock Grid.Row="2" Grid.Column="0" 
-                   Style="{StaticResource InputTextBlockStyle}">Points above R</TextBlock>
-            <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="PointsR"
-                     DataObject.Pasting="NumberOnly_Pasting"/>
+                       Style="{StaticResource InputTextBlockStyle}">Points above R</TextBlock>
             
+            <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+                
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <Button Content="+" Command="{Binding AddPointRCommand}" 
+                            Width="18" Height="18"/>
+                    <Button Content="-" Command="{Binding PopPointRCommand}" 
+                            Width="18" Height="18"/>
+                </StackPanel>
+
+                <ItemsControl ItemsSource="{Binding PointsR}" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                     Text="{Binding ., UpdateSourceTrigger=PropertyChanged}"
+                                     DataObject.Pasting="NumberOnly_Pasting"
+                                     Width="50"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
+
             <TextBlock Grid.Row="3" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Delimeters above R</TextBlock>
             <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="DelimetersR"/>
             
             <TextBlock Grid.Row="4" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Points above Z</TextBlock>
-            <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="PointsZ"/>
+             <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
+                
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <Button Content="+" Command="{Binding AddPointZCommand}" 
+                            Width="18" Height="18"/>
+                    <Button Content="-" Command="{Binding PopPointZCommand}" 
+                            Width="18" Height="18"/>
+                </StackPanel>
+
+                <ItemsControl ItemsSource="{Binding PointsZ}" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                     Text="{Binding ., UpdateSourceTrigger=PropertyChanged}"
+                                     DataObject.Pasting="NumberOnly_Pasting"
+                                     Width="50"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+
             
             <TextBlock Grid.Row="5" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Delimeters above Z</TextBlock>
