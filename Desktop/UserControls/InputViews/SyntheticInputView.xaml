@@ -8,45 +8,102 @@
     mc:Ignorable="d"
     d:DesignHeight="450" d:DesignWidth="800">
 
+<ScrollViewer>
     <Grid ShowGridLines="True">
+    <!--<Grid>-->
         <Grid.RowDefinitions>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
-            <RowDefinition/>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="100"/>
+            <RowDefinition Height="50"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition/>
-            <ColumnDefinition/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
         </Grid.ColumnDefinitions>
-    
-        <Button Grid.Row="0" Grid.Column="0">Upload from file</Button>
-        <Label Grid.Row="0" Grid.Column="1">File here</Label>
 
-        <Label Grid.Row="1" Grid.Column="0">Points above R:</Label>
-        <TextBox Grid.Row="1" Grid.Column="1" Name="PointsR" />
-    
-        <Label Grid.Row="2" Grid.Column="0">Delimeters above R:</Label>
-        <TextBox Grid.Row="2" Grid.Column="1" Name="DelimetersR" />
-    
-        <Label Grid.Row="3" Grid.Column="0">Points above Z:</Label>
-        <TextBox Grid.Row="3" Grid.Column="1" Name="PointsZ" />
-    
-        <Label Grid.Row="4" Grid.Column="0">Delimeters above Z:</Label>
-        <TextBox Grid.Row="4" Grid.Column="1" Name="DelimetersZ" />
-    
-        <Label Grid.Row="5" Grid.Column="0">Areas:</Label>
-        <TextBox Grid.Row="5" Grid.Column="1" Name="Areas" />
-    
-        <Label Grid.Row="6" Grid.Column="0">Borders:</Label>
-        <TextBox Grid.Row="6" Grid.Column="1" Name="Borders" />
+            <!--File uploading.-->
+            <StackPanel Grid.Row="0" Grid.Column="0">
+                <Button Height="35" Width="225" Margin="5">Upload entire field from file</Button>
+                <Button Height="35" Width="225" Margin="5">Upload anomaly field from file</Button>
+            </StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal">
+                <Label>Entire field file here</Label>
+                <Label>Anomaly field file here</Label>
+            </StackPanel>
+            
+            <TextBlock Grid.Row="1" Grid.Column="1" 
+                   Style="{StaticResource InputTextBlockStyle}">Entire field information</TextBlock>
 
-        <Button Grid.Row="7" Grid.Column="0" Name="Clear">Clear</Button>
-        <Button Grid.Row="7" Grid.Column="1" Name="Submit">Submit</Button>
+            <!--Entire field information-->
+            <TextBlock Grid.Row="2" Grid.Column="0" 
+                   Style="{StaticResource InputTextBlockStyle}">Points above R</TextBlock>
+            <TextBox Grid.Row="2" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="PointsR"
+                     DataObject.Pasting="NumberOnly_Pasting"/>
+            
+            <TextBlock Grid.Row="3" Grid.Column="0"
+                   Style="{StaticResource InputTextBlockStyle}">Delimeters above R</TextBlock>
+            <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="DelimetersR"/>
+            
+            <TextBlock Grid.Row="4" Grid.Column="0"
+                   Style="{StaticResource InputTextBlockStyle}">Points above Z</TextBlock>
+            <TextBox Grid.Row="4" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="PointsZ"/>
+            
+            <TextBlock Grid.Row="5" Grid.Column="0"
+                   Style="{StaticResource InputTextBlockStyle}">Delimeters above Z</TextBlock>
+            <TextBox Grid.Row="5" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="DelimetersZ"/>
+            
+            <TextBlock Grid.Row="6" Grid.Column="0"
+                   Style="{StaticResource InputTextBlockStyle}">Areas</TextBlock>
+            <TextBox Grid.Row="6" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="Areas"/>
+            
 
+
+
+            <TextBlock Grid.Row="7" Grid.Column="1" 
+                   Style="{StaticResource InputTextBlockStyle}">Anomaly field information</TextBlock>
+
+            <!--Anomaly field information-->
+            <TextBlock Grid.Row="8" Grid.Column="0"
+                   Style="{StaticResource InputTextBlockStyle}">Anomaly points</TextBlock>
+            <TextBox Grid.Row="8" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="Points"/>
+            
+            <TextBlock Grid.Row="9" Grid.Column="0"
+                   Style="{StaticResource InputTextBlockStyle}">Delimeters above X</TextBlock>
+            <TextBox Grid.Row="9" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="DelimetersX"/>
+
+            <TextBlock Grid.Row="10" Grid.Column="0"
+                   Style="{StaticResource InputTextBlockStyle}">Delimeters above Y</TextBlock>
+            <TextBox Grid.Row="10" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="DelimetersY"/>
+
+            <TextBlock Grid.Row="11" Grid.Column="0"
+                   Style="{StaticResource InputTextBlockStyle}">Delimeters above Z</TextBlock>
+            <TextBox Grid.Row="11" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="AnomalyDelimetersZ"/>
+
+
+            <TextBlock Grid.Row="12" Grid.Column="0"
+                   Style="{StaticResource InputTextBlockStyle}">Anomaly physical parameters</TextBlock>
+            <TextBox Grid.Row="12" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="PhysParams"/>
+            
+            <!--Shall I use border?-->
+            <!--<Label Grid.Row="6" Grid.Column="0">Borders:</Label>-->
+            <!--<TextBox Grid.Row="6" Grid.Column="1" Name="Borders"/>-->
+            
+            <!--Logic buttons-->
+            <Button Grid.Row="13" Grid.Column="0" Name="Clear" Margin="10" Width="250">Clear</Button>
+            <Button Grid.Row="13" Grid.Column="1" Name="Save" Margin="10" HorizontalAlignment="Left" Width="250">Save as .txt</Button>
+            <Button Grid.Row="13" Grid.Column="2" Name="Solve" Margin="10" HorizontalAlignment="Left" Width="250">Generate synthetic data</Button>
     </Grid>
+</ScrollViewer>
 </UserControl>
