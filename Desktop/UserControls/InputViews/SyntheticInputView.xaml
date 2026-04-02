@@ -23,7 +23,8 @@
             <RowDefinition Height="50"/>
             <RowDefinition Height="50"/>
             <RowDefinition Height="50"/>
-            <RowDefinition Height="50"/>
+            <!--<RowDefinition Height="60"/>-->
+            <RowDefinition Height="{Binding AreasHeight}"/>
             <RowDefinition Height="100"/>
             <RowDefinition Height="100"/>
             <RowDefinition Height="50"/>
@@ -76,7 +77,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <TextBox Style="{StaticResource InputTextBoxStyle}"
-                                     Text="{Binding ., UpdateSourceTrigger=PropertyChanged}"
+                                     Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
                                      DataObject.Pasting="NumberOnly_Pasting"
                                      Width="50"/>
                         </DataTemplate>
@@ -87,11 +88,33 @@
 
             <TextBlock Grid.Row="3" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Delimeters above R</TextBlock>
-            <TextBox Grid.Row="3" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="DelimetersR"/>
             
+            <ItemsControl Grid.Row="3" Grid.Column="1" ItemsSource="{Binding DelimetersAboveR}" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Text="{Binding Delims, UpdateSourceTrigger=PropertyChanged}"
+                                         DataObject.Pasting="NumberOnly_Pasting"
+                                         Width="50"/>
+                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Text="{Binding Coeffs, UpdateSourceTrigger=PropertyChanged}"
+                                         DataObject.Pasting="NumberOnly_Pasting"
+                                         Width="50"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                        
             <TextBlock Grid.Row="4" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Points above Z</TextBlock>
-             <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
+            <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal">
                 
                 <StackPanel VerticalAlignment="Center" HorizontalAlignment="Left">
                     <Button Content="+" Command="{Binding AddPointZCommand}" 
@@ -111,7 +134,7 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <TextBox Style="{StaticResource InputTextBoxStyle}"
-                                     Text="{Binding ., UpdateSourceTrigger=PropertyChanged}"
+                                     Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
                                      DataObject.Pasting="NumberOnly_Pasting"
                                      Width="50"/>
                         </DataTemplate>
@@ -122,19 +145,98 @@
             
             <TextBlock Grid.Row="5" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Delimeters above Z</TextBlock>
-            <TextBox Grid.Row="5" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="DelimetersZ"/>
-            
+
+            <ItemsControl Grid.Row="5" Grid.Column="1" ItemsSource="{Binding DelimetersAboveZ}" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Text="{Binding Delims, UpdateSourceTrigger=PropertyChanged}"
+                                         DataObject.Pasting="NumberOnly_Pasting"
+                                         Width="50"/>
+                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Text="{Binding Coeffs, UpdateSourceTrigger=PropertyChanged}"
+                                         DataObject.Pasting="NumberOnly_Pasting"
+                                         Width="50"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                        
             <TextBlock Grid.Row="6" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Areas</TextBlock>
-            <TextBox Grid.Row="6" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="Areas"/>
+            <!--<TextBox Grid.Row="6" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="Areas"/>-->
             
+             <StackPanel Grid.Row="6" Grid.Column="1">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <Button Content="-" Command="{Binding PopAreaCommand}" 
+                            Width="18" Height="18"/>
+                    <Button Content="+" Command="{Binding AddAreaCommand}" 
+                            Width="18" Height="18"/>
+                </StackPanel>
+
+             <ItemsControl ItemsSource="{Binding Areas}" VerticalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Text="{Binding R0, UpdateSourceTrigger=PropertyChanged}"
+                                         DataObject.Pasting="NumberOnly_Pasting"
+                                         Width="50"/>
+                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Text="{Binding R1, UpdateSourceTrigger=PropertyChanged}"
+                                         DataObject.Pasting="NumberOnly_Pasting"
+                                         Width="50"/>
+                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Text="{Binding Z0, UpdateSourceTrigger=PropertyChanged}"
+                                         DataObject.Pasting="NumberOnly_Pasting"
+                                         Width="50"/>
+                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Text="{Binding Z1, UpdateSourceTrigger=PropertyChanged}"
+                                         DataObject.Pasting="NumberOnly_Pasting"
+                                         Width="50"/>
+                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Text="{Binding Mu, UpdateSourceTrigger=PropertyChanged}"
+                                         DataObject.Pasting="NumberOnly_Pasting"
+                                         Width="50"/>
+                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Text="{Binding Sigma, UpdateSourceTrigger=PropertyChanged}"
+                                         DataObject.Pasting="NumberOnly_Pasting"
+                                         Width="50"/>
+                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Text="{Binding Gamma, UpdateSourceTrigger=PropertyChanged}"
+                                         DataObject.Pasting="NumberOnly_Pasting"
+                                         Width="50"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                </StackPanel>
+
+
+
+
+
+
+            <!--Anomaly field information-->
 
 
 
             <TextBlock Grid.Row="7" Grid.Column="1" 
                    Style="{StaticResource InputTextBlockStyle}">Anomaly field information</TextBlock>
 
-            <!--Anomaly field information-->
             <TextBlock Grid.Row="8" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Anomaly points</TextBlock>
             <TextBox Grid.Row="8" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="Points"/>
