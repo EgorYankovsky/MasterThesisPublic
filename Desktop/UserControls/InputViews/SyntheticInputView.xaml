@@ -14,8 +14,8 @@
 </UserControl.DataContext>
 
 <ScrollViewer>
-    <Grid ShowGridLines="True">
-    <!--<Grid>-->
+    <!--<Grid ShowGridLines="True">-->
+    <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="100"/>
             <RowDefinition Height="100"/>
@@ -23,7 +23,6 @@
             <RowDefinition Height="50"/>
             <RowDefinition Height="50"/>
             <RowDefinition Height="50"/>
-            <!--<RowDefinition Height="60"/>-->
             <RowDefinition Height="{Binding AreasHeight}"/>
             <RowDefinition Height="100"/>
             <RowDefinition Height="100"/>
@@ -76,7 +75,7 @@
 
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <TextBox Style="{StaticResource InputTextBoxStyle}"
+                            <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                      Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
                                      DataObject.Pasting="NumberOnly_Pasting"
                                      Width="50"/>
@@ -99,11 +98,11 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal">
-                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                          Text="{Binding Delims, UpdateSourceTrigger=PropertyChanged}"
                                          DataObject.Pasting="NumberOnly_Pasting"
-                                         Width="50"/>
-                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Width="30"/>
+                                <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                          Text="{Binding Coeffs, UpdateSourceTrigger=PropertyChanged}"
                                          DataObject.Pasting="NumberOnly_Pasting"
                                          Width="50"/>
@@ -133,7 +132,7 @@
 
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <TextBox Style="{StaticResource InputTextBoxStyle}"
+                            <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                      Text="{Binding Value, UpdateSourceTrigger=PropertyChanged}"
                                      DataObject.Pasting="NumberOnly_Pasting"
                                      Width="50"/>
@@ -156,11 +155,11 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal">
-                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                          Text="{Binding Delims, UpdateSourceTrigger=PropertyChanged}"
                                          DataObject.Pasting="NumberOnly_Pasting"
-                                         Width="50"/>
-                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                         Width="30"/>
+                                <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                          Text="{Binding Coeffs, UpdateSourceTrigger=PropertyChanged}"
                                          DataObject.Pasting="NumberOnly_Pasting"
                                          Width="50"/>
@@ -191,31 +190,31 @@
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
                             <StackPanel Orientation="Horizontal">
-                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                          Text="{Binding R0, UpdateSourceTrigger=PropertyChanged}"
                                          DataObject.Pasting="NumberOnly_Pasting"
                                          Width="50"/>
-                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                          Text="{Binding R1, UpdateSourceTrigger=PropertyChanged}"
                                          DataObject.Pasting="NumberOnly_Pasting"
                                          Width="50"/>
-                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                          Text="{Binding Z0, UpdateSourceTrigger=PropertyChanged}"
                                          DataObject.Pasting="NumberOnly_Pasting"
                                          Width="50"/>
-                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                          Text="{Binding Z1, UpdateSourceTrigger=PropertyChanged}"
                                          DataObject.Pasting="NumberOnly_Pasting"
                                          Width="50"/>
-                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                          Text="{Binding Mu, UpdateSourceTrigger=PropertyChanged}"
                                          DataObject.Pasting="NumberOnly_Pasting"
                                          Width="50"/>
-                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                          Text="{Binding Sigma, UpdateSourceTrigger=PropertyChanged}"
                                          DataObject.Pasting="NumberOnly_Pasting"
                                          Width="50"/>
-                                <TextBox Style="{StaticResource InputTextBoxStyle}"
+                                <TextBox Style="{StaticResource UpdatedInputTextBoxStyle}"
                                          Text="{Binding Gamma, UpdateSourceTrigger=PropertyChanged}"
                                          DataObject.Pasting="NumberOnly_Pasting"
                                          Width="50"/>
@@ -239,24 +238,24 @@
 
             <TextBlock Grid.Row="8" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Anomaly points</TextBlock>
-            <TextBox Grid.Row="8" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="Points"/>
+            <TextBox Grid.Row="8" Grid.Column="1" Style="{StaticResource UpdatedInputTextBoxStyle}" Name="Points"/>
             
             <TextBlock Grid.Row="9" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Delimeters above X</TextBlock>
-            <TextBox Grid.Row="9" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="DelimetersX"/>
+            <TextBox Grid.Row="9" Grid.Column="1" Style="{StaticResource UpdatedInputTextBoxStyle}" Name="DelimetersX"/>
 
             <TextBlock Grid.Row="10" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Delimeters above Y</TextBlock>
-            <TextBox Grid.Row="10" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="DelimetersY"/>
+            <TextBox Grid.Row="10" Grid.Column="1" Style="{StaticResource UpdatedInputTextBoxStyle}" Name="DelimetersY"/>
 
             <TextBlock Grid.Row="11" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Delimeters above Z</TextBlock>
-            <TextBox Grid.Row="11" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="AnomalyDelimetersZ"/>
+            <TextBox Grid.Row="11" Grid.Column="1" Style="{StaticResource UpdatedInputTextBoxStyle}" Name="AnomalyDelimetersZ"/>
 
 
             <TextBlock Grid.Row="12" Grid.Column="0"
                    Style="{StaticResource InputTextBlockStyle}">Anomaly physical parameters</TextBlock>
-            <TextBox Grid.Row="12" Grid.Column="1" Style="{StaticResource InputTextBoxStyle}" Name="PhysParams"/>
+            <TextBox Grid.Row="12" Grid.Column="1" Style="{StaticResource UpdatedInputTextBoxStyle}" Name="PhysParams"/>
             
             <!--Shall I use border?-->
             <!--<Label Grid.Row="6" Grid.Column="0">Borders:</Label>-->

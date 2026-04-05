@@ -4,12 +4,15 @@
              xmlns:local="clr-namespace:Desktop"
              xmlns:viewModel="clr-namespace:Desktop.ViewModels"
              xmlns:inputVMs="clr-namespace:Desktop.ViewModels.InputViewModels"
+             xmlns:graphicsVMs="clr-namespace:Desktop.ViewModels.GraphicsViewModels"
              xmlns:view="clr-namespace:Desktop.UserControls"
              xmlns:inputView="clr-namespace:Desktop.UserControls.InputViews"
+             xmlns:graphicsView="clr-namespace:Desktop.UserControls.GraphicsViews"
              StartupUri="Views/MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
 
+            <!--Styles-->
             <Style x:Key="VerticalButtonStyle" TargetType="Button">
                 <Setter Property="Height" Value="35"/>
                 <Setter Property="Width" Value="70"/>
@@ -58,9 +61,17 @@
                 <EventSetter Event="PreviewTextInput" Handler="NumberOnly_PreviewTextInput"/>
             </Style>
 
+            <Style x:Key="UpdatedInputTextBoxStyle" TargetType="TextBox">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Margin" Value="7" />
+                <Setter Property="Width" Value="350" />
+                <EventSetter Event="PreviewTextInput" Handler="NumberOnly_PreviewTextInput"/>
+            </Style>
+            <!--End styles-->
 
-
-
+            <!--Main viewModels-->
             <DataTemplate DataType="{x:Type viewModel:AnomalyViewModel}">
                 <view:AnomalyView/>
             </DataTemplate>
@@ -69,6 +80,17 @@
                 <view:InputView/>
             </DataTemplate>
 
+            <DataTemplate DataType="{x:Type viewModel:FieldViewModel}">
+                <view:FieldView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModel:GraphicsViewModel}">
+                <view:GraphicsView/>
+            </DataTemplate>
+            <!--End main viewModels-->
+
+
+            <!--Input's view models-->
             <DataTemplate DataType="{x:Type inputVMs:InitialInputViewModel}">
                 <inputView:InitialInputView/>
             </DataTemplate>
@@ -76,13 +98,18 @@
             <DataTemplate DataType="{x:Type inputVMs:SyntheticInputViewModel}">
                 <inputView:SyntheticInputView/>
             </DataTemplate>
+            <!--End input's view models-->
 
-            <DataTemplate DataType="{x:Type viewModel:FieldViewModel}">
-                <view:FieldView/>
+            <DataTemplate DataType="{x:Type graphicsVMs:ElectricFieldGraphicsViewModel}">
+                <graphicsView:ElectricFieldGraphicsView/>
             </DataTemplate>
 
-            <DataTemplate DataType="{x:Type viewModel:GraphicsViewModel}">
-                <view:GraphicsView/>
+            <DataTemplate DataType="{x:Type graphicsVMs:EMFGraphicsViewModel}">
+                <graphicsView:EMFGraphicsView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type graphicsVMs:MagneticFluxGraphicsViewModel}">
+                <graphicsView:MagneticFluxGraphicsView/>
             </DataTemplate>
 
         </ResourceDictionary>

@@ -10,9 +10,9 @@ public class DelimetersItem : INotifyPropertyChanged
     protected void OnPropertyChanged([CallerMemberName] string? name = null) =>
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 
-    private string _delims = string.Empty;
+    private string _delims = "1";
 
-    private string _coeffs = string.Empty;
+    private string _coeffs = "1.0";
 
     public string Delims
     {

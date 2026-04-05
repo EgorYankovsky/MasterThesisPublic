@@ -1,6 +1,8 @@
+using Desktop.Core;
+
 namespace Desktop.ViewModels.InputViewModels;
 
-public class InitialInputViewModel
+public class InitialInputViewModel : ObservableObject
 {
     public InitialInputViewModel()
     {

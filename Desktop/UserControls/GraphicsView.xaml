@@ -18,12 +18,22 @@
 
         <Border Grid.Row="0" Grid.Column="0" Background="#5D2A65">
             <StackPanel>
-                <Button x:Name="vb1" Style="{StaticResource VerticalButtonStyle}" Content="E"/>
-                <Button x:Name="vb2" Style="{StaticResource VerticalButtonStyle}" Content="EMF"/>
-                <Button x:Name="vb3" Style="{StaticResource VerticalButtonStyle}" Content="B"/>
+                <Button x:Name="vb1" Style="{StaticResource VerticalButtonStyle}" 
+                        Content="E"
+                        Command="{Binding ElectricFieldViewCommand}"/>
+                <Button x:Name="vb2" Style="{StaticResource VerticalButtonStyle}" 
+                        Content="EMF"
+                        Command="{Binding EMFViewCommand}"/>
+                <Button x:Name="vb3" Style="{StaticResource VerticalButtonStyle}" 
+                        Content="B"
+                        Command="{Binding MagneticFluxViewCommand}"/>
             </StackPanel>
         </Border>
 
+        <ContentControl Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="10"
+                        Content="{Binding CurrentView}">
+        </ContentControl>
     </Grid>
-
 </UserControl>

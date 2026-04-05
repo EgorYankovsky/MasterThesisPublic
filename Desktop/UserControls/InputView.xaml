@@ -30,8 +30,5 @@
                         Margin="10"
                         Content="{Binding CurrentView}">
         </ContentControl>
-
-
     </Grid>
-
 </UserControl>

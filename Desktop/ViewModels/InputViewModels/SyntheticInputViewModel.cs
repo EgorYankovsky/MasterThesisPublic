@@ -8,12 +8,12 @@ using Desktop.Core.CollectionItems;
 
 namespace Desktop.ViewModels.InputViewModels;
 
-public class SyntheticInputViewModel : INotifyPropertyChanged
+public class SyntheticInputViewModel : ObservableObject
 {
 
     private const int _minPoints = 2;
     private const int _minAreas = 1;
-    private const int _maxPoints = 10;
+    private const int _maxPoints = 7;
     private const int _maxAreas = 6;
 
     public ObservableCollection<PointItem> PointsR { get; set; } = [new PointItem(),
@@ -26,7 +26,7 @@ public class SyntheticInputViewModel : INotifyPropertyChanged
     public ObservableCollection<AreaItem> Areas { get; set; } = [new AreaItem()];
 
 
-    private double _areasHeight = 360.0;
+    private double _areasHeight = 60.0;
 
     public GridLength AreasHeight
     {
@@ -45,13 +45,6 @@ public class SyntheticInputViewModel : INotifyPropertyChanged
 
     public ICommand AddAreaCommand { get; }
     public ICommand PopAreaCommand { get; }
-
-    public event PropertyChangedEventHandler? PropertyChanged;
-
-    protected void OnPropertyChanged([CallerMemberName] string? name = null)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-    }
 
     public SyntheticInputViewModel()
     {
