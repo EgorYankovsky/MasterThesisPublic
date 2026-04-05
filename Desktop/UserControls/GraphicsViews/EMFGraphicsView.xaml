@@ -24,6 +24,4 @@
     
         <Button Grid.Column="0" Grid.Row="0" Background="#FFFFF0"/>
     </Grid>
-
-
 </UserControl>

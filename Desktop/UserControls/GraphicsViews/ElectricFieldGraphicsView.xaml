@@ -6,6 +6,7 @@
     xmlns:glWpf="clr-namespace:OpenTK.Wpf;assembly=GLWpfControl"
     xmlns:local="clr-namespace:Desktop.ViewModels"
     xmlns:localInput="clr-namespace:Desktop.ViewModels.GraphicsViewModels"
+    xmlns:oxy="http://oxyplot.org/wpf"
     mc:Ignorable="d"
     d:DesignHeight="450" d:DesignWidth="800">
 
@@ -15,14 +16,37 @@
 
     <Grid ShowGridLines="True">
         <Grid.RowDefinitions>
-            <RowDefinition/>
+            <RowDefinition Height = "*"/>
+            <RowDefinition Height = "7*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
             <ColumnDefinition/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions> 
     
-        <Button Grid.Column="0" Grid.Row="0"/>
-    </Grid>
+        
+        <StackPanel Grid.Column="1" Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Label Content="Receiver №"/>
+            <TextBox Width="25" Height="15"/>
+        </StackPanel>
 
+        
+        <StackPanel Grid.Column="0" Grid.Row="1" HorizontalAlignment="Center">
+            <Label Content="Synthetic Data"/>
+            <oxy:PlotView Model="{Binding SyntheticModel}" Height="250" Width="250"/>
+        </StackPanel>
+
+        
+        <StackPanel Grid.Column="1" Grid.Row="1" HorizontalAlignment="Center">
+            <Label Content="Real Data"/>
+            <oxy:PlotView Model="{Binding RealModel}" Height="250" Width="250"/>
+        </StackPanel>
+
+        
+        <StackPanel Grid.Column="2" Grid.Row="1" HorizontalAlignment="Center">
+            <Label Content="Synthetic + Real Data"/>
+            <oxy:PlotView Model="{Binding SyntheticRealModel}" Height="250" Width="250"/>
+        </StackPanel>
+    </Grid>
 </UserControl>

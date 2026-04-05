@@ -100,6 +100,7 @@
             </DataTemplate>
             <!--End input's view models-->
 
+            <!--Graphics view models-->
             <DataTemplate DataType="{x:Type graphicsVMs:ElectricFieldGraphicsViewModel}">
                 <graphicsView:ElectricFieldGraphicsView/>
             </DataTemplate>
@@ -111,6 +112,7 @@
             <DataTemplate DataType="{x:Type graphicsVMs:MagneticFluxGraphicsViewModel}">
                 <graphicsView:MagneticFluxGraphicsView/>
             </DataTemplate>
+            <!--End graphics view models-->
 
         </ResourceDictionary>
     </Application.Resources>
