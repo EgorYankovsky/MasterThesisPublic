@@ -1,6 +1,8 @@
+using System.Windows.Input;
 using Desktop.Core;
 using OxyPlot;
 using OxyPlot.Series;
+using OxyPlot.Wpf;
 
 namespace Desktop.ViewModels.GraphicsViewModels;
 
@@ -41,12 +43,19 @@ public class ElectricFieldGraphicsViewModel : ObservableObject
         }
     }
 
+    public ICommand SyntheticToPng { get; set; }
+
     public IList<DataPoint> SyntheticPoints { get; private set; }
     public IList<DataPoint> RealPoints { get; private set; }
     
     public ElectricFieldGraphicsViewModel()
     {
-        _syntheticModel = new PlotModel { Title = "Synthetic data. "};
+        _syntheticModel = new PlotModel 
+        {   
+            Title = "Synthetic data. ",
+            Background = OxyColor.FromRgb(255, 255, 255)
+        };
+        
         _realModel = new PlotModel { Title = "Real data. "};
         _syntheticRealModel = new PlotModel { Title = "Synthetic real data. "};
         
@@ -106,7 +115,13 @@ public class ElectricFieldGraphicsViewModel : ObservableObject
  
         _syntheticRealModel.Series.Add(syntheticSeriesCopy);
         _syntheticRealModel.Series.Add(realSeriesCopy);
+
+        SyntheticToPng = new RelayCommand(o =>
+        {
+            string fileName = "C:\\Users\\USER\\Desktop\\TestWPF\\TestPhoto.png";
+            var pngExporter = new PngExporter { Width = 600, Height = 400 };
+            pngExporter.ExportToFile(_syntheticModel, fileName);
+
+        }); 
     }
-
-
 }

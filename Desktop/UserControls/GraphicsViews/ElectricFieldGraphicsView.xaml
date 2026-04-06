@@ -35,6 +35,8 @@
         <StackPanel Grid.Column="0" Grid.Row="1" HorizontalAlignment="Center">
             <Label Content="Synthetic Data"/>
             <oxy:PlotView Model="{Binding SyntheticModel}" Height="250" Width="250"/>
+            <Button x:Name="SaveSyntheticAsPng" Content="Save as PNG" 
+                    Command="{Binding SyntheticToPng}"/>
         </StackPanel>
 
         
