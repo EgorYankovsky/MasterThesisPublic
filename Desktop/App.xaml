@@ -5,9 +5,11 @@
              xmlns:viewModel="clr-namespace:Desktop.ViewModels"
              xmlns:inputVMs="clr-namespace:Desktop.ViewModels.InputViewModels"
              xmlns:graphicsVMs="clr-namespace:Desktop.ViewModels.GraphicsViewModels"
+             xmlns:fieldVMs="clr-namespace:Desktop.ViewModels.FieldViewModels"
              xmlns:view="clr-namespace:Desktop.UserControls"
              xmlns:inputView="clr-namespace:Desktop.UserControls.InputViews"
              xmlns:graphicsView="clr-namespace:Desktop.UserControls.GraphicsViews"
+             xmlns:fieldView="clr-namespace:Desktop.UserControls.FieldViews"
              StartupUri="Views/MainWindow.xaml">
     <Application.Resources>
         <ResourceDictionary>
@@ -113,6 +115,17 @@
                 <graphicsView:MagneticFluxGraphicsView/>
             </DataTemplate>
             <!--End graphics view models-->
+
+            <!--Field view models-->
+            <DataTemplate DataType="{x:Type fieldVMs:ORZFieldViewModel}">
+                <fieldView:ORZFieldView/>
+            </DataTemplate>
+            
+            <DataTemplate DataType="{x:Type fieldVMs:OXYFieldViewModel}">
+                <fieldView:OXYFieldView/>
+            </DataTemplate>
+            <!--Enf field view models-->
+            
 
         </ResourceDictionary>
     </Application.Resources>

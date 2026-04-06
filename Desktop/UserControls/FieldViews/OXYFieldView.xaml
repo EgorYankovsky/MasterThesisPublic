@@ -5,8 +5,16 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:glWpf="clr-namespace:OpenTK.Wpf;assembly=GLWpfControl"
     xmlns:local="clr-namespace:Desktop.ViewModels"
+    xmlns:localInput="clr-namespace:Desktop.ViewModels.FieldViewModels"
     mc:Ignorable="d"
     d:DesignHeight="450" d:DesignWidth="800">
 
+    <UserControl.DataContext>
+        <localInput:OXYFieldViewModel/>
+    </UserControl.DataContext>
+
+    <Grid>
+        <Button Content="Press me" Height="550" Width="550"/>
+    </Grid>
 
 </UserControl>

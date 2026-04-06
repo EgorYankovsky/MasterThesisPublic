@@ -18,10 +18,20 @@
 
         <Border Grid.Row="0" Grid.Column="0" Background="#5D2A65">
             <StackPanel>
-                <Button x:Name="vb1" Style="{StaticResource VerticalButtonStyle}" Content="oRZ"/>
-                <Button x:Name="vb2" Style="{StaticResource VerticalButtonStyle}" Content="oXY"/>
+                <Button x:Name="vb1" Style="{StaticResource VerticalButtonStyle}" Content="oRZ"
+                        Command="{Binding ORZFieldViewCommand}"/>
+                <Button x:Name="vb2" Style="{StaticResource VerticalButtonStyle}" Content="oXY"
+                        Command="{Binding OXYFieldViewCommand}"/>
             </StackPanel>
         </Border>
+
+        <ContentControl Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="10"
+                        Content="{Binding CurrentView}">
+        </ContentControl>
+
+
 
     </Grid>
     
