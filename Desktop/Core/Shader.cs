@@ -16,7 +16,8 @@ public class Shader : IDisposable
 
     private int FragmentShader;
         
-    int Handle;
+    private int _handle;
+    public int Handle => _handle;
 
     private bool disposedValue = false;
 
@@ -33,7 +34,9 @@ public class Shader : IDisposable
         FragmentShader = GL.CreateShader(ShaderType.FragmentShader);
         GL.ShaderSource(FragmentShader, _fragmentShaderSource);
 
-        Handle = GL.CreateProgram();
+        Compile();
+
+        _handle = GL.CreateProgram();
 
         GL.AttachShader(Handle, VertexShader);
         GL.AttachShader(Handle, FragmentShader);
@@ -51,7 +54,6 @@ public class Shader : IDisposable
         GL.DetachShader(Handle, FragmentShader);
         GL.DeleteShader(FragmentShader);
         GL.DeleteShader(VertexShader);
-
     }
 
     private bool Compile()

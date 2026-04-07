@@ -40,4 +40,9 @@ public class OpenGLRenderingService : IRenderService
         }
         GL.End();
     }
+
+    public void OnUnload()
+    {
+        throw new NotImplementedException();
+    }
 }

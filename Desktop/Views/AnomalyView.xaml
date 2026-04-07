@@ -29,7 +29,8 @@
             <!--<glWpf:GLWpfControl x:Name="glControl" Ready="glControl_Ready" Render="glControl_Render"/>-->
             <glWpf:GLWpfControl x:Name="myOpenGlControl" 
                                 Ready="MyOpenGlControl_OnReady" 
-                                Render="MyOpenGlControl_OnRender"/>
+                                Render="MyOpenGlControl_OnRender"
+                                Unloaded="MyOpenGlControl_OnUnloaded"/>
         </Border>
 
 

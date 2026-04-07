@@ -7,6 +7,7 @@ using OpenTK.Windowing.GraphicsLibraryFramework;
 using System.Windows.Controls;
 using Desktop.Core.Interfaces;
 using Desktop.ViewModels;
+using System.Windows;
 
 namespace Desktop.Views;
 
@@ -28,8 +29,11 @@ public partial class AnomalyView : UserControl
             RenderContinuously = true,
         };
         myOpenGlControl.Start(settings);
+        myOpenGlControl.Unloaded += MyOpenGlControl_OnUnloaded;
     }
 
     private void MyOpenGlControl_OnReady() => _anomalyViewModel.RenderService.OnReady();    
     private void MyOpenGlControl_OnRender(TimeSpan delta) => _anomalyViewModel.RenderService.OnRender(delta);
+
+    private void MyOpenGlControl_OnUnloaded(object sender, RoutedEventArgs e) => _anomalyViewModel.RenderService.OnUnload();
 }

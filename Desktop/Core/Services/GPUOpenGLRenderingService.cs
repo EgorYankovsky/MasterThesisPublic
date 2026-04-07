@@ -49,4 +49,16 @@ public class GPUOpenGLRenderingService : IRenderService
         GL.BindVertexArray(_vertexArrayObject);
         GL.DrawArrays(PrimitiveType.Triangles, 0, 3);
     }
+
+    public void OnUnload()
+    {
+        GL.BindBuffer(BufferTarget.ArrayBuffer, 0);
+        GL.BindVertexArray(0);
+        GL.UseProgram(0);
+        // Delete all the resources.
+        GL.DeleteBuffer(_vertexBufferObject);
+        GL.DeleteVertexArray(_vertexArrayObject);
+        GL.DeleteProgram(_shader.Handle);
+        _shader.Dispose();
+    }
 }

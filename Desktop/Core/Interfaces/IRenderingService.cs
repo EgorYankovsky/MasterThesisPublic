@@ -4,4 +4,6 @@ public interface IRenderService
 {
     void OnReady();
     void OnRender(TimeSpan delta);
+
+    void OnUnload();
 }
