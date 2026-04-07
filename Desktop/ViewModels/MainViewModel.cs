@@ -28,7 +28,7 @@ public partial class MainViewModel : ObservableObject
         _currentView = InputVM;
     }
 
-    [RelayCommand] public void ToInputView() => CurrentView = FieldVM;
+    [RelayCommand] public void ToInputView() => CurrentView = InputVM;
     [RelayCommand] public void ToAnomalyView() => CurrentView = AnomalyVM; 
     [RelayCommand] public void ToGraphicsView() =>  CurrentView = GraphicsVM;
     [RelayCommand] public void ToFieldView() => CurrentView = FieldVM;
