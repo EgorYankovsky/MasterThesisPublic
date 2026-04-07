@@ -1,55 +1,32 @@
 using System.Windows.Input;
-using Desktop.Core;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Desktop.Core.Interfaces;
+using Desktop.Core.Services;
 using OxyPlot;
 using OxyPlot.Series;
 using OxyPlot.Wpf;
 
 namespace Desktop.ViewModels.GraphicsViewModels;
 
-public class ElectricFieldGraphicsViewModel : ObservableObject
+public partial class ElectricFieldGraphicsViewModel : ObservableObject
 {
+    private const string _mockFileName = "C:\\Users\\USER\\Desktop\\TestWPF\\TestPhoto.png";
 
-    private PlotModel _syntheticModel;
-    private PlotModel _realModel;
-    private PlotModel _syntheticRealModel;
+    private readonly ISaveService _saveService;
 
-    public PlotModel SyntheticModel
-    {
-        get => _syntheticModel;
-        private set
-        {
-            _syntheticModel = value;
-            OnPropertyChanged();    // ??? 
-        }
-    }
-
-    public PlotModel RealModel
-    {
-        get => _realModel;
-        private set
-        {
-            _realModel = value;
-            OnPropertyChanged();    // ??? 
-        }
-    }
-
-    public PlotModel SyntheticRealModel
-    {
-        get => _syntheticRealModel;
-        private set
-        {
-            _syntheticRealModel = value;
-            OnPropertyChanged();    // ??? 
-        }
-    }
-
-    public ICommand SyntheticToPng { get; set; }
+    [ObservableProperty] private PlotModel _syntheticModel;
+    [ObservableProperty] private PlotModel _realModel;
+    [ObservableProperty] private PlotModel _syntheticRealModel;
 
     public IList<DataPoint> SyntheticPoints { get; private set; }
     public IList<DataPoint> RealPoints { get; private set; }
     
-    public ElectricFieldGraphicsViewModel()
+    public ElectricFieldGraphicsViewModel(/*ISaveService saveService*/)
     {
+        //_saveService = saveService;
+        _saveService = new PngSaveService();
+
         _syntheticModel = new PlotModel 
         {   
             Title = "Synthetic data. ",
@@ -64,7 +41,14 @@ public class ElectricFieldGraphicsViewModel : ObservableObject
         
         RealPoints = [ new(0, 4.1), new(10, 12.3), new(20, 15.1),
                             new(30, 15.4), new(40, 11.3), new(50, 12.1)];
-        
+
+        MockInit();
+    }
+
+    [RelayCommand] private void SyntheticToPng() => _saveService.Save(SyntheticModel, _mockFileName);
+
+    private void MockInit()
+    {
         var syntheticSeries = new LineSeries
         {
             Title = "Synthetic series.",
@@ -110,18 +94,10 @@ public class ElectricFieldGraphicsViewModel : ObservableObject
             realSeriesCopy.Points.Add(point);
         }
 
-        _syntheticModel.Series.Add(syntheticSeries);
-        _realModel.Series.Add(realSeries);
+        SyntheticModel.Series.Add(syntheticSeries);
+        RealModel.Series.Add(realSeries);
  
-        _syntheticRealModel.Series.Add(syntheticSeriesCopy);
-        _syntheticRealModel.Series.Add(realSeriesCopy);
-
-        SyntheticToPng = new RelayCommand(o =>
-        {
-            string fileName = "C:\\Users\\USER\\Desktop\\TestWPF\\TestPhoto.png";
-            var pngExporter = new PngExporter { Width = 600, Height = 400 };
-            pngExporter.ExportToFile(_syntheticModel, fileName);
-
-        }); 
+        SyntheticRealModel.Series.Add(syntheticSeriesCopy);
+        SyntheticRealModel.Series.Add(realSeriesCopy);
     }
 }

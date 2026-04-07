@@ -1,28 +1,23 @@
-using Desktop.Core;
+using CommunityToolkit.Mvvm.ComponentModel;
 using OxyPlot;
 using OxyPlot.Axes;
 using OxyPlot.Series;
 
 namespace Desktop.ViewModels.FieldViewModels;
 
-public class ORZFieldViewModel : ObservableObject
+public partial class ORZFieldViewModel : ObservableObject
 {
-    private PlotModel _plotModel;
-
-    public PlotModel PlotModel
-    {
-        get => _plotModel;
-        set
-        {
-            _plotModel = value;
-            OnPropertyChanged();
-        }
-    }
+    [ObservableProperty] private PlotModel? _plotModel;
 
     public ORZFieldViewModel()
     {
-        _plotModel = new PlotModel {Title = "Heat"};
-        _plotModel.Axes.Add(new LinearColorAxis { Palette = OxyPalettes.Rainbow(100)});
+        MockInit();
+    }
+
+    private void MockInit()
+    {
+        PlotModel = new PlotModel {Title = "Heat"};
+        PlotModel.Axes.Add(new LinearColorAxis { Palette = OxyPalettes.Rainbow(100)});
 
         var singleData = new double[100];
         for (int x = 0; x < 100; ++x)
@@ -50,6 +45,6 @@ public class ORZFieldViewModel : ObservableObject
             RenderMethod = HeatMapRenderMethod.Bitmap,
             Data = data
         };
-        _plotModel.Series.Add(heatMapSeries);
+        PlotModel.Series.Add(heatMapSeries);
     }
 }

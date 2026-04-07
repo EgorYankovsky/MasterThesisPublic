@@ -1,18 +1,12 @@
-using Desktop.Core;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Desktop.Core.Services;
 
 namespace Desktop.ViewModels;
 
-public class MainViewModel : ObservableObject
+
+public partial class MainViewModel : ObservableObject
 {
-    public RelayCommand AnomalyViewCommand { get; set; }
-        
-    public RelayCommand InputViewCommand { get; set; }
-
-    public RelayCommand GraphicsViewCommand { get; set; }
-
-    public RelayCommand FieldViewCommand { get; set; }
-
-
     public AnomalyViewModel AnomalyVM { get; set; }
 
     public FieldViewModel FieldVM { get; set; }
@@ -21,45 +15,21 @@ public class MainViewModel : ObservableObject
 
     public InputViewModel InputVM { get; set; }
 
-
-    private object _currentView;
-    public object CurrentView
-    {
-        get => _currentView;
-        set
-        {
-            _currentView = value;
-            OnPropertyChanged();
-        }
-    }
+    [ObservableProperty] private object _currentView;
 
     public MainViewModel()
     {
+        //AnomalyVM = new AnomalyViewModel(new OpenGLRenderingService());
         AnomalyVM = new AnomalyViewModel();
         FieldVM = new FieldViewModel();
         GraphicsVM = new GraphicsViewModel();
         InputVM = new InputViewModel();
 
         _currentView = InputVM;
-
-        AnomalyViewCommand = new RelayCommand(o =>
-        {
-            CurrentView = AnomalyVM;
-        });
-
-        FieldViewCommand = new RelayCommand(o =>
-        {
-            CurrentView = FieldVM;
-        });
-
-        GraphicsViewCommand = new RelayCommand(o =>
-        {
-            CurrentView = GraphicsVM;
-        });
-
-        InputViewCommand = new RelayCommand(o =>
-        {
-            CurrentView = InputVM;
-        });
     }
+
+    [RelayCommand] public void ToInputView() => CurrentView = FieldVM;
+    [RelayCommand] public void ToAnomalyView() => CurrentView = AnomalyVM; 
+    [RelayCommand] public void ToGraphicsView() =>  CurrentView = GraphicsVM;
+    [RelayCommand] public void ToFieldView() => CurrentView = FieldVM;
 }

@@ -4,14 +4,16 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:viewModel="clr-namespace:Desktop.ViewModels"
-        xmlns:view="clr-namespace:Desktop.UserControls"
+        xmlns:view="clr-namespace:Desktop.Views"
         xmlns:local="clr-namespace:Desktop"
         mc:Ignorable="d"
         Title="MainWindow" Height="900" Width="1600">
         
+
     <Window.DataContext>
         <viewModel:MainViewModel/>
     </Window.DataContext>
+
 
     <Border Background="#76316D">
         <Grid Name="MainGrid" ShowGridLines="True">
@@ -30,13 +32,13 @@
             <Border Grid.Row="0" Grid.Column="0" Background="#47165B">
                 <StackPanel Orientation="Horizontal">
                     <Button x:Name="b0" Style="{StaticResource HorizontalButtonStyle}" Content="Input"
-                            Command="{Binding InputViewCommand}"/>
+                            Command="{Binding ToInputViewCommand}"/>
                     <Button x:Name="b1" Style="{StaticResource HorizontalButtonStyle}" Content="Graphics"
-                            Command="{Binding GraphicsViewCommand}"/>
+                            Command="{Binding ToGraphicsViewCommand}"/>
                     <Button x:Name="b2" Style="{StaticResource HorizontalButtonStyle}" Content="Field"
-                            Command="{Binding FieldViewCommand}"/>
+                            Command="{Binding ToFieldViewCommand}"/>
                     <Button x:Name="b3" Style="{StaticResource HorizontalButtonStyle}" Content="Anomaly"
-                            Command="{Binding AnomalyViewCommand}"/>
+                            Command="{Binding ToAnomalyViewCommand}"/>
                 </StackPanel>
             </Border>
 

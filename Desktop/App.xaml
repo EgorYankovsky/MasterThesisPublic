@@ -2,15 +2,15 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:Desktop"
+             xmlns:view="clr-namespace:Desktop.Views"
+             xmlns:inputView="clr-namespace:Desktop.Views.InputViews"
+             xmlns:graphicsView="clr-namespace:Desktop.Views.GraphicsViews"
+             xmlns:fieldView="clr-namespace:Desktop.Views.FieldViews"
              xmlns:viewModel="clr-namespace:Desktop.ViewModels"
              xmlns:inputVMs="clr-namespace:Desktop.ViewModels.InputViewModels"
              xmlns:graphicsVMs="clr-namespace:Desktop.ViewModels.GraphicsViewModels"
-             xmlns:fieldVMs="clr-namespace:Desktop.ViewModels.FieldViewModels"
-             xmlns:view="clr-namespace:Desktop.UserControls"
-             xmlns:inputView="clr-namespace:Desktop.UserControls.InputViews"
-             xmlns:graphicsView="clr-namespace:Desktop.UserControls.GraphicsViews"
-             xmlns:fieldView="clr-namespace:Desktop.UserControls.FieldViews"
-             StartupUri="Views/MainWindow.xaml">
+             xmlns:fieldVMs="clr-namespace:Desktop.ViewModels.FieldViewModels">
+
     <Application.Resources>
         <ResourceDictionary>
 

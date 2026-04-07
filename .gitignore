@@ -57,3 +57,4 @@ NumericalSolversTestNew.cpp
 **/TEstSpline/**
 **/Data/Output/TestMeasures/receiver*.txt
 **/obj/**
+**/Legacy/**

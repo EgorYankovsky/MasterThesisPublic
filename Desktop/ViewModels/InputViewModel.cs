@@ -1,37 +1,27 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Desktop.Core;
+using Desktop.Core.Interfaces;
 using Desktop.ViewModels.InputViewModels;
 
 namespace Desktop.ViewModels;
 
-public class InputViewModel : ObservableObject
+public partial class InputViewModel : ObservableObject
 {
-    public RelayCommand SyntheticViewCommand { get; set; }
-    public RelayCommand InitialViewCommand { get; set; }
+    //private readonly INavigationService _navigationService;
 
     public SyntheticInputViewModel SyntheticInputViewModel { get; set; }
     public InitialInputViewModel InitialInputViewModel { get; set; }
 
-
-    private object _currentView;
-
-    public object CurrentView
-    {
-        get => _currentView;
-        set
-        {
-            _currentView = value;
-            OnPropertyChanged();
-        }
-    }
+    [ObservableProperty] private object _currentView;
 
     public InputViewModel()
     {
         SyntheticInputViewModel = new SyntheticInputViewModel();
         InitialInputViewModel = new InitialInputViewModel();
-
-        SyntheticViewCommand = new RelayCommand(o => {CurrentView = SyntheticInputViewModel;});
-        InitialViewCommand = new RelayCommand(o => {CurrentView = InitialInputViewModel;});
-
         _currentView = SyntheticInputViewModel;
     }
+
+    [RelayCommand] private void ToSytheticView() => CurrentView = SyntheticInputViewModel;
+    [RelayCommand] private void ToInitialView() => CurrentView = InitialInputViewModel;
 }

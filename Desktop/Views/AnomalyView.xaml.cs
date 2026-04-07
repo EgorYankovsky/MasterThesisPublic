@@ -1,0 +1,35 @@
+using OpenTK.Graphics.OpenGL;
+//using OpenTK.Graphics.OpenGL4;
+using OpenTK.Windowing.Common;
+using OpenTK.Wpf;
+using OpenTK.Windowing.Desktop;
+using OpenTK.Windowing.GraphicsLibraryFramework;
+using System.Windows.Controls;
+using Desktop.Core.Interfaces;
+using Desktop.ViewModels;
+
+namespace Desktop.Views;
+
+public partial class AnomalyView : UserControl
+{
+
+    private AnomalyViewModel _anomalyViewModel;
+
+    public AnomalyView(/*AnomalyViewModel anomalyViewModel*/)
+    {
+        InitializeComponent();
+        
+        //_anomalyViewModel = anomalyViewModel;
+        _anomalyViewModel = new AnomalyViewModel();
+        var settings = new GLWpfControlSettings
+        {
+            MajorVersion = 3,
+            MinorVersion = 3,
+            RenderContinuously = true,
+        };
+        myOpenGlControl.Start(settings);
+    }
+
+    private void MyOpenGlControl_OnReady() => _anomalyViewModel.RenderService.OnReady();    
+    private void MyOpenGlControl_OnRender(TimeSpan delta) => _anomalyViewModel.RenderService.OnRender(delta);
+}

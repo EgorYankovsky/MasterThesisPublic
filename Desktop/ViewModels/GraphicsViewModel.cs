@@ -1,42 +1,29 @@
-using System.Collections.ObjectModel;
-using Desktop.Core;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using Desktop.Core.Services;
 using Desktop.ViewModels.GraphicsViewModels;
 
 namespace Desktop.ViewModels;
 
-public class GraphicsViewModel : ObservableObject
+public partial class GraphicsViewModel : ObservableObject
 {
-    public RelayCommand ElectricFieldViewCommand { get; set; }
-    public RelayCommand EMFViewCommand { get; set; }
-    public RelayCommand MagneticFluxViewCommand { get; set; }
-
     public ElectricFieldGraphicsViewModel ElectricFieldGraphicsViewModel;
     public EMFGraphicsViewModel EMFGraphicsViewModel;
     public MagneticFluxGraphicsViewModel MagneticFluxGraphicsViewModel;
 
-    private object? _currentView;
-
-    public object? CurrentView
-    {
-        get => _currentView;
-        set
-        {
-            _currentView = value;
-            OnPropertyChanged();
-        }
-    }
+    [ObservableProperty] private object _currentView;
 
     public GraphicsViewModel()
     {
-        ElectricFieldGraphicsViewModel = new();
+        //ElectricFieldGraphicsViewModel = new(new PngSaveService()); // Very bad, but mock.
+        ElectricFieldGraphicsViewModel = new(); // Very bad, but mock.
         EMFGraphicsViewModel = new();
         MagneticFluxGraphicsViewModel = new();
-
         _currentView = ElectricFieldGraphicsViewModel;
-
-        ElectricFieldViewCommand = new RelayCommand(o => { CurrentView = ElectricFieldGraphicsViewModel; });
-        EMFViewCommand = new RelayCommand(o => { CurrentView = EMFGraphicsViewModel; });
-        MagneticFluxViewCommand = new RelayCommand(o => { CurrentView = MagneticFluxGraphicsViewModel; });
-
     }
+
+    [RelayCommand] private void ToElectricFieldView() => CurrentView = ElectricFieldGraphicsViewModel;
+    [RelayCommand] private void ToEMFView() => CurrentView = EMFGraphicsViewModel;
+    [RelayCommand] private void ToMagneticFluxView() => CurrentView = MagneticFluxGraphicsViewModel;
+
 }
