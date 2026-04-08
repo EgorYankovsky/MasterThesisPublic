@@ -1,9 +1,9 @@
 using Desktop.Core.Interfaces;
 using OpenTK.Graphics.OpenGL;
 
-namespace Desktop.Core.Shapes;
+namespace Desktop.Core.Primitives;
 
-public class Quad : IShape
+public class Quad : IPrimitive
 {
     private const int _coordinatesAmount = 12; 
 
@@ -19,6 +19,9 @@ public class Quad : IShape
         if (vertices.Length != _coordinatesAmount) return new Quad([]);
         return new Quad(vertices);
     }
+
+    public uint[] GetIndexes() => [0, 1, 3, 
+                                   1, 2, 3];
 
     public PrimitiveType GetPrimitiveType() => PrimitiveType.Lines;
 

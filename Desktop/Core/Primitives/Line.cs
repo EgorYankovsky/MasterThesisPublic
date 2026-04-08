@@ -1,9 +1,9 @@
 using Desktop.Core.Interfaces;
 using OpenTK.Graphics.OpenGL;
 
-namespace Desktop.Core.Shapes;
+namespace Desktop.Core.Primitives;
 
-public class Line : IShape
+public class Line : IPrimitive
 {
     private const int _coordinatesAmount = 6; 
 
@@ -19,6 +19,8 @@ public class Line : IShape
         if (vertices.Length != _coordinatesAmount) return new Line([]);
         return new Line(vertices);
     }
+
+    public uint[] GetIndexes() => [];
 
     public PrimitiveType GetPrimitiveType() => PrimitiveType.Lines;
 

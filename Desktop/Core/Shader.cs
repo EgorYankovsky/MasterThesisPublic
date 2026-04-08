@@ -1,10 +1,11 @@
 using System.IO;
+using Desktop.Core.Interfaces;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
 
 namespace Desktop.Core;
 
-public class Shader : IDisposable
+public class Shader : IDisposable, IShader
 {
     public readonly int Handle;
 
@@ -66,7 +67,7 @@ public class Shader : IDisposable
         }
     }
 
-    private bool Compile()
+    public bool Compile()
     {
         GL.CompileShader(VertexShader);
         GL.GetShader(VertexShader, ShaderParameter.CompileStatus, out int successV);

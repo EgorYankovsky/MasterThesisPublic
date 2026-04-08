@@ -1,9 +1,9 @@
 using Desktop.Core.Interfaces;
 using OpenTK.Graphics.OpenGL;
 
-namespace Desktop.Core.Shapes;
+namespace Desktop.Core.Primitives;
 
-public class Point : IShape
+public class Point : IPrimitive
 {
     private const int _coordinatesAmount = 3; 
 
@@ -19,6 +19,8 @@ public class Point : IShape
         if (vertices.Length != _coordinatesAmount) return new Point([]);
         return new Point(vertices);
     }
+
+    public uint[] GetIndexes() => [];
 
     public PrimitiveType GetPrimitiveType() => PrimitiveType.Points;
 

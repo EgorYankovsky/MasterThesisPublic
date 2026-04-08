@@ -1,6 +1,6 @@
 using System.IO;
 using Desktop.Core.Interfaces;
-using Desktop.Core.Shapes;
+using Desktop.Core.Primitives;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
 using OpenTK.Wpf;
@@ -12,6 +12,8 @@ public class GPUOpenGLRenderingService : IRenderService
     private const string _vertexSource = "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\Desktop\\Core\\Shaders\\shader.vert";
     private const string _fragmentSource = "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\Desktop\\Core\\Shaders\\shader.frag";
 
+    private readonly (float r, float g, float b, float a) _backGround = (0.2f, 0.3f, 0.3f, 1.0f);
+
     private int _elementBufferObject;
 
     private int _vertexBufferObject;
@@ -20,52 +22,97 @@ public class GPUOpenGLRenderingService : IRenderService
 
     private float _time = 0.0F;
 
-    private uint[] _indices = 
-    [
-        0, 1, 3,
-        1, 2, 3
-    ];
-
     private float[]? _vertices;
 
-    private float[] _verticesColor =
-    [
-        // positions        // colors
-        0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,   // bottom right
-       -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,   // bottom left
-        0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f    // top 
-    ];
+    private uint[]? _indices;
+
+
+    //private float[] _verticesColor =
+    //[
+    //    // positions        // colors
+    //    0.5f, -0.5f, 0.0f,  1.0f, 0.0f, 0.0f,   // bottom right
+    //   -0.5f, -0.5f, 0.0f,  0.0f, 1.0f, 0.0f,   // bottom left
+    //    0.0f,  0.5f, 0.0f,  0.0f, 0.0f, 1.0f    // top 
+    //];
 
     private Shader? _shader;
 
+    private static void InitShapes(List<IPrimitive> shapes)
+    {
+        // Point.
+        //shapes.Add(Point.Create([0.2f, 0.3f, 0.5f]));
+
+
+        // Line.
+        //shapes.Add(Line.Create([-0.2f, -0.3f, -0.5f,
+        //                         0.1f,  0.2f,  0.4f]));
+
+        // Triangle.
+
+        // Polygon.
+
+        // Quad
+        shapes.Add(Quad.Create([ 0.25f, -0.75f, 0.0f, 
+                                 0.75f, -0.75f, 0.0f,
+                                 0.75f, -0.25f, 0.0f,
+                                 0.25f, -0.25f, 0.0f]));
+
+        shapes.Add(Quad.Create([ 0.25f, 0.25f, 0.0f, 
+                                 0.75f, 0.25f, 0.0f,
+                                 0.75f, 0.75f, 0.0f,
+                                 0.25f, 0.75f, 0.0f]));
+        // Quad
+        //shapes.Add(Quad.Create([-0.75f,  0.25f, 0.0f, 
+        //                        -0.25f,  0.25f, 0.0f,
+        //                        -0.25f,  0.75f, 0.0f,
+        //                        -0.75f,  0.75f, 0.0f]));
+
+        shapes.Add(Triangle.Create([-0.5f,  0.25f, 0.0f,
+                                    -0.25f, 0.75f, 0.0f,
+                                    -0.75f, 0.75f, 0.0f]));
+
+    }
+
     public void OnReady()
     {
-        //uint[] indices = 
-        //[
-        //    0, 1, 3,
-        //    1, 2, 3
-        //];
+        // Init test shapes.
+        List<IPrimitive> shapes = [];
+        InitShapes(shapes);
 
+        // Fill background color.
+        GL.ClearColor(_backGround.r, _backGround.g, _backGround.b, _backGround.a);
+        uint index = 0;
+        List<float> verticesList = [];
+        List<uint> indexesList = [];
+        foreach (var shape in shapes)
+        {
+            var shapeVrts = shape.GetVertices();
+            var shapeIndc = shape.GetIndexes();
+            verticesList.AddRange(shapeVrts);
+            Array.ForEach(shapeIndc, item => indexesList.Add(index + item));
+            index = indexesList.Max() + 1;
+            //indexesList.AddRange(shapeIndc);
+        }
 
-        float[] vrts = [-0.5f, -0.5f, 0.0f, 
-                         0.5f, -0.5f, 0.0f,
-                         0.5f,  0.5f, 0.0f,
-                        -0.5f,  0.5f, 0.0f];
+        _vertices = [.. verticesList];
+        _indices = [.. indexesList];
+
+        //float[] vrts = [-0.5f, -0.5f, 0.0f, 
+        //                 0.5f, -0.5f, 0.0f,
+        //                 0.5f,  0.5f, 0.0f,
+        //                -0.5f,  0.5f, 0.0f];
         //var trngl = Triangle.Create(vrts);
         //_vertices = trngl.GetVertices();
 
 
-        GL.ClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         _vertexBufferObject = GL.GenBuffer();
         GL.BindBuffer(BufferTarget.ArrayBuffer, _vertexBufferObject);
-        //GL.BufferData(BufferTarget.ArrayBuffer, _vertices.Length * sizeof(float), _vertices, BufferUsageHint.StaticDraw);
-        GL.BufferData(BufferTarget.ArrayBuffer, vrts.Length * sizeof(float), vrts, BufferUsageHint.StaticDraw);
-        //GL.BufferData(BufferTarget.ArrayBuffer, _verticesColor.Length * sizeof(float), _verticesColor, BufferUsageHint.StaticDraw);
+        GL.BufferData(BufferTarget.ArrayBuffer, _vertices.Length * sizeof(float), _vertices, 
+                      BufferUsageHint.StaticDraw);
+
 
         _vertexArrayObject = GL.GenVertexArray();
         GL.BindVertexArray(_vertexArrayObject);
-
-
         GL.VertexAttribPointer(0, 3, VertexAttribPointerType.Float, false, 3 * sizeof(float), 0);
         GL.EnableVertexAttribArray(0);
 
@@ -83,15 +130,14 @@ public class GPUOpenGLRenderingService : IRenderService
     {
         GL.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
 
-        var transform = Matrix4.Identity;
-
-        transform *= Matrix4.CreateRotationZ(MathHelper.DegreesToRadians(25.0f));
-        transform *= Matrix4.CreateScale(1.1f);
-        transform *= Matrix4.CreateTranslation(0.1f, 0.1f, 0.1f);
+        //var transform = Matrix4.Identity;
+        //transform *= Matrix4.CreateRotationX(MathHelper.DegreesToRadians(45.0f));
+        //transform *= Matrix4.CreateScale(1.1f);
+        //transform *= Matrix4.CreateTranslation(0.1f, 0.1f, 0.1f);
 
         _shader!.Use();
 
-        _shader.SetMatrix4("transform", transform);
+        //_shader.SetMatrix4("transform", transform);
 
         _time += 5e-2f;
         float green = 0.5F * MathF.Sin(_time) + 0.5F;
@@ -99,14 +145,12 @@ public class GPUOpenGLRenderingService : IRenderService
         //float v = 0.5F * MathF.Cos(_time) + 0.5F;
         float red = MathF.Max(MathF.Sin(0.75f * _time), MathF.Max(MathF.Cos(0.75f * _time), s));
         
-        
-        
-        int vertexColorLocation = GL.GetUniformLocation(_shader.Handle, "ourColor");
+        int vertexColorLocation = GL.GetUniformLocation(_shader.Handle, "quadColor");
         GL.Uniform4(vertexColorLocation, red, 0.0f, 0.0f, 1.0f);
 
         GL.BindVertexArray(_vertexArrayObject);
         //GL.DrawArrays(PrimitiveType.Triangles, 0, 3);
-        GL.DrawElements(PrimitiveType.Triangles, _indices.Length, DrawElementsType.UnsignedInt, 0);
+        GL.DrawElements(PrimitiveType.Triangles, _indices!.Length, DrawElementsType.UnsignedInt, 0);
     }
 
     public void OnUnload()
@@ -117,7 +161,7 @@ public class GPUOpenGLRenderingService : IRenderService
         // Delete all the resources.
         GL.DeleteBuffer(_vertexBufferObject);
         GL.DeleteVertexArray(_vertexArrayObject);
-        GL.DeleteProgram(_shader.Handle);
+        GL.DeleteProgram(_shader!.Handle);
         _shader.Dispose();
     }
 }
