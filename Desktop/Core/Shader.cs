@@ -1,13 +1,14 @@
 using System.IO;
 using OpenTK.Graphics.OpenGL;
+using OpenTK.Mathematics;
 
 namespace Desktop.Core;
 
 public class Shader : IDisposable
 {
-    private readonly string _vertexPath;
-    private readonly string _fragmentPath;
+    public readonly int Handle;
 
+    private readonly Dictionary<string, int> _uniformLocations;
 
     private string _vertexShaderSource;
     private string _fragmentShaderSource;
@@ -16,27 +17,24 @@ public class Shader : IDisposable
 
     private int FragmentShader;
         
-    private int _handle;
-    public int Handle => _handle;
-
     private bool disposedValue = false;
 
 
     public Shader(string vertexPath, string fragmentPath)
     {
-        _vertexPath = vertexPath;
-        _fragmentPath = fragmentPath;
-        _vertexShaderSource = File.ReadAllText(_vertexPath);
-        _fragmentShaderSource = File.ReadAllText(_fragmentPath);
+        // Read shaders.
+        _vertexShaderSource = File.ReadAllText(vertexPath);
+        _fragmentShaderSource = File.ReadAllText(fragmentPath);
+        
+        // Bind vertex shader and GLSL code.
         VertexShader = GL.CreateShader(ShaderType.VertexShader);
         GL.ShaderSource(VertexShader, _vertexShaderSource);
-        _fragmentShaderSource = File.ReadAllText(_fragmentPath);
         FragmentShader = GL.CreateShader(ShaderType.FragmentShader);
         GL.ShaderSource(FragmentShader, _fragmentShaderSource);
 
         Compile();
 
-        _handle = GL.CreateProgram();
+        Handle = GL.CreateProgram();
 
         GL.AttachShader(Handle, VertexShader);
         GL.AttachShader(Handle, FragmentShader);
@@ -50,10 +48,22 @@ public class Shader : IDisposable
             Console.WriteLine(infoLog);
         }
         
+        // Detach shaders, because they've binded.
         GL.DetachShader(Handle, VertexShader);
         GL.DetachShader(Handle, FragmentShader);
         GL.DeleteShader(FragmentShader);
         GL.DeleteShader(VertexShader);
+
+        // Get all uniform variables in shader.
+        GL.GetProgram(Handle, GetProgramParameterName.ActiveUniforms, out var numberOfUniforms);
+        _uniformLocations = [];
+
+        for (int i = 0; i < numberOfUniforms; ++i)
+        {
+            var key = GL.GetActiveUniform(Handle, i, out _, out _);
+            var location = GL.GetUniformLocation(Handle, key);
+            _uniformLocations.Add(key, location);
+        }
     }
 
     private bool Compile()
@@ -77,9 +87,46 @@ public class Shader : IDisposable
         return successF * successV == 1;
     }
 
+    private static void LinkProgram(int program)
+    {
+        GL.LinkProgram(program);
+        GL.GetProgram(program, GetProgramParameterName.LinkStatus, out var code);
+        if (code != (int)All.True)
+        {
+            throw new Exception($"Error occurred whilst linking Program({program})");
+        }
+    }
+
     public void Use()
     {
         GL.UseProgram(Handle);
+    }
+
+    public int GetAttribLocation(string attribName) => GL.GetAttribLocation(Handle, attribName);
+
+
+    public void SetInt(string name, int data)
+    {
+        GL.UseProgram(Handle);
+        GL.Uniform1(_uniformLocations[name], data);
+    }
+
+    public void SetFloat(string name, float data)
+    {
+        GL.UseProgram(Handle);
+        GL.Uniform1(_uniformLocations[name], data);
+    }
+
+    public void SetMatrix4(string name, Matrix4 data)
+    {
+        GL.UseProgram(Handle);
+        GL.UniformMatrix4(_uniformLocations[name], true, ref data);
+    }
+
+    public void SetVector3(string name, Vector3 data)
+    {
+        GL.UseProgram(Handle);
+        GL.Uniform3(_uniformLocations[name], data);
     }
 
     protected virtual void Dispose(bool disposing)
