@@ -158,6 +158,11 @@ public class GroundRock : IShape
         throw new NotImplementedException();
     }
 
+    public void Unload()
+    {
+        throw new NotImplementedException();
+    }
+
     public void UseShader()
     {
         throw new NotImplementedException();

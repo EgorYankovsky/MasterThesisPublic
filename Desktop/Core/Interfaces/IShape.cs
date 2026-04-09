@@ -7,6 +7,7 @@ public interface IShape
     void UseShader(int vao, int vbo);
     void Render();
     void Ready();
+    void Unload();
     int ShaderHandler();
     float[] GetVertices();
     uint[] GetIndexes();

@@ -13,4 +13,5 @@ public interface IShader
     void SetVector3(string name, Vector3 data);
     void Dispose();
     int Handle();
+    int GetAttribLocation(string attribName);
 }

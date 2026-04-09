@@ -43,4 +43,9 @@ public class Anomaly : IShape
     {
         throw new NotImplementedException();
     }
+
+    public void Unload()
+    {
+        throw new NotImplementedException();
+    }
 }
