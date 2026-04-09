@@ -3,9 +3,9 @@ using Desktop.Core.Interfaces;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
 
-namespace Desktop.Core;
+namespace Desktop.Core.Shaders;
 
-public class Shader : IDisposable, IShader
+public class StaticShader : IDisposable, IShader
 {
     public readonly int Handle;
 
@@ -21,7 +21,7 @@ public class Shader : IDisposable, IShader
     private bool disposedValue = false;
 
 
-    public Shader(string vertexPath, string fragmentPath)
+    public StaticShader(string vertexPath, string fragmentPath)
     {
         // Read shaders.
         _vertexShaderSource = File.ReadAllText(vertexPath);
@@ -98,9 +98,16 @@ public class Shader : IDisposable, IShader
         }
     }
 
+    [Obsolete("Use with vao, vbo instead.")]
     public void Use()
     {
         GL.UseProgram(Handle);
+    }
+
+    public void Use(int vao, int vbo)
+    {
+        GL.UseProgram(Handle);
+        GL.BindVertexArray(vao);
     }
 
     public int GetAttribLocation(string attribName) => GL.GetAttribLocation(Handle, attribName);
@@ -145,7 +152,9 @@ public class Shader : IDisposable, IShader
         GC.SuppressFinalize(this);
     }
 
-    ~Shader()
+    int IShader.Handle() => Handle;
+
+    ~StaticShader()
     {
          if (disposedValue == false)
         {

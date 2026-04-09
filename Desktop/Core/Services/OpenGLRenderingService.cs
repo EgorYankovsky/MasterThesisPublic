@@ -1,5 +1,5 @@
 using Desktop.Core.Interfaces;
-using Desktop.Core.Shapes;
+using Desktop.Core.Primitives;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Wpf;
 

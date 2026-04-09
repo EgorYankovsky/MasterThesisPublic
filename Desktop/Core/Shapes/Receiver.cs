@@ -4,7 +4,17 @@ namespace Desktop.Core.Shapes;
 
 public class Receiver : IShape
 {
-    public void BindShader(Shader shader)
+    public void BindShader(IShader shader)
+    {
+        throw new NotImplementedException();
+    }
+
+    public uint[] GetIndexes()
+    {
+        throw new NotImplementedException();
+    }
+
+    public float[] GetVertices()
     {
         throw new NotImplementedException();
     }
@@ -19,7 +29,17 @@ public class Receiver : IShape
         throw new NotImplementedException();
     }
 
+    public int ShaderHandler()
+    {
+        throw new NotImplementedException();
+    }
+
     public void UseShader()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void UseShader(int vao, int vbo)
     {
         throw new NotImplementedException();
     }
