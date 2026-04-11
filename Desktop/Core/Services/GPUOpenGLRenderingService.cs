@@ -1,4 +1,5 @@
 using System.IO;
+using System.Windows.Input;
 using Desktop.Core.Interfaces;
 using Desktop.Core.Primitives;
 using Desktop.Core.Shaders;
@@ -12,6 +13,10 @@ namespace Desktop.Core.Services;
 public class GPUOpenGLRenderingService : IRenderService
 {
 
+    private float _x = 0.0f;
+    private float _y = 0.0f;
+    private float _z = -3.0f;
+
     private List<IShape>? _shapes;
 
     private const string _vertexStaticSource = "D:\\CodeRepos\\Maga_dir\\dissert\\MastersThesis\\Desktop\\Core\\Shaders\\static\\staticShader.vert";
@@ -23,23 +28,39 @@ public class GPUOpenGLRenderingService : IRenderService
 
     private StaticShader? _staticShader;
     private DynamicShader? _dynamicShader;
+    private GroundRockShader? _rockShader;
+
+    private Matrix4 _view;
+    private Matrix4 _projection;
 
     private void InitShapes(List<IShape> shapes)
     {
         _staticShader = new StaticShader(_vertexStaticSource, _fragmentStaticSource);
         _dynamicShader = new DynamicShader(_vertexDynamicSource, _fragmentDynamicSource);
+        _rockShader = new GroundRockShader([0.9f, 0.4f, 0.5f]);
 
+        //shapes.Add(GroundRock.Create(_rockShader, [-1.0f, -1.0f, -1.0f, 
+        //                                            1.0f,  1.0f,  1.0f]));
+
+        
         // Quad
-        shapes.Add(MockQuad.Create(_dynamicShader, 
+        //shapes.Add(MockQuad.Create(_dynamicShader, 
+        //                           [0.25f, -0.75f, 0.0f, 
+        //                            0.75f, -0.75f, 0.0f,
+        //                            0.75f, -0.25f, 0.0f,
+        //                            0.25f, -0.25f, 0.0f]));
+        
+        shapes.Add(MockQuad.Create(_rockShader, 
                                    [0.25f, -0.75f, 0.0f, 
                                     0.75f, -0.75f, 0.0f,
                                     0.75f, -0.25f, 0.0f,
                                     0.25f, -0.25f, 0.0f]));
 
-        shapes.Add(MockTriangle.Create(_staticShader,
-                                    [-0.5f,  0.25f, 0.0f,
-                                    -0.25f, 0.75f, 0.0f,
-                                    -0.75f, 0.75f, 0.0f]));
+        //shapes.Add(MockTriangle.Create(_staticShader,
+        //                            [-0.5f,  0.25f, 0.0f,
+        //                            -0.25f, 0.75f, 0.0f,
+        //                            -0.75f, 0.75f, 0.0f]));
+        
     }
 
     public void OnReady()
@@ -51,6 +72,8 @@ public class GPUOpenGLRenderingService : IRenderService
         {
             shape.Ready();
         }
+        _view = Matrix4.CreateTranslation(_x, _y, _z);
+        _projection = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(45f), 800 / (float) 450, 0.1f, 100.0f);
     }
 
     public void OnRender(TimeSpan delta)
@@ -60,6 +83,12 @@ public class GPUOpenGLRenderingService : IRenderService
         {
             shape.Render();
         }
+
+        var model = Matrix4.Identity * Matrix4.CreateRotationX((float)MathHelper.DegreesToRadians(50.0f));
+
+        _rockShader!.SetMatrix4("model", model);
+        _rockShader.SetMatrix4("view", _view);
+        _rockShader.SetMatrix4("projection", _projection);
     }
 
     public void OnUnload()
@@ -76,5 +105,47 @@ public class GPUOpenGLRenderingService : IRenderService
         GL.DeleteProgram(_dynamicShader!.Handle());
         _staticShader.Dispose();
         _dynamicShader.Dispose();
+    }
+
+    public void OnKeyDown(object sender, KeyEventArgs args)
+    {
+        Console.WriteLine($"Pressed {args.Key}");
+        if (args.Key == Key.W)
+        {
+            _x += 0.01f;
+        }
+        if (args.Key == Key.S)
+        {
+            _x -= 0.01f;            
+        }
+        if (args.Key == Key.A)
+        {
+            _y += 0.01f;
+        }
+        if (args.Key == Key.D)
+        {
+            _y -= 0.01f;            
+        }
+    }
+
+    public void OnKeyUp(object sender, KeyEventArgs args)
+    {
+        Console.WriteLine($"Pressed {args.Key}");
+        if (args.Key == Key.W)
+        {
+            _x += 0.01f;
+        }
+        if (args.Key == Key.S)
+        {
+            _x -= 0.01f;            
+        }
+        if (args.Key == Key.A)
+        {
+            _y += 0.01f;
+        }
+        if (args.Key == Key.D)
+        {
+            _y -= 0.01f;            
+        }
     }
 }

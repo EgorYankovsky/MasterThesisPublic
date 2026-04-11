@@ -6,75 +6,29 @@ using Desktop.Core.Shaders;
 
 namespace Desktop.Core.Shapes;
 
-public class GroundRock : IShape
+public class GroundRock : Shape
 {
     private readonly List<IPrimitive> _primitives;
 
-    private IShader _shader;
-
-    private GroundRock(List<IPrimitive> primitives, IShader shader)
+    private GroundRock(List<IPrimitive> primitives, IShader shader) : base(shader)
     {
         _primitives = primitives;
-        _shader = shader;
     }
-
-    public static GroundRock Create(IShader shader, float[] vert)
-    {
-        List<IPrimitive> primitives = [];
-
-        // XY0.
-        primitives.Add(Quad.Create([vert[0], vert[1], vert[2], 
-                                    vert[3], vert[1], vert[2],
-                                    vert[3], vert[4], vert[2],
-                                    vert[0], vert[4], vert[2]]));
-
-        // XY1.
-        primitives.Add(Quad.Create([vert[0], vert[1], vert[5], 
-                                    vert[3], vert[1], vert[5],
-                                    vert[3], vert[4], vert[5],
-                                    vert[0], vert[4], vert[5]]));
-
-        // X0Z.
-        primitives.Add(Quad.Create([vert[0], vert[1], vert[2], 
-                                    vert[3], vert[1], vert[2],
-                                    vert[3], vert[1], vert[5],
-                                    vert[0], vert[1], vert[5]]));
-
-
-        // X1Z.
-        primitives.Add(Quad.Create([vert[0], vert[4], vert[2], 
-                                    vert[3], vert[4], vert[2],
-                                    vert[3], vert[4], vert[5],
-                                    vert[0], vert[4], vert[5]]));
-
-        // 0YZ.
-        primitives.Add(Quad.Create([vert[0], vert[1], vert[2], 
-                                    vert[0], vert[4], vert[2],
-                                    vert[0], vert[4], vert[5],
-                                    vert[0], vert[1], vert[5]]));
-
-
-        // 1YZ.
-        primitives.Add(Quad.Create([vert[3], vert[1], vert[2], 
-                                    vert[3], vert[4], vert[2],
-                                    vert[3], vert[4], vert[5],
-                                    vert[3], vert[1], vert[5]]));
-
-        return new GroundRock(primitives, shader);
-    }
-
 
     /// <summary>
-    /// GroundRock builder.
+    /// Ground rock static fabric.
     /// </summary>
-    /// <param name="vertexSource">Path to vertex shader.</param>
-    /// <param name="fragmentSource">Path to fragment shader.</param>
-    /// <param name="vert">Vertices presented as [x0, y0, z0, x1, y1, z1].</param>
-    /// <returns></returns>
-    [Obsolete("Use constructor with shader instead.")]
-    public static GroundRock Create(string vertexSource, string fragmentSource, float[] vert)
+    /// <param name="shader">Used shader.</param>
+    /// <param name="vert">Collection of floats size of 6: [x0, y0, z0, x1, y1, z1].</param>
+    /// <returns>Created shape.</returns>
+    public static IShape Create(IShader shader, float[] vert)
     {
         List<IPrimitive> primitives = [];
+        if (vert.Length != 6 || vert[0] >= vert[3] || vert[1] >= vert[4] || vert[2] >= vert[5])
+        {
+            Console.WriteLine("Failed to create GroundRock. Returned empty shape.");
+            return new NullShape(new NullShader());
+        }
 
         // XY0.
         primitives.Add(Quad.Create([vert[0], vert[1], vert[2], 
@@ -114,39 +68,39 @@ public class GroundRock : IShape
                                     vert[3], vert[4], vert[5],
                                     vert[3], vert[1], vert[5]]));
 
-        IShader shader = null;
-
-        //if (File.Exists(vertexSource) && File.Exists(fragmentSource))
-        //{
-        //    shader = new Shader(vertexSource, fragmentSource);
-        //}
-        //else
-        //{
-        //    Console.WriteLine("Failed to parse vertex source shader. Set default shader.");
-        //    //! Implement logic for default shader.
-        //    shader = new Shader(vertexSource, fragmentSource);
-        //}
         return new GroundRock(primitives, shader);
     }
 
-
-    public void BindShader(IShader shader) => _shader = shader;
-
-    public uint[] GetIndexes()
+    public override uint[] GetIndexes()
     {
-        throw new NotImplementedException();
+        uint index = 0;
+        List<uint> indeces = [];
+        foreach (var primitive in _primitives)
+        {
+            Array.ForEach(primitive.GetIndexes(), item => indeces.Add(item + index));
+            index = indeces.Max() + 1;
+        }
+        return [..indeces];
     }
 
-    public float[] GetVertices()
+    public override float[] GetVertices()
     {
-        throw new NotImplementedException();
+        List<float> vertex = [];
+        foreach (var primitive in _primitives)
+        {
+            vertex.AddRange(primitive.GetVertices());
+        }
+        return [..vertex];
     }
 
-    public void Ready()
+    public override void Ready()
     {
-        throw new NotImplementedException();
+        vertices = GetVertices();
+        indices = GetIndexes();
+        base.Ready();
     }
 
+    /*
     public void Render()
     {
         _shader.Use();
@@ -172,4 +126,5 @@ public class GroundRock : IShape
     {
         throw new NotImplementedException();
     }
+    */
 }

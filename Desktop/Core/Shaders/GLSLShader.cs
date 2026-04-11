@@ -17,6 +17,11 @@ public abstract class GLSLShader : IShader, IDisposable
 
     protected bool disposedValue = false;
 
+    protected GLSLShader()
+    {
+        _uniformLocations = [];
+    }
+
     protected GLSLShader(string vertexPath, string fragmentPath)
     {
         // Read shaders.

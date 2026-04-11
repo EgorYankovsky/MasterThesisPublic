@@ -1,3 +1,4 @@
+using System.Windows.Input;
 using Desktop.Core.Interfaces;
 using Desktop.Core.Primitives;
 using OpenTK.Graphics.OpenGL;
@@ -7,6 +8,16 @@ namespace Desktop.Core.Services;
 
 public class OpenGLRenderingService : IRenderService
 {
+    public void OnKeyDown(object sender, KeyEventArgs args)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void OnKeyUp(object sender, KeyEventArgs args)
+    {
+        throw new NotImplementedException();
+    }
+
     public void OnReady()
     {
         GL.ClearColor(0.9f, 0.1f, 0.3f, 1.0f);
