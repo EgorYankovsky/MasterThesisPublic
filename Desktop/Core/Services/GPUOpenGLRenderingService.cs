@@ -72,8 +72,8 @@ public class GPUOpenGLRenderingService : IRenderService
         {
             shape.Ready();
         }
-        _view = Matrix4.CreateTranslation(_x, _y, _z);
-        _projection = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(45f), 800 / (float) 450, 0.1f, 100.0f);
+        //_view = Matrix4.CreateTranslation(_x, _y, _z);
+        //_projection = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(45f), 800 / (float) 450, 0.1f, 100.0f);
     }
 
     public void OnRender(TimeSpan delta)
@@ -84,6 +84,8 @@ public class GPUOpenGLRenderingService : IRenderService
             shape.Render();
         }
 
+        _view = Matrix4.CreateTranslation(_x, _y, _z);
+        _projection = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(45f), 800 / (float) 450, 0.1f, 100.0f);
         var model = Matrix4.Identity * Matrix4.CreateRotationX((float)MathHelper.DegreesToRadians(50.0f));
 
         _rockShader!.SetMatrix4("model", model);
@@ -112,19 +114,19 @@ public class GPUOpenGLRenderingService : IRenderService
         Console.WriteLine($"Pressed {args.Key}");
         if (args.Key == Key.W)
         {
-            _x += 0.01f;
+            _x += 0.1f;
         }
         if (args.Key == Key.S)
         {
-            _x -= 0.01f;            
+            _x -= 0.1f;            
         }
         if (args.Key == Key.A)
         {
-            _y += 0.01f;
+            _y += 0.1f;
         }
         if (args.Key == Key.D)
         {
-            _y -= 0.01f;            
+            _y -= 0.1f;            
         }
     }
 
