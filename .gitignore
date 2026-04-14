@@ -19,7 +19,8 @@ Log.txt
 *.gch
 *.pch
 
-**/TextDiplo/**
+**/TextDiplo/Docs/**
+**/_minted-main/**
 **/Data/Output/Meshes/Default/**
 
 # Compiled Dynamic libraries
@@ -37,9 +38,11 @@ Log.txt
 *.exe
 *.out
 *.app
-
+*.log
 *.png
-
+*.gz
+*.docx
+**/code/*.cs
 **/Solutions/**
 **/Entire-field-3D/**
 NumericalSolversTestNew.cpp
