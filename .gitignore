@@ -61,3 +61,4 @@ NumericalSolversTestNew.cpp
 **/Data/Output/TestMeasures/receiver*.txt
 **/obj/**
 **/Legacy/**
+**/*.ipynb*/**
