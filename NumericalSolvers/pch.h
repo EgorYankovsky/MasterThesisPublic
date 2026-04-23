@@ -11,6 +11,8 @@
 #include <set>
 #include <thread>
 #include <iomanip>
+#include <omp.h>
+#include <chrono>
 
 // User's libs.
 

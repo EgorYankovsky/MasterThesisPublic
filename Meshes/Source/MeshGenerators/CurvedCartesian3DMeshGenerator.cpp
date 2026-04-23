@@ -64,7 +64,8 @@ CurvedCartesian3DMeshGenerator::generate_points() {
                     if (std::find(original_t.begin(), original_t.end(), current_t[i]) != original_t.end() &&
                         std::find(_mesh->_immutable_x_indexes.begin(), _mesh->_immutable_x_indexes.end(), i) == _mesh->_immutable_x_indexes.end())
                         _mesh->_immutable_x_indexes.push_back(i);
-                decltype(auto) spline = CurveSpline::create(current_line, original_t);
+                //decltype(auto) spline = CurveSpline::create(current_line, original_t);
+                decltype(auto) spline = LineSpline::create(current_line, original_t);
                 line1D generated_line{};
                 for (const auto& ti : current_t) generated_line.push_back(spline.count(ti));
                 figure[k][j] = generated_line;
@@ -102,7 +103,8 @@ CurvedCartesian3DMeshGenerator::generate_points() {
                     std::find(_mesh->_immutable_y_indexes.begin(), _mesh->_immutable_y_indexes.end(), k) == _mesh->_immutable_y_indexes.end())
                     _mesh->_immutable_y_indexes.push_back(k);
     
-            decltype(auto) spline = CurveSpline::create(current_line, original_t);
+            //decltype(auto) spline = CurveSpline::create(current_line, original_t);
+            decltype(auto) spline = LineSpline::create(current_line, original_t);
             line1D generated_line{};
             for (const auto& ti : current_t) generated_line.push_back(spline.count(ti));
             for (size_t j(0); j < surfaces_y; ++j) figure[k][j][i] = generated_line[j];
@@ -140,7 +142,8 @@ CurvedCartesian3DMeshGenerator::generate_points() {
                     _mesh->_immutable_z_indexes.push_back(k);
     
     
-            decltype(auto) spline = CurveSpline::create(current_line, original_t);
+            //decltype(auto) spline = CurveSpline::create(current_line, original_t);
+            decltype(auto) spline = LineSpline::create(current_line, original_t);
             line1D generated_line{};
             for (const auto& ti : current_t) generated_line.push_back(spline.count(ti));
             for (size_t k(0); k < surfaces_z; ++k) figure[k][j][i] = generated_line[k];

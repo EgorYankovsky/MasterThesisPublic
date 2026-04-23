@@ -1,0 +1,30 @@
+#include "pch.h"
+#include "../../Include/Splines/LineSpline.h"
+
+auto 
+LineSpline::count(double t) const -> std::shared_ptr<PointXYZ> {
+	try {
+		double ans_x(0.0), ans_y(0.0), ans_z(0.0);
+		size_t ind1(0), ind2(0);
+		double h(0.0);
+		for (size_t i(0); i < _t.size() - 1; ++i)
+			if (_t[i] <= t && t <= _t[i + 1]) {
+				ind1 = i;
+				ind2 = i + 1;
+				h = _t[i + 1] - _t[i];
+			}
+	
+		decltype(auto) pnt1 = std::dynamic_pointer_cast<PointXYZ>(_points[ind1]);
+		decltype(auto) pnt2 = std::dynamic_pointer_cast<PointXYZ>(_points[ind2]);
+	
+		double eps = (t - _t[ind1]) / h;
+		double a(phi0(eps)), b(phi1(eps));
+		ans_x = pnt1->x * a + pnt2->x * b;
+		ans_y = pnt1->y * a + pnt2->y * b;
+		ans_z = pnt1->z * a + pnt2->z * b;
+		return std::make_shared<PointXYZ>(ans_x, ans_y, ans_z);
+	}
+	catch (const std::exception&) {
+		return std::make_shared<PointXYZ>(0.0, 0.0, 0.0);
+	}
+}

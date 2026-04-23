@@ -95,8 +95,10 @@ public:
 	auto edges_to_write() const -> const std::vector<std::vector<size_t>> override;
 
 	auto get_points_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t> & override { throw std::exception("Not implemented"); }
+	auto get_points_indexes(const double&, const double&, const double&) const -> const std::vector<size_t> & override { throw std::exception("Not implemented."); };
 	auto get_edges_indexes(std::shared_ptr<IPoint>) const -> const std::vector<size_t> & override;
 	auto get_sigma_at(std::shared_ptr<IPoint>) const -> double override { throw std::exception("Not implemented"); }
+	auto get_sigma_at(const double& x, const double& y, const double& z) const -> double override { throw std::exception("Not implemented"); }
 	auto get_element_at(std::shared_ptr<IPoint>) const -> std::shared_ptr<MeshElements::IMeshElement>;
 
 	friend class IMeshGenerator;

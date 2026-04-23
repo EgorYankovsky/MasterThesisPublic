@@ -52,7 +52,8 @@
     <PlatformToolset>Intel C++ Compiler 2025</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
-    <UseInteloneMKL>Sequential</UseInteloneMKL>
+    <UseInteloneMKL>Parallel</UseInteloneMKL>
+    <EnableMKLOpenMPOffloadToGPU>false</EnableMKLOpenMPOffloadToGPU>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
   <ImportGroup Label="ExtensionSettings">
@@ -76,7 +77,7 @@
     <IncludePath>$(SolutionDir)SolversSLAE;$(SolutionDir)Meshes;$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
-    <IncludePath>$(SolutionDir)SolversDLL;$(SolutionDir)MeshLib;$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
+    <IncludePath>$(SolutionDir)SolversSLAE;$(SolutionDir)Meshes;$(SolutionDir)LoggerLib;$(SolutionDir)MathematicalObjectsLib;$(IncludePath)</IncludePath>
   </PropertyGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <ClCompile>
@@ -141,8 +142,10 @@
       <LanguageStandard>stdcpp17</LanguageStandard>
       <AdditionalIncludeDirectories>..\NumericalSolvers;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalUsingDirectories>$(ProjectDir)include;%(AdditionalUsingDirectories)</AdditionalUsingDirectories>
-      <Optimization>MaxSpeed</Optimization>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <OpenMP>GenerateParallelCode</OpenMP>
+      <OpenMPSupport>true</OpenMPSupport>
+      <Optimization>MaxSpeed</Optimization>
     </ClCompile>
     <Link>
       <SubSystem>
@@ -156,11 +159,7 @@
     <ClInclude Include="Include\FiniteMethods\FEM.h" />
     <ClInclude Include="Include\FiniteMethods\VectorFEM.h" />
     <ClInclude Include="Include\INumericalMethod.h" />
-    <ClInclude Include="Include\ISolutionInterpreter.h" />
     <ClInclude Include="Include\ITimeScheme.h" />
-    <ClInclude Include="Include\SolutionInterpreters\ElectricField.h" />
-    <ClInclude Include="Include\SolutionInterpreters\EMF.h" />
-    <ClInclude Include="Include\SolutionInterpreters\Potential.h" />
     <ClInclude Include="Include\TimeSchemes.h" />
     <ClInclude Include="Include\TimeSchemes\ExplicitTimeScheme.h" />
     <ClInclude Include="Include\TimeSchemes\ImplicitTimeScheme.h" />
@@ -170,7 +169,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp" />
-    <ClCompile Include="Include\SolutionInterpreters\Potential.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>

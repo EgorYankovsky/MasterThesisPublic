@@ -16,6 +16,15 @@
     <Filter Include="Файлы заголовков\TaskBuffers">
       <UniqueIdentifier>{d37e144d-3fcc-4931-bab8-6e102dd03139}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\SolutionInterpreters">
+      <UniqueIdentifier>{24ffd190-ed18-4884-9ecc-3650b62f0153}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\SolutionInterpreters">
+      <UniqueIdentifier>{52bf782a-4c8d-4a82-b3a7-a0bb57d7be20}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Файлы заголовков\ViewModels">
+      <UniqueIdentifier>{ad07c73a-3857-4832-8bd4-b317d2d63a48}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -45,6 +54,48 @@
     <ClInclude Include="Include\TasksBuffers\ReceiversBuffer.h">
       <Filter>Файлы заголовков\TaskBuffers</Filter>
     </ClInclude>
+    <ClInclude Include="Include\ISolutionInterpreter.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\SolutionInterpreters\ElectricField.h">
+      <Filter>Файлы заголовков\SolutionInterpreters</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\SolutionInterpreters\EMF.h">
+      <Filter>Файлы заголовков\SolutionInterpreters</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\SolutionInterpreters\Potential.h">
+      <Filter>Файлы заголовков\SolutionInterpreters</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\SolutionInterpreters.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ViewModels.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ViewModels\CurvedAnomalyFieldVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ViewModels\DefaultAnomalyFieldVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ViewModels\DirectTaskVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ViewModels\EntireFieldVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ViewModels\InverseTaskVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ViewModels\ReceiversVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ViewModels\TimeMeshVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\ViewModels\AnomalyVM.h">
+      <Filter>Файлы заголовков\ViewModels</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -58,6 +109,15 @@
     </ClCompile>
     <ClCompile Include="Source\DirectTask.cpp">
       <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\SolutionInterpreters\ElectricField.cpp">
+      <Filter>Исходные файлы\SolutionInterpreters</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\SolutionInterpreters\EMF.cpp">
+      <Filter>Исходные файлы\SolutionInterpreters</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\SolutionInterpreters\Potential.cpp">
+      <Filter>Исходные файлы\SolutionInterpreters</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

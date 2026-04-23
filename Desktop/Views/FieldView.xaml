@@ -1,0 +1,33 @@
+<UserControl x:Class="Desktop.Views.FieldView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:local="clr-namespace:Desktop.ViewModels"
+             mc:Ignorable="d"
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="10*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Row="0" Grid.Column="0" Background="#5D2A65">
+            <StackPanel>
+                <Button x:Name="vb1" Style="{StaticResource VerticalButtonStyle}" Content="oRZ"
+                        Command="{Binding ToORZFieldViewCommand}"/>
+                <Button x:Name="vb2" Style="{StaticResource VerticalButtonStyle}" Content="oXY"
+                        Command="{Binding ToOXYFieldViewCommand}"/>
+            </StackPanel>
+        </Border>
+        <ContentControl Grid.Row="0"
+                        Grid.Column="1"
+                        Margin="10"
+                        Content="{Binding CurrentView}">
+        </ContentControl>
+    </Grid>
+</UserControl>

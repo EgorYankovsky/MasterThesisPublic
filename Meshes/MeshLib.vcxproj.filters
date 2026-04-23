@@ -58,6 +58,12 @@
     <Filter Include="Исходные файлы\JacobiConverter">
       <UniqueIdentifier>{ca7908c1-1d61-4290-9fa6-cb6e2e00aaf7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Файлы заголовков\EquationRightSides">
+      <UniqueIdentifier>{0355f9f8-e17f-4f5e-a4a3-1bfd0c805b07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Исходные файлы\EquationRightSides">
+      <UniqueIdentifier>{09e63ffb-6427-4e16-a4cd-1dd1cc7b29f2}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -189,6 +195,18 @@
     <ClInclude Include="Include\CoordinatesConverter.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
+    <ClInclude Include="Include\Splines\LineSpline.h">
+      <Filter>Файлы заголовков\Splines</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\RightSides.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\EquationRightSides\ElectricFieldRightSide.h">
+      <Filter>Файлы заголовков\EquationRightSides</Filter>
+    </ClInclude>
+    <ClInclude Include="Include\Interfaces\IEquationRightSide.h">
+      <Filter>Файлы заголовков\Interfaces</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -253,6 +271,12 @@
     </ClCompile>
     <ClCompile Include="Source\CoordinatesConverter.cpp">
       <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Splines\LineSpline.cpp">
+      <Filter>Исходные файлы\Splines</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\EquationRightSides\ElectricFieldRightSide.cpp">
+      <Filter>Исходные файлы\EquationRightSides</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

@@ -7,6 +7,8 @@
 
 #include "MeshImport.h"
 #include "../MeshPrimitives.h"
+//#include "Include/RightSides.h"
+#include "Include/Interfaces/IEquationRightSide.h"
 
 /*
 All points local indexes sorts according following rules:
@@ -70,6 +72,7 @@ namespace MeshElements {
 		virtual auto generate_potential_matrix(const std::vector<std::shared_ptr<IPoint>>&) -> DenseMatrix = 0;
 		virtual auto generate_C_matrix(const std::vector<std::shared_ptr<IPoint>>&) -> DenseMatrix = 0;
 		virtual auto generate_vector(const std::vector<std::shared_ptr<IPoint>>&, double, std::variant<function2D, function3D>) -> Vector = 0;
+		virtual auto generate_vector(const std::vector<std::shared_ptr<IPoint>>&, double, std::shared_ptr<IEquationRightSide>) -> Vector = 0;
 
 		// Functions, that counts value on finite element.
 

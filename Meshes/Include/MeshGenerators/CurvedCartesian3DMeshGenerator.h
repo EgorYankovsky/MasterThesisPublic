@@ -2,6 +2,7 @@
 #include "../Interfaces/IMeshGenerator.h"
 #include "../JacobiConverter/Jacobi.h"
 #include "../Splines/CurveSpline.h"
+#include "../Splines/LineSpline.h"
 #include "../MeshElements/Hexahedron.h"
 
 using area3D    = std::vector<std::vector<std::vector<std::shared_ptr<IPoint>>>>;

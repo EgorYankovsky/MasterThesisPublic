@@ -45,8 +45,8 @@ if (-not $status) { Throw [System.Exception]::new("Failed to convert $info to in
 if ($y_start > $y_end) { Throw [System.Exception]::new("Start value ($y_start) is greater that end value ($y_end).") }
 if ($y_amount -le 0) { Throw [System.Exception]::new("Amount of receivers above y ($y_amount)  must be non-negative.") }
 
-$x_step = ($x_end - $x_start) / [double]$x_amount
-$y_step = ($y_end - $y_start) / [double]$y_amount
+$x_step = ($x_end - $x_start) / [double]($x_amount - 1)
+$y_step = ($y_end - $y_start) / [double]($y_amount - 1)
 
 $max_radius = 0.5 * [Math]::Min($x_step, $y_step)
 
@@ -57,10 +57,10 @@ if (-not $status) { Throw [System.Exception]::new("Failed to convert $info to do
 if ($radius -ge $max_radius) { Throw [System.Exception]::new("Radius ($radius) must be less than max radius ($max_radius).") }
 
 
-$receivers_amount = ($x_amount + 1) * ($y_amount + 1)
+$receivers_amount = $x_amount * $y_amount
 Add-Content -Path $file_path -Value "[Receivers amount] $receivers_amount" 
-for ($j = 0; $j -le $y_amount; $j++) {
-	for ($i = 0; $i -le $x_amount; $i++) {
+for ($j = 0; $j -le $y_amount - 1; $j++) {
+	for ($i = 0; $i -le $x_amount - 1; $i++) {
 		$x_value = ([double]($x_start + $i * $x_step)).ToString("E6", [System.Globalization.CultureInfo]::InvariantCulture)
 		$y_value = ([double]($y_start + $j * $y_step)).ToString("E6", [System.Globalization.CultureInfo]::InvariantCulture)
 		$radius_str = ($radius).ToString("E6", [System.Globalization.CultureInfo]::InvariantCulture)

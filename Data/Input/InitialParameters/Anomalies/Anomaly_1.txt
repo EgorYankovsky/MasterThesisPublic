@@ -1,0 +1,35 @@
+[lines amount x] 3 
+[lines amount y] 3 
+[lines amount z] 3
+
+[field description of points]
+
+0.0 0.0 0.0     0.5 0.0 0.0     1.0 0.0 0.0
+0.0 0.5 0.2     0.5 0.5 0.2     1.0 0.5 0.2
+0.0 1.0 0.0     0.5 1.0 0.0     1.0 1.0 0.0
+
+0.0 0.0 0.5     0.5 0.0 0.5     1.0 0.0 0.5
+0.0 0.5 0.5     0.5 0.5 0.5     1.0 0.5 0.5
+0.0 1.0 0.5     0.5 1.0 0.5     1.0 1.0 0.5
+
+0.0 0.0 1.0     0.5 0.0 1.0     1.0 0.0 1.0
+0.0 0.5 0.8     0.5 0.5 0.8     1.0 0.5 0.8
+0.0 1.0 1.0     0.5 1.0 1.0     1.0 1.0 1.0
+
+
+[delimiters above X description] 1 1.0 1 1.0
+[delimiters above Y description] 1 1.0 1 1.0
+[delimiters above Z description] 1 1.0 1 1.0
+
+[Areas amount] 1
+[Areas description (px0 px_n py0 py_n pz0 pz_n mu_i(mu0 = 1,25663706127 * 10**-6) gamma_i sigma_i)]
+1 0 2 0 2 0 2 1.0 1.0 1.0
+
+[Borders amount] 6
+[Borders info (border_type formula px0 px_k py0 py_k pz0 pz_k)]
+1 1 0 2 0 0 0 2
+1 1 0 2 2 2 0 2
+1 1 0 0 0 2 0 2
+1 1 2 2 0 2 0 2
+1 1 0 2 0 2 0 0
+1 1 0 2 0 2 2 2

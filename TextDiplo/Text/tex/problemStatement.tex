@@ -1,0 +1,86 @@
+\chapter{Постановка задачи}
+
+\section{Принципы решения обратных задач электроразведки}
+
+Любой метод электроразведки заключается в регистрации на поверхности или внутри Земли значений электромагнитного поля, возбуждаемого искуственными или естественными источниками и определении по ним параметров геоэлектрической модели, наилучшим образом описывающий реальную горизонтально-слоистую среду. При интерпретации данных электроразведки используется соотношение (\ref{inverse_definition}), в котором за неизвестное берется вектор физических или геометрических параметров $x$, $\textbf{b}$ - вектор зарегистрированных значений, по которому и решается задача инверсии, а $\textbf{A}$ - линейный оператор, описывающий отношения между данными и параметрами модели, зачастую являющийся матрицей:
+
+\begin{equation} \label{inverse_definition}
+	\textbf{A} x = \textbf{b}.
+\end{equation}
+
+В общем случае постановка обратной задачи электроразведки является некорректной по Ж. Амадару: теоретически и экспериментально было установлено, что при малых изменениях вектора $\textbf{b}$ решение уравнения (\ref{inverse_definition}) может достаточно сильно изменяться, что влечет за собой неустойчивость итогового результата \cite{1}. Для решения данной проблемы используется метод регуляризации Тихонова. При его использовании уравнение (\ref{inverse_definition}) модифицируется в следующий вид:
+
+\begin{equation} \label{inverse_definition_Tichonov}
+	\textbf{A}_{\alpha} x = \textbf{b},
+\end{equation}
+где $\textbf{A}_{\alpha}$ - оператор, который несколько видоизменён относительно оператора $\textbf{A}$ , а $\alpha$ - параметр регуляризации для которого требуется, чтобы при $\alpha \rightarrow 0$, оператор $\textbf{A}_{\alpha}$ асимптотически стремился к $\textbf{A}$.
+
+Таким образом, решение некорректной обратной задачи с оператором $\textbf{A}$ сводится к множественному решению корректных задач вида (\ref{inverse_definition_Tichonov}).
+
+Основой для решения задачи 3D-инверсии в электроразведке является использование получаемых результатов от решения прямой задачи, то есть моделирование поведения электромагнитного поля при итерационно изменяемых физических или геометрических параметрах. Традиционно, для решения прямых задач используется система уравнений Максвелла в дифференциальной форме (\ref{Ampere_law}) -- (\ref{Gauss_law}):
+
+\begin{equation} \label{Ampere_law}
+	\text{rot} \frac{1}{\mu} \overrightarrow{\textbf{B}} = \overrightarrow{\textbf{J}^{\text{ст}}} + \sigma \overrightarrow{\textbf{E}} + \frac{\partial \left(\varepsilon \overrightarrow{\textbf{E}} \right)}{\partial t},
+\end{equation}
+\begin{equation} \label{Faraday_law}
+	\text{rot} \overrightarrow{\textbf{E}} = - \frac{\partial \overrightarrow{\textbf{B}}}{\partial t},
+\end{equation}
+\begin{equation} \label{Gauss_magnetic_law}
+	\text{div} \overrightarrow{\textbf{B}} = 0,
+\end{equation}
+\begin{equation} \label{Gauss_law}
+	\text{div} \varepsilon \overrightarrow{\textbf{E}} = \rho,
+\end{equation}
+где $\overrightarrow{\textbf{B}}$ -- индукция магнитного поля, $\overrightarrow{\textbf{E}}$ -- напряжённость электрического поля, $\overrightarrow{\textbf{J}^{\text{ст}}}$ -- вектор плотностей сторонних токов, $\sigma$ -- удельная электрическая проводимость среды, $\varepsilon$ -- диэлектрическая проницаемость среды, а $\rho$ -- объёмная плотность стороннего электрического заряда.
+
+Данная система уравнений позволяет учитывать нелинейность решения и анизотропию среды, а также построить множество моделей электромагнитных полей для разных случаев. 
+
+\section{Представление криволинейной поверхности}
+
+\newpage
+
+\section{Математическая модель прямой задачи}
+
+Решение прямой задачи будем искать для нестационарного случая. Для этого удобно ввести понятие вектора-потенциала $\overrightarrow{\textbf{A}}$, определяемого через выражения (\ref{A_as_rot}) -- (\ref{A_as_time_deriv}):
+
+\begin{equation} \label{A_as_rot}
+	\overrightarrow{\textbf{B}} = \text{rot} \overrightarrow{\textbf{A}},
+\end{equation}
+\begin{equation} \label{A_as_time_deriv}
+	\overrightarrow{\textbf{E}} = -\frac{\partial \overrightarrow{\textbf{A}}}{\partial t}.
+\end{equation}
+
+Пусть в решаемой задаче электромагнитное поле создаётся электрическим контуром, тогда применим выражения (\ref{A_as_rot}) -- (\ref{A_as_time_deriv}) для уравнения (\ref{Ampere_law}) и получим (\ref{Full_model}):
+
+\begin{equation} \label{Full_model}
+	\text{rot} \left( \frac{1}{\mu} \text{rot} \overrightarrow{\textbf{A}} \right) + \sigma \frac{\partial \overrightarrow{\textbf{A}}}{\partial t} + \varepsilon \frac{\partial^2 \overrightarrow{\textbf{A}}}{\partial t^2} = \overrightarrow{\textbf{J}^{\text{ст}}}.
+\end{equation}
+
+Пренебрегая токами смещения $\partial \left(\varepsilon \overrightarrow{\textbf{E}} \right) / \partial t = 0$ в силу их незначительности, итоговая модель для описания поведения нестационарного электромагнитного поля в горизонтально-слоистой среде (\ref{Final_model}) примет следующий вид \cite{2}:
+
+\begin{equation} \label{Final_model}
+	\text{rot} \left( \frac{1}{\mu} \text{rot} \overrightarrow{\textbf{A}} \right) + \sigma \frac{\partial \overrightarrow{\textbf{A}}}{\partial t} = \overrightarrow{\textbf{J}^{\text{ст}}}.
+\end{equation}
+
+Поскольку на внешней границе расчётной области электромагнитное поле пренебрежимо мало, то удобно задать однородные граничные условия первого рода $\overrightarrow{\textbf{A}}|_{S} = 0$.
+
+Также условимся, что электрический контур работал достаточно долго и стабилизировал электромагнитное поле в расчётной области. Тогда, начальное условие для нестационарного уравнения можно задать исходя из решения стационарной задачи (\ref{Static_task}):
+
+\begin{equation} \label{Static_task}
+	\begin{cases}
+		\text{rot} \left( \frac{1}{\mu} \text{rot} \overrightarrow{\textbf{A}}_{init} \right) = \overrightarrow{\textbf{J}^{\text{ст}}} \\
+		\overrightarrow{\textbf{A}}_{init}|_{S} = 0.				
+	\end{cases}
+\end{equation}
+
+ В итоге получим задачу для описания поведения нестационарного электромагнитного поля в среде (\ref{Final_task}):
+
+\begin{equation} \label{Final_task}
+	\begin{cases}
+	\text{rot} \left( \frac{1}{\mu} \text{rot} \overrightarrow{\textbf{A}} \right) + \sigma \frac{\partial \overrightarrow{\textbf{A}}}{\partial t} = \overrightarrow{\textbf{J}^{\text{ст}}} \\
+	\overrightarrow{\textbf{A}}|_{S} = 0 \\
+	\overrightarrow{\textbf{A}}|_{t=0} = \overrightarrow{\textbf{A}}_{init}.
+	\end{cases}
+\end{equation}
+
+Постановка в виде (\ref{Final_task}) позволяет найти решение как нестационарные, так и нелинейные задачи. В дальнейшем для простоты будем полагать, что вмещающая среда не содержит сред-ферромагнетиков, чья магнитная проницаемость $\mu$ сильно отличается от магнитной проницаемости вакуума $\mu_0$. 

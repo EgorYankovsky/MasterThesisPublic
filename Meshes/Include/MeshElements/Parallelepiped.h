@@ -51,7 +51,9 @@ namespace MeshElements {
 			, double  t
 			, std::variant<function2D, function3D> f) -> Vector override;
 
-
+		auto generate_vector(const std::vector<std::shared_ptr<IPoint>>&, double, std::shared_ptr<IEquationRightSide>) -> Vector override {
+				throw std::exception("Not implemented");
+		}
 
 		auto count_scalar(const std::vector<double>&, const std::vector<std::shared_ptr<IPoint>>&, std::shared_ptr<IPoint>) -> double override {
 			throw std::exception("Not implemented");

@@ -33,30 +33,6 @@
     <ClInclude Include="IOImport.h">
       <Filter>Файлы заголовков</Filter>
     </ClInclude>
-    <ClInclude Include="Include\ViewModels\CurvedAnomalyFieldVM.h">
-      <Filter>Файлы заголовков\ViewModels</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\ViewModels\DefaultAnomalyFieldVM.h">
-      <Filter>Файлы заголовков\ViewModels</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\ViewModels\DirectTaskVM.h">
-      <Filter>Файлы заголовков\ViewModels</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\ViewModels\EntireFieldVM.h">
-      <Filter>Файлы заголовков\ViewModels</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\ViewModels\InverseTaskVM.h">
-      <Filter>Файлы заголовков\ViewModels</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\ViewModels\ReceiversVM.h">
-      <Filter>Файлы заголовков\ViewModels</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\ViewModels\TimeMeshVM.h">
-      <Filter>Файлы заголовков\ViewModels</Filter>
-    </ClInclude>
-    <ClInclude Include="Include\ViewModels.h">
-      <Filter>Файлы заголовков</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="dllmain.cpp">
@@ -66,6 +42,9 @@
       <Filter>Исходные файлы</Filter>
     </ClCompile>
     <ClCompile Include="Source\Readers.cpp">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Writers.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>

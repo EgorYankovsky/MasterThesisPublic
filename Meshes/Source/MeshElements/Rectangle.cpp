@@ -170,7 +170,6 @@ MeshElements::Rectangle::count_scalar(const std::vector<double>& q
 	decltype(auto) tau_r = (p->r - p0->r) / (p3->r - p0->r);
 	decltype(auto) tau_z = (p->z - p0->z) / (p3->z - p0->z);
 
-
 	return q[0] * w_(tau_r) * w_(tau_z) + q[1] * w(tau_r) * w_(tau_z) +
 		   q[2] * w_(tau_r) * w(tau_z) + q[3] * w(tau_r) * w(tau_z);
 }

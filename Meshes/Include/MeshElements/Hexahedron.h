@@ -14,7 +14,12 @@ namespace MeshElements {
 	class MESHES_API Hexahedron final : public IMeshElement {
 	private:
 		size_t _local_matrix_size = 12;
+#ifdef _DEBUG
 		std::shared_ptr<INumericalIntegration> _integ = std::make_shared<Gauss2>();
+#endif
+#ifndef _DEBUG
+		std::shared_ptr<INumericalIntegration> _integ = std::make_shared<Gauss2>();
+#endif
 		double _mu;
 		double _sigma;
 		double _gamma;
@@ -39,7 +44,16 @@ namespace MeshElements {
 														  {2.0, 1.0, 4.0, 2.0},
 														  {1.0, 2.0, 2.0, 4.0}} };
 
+		// local variables.
+		const std::array<vector3D, 12> lv = { {
+		{0.0, -1.0, -1.0}, {0.0,  1.0, -1.0}, {0.0, -1.0,  1.0}, {0.0,  1.0,  1.0},
+		{-1.0, 0.0, -1.0}, { 1.0, 0.0, -1.0}, {-1.0, 0.0,  1.0}, { 1.0, 0.0,  1.0},
+		{-1.0, -1.0, 0.0}, { 1.0, -1.0, 0.0}, {-1.0,  1.0, 0.0}, { 1.0,  1.0, 0.0} } };
 
+		const std::array<vector3D, 12> w = { {
+			{1.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {1.0, 0.0, 0.0}, {1.0, 0.0, 0.0},
+			{0.0, 1.0, 0.0}, {0.0, 1.0, 0.0}, {0.0, 1.0, 0.0}, {0.0, 1.0, 0.0},
+			{0.0, 0.0, 1.0}, {0.0, 0.0, 1.0}, {0.0, 0.0, 1.0}, {0.0, 0.0, 1.0},} };
 
 		void declare_locals(const std::vector<std::shared_ptr<IPoint>>&
 						  , std::array<double, 8>&
@@ -63,6 +77,9 @@ namespace MeshElements {
 		auto generate_vector(const std::vector<std::shared_ptr<IPoint>>& points
 						   , double  t
 						   , std::variant<function2D, function3D>) -> Vector override;
+
+		auto generate_vector(const std::vector<std::shared_ptr<IPoint>>&, double, std::shared_ptr<IEquationRightSide>) -> Vector override;
+
 
 		auto count_scalar(const std::vector<double>&, const std::vector<std::shared_ptr<IPoint>>&, std::shared_ptr<IPoint>) -> double override {
 			throw std::exception("Not implemented");

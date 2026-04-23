@@ -5,6 +5,8 @@
 #include <functional>
 
 #include "TimeSchemes.h"
+//#include "IEquationRightSide.h"
+#include "Include/RightSides.h"
 
 using vector3D   = std::array<double, 3>;
 using function2D = std::function<double(double, double, double)>;
@@ -21,4 +23,9 @@ public:
 	virtual void set_time_scheme(std::shared_ptr<ITimeScheme>) = 0;
 	virtual void solve() = 0;
 	virtual auto get_solution() const -> const std::vector<Vector>& = 0;
+	virtual auto get_space_mesh() const -> std::shared_ptr<ISpaceMesh> = 0;
+	virtual auto get_time_mesh() const -> std::shared_ptr<TimeMesh> = 0;
+
+	virtual void set_right_side(std::variant<function2D, function3D>) = 0;
+	virtual void set_right_side(std::shared_ptr<IEquationRightSide>) = 0;
 };

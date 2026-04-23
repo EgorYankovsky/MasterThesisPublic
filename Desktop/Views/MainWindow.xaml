@@ -1,0 +1,55 @@
+﻿<Window x:Class="Desktop.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModel="clr-namespace:Desktop.ViewModels"
+        xmlns:view="clr-namespace:Desktop.Views"
+        xmlns:local="clr-namespace:Desktop"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="900" Width="1600">
+        
+
+    <Window.DataContext>
+        <viewModel:MainViewModel/>
+    </Window.DataContext>
+
+
+    <Border Background="#76316D">
+        <Grid Name="MainGrid" ShowGridLines="True">
+            
+            <!--Grid defenition.-->
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition Height="10*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+
+            <!--Upper menu.-->
+            <Border Grid.Row="0" Grid.Column="0" Background="#47165B">
+                <StackPanel Orientation="Horizontal">
+                    <Button x:Name="b0" Style="{StaticResource HorizontalButtonStyle}" Content="Input"
+                            Command="{Binding ToInputViewCommand}"/>
+                    <Button x:Name="b1" Style="{StaticResource HorizontalButtonStyle}" Content="Graphics"
+                            Command="{Binding ToGraphicsViewCommand}"/>
+                    <Button x:Name="b2" Style="{StaticResource HorizontalButtonStyle}" Content="Field"
+                            Command="{Binding ToFieldViewCommand}"/>
+                    <Button x:Name="b3" Style="{StaticResource HorizontalButtonStyle}" Content="Anomaly"
+                            Command="{Binding ToAnomalyViewCommand}"/>
+                </StackPanel>
+            </Border>
+
+
+            <!--Main content.-->
+            <ContentControl Grid.Row="1"
+                            Grid.Column="0"
+                            Margin="10"
+                            Content="{Binding CurrentView}">
+            </ContentControl>
+
+        </Grid>
+    </Border>
+</Window>

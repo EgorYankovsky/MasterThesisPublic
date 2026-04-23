@@ -30,8 +30,8 @@ public:
                        const std::vector<size_t>& jg) -> SparseMatrix;
 
     SparseMatrix() :
-        _al({}), _au({}), _di({}), _ig({}), _jg({}), 
-        _size(0), _is_portrait_generated(false) { };
+        _size(0), _is_portrait_generated(false),
+        _al({}), _au({}), _di({}), _ig({}), _jg({}) { };
 
     // Better to use fabric as pattern.
     SparseMatrix(const std::vector<double>& al,
@@ -39,7 +39,7 @@ public:
         const std::vector<double>& di,
         const std::vector<size_t>& ig,
         const std::vector<size_t>& jg) :
-        _al(al), _au(au), _di(di), _ig(ig), _jg(jg), _size(di.size()) {
+        _size(di.size()), _al(al), _au(au), _di(di), _ig(ig), _jg(jg) {
         _is_portrait_generated = check_portrait();
     };
 
@@ -141,11 +141,11 @@ public:
     }
 
     friend inline void commit_boundary_condition(SparseMatrix& M, const size_t& index) { 
-        //M._di[index] *= 10e20;
-        for (size_t j(M._ig[index]); j < M._ig[index + 1]; ++j) M._al[j] = 0;
-        M._di[index] = 1.0;
-        for (size_t j = 0; j < M._jg.size(); ++j)
-            if (M._jg[j] == index) M._au[j] = 0;
+        M._di[index] *= 10e20;
+        //for (size_t j(M._ig[index]); j < M._ig[index + 1]; ++j) M._al[j] = 0;
+        //M._di[index] = 1.0;
+        //for (size_t j = 0; j < M._jg.size(); ++j)
+        //    if (M._jg[j] == index) M._au[j] = 0;
     }
 
     // It was at this moment he knew, He f*cked up

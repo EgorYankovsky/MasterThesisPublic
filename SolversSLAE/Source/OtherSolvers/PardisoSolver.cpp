@@ -142,7 +142,7 @@ PardisoSolver::solve(SparseMatrix& A
 	MKL_INT* perm = NULL;
 	MKL_INT nrhs = 1;
 
-	MKL_INT msglvl = 0;
+	MKL_INT msglvl = 1;
 #ifdef _DEBUG
 	msglvl = 1;
 #endif
@@ -205,7 +205,17 @@ PardisoSolver::solve(SparseMatrix& A
 		x,			// 15
 		&error);	// 16
 
-	//if (error != 0) clog->write_warning_message("PARDISO error status: " + error);
+
+	if (error != 0) {
+		std::cout << "Pardiso error" << std::endl;
+		try {
+			std::cout << (*_error_messages.find(error)).second << std::endl;
+		}
+		catch (const std::exception&) {
+			std::cout << "Unexpected error parameter: " << error << std::endl;
+ 		}
+		return Vector();
+	}
 	//else clog->write_pass_message("PARDISO error status: " + error);
 	Vector ans(x, nb);
 
@@ -222,6 +232,132 @@ PardisoSolver::solve(SparseMatrix& A
 	if (ja) { delete[] ja; ja = NULL; }
 	if (perm) { delete[] perm; perm = NULL; }
 	return ans;
+}
+
+void 
+PardisoSolver::decompose(const SparseMatrix& A
+					   , int* L
+					   , int* U) {
+	int i;
+	auto max_threads = omp_get_max_threads();
+	mkl_set_num_threads(max_threads);
+	mkl_set_dynamic(false);
+
+	int ig_n_1 = 0;
+	int sz_ia = 0;
+	int sz_ja = 0;
+
+	int nb;
+	int* ig = NULL;
+	int* jg = NULL;
+	double* di = NULL;
+	double* ggl = NULL;
+
+	MKL_INT pt[64]; for (int i(0); i < 64; ++i) pt[i] = 0;
+	MKL_INT maxfct = 1;
+	MKL_INT	mnum = 1;
+
+	MKL_INT mtype = -2;
+	//MKL_INT mtype = 2;
+
+	// MKL_INT phase = 13;
+	MKL_INT phase = 12;
+	MKL_INT n = 0;
+	double* a = NULL;
+	MKL_INT* ia = NULL;
+	MKL_INT* ja = NULL;
+	MKL_INT* perm = NULL;
+	MKL_INT nrhs = 1;
+
+	MKL_INT msglvl = 1;
+#ifdef _DEBUG
+	msglvl = 1;
+#endif
+
+	double* pr = NULL;
+	double* x = NULL;
+	MKL_INT error = 0;
+
+	//throw std::exception("Not implemented Pardiso Solver");
+	//nb = static_cast<int>(b.get_size());
+	nb = 0;
+	ig = new int[nb + 1];
+	for (size_t ii(0); ii < nb + 1; ++ii) ig[ii] = static_cast<int>(A.ig(ii));
+	ig_n_1 = ig[nb];
+	jg = new int[ig_n_1];
+	for (size_t ii(0); ii < ig_n_1; ++ii) jg[ii] = static_cast<int>(A.jg(ii));
+	di = new double[nb];
+	for (size_t ii(0); ii < nb; ++ii) di[ii] = static_cast<double>(A.di(ii));
+	ggl = new double[ig_n_1];
+	for (size_t ii(0); ii < ig_n_1; ++ii) ggl[ii] = static_cast<double>(A.al(ii));
+	pr = new double[nb];
+	//for (size_t ii(0); ii < nb; ++ii) pr[ii] = static_cast<double>(b(ii));
+
+	FromRSFToCSR_Real_1_Sym(nb, ig, &sz_ia, &sz_ja);
+
+	ia = new MKL_INT[sz_ia];
+	ja = new MKL_INT[sz_ja];
+	a = new double[sz_ja];
+
+	FromRSFToCSR_Real_2_Sym(nb, ig, jg, di, ggl, ia, ja, a);
+
+	for (i = 0; i < sz_ia; i++) ia[i]++;
+	for (i = 0; i < sz_ja; i++) ja[i]++;
+
+	if (ig) { delete[] ig; ig = NULL; }
+	if (jg) { delete[] jg; jg = NULL; }
+	if (di) { delete[] di; di = NULL; }
+	if (ggl) { delete[] ggl; ggl = NULL; }
+
+
+	//// PARDISO
+	n = nb;
+	x = new double[nb];
+	perm = new MKL_INT[nb];
+
+	PARDISO(
+		pt,			// 1
+		&maxfct,	// 2
+		&mnum,		// 3
+		&mtype,		// 4
+		&phase,		// 5
+		&n,			// 6
+		a,			// 7
+		ia,			// 8
+		ja,			// 9
+		perm,		// 10
+		&nrhs,		// 11
+		_iparm,		// 12
+		&msglvl,	// 13
+		pr,			// 14
+		x,			// 15
+		&error);	// 16
+
+
+	if (error != 0) {
+		std::cout << "Pardiso error" << std::endl;
+		try {
+			std::cout << (*_error_messages.find(error)).second << std::endl;
+		}
+		catch (const std::exception&) {
+			std::cout << "Unexpected error parameter: " << error << std::endl;
+		}
+	}
+	//else clog->write_pass_message("PARDISO error status: " + error);
+	Vector ans(x, nb);
+
+	phase = -1;
+
+	PARDISO(pt, &maxfct, &mnum, &mtype, &phase,
+		&n, a, ia, ja, perm, &nrhs, _iparm, &msglvl,
+		pr, x, &error);
+
+	if (a) { delete[] a;  a = NULL; }
+	if (x) { delete[] x;  x = NULL; }
+	if (pr) { delete[] pr; pr = NULL; }
+	if (ia) { delete[] ia; ia = NULL; }
+	if (ja) { delete[] ja; ja = NULL; }
+	if (perm) { delete[] perm; perm = NULL; }
 }
 
 /*

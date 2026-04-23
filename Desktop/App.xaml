@@ -1,0 +1,132 @@
+﻿<Application x:Class="Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Desktop"
+             xmlns:view="clr-namespace:Desktop.Views"
+             xmlns:inputView="clr-namespace:Desktop.Views.InputViews"
+             xmlns:graphicsView="clr-namespace:Desktop.Views.GraphicsViews"
+             xmlns:fieldView="clr-namespace:Desktop.Views.FieldViews"
+             xmlns:viewModel="clr-namespace:Desktop.ViewModels"
+             xmlns:inputVMs="clr-namespace:Desktop.ViewModels.InputViewModels"
+             xmlns:graphicsVMs="clr-namespace:Desktop.ViewModels.GraphicsViewModels"
+             xmlns:fieldVMs="clr-namespace:Desktop.ViewModels.FieldViewModels">
+
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!--Styles-->
+            <Style x:Key="VerticalButtonStyle" TargetType="Button">
+                <Setter Property="Height" Value="35"/>
+                <Setter Property="Width" Value="70"/>
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="Margin" Value="20"/>
+            </Style>
+
+            <Style x:Key="HorizontalButtonStyle" TargetType="Button">
+                <Setter Property="Height" Value="45"/>
+                <Setter Property="Width" Value="80"/>
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Margin" Value="20"/>
+            </Style>
+
+            <Style x:Key="InputButtonStyle" TargetType="Button">
+                <Setter Property="Height" Value="45"/>
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Margin" Value="20"/>
+            </Style>
+
+            <Style x:Key="InputLabelStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/> 
+                <Setter Property="VerticalAlignment" Value="Center"/> 
+                <Setter Property="Foreground" Value="#FFFFF0"/> 
+            </Style>
+
+            <Style x:Key="InputTextBlockStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/> 
+                <Setter Property="VerticalAlignment" Value="Center"/> 
+                <Setter Property="Foreground" Value="#FFFFF0"/> 
+                <Setter Property="TextWrapping" Value="Wrap"/>
+            </Style>
+
+            <Style x:Key="InputTextBoxStyle" TargetType="TextBox">
+                <Setter Property="FontSize" Value="20" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Margin" Value="7" />
+                <Setter Property="Width" Value="450" />
+                <EventSetter Event="PreviewTextInput" Handler="NumberOnly_PreviewTextInput"/>
+            </Style>
+
+            <Style x:Key="UpdatedInputTextBoxStyle" TargetType="TextBox">
+                <Setter Property="FontSize" Value="15" />
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Left" />
+                <Setter Property="Margin" Value="7" />
+                <Setter Property="Width" Value="350" />
+                <EventSetter Event="PreviewTextInput" Handler="NumberOnly_PreviewTextInput"/>
+            </Style>
+            <!--End styles-->
+
+            <!--Main viewModels-->
+            <DataTemplate DataType="{x:Type viewModel:AnomalyViewModel}">
+                <view:AnomalyView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModel:InputViewModel}">
+                <view:InputView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModel:FieldViewModel}">
+                <view:FieldView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type viewModel:GraphicsViewModel}">
+                <view:GraphicsView/>
+            </DataTemplate>
+            <!--End main viewModels-->
+
+
+            <!--Input's view models-->
+            <DataTemplate DataType="{x:Type inputVMs:InitialInputViewModel}">
+                <inputView:InitialInputView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type inputVMs:SyntheticInputViewModel}">
+                <inputView:SyntheticInputView/>
+            </DataTemplate>
+            <!--End input's view models-->
+
+            <!--Graphics view models-->
+            <DataTemplate DataType="{x:Type graphicsVMs:ElectricFieldGraphicsViewModel}">
+                <graphicsView:ElectricFieldGraphicsView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type graphicsVMs:EMFGraphicsViewModel}">
+                <graphicsView:EMFGraphicsView/>
+            </DataTemplate>
+
+            <DataTemplate DataType="{x:Type graphicsVMs:MagneticFluxGraphicsViewModel}">
+                <graphicsView:MagneticFluxGraphicsView/>
+            </DataTemplate>
+            <!--End graphics view models-->
+
+            <!--Field view models-->
+            <DataTemplate DataType="{x:Type fieldVMs:ORZFieldViewModel}">
+                <fieldView:ORZFieldView/>
+            </DataTemplate>
+            
+            <DataTemplate DataType="{x:Type fieldVMs:OXYFieldViewModel}">
+                <fieldView:OXYFieldView/>
+            </DataTemplate>
+            <!--Enf field view models-->
+            
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

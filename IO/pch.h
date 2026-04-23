@@ -6,6 +6,8 @@
 #include <fstream>
 #include <regex>
 #include <cassert>
+#include <iomanip>
+#include <array>
 
 #include <LoggersHeader.h>
 

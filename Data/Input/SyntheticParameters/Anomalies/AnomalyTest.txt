@@ -1,0 +1,18 @@
+[lines amount x] 2 
+[lines amount y] 2 
+[lines amount z] 2
+
+[field description of points]
+
+30.0 -120.0 -550.0     150.0 -140.0 -500.0
+30.0 90.0 -550.0     150.0 150.0 -500.0
+
+30.0 -120.0 -250.0     150.0 -140.0 -200.0
+30.0 90.0 -250.0     150.0 150.0 -200.0
+
+[delimiters above X description] 6 1.0 5 1.0 6 1.0
+[delimiters above Y description] 6 1.0 5 1.0 6 1.0
+[delimiters above Z description] 6 1.0 5 1.0 6 1.0
+
+[Anomaly physical parameters description (px0 px_n py0 py_n pz0 pz_n mu_i(mu0 = 1,25663706127 * 10**-6) gamma_i sigma_i)]
+mu0 1.0 1.0
