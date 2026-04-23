@@ -32,8 +32,6 @@
                                 Render="MyOpenGlControl_OnRender"
                                 Unloaded="MyOpenGlControl_OnUnloaded"
                                 GotFocus="OnFocus"
-                                KeyUp="MyOpenGLControl_OnKeyUp"
-                                KeyDown="MyOpenGLControl_OnKeyDown"
                                 MouseEnter="MyOpenGLControl_OnMouseEnter"
                                 MouseLeave="MyOpenGLControl_OnMouseLeave"/>
         </Border>

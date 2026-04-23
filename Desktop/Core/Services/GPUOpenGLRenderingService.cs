@@ -1,11 +1,13 @@
 using System.IO;
 using System.Windows.Input;
+using Desktop.Core.Cameras;
 using Desktop.Core.Interfaces;
 using Desktop.Core.Primitives;
 using Desktop.Core.Shaders;
 using Desktop.Core.Shapes;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Mathematics;
+using OpenTK.Windowing.GraphicsLibraryFramework;
 using OpenTK.Wpf;
 
 namespace Desktop.Core.Services;
@@ -32,6 +34,12 @@ public class GPUOpenGLRenderingService : IRenderService
 
     private Matrix4 _view;
     private Matrix4 _projection;
+
+    private bool _isMouseDown = false;
+
+    private Vector3 _cameraInitialPosition;
+
+    private ExampleCamera _camera;
 
     private void InitShapes(List<IShape> shapes)
     {
@@ -72,6 +80,11 @@ public class GPUOpenGLRenderingService : IRenderService
         {
             shape.Ready();
         }
+
+        var cameraInitialPosition = new Vector3(0.0f, 0.0f, 0.0f);
+
+        //_camera = new ExampleCamera(cameraInitialPosition, )
+
         //_view = Matrix4.CreateTranslation(_x, _y, _z);
         //_projection = Matrix4.CreatePerspectiveFieldOfView(MathHelper.DegreesToRadians(45f), 800 / (float) 450, 0.1f, 100.0f);
     }
@@ -91,6 +104,14 @@ public class GPUOpenGLRenderingService : IRenderService
         _rockShader!.SetMatrix4("model", model);
         _rockShader.SetMatrix4("view", _view);
         _rockShader.SetMatrix4("projection", _projection);
+        
+        if (_isMouseDown)
+        {
+            if (Keyboard.IsKeyDown(Key.W)) _y += 0.025f;
+            if (Keyboard.IsKeyDown(Key.S)) _y -= 0.025f;            
+            if (Keyboard.IsKeyDown(Key.A)) _x -= 0.025f;
+            if (Keyboard.IsKeyDown(Key.D)) _x += 0.025f;            
+        }
     }
 
     public void OnUnload()
@@ -111,43 +132,14 @@ public class GPUOpenGLRenderingService : IRenderService
 
     public void OnKeyDown(object sender, KeyEventArgs args)
     {
-        Console.WriteLine($"Pressed {args.Key}");
-        if (args.Key == Key.W)
-        {
-            _x += 0.1f;
-        }
-        if (args.Key == Key.S)
-        {
-            _x -= 0.1f;            
-        }
-        if (args.Key == Key.A)
-        {
-            _y += 0.1f;
-        }
-        if (args.Key == Key.D)
-        {
-            _y -= 0.1f;            
-        }
+        throw new NotImplementedException();
     }
 
     public void OnKeyUp(object sender, KeyEventArgs args)
     {
-        Console.WriteLine($"Pressed {args.Key}");
-        if (args.Key == Key.W)
-        {
-            _x += 0.01f;
-        }
-        if (args.Key == Key.S)
-        {
-            _x -= 0.01f;            
-        }
-        if (args.Key == Key.A)
-        {
-            _y += 0.01f;
-        }
-        if (args.Key == Key.D)
-        {
-            _y -= 0.01f;            
-        }
+        throw new NotImplementedException();
     }
+
+    public void OnMouseEnter(object sender, MouseEventArgs args) => _isMouseDown = true;
+    public void OnMouseLeave(object sender, MouseEventArgs args) => _isMouseDown = false;
 }

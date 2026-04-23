@@ -35,6 +35,7 @@ public partial class AnomalyView : UserControl
         myOpenGlControl.Start(settings);
         myOpenGlControl.Focus();
 
+
         //myOpenGlControl.Unloaded += MyOpenGlControl_OnUnloaded;
         //myOpenGlControl.KeyDown += MyOpenGLControl_OnKeyDown;
         //myOpenGlControl.KeyUp += MyOpenGLControl_OnKeyUp;
@@ -48,14 +49,8 @@ public partial class AnomalyView : UserControl
     private void MyOpenGlControl_OnUnloaded(object sender, RoutedEventArgs e) => _anomalyViewModel.RenderService.OnUnload();
     private void MyOpenGLControl_OnKeyDown(object sender, KeyEventArgs args) => _anomalyViewModel.RenderService.OnKeyDown(sender, args);
     private void MyOpenGLControl_OnKeyUp(object sender, KeyEventArgs args) => _anomalyViewModel.RenderService.OnKeyUp(sender, args);
-    private void MyOpenGLControl_OnMouseEnter(object sender, MouseEventArgs args)
-    {
-        myOpenGlControl.Focus();   
-    }
-
-    private void MyOpenGLControl_OnMouseLeave(object sender, MouseEventArgs args)
-    {
-    }
+    private void MyOpenGLControl_OnMouseEnter(object sender, MouseEventArgs args) => _anomalyViewModel.RenderService.OnMouseEnter(sender, args);
+    private void MyOpenGLControl_OnMouseLeave(object sender, MouseEventArgs args) => _anomalyViewModel.RenderService.OnMouseLeave(sender, args);
 
     private void OnFocus(object sender, RoutedEventArgs e)
     {

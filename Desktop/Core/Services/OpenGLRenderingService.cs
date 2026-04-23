@@ -18,6 +18,16 @@ public class OpenGLRenderingService : IRenderService
         throw new NotImplementedException();
     }
 
+    public void OnMouseEnter(object sender, MouseEventArgs args)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void OnMouseLeave(object sender, MouseEventArgs args)
+    {
+        throw new NotImplementedException();
+    }
+
     public void OnReady()
     {
         GL.ClearColor(0.9f, 0.1f, 0.3f, 1.0f);
